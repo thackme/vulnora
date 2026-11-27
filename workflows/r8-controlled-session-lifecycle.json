@@ -1,0 +1,9 @@
+{
+  "id": "r8-controlled-session-lifecycle",
+  "kind": "observation",
+  "name": "R8 isolated loopback PHP session lifecycle controls",
+  "severity": "info",
+  "description": "Verify disposable loopback PHP session rotation, logout and old-cookie replay without accessing existing sessions.",
+  "steps": [{"use":"verify.r8_lifecycle_fixture", "save_as":"lifecycle"}],
+  "result": {"confirmed_when":"lifecycle", "status":"observed"}
+}

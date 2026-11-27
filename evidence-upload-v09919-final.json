@@ -1,0 +1,928 @@
+{
+  "generator_version": "0.99.19",
+  "generated_at": "2026-11-22T16:01:43Z",
+  "submission_summary": {
+    "executive_summary": "Offline review of 5 supplied completed reports: 1 source-confirmed findings, 4 potential findings, 13 observations, 0 scoped negative controls and 0 operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.",
+    "coverage": [
+      {
+        "source": "php-upload-secure.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:2"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "php-upload-secure.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:3"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "php-upload-secure.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Secure upload fixture review",
+        "evidence_references": [
+          "observation:6"
+        ],
+        "outcomes": [
+          "inconclusive"
+        ]
+      },
+      {
+        "source": "php-upload.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Approved harmless upload is publicly retrievable",
+        "evidence_references": [
+          "confirmed:1"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "php-upload.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:2"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "php-upload.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:3"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "runtime-upload-v09919-retest.json",
+        "target": "http://127.0.0.1:8080/runtime-upload-review.php",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:13"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-upload-v09919-retest.json",
+        "target": "http://127.0.0.1:8080/runtime-upload-review.php",
+        "category": "PHP runtime review: Benign file receipt",
+        "evidence_references": [
+          "observation:14"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-upload-v09919-retest.json",
+        "target": "http://127.0.0.1:8080/runtime-upload-review.php",
+        "category": "PHP runtime review: Strict filename and MIME policy controls",
+        "evidence_references": [
+          "observation:15"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-upload-v09919-retest.json",
+        "target": "http://127.0.0.1:8080/runtime-upload-review.php",
+        "category": "PHP runtime review: Content-only policy comparison",
+        "evidence_references": [
+          "observation:16"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-upload-v09919-retest.json",
+        "target": "http://127.0.0.1:8080/runtime-upload-review.php",
+        "category": "PHP runtime review: Explicit temporary-file cleanup",
+        "evidence_references": [
+          "observation:17"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-upload-v09919-retest.json",
+        "target": "http://127.0.0.1:8080/runtime-upload-review.php",
+        "category": "Assessment coverage",
+        "evidence_references": [
+          "observation:18"
+        ],
+        "outcomes": [
+          "no_reported_findings"
+        ]
+      },
+      {
+        "source": "upload-form-secure-v09912.json",
+        "target": "http://127.0.0.1:8080/upload-secure/",
+        "category": "PHP technology disclosure via workflow",
+        "evidence_references": [
+          "potential:5"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "upload-form-secure-v09912.json",
+        "target": "http://127.0.0.1:8080/upload-secure/",
+        "category": "PHP version reconciliation",
+        "evidence_references": [
+          "observation:10"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "upload-form-secure-v09912.json",
+        "target": "http://127.0.0.1:8080/upload-secure/",
+        "category": "Upload form metadata review",
+        "evidence_references": [
+          "observation:11"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "upload-form-secure-v09912.json",
+        "target": "http://127.0.0.1:8080/upload-secure/",
+        "category": "SQL injection",
+        "evidence_references": [
+          "observation:12"
+        ],
+        "outcomes": [
+          "skipped"
+        ]
+      },
+      {
+        "source": "upload-form-vulnerable-v09912.json",
+        "target": "http://127.0.0.1:8080/upload-vulnerable/",
+        "category": "PHP technology disclosure via workflow",
+        "evidence_references": [
+          "potential:4"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "upload-form-vulnerable-v09912.json",
+        "target": "http://127.0.0.1:8080/upload-vulnerable/",
+        "category": "PHP version reconciliation",
+        "evidence_references": [
+          "observation:7"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "upload-form-vulnerable-v09912.json",
+        "target": "http://127.0.0.1:8080/upload-vulnerable/",
+        "category": "Upload form metadata review",
+        "evidence_references": [
+          "observation:8"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "upload-form-vulnerable-v09912.json",
+        "target": "http://127.0.0.1:8080/upload-vulnerable/",
+        "category": "SQL injection",
+        "evidence_references": [
+          "observation:9"
+        ],
+        "outcomes": [
+          "skipped"
+        ]
+      }
+    ],
+    "remediation_priorities": [
+      {
+        "reference": "confirmed:1",
+        "priority": "1 — Address confirmed finding",
+        "category": "Approved harmless upload is publicly retrievable",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Store uploads outside the public web root; restrict retrieval through authorization and enforce server-side file policies.",
+        "source": "php-upload.json"
+      },
+      {
+        "reference": "potential:3",
+        "priority": "2 — Validate potential finding",
+        "category": "Potentially exposed phpinfo page",
+        "severity": "medium",
+        "risk_level": "provisional_medium",
+        "action": "Remove or restrict publicly accessible phpinfo pages.",
+        "source": "php-upload.json, php-upload-secure.json"
+      },
+      {
+        "reference": "potential:2",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP technology disclosure",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+        "source": "php-upload.json, php-upload-secure.json"
+      },
+      {
+        "reference": "potential:4",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP technology disclosure via workflow",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Disable unnecessary expose_php headers in production",
+        "source": "upload-form-vulnerable-v09912.json"
+      },
+      {
+        "reference": "potential:5",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP technology disclosure via workflow",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Disable unnecessary expose_php headers in production",
+        "source": "upload-form-secure-v09912.json"
+      }
+    ]
+  },
+  "assessment_matrix": [
+    {
+      "reference": "confirmed:1",
+      "group": "confirmed",
+      "category": "Approved harmless upload is publicly retrievable",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/received/vulnora-proof.txt",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "mapping_basis": "unmapped",
+      "exploitability": "Harmless text upload and retrieval (source-described); executable upload and arbitrary code execution not established",
+      "evidence": "Workflow matched: verified",
+      "sources": "php-upload.json",
+      "remediation": "Store uploads outside the public web root; restrict retrieval through authorization and enforce server-side file policies.",
+      "limitations": "A non-executable lab text upload was accessible at a known public URL after an explicitly approved multipart POST. This does not demonstrate executable uploads or code execution."
+    },
+    {
+      "reference": "potential:2",
+      "group": "potential",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "sources": "php-upload.json, php-upload-secure.json",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version."
+    },
+    {
+      "reference": "potential:3",
+      "group": "potential",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "severity": "medium",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_medium",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "response body contains \"PHP Version\"",
+      "sources": "php-upload.json, php-upload-secure.json",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify."
+    },
+    {
+      "reference": "potential:4",
+      "group": "potential",
+      "category": "PHP technology disclosure via workflow",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Workflow matched: detected",
+      "sources": "upload-form-vulnerable-v09912.json",
+      "remediation": "Disable unnecessary expose_php headers in production",
+      "limitations": "PHP technology revealed through HTTP header"
+    },
+    {
+      "reference": "potential:5",
+      "group": "potential",
+      "category": "PHP technology disclosure via workflow",
+      "endpoint": "http://127.0.0.1:8080/upload-secure/",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Workflow matched: detected",
+      "sources": "upload-form-secure-v09912.json",
+      "remediation": "Disable unnecessary expose_php headers in production",
+      "limitations": "PHP technology revealed through HTTP header"
+    },
+    {
+      "reference": "observation:6",
+      "group": "observation",
+      "category": "Secure upload fixture review",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "No confirmed upload finding; explicit upload control outcome not retained in legacy report.",
+      "sources": "php-upload-secure.json",
+      "remediation": "",
+      "limitations": "Upload rejection, retrieval denial and policy enforcement are not established."
+    },
+    {
+      "reference": "observation:7",
+      "group": "observation",
+      "category": "PHP version reconciliation",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "8.5.12: Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified.",
+      "sources": "upload-form-vulnerable-v09912.json",
+      "remediation": "",
+      "limitations": "Version disclosure does not establish installed security backports or exploitation."
+    },
+    {
+      "reference": "observation:8",
+      "group": "observation",
+      "category": "Upload form metadata review",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/upload.php",
+      "parameter": "file",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Enabled named file input in a POST multipart form; submission and server-side policy not tested.",
+      "sources": "upload-form-vulnerable-v09912.json",
+      "remediation": "Review server-side file type and size allowlists, generated filenames, storage outside public web roots and authorized retrieval.",
+      "limitations": "File acceptance, type validation, filename handling, storage authorization and executable risk not assessed by form metadata."
+    },
+    {
+      "reference": "observation:9",
+      "group": "observation",
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/upload.php",
+      "parameter": "file",
+      "classification": "skipped",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "POST form requires a separately approved generic SQL POST workflow",
+      "sources": "upload-form-vulnerable-v09912.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:10",
+      "group": "observation",
+      "category": "PHP version reconciliation",
+      "endpoint": "http://127.0.0.1:8080/upload-secure/",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "8.5.12: Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified.",
+      "sources": "upload-form-secure-v09912.json",
+      "remediation": "",
+      "limitations": "Version disclosure does not establish installed security backports or exploitation."
+    },
+    {
+      "reference": "observation:11",
+      "group": "observation",
+      "category": "Upload form metadata review",
+      "endpoint": "http://127.0.0.1:8080/upload-secure/upload.php",
+      "parameter": "file",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Enabled named file input in a POST multipart form; submission and server-side policy not tested.",
+      "sources": "upload-form-secure-v09912.json",
+      "remediation": "Review server-side file type and size allowlists, generated filenames, storage outside public web roots and authorized retrieval.",
+      "limitations": "File acceptance, type validation, filename handling, storage authorization and executable risk not assessed by form metadata."
+    },
+    {
+      "reference": "observation:12",
+      "group": "observation",
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/upload-secure/upload.php",
+      "parameter": "file",
+      "classification": "skipped",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "POST form requires a separately approved generic SQL POST workflow",
+      "sources": "upload-form-secure-v09912.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:13",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/runtime-upload-review.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Three fixed benign multipart file controls",
+      "sources": "runtime-upload-v09919-retest.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:14",
+      "group": "observation",
+      "category": "PHP runtime review: Benign file receipt",
+      "endpoint": "http://127.0.0.1:8080/runtime-upload-review.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Three fixed text uploads matched digest=True",
+      "sources": "runtime-upload-v09919-retest.json",
+      "remediation": "Validate upload size and content policy.",
+      "limitations": "No arbitrary content or executable file tested."
+    },
+    {
+      "reference": "observation:15",
+      "group": "observation",
+      "category": "PHP runtime review: Strict filename and MIME policy controls",
+      "endpoint": "http://127.0.0.1:8080/runtime-upload-review.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Correct sample accepted and two disallowed metadata controls rejected=True",
+      "sources": "runtime-upload-v09919-retest.json",
+      "remediation": "Use server-side content checks and generated filenames.",
+      "limitations": "Fixture policy only; no execution or storage tested."
+    },
+    {
+      "reference": "observation:16",
+      "group": "observation",
+      "category": "PHP runtime review: Content-only policy comparison",
+      "endpoint": "http://127.0.0.1:8080/runtime-upload-review.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "All three harmless samples accepted by content-only policy=True",
+      "sources": "runtime-upload-v09919-retest.json",
+      "remediation": "Review whether filename and declared MIME restrictions are required.",
+      "limitations": "Policy comparison only; not a vulnerability confirmation."
+    },
+    {
+      "reference": "observation:17",
+      "group": "observation",
+      "category": "PHP runtime review: Explicit temporary-file cleanup",
+      "endpoint": "http://127.0.0.1:8080/runtime-upload-review.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "All three PHP upload temporary files removed=True",
+      "sources": "runtime-upload-v09919-retest.json",
+      "remediation": "Keep uploaded files outside public roots and remove transient files.",
+      "limitations": "Explicit fixture cleanup only; automatic session progress cleanup not assessed."
+    },
+    {
+      "reference": "observation:18",
+      "group": "observation",
+      "category": "Assessment coverage",
+      "endpoint": "",
+      "classification": "no_reported_findings",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "No findings in completed report; no assertion of secure configuration.",
+      "sources": "runtime-upload-v09919-retest.json",
+      "remediation": "",
+      "limitations": ""
+    }
+  ],
+  "schema_version": 2,
+  "report_type": "php_vulnerability_evidence_summary",
+  "mode": "offline_aggregation_no_network",
+  "sources": [
+    {
+      "file": "php-upload-secure.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "php-upload.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 3
+    },
+    {
+      "file": "runtime-upload-v09919-retest.json",
+      "target": "http://127.0.0.1:8080/runtime-upload-review.php",
+      "assessment": "local_upload_policy_fixture",
+      "status": "completed",
+      "findings": 0
+    },
+    {
+      "file": "upload-form-secure-v09912.json",
+      "target": "http://127.0.0.1:8080/upload-secure/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 1
+    },
+    {
+      "file": "upload-form-vulnerable-v09912.json",
+      "target": "http://127.0.0.1:8080/upload-vulnerable/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 1
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "vulnerability_id": "php.public_upload_retrieval",
+      "category": "Approved harmless upload is publicly retrievable",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/received/vulnora-proof.txt",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "php-upload.json",
+      "source_files": [
+        "php-upload.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "exploitability": "Harmless text upload and retrieval (source-described); executable upload and arbitrary code execution not established",
+      "severity": "medium",
+      "limitations": "A non-executable lab text upload was accessible at a known public URL after an explicitly approved multipart POST. This does not demonstrate executable uploads or code execution.",
+      "remediation": "Store uploads outside the public web root; restrict retrieval through authorization and enforce server-side file policies.",
+      "authentication": "not-configured"
+    }
+  ],
+  "potential_findings": [
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "php-upload.json",
+      "source_files": [
+        "php-upload.json",
+        "php-upload-secure.json"
+      ],
+      "evidence_count": 2,
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "severity": "info",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "authentication": "not-configured"
+    },
+    {
+      "vulnerability_id": "php.configuration_exposure",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "php-upload.json",
+      "source_files": [
+        "php-upload.json",
+        "php-upload-secure.json"
+      ],
+      "evidence_count": 2,
+      "evidence": "response body contains \"PHP Version\"",
+      "severity": "medium",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP technology disclosure via workflow",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "upload-form-vulnerable-v09912.json",
+      "source_files": [
+        "upload-form-vulnerable-v09912.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: detected",
+      "severity": "info",
+      "limitations": "PHP technology revealed through HTTP header",
+      "remediation": "Disable unnecessary expose_php headers in production",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP technology disclosure via workflow",
+      "endpoint": "http://127.0.0.1:8080/upload-secure/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "upload-form-secure-v09912.json",
+      "source_files": [
+        "upload-form-secure-v09912.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: detected",
+      "severity": "info",
+      "limitations": "PHP technology revealed through HTTP header",
+      "remediation": "Disable unnecessary expose_php headers in production",
+      "authentication": "not-configured"
+    }
+  ],
+  "observations": [
+    {
+      "category": "Secure upload fixture review",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "php-upload-secure.json",
+      "evidence": "No confirmed upload finding; explicit upload control outcome not retained in legacy report.",
+      "limitations": "Upload rejection, retrieval denial and policy enforcement are not established.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP version reconciliation",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "upload-form-vulnerable-v09912.json",
+      "evidence": "8.5.12: Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified.",
+      "exploitability": "not_established",
+      "limitations": "Version disclosure does not establish installed security backports or exploitation.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Upload form metadata review",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/upload.php",
+      "parameter": "file",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "upload-form-vulnerable-v09912.json",
+      "evidence": "Enabled named file input in a POST multipart form; submission and server-side policy not tested.",
+      "exploitability": "not_established",
+      "limitations": "File acceptance, type validation, filename handling, storage authorization and executable risk not assessed by form metadata.",
+      "remediation": "Review server-side file type and size allowlists, generated filenames, storage outside public web roots and authorized retrieval.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/upload.php",
+      "parameter": "file",
+      "classification": "skipped",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "upload-form-vulnerable-v09912.json",
+      "source_files": [
+        "upload-form-vulnerable-v09912.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "POST form requires a separately approved generic SQL POST workflow",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP version reconciliation",
+      "endpoint": "http://127.0.0.1:8080/upload-secure/",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "upload-form-secure-v09912.json",
+      "evidence": "8.5.12: Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified.",
+      "exploitability": "not_established",
+      "limitations": "Version disclosure does not establish installed security backports or exploitation.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Upload form metadata review",
+      "endpoint": "http://127.0.0.1:8080/upload-secure/upload.php",
+      "parameter": "file",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "upload-form-secure-v09912.json",
+      "evidence": "Enabled named file input in a POST multipart form; submission and server-side policy not tested.",
+      "exploitability": "not_established",
+      "limitations": "File acceptance, type validation, filename handling, storage authorization and executable risk not assessed by form metadata.",
+      "remediation": "Review server-side file type and size allowlists, generated filenames, storage outside public web roots and authorized retrieval.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/upload-secure/upload.php",
+      "parameter": "file",
+      "classification": "skipped",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "upload-form-secure-v09912.json",
+      "source_files": [
+        "upload-form-secure-v09912.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "POST form requires a separately approved generic SQL POST workflow",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/runtime-upload-review.php",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_upload_policy_fixture",
+      "source_file": "runtime-upload-v09919-retest.json",
+      "evidence": "Three fixed benign multipart file controls",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "category": "PHP runtime review: Benign file receipt",
+      "endpoint": "http://127.0.0.1:8080/runtime-upload-review.php",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_upload_policy_fixture",
+      "source_file": "runtime-upload-v09919-retest.json",
+      "evidence": "Three fixed text uploads matched digest=True",
+      "exploitability": "not_established",
+      "limitations": "No arbitrary content or executable file tested.",
+      "remediation": "Validate upload size and content policy."
+    },
+    {
+      "category": "PHP runtime review: Strict filename and MIME policy controls",
+      "endpoint": "http://127.0.0.1:8080/runtime-upload-review.php",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_upload_policy_fixture",
+      "source_file": "runtime-upload-v09919-retest.json",
+      "evidence": "Correct sample accepted and two disallowed metadata controls rejected=True",
+      "exploitability": "not_established",
+      "limitations": "Fixture policy only; no execution or storage tested.",
+      "remediation": "Use server-side content checks and generated filenames."
+    },
+    {
+      "category": "PHP runtime review: Content-only policy comparison",
+      "endpoint": "http://127.0.0.1:8080/runtime-upload-review.php",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_upload_policy_fixture",
+      "source_file": "runtime-upload-v09919-retest.json",
+      "evidence": "All three harmless samples accepted by content-only policy=True",
+      "exploitability": "not_established",
+      "limitations": "Policy comparison only; not a vulnerability confirmation.",
+      "remediation": "Review whether filename and declared MIME restrictions are required."
+    },
+    {
+      "category": "PHP runtime review: Explicit temporary-file cleanup",
+      "endpoint": "http://127.0.0.1:8080/runtime-upload-review.php",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_upload_policy_fixture",
+      "source_file": "runtime-upload-v09919-retest.json",
+      "evidence": "All three PHP upload temporary files removed=True",
+      "exploitability": "not_established",
+      "limitations": "Explicit fixture cleanup only; automatic session progress cleanup not assessed.",
+      "remediation": "Keep uploaded files outside public roots and remove transient files."
+    },
+    {
+      "category": "Assessment coverage",
+      "classification": "no_reported_findings",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-upload-v09919-retest.json",
+      "evidence": "No findings in completed report; no assertion of secure configuration."
+    }
+  ],
+  "negative_controls": [],
+  "manual_evidence": [],
+  "summary": {
+    "confirmed_findings": 1,
+    "manual_evidence": 0,
+    "negative_controls": 0,
+    "observations": 13,
+    "potential_findings": 4,
+    "sources": 5
+  },
+  "limitations": [
+    "Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.",
+    "Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.",
+    "A negative control means the configured test did not demonstrate the issue; it does not prove absence of vulnerabilities.",
+    "Manually submitted browser evidence is operator-attested and is never counted as an automatically verified Vulnora finding.",
+    "Legacy named command fixture non-demonstrations are inferred from source naming and absence of a matching finding; legacy deserialization and loose-comparison reports without explicit controls remain inconclusive. Neither establishes general security."
+  ]
+}

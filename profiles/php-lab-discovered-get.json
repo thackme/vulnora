@@ -1,0 +1,14 @@
+{
+  "id": "php-lab-discovered-get",
+  "name": "Controlled PHP Lab: Discovered GET Input Assessment",
+  "description": "Runs the existing benign reflection workflow only on a discovered GET parameter on a controlled localhost fixture.",
+  "allowed_hosts": ["127.0.0.1", "localhost", "[::1]"],
+  "checks": [
+    {
+      "directory": "../examples/dynamic-parameters",
+      "workflow_id": "dynamic-get-reflection",
+      "mode": "active",
+      "discovery": {"path_suffix": "dynamic-parameters.php", "parameter": "search"}
+    }
+  ]
+}

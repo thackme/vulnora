@@ -1,0 +1,25 @@
+{
+    "schema_version":  1,
+    "deployment_id":  "php8512-local-r6-post-p30",
+    "environment":  {
+                        "os":  "Windows",
+                        "web_server":  "PHP built-in HTTP server",
+                        "php_version":  "8.5.12",
+                        "sapi":  "built-in http server",
+                        "purpose":  "Controlled R6 SQL POST positive and negative fixtures"
+                    },
+    "evidence":  [
+                     {
+                         "file":  "v09948-r6-post-vulnerable-p30.json",
+                         "sha256":  "5662c3cbbb00be60c395066fbe9e5784a01b9f3ead50800d81d586afa5c63be4",
+                         "target":  "http://127.0.0.1:8092/sql-post-vulnerable.php",
+                         "scan_status":  "completed"
+                     },
+                     {
+                         "file":  "v09948-r6-post-secure-p30.json",
+                         "sha256":  "bc2a24b1303cd989ffff2f6d5b4097b945090d8723c5bc5c60c0f39119976b3c",
+                         "target":  "http://127.0.0.1:8092/sql-post-secure.php",
+                         "scan_status":  "completed"
+                     }
+                 ]
+}

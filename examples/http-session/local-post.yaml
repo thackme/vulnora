@@ -1,0 +1,21 @@
+id: local-post-observation
+name: Local form POST response observation
+kind: observation
+severity: info
+description: Optional active request demonstrating an explicit form-encoded POST to the bundled lab.
+remediation: Not applicable; demonstration only.
+steps:
+  - use: http.request
+    method: POST
+    path: ./echo.php
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body: message=VULNORA_SAFE_TEST
+    save_as: post_response
+  - use: response.body_contains
+    input: post_response
+    value: VULNORA_SAFE_TEST
+    save_as: observed
+result:
+  confirmed_when: observed
+  status: potential

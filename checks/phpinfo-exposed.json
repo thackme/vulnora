@@ -1,0 +1,10 @@
+{
+  "id": "phpinfo-exposed",
+  "name": "Potentially exposed phpinfo page",
+  "severity": "medium",
+  "path": "/phpinfo.php",
+  "contains": "PHP Version",
+  "description": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+  "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+  "vulnerability_id": "php.configuration_exposure"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "r4-serialization-input-surface",
+  "kind": "observation",
+  "for_each": "form_surface",
+  "name": "R4 serialized-input form applicability",
+  "severity": "info",
+  "description": "Read-only detection of relevant form surface only. Does not verify vulnerability existence or exploitability.",
+  "remediation": "Review application-specific security controls and perform separately authorized bounded verification.",
+  "steps": [
+    {
+      "use": "verify.form_surface",
+      "value": "serialized_input",
+      "save_as": "surface"
+    }
+  ],
+  "result": {
+    "confirmed_when": "surface",
+    "status": "observed"
+  }
+}

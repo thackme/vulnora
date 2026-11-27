@@ -1,0 +1,25 @@
+id: session-marker-observation
+name: Application-defined authentication marker observation
+kind: observation
+severity: info
+description: Compares an application-specific response marker between anonymous and configured cookie contexts. Not a vulnerability finding.
+remediation: Not applicable; diagnostic observation only.
+steps:
+  - use: http.request
+    method: GET
+    path: ./session-proof.php
+    auth_context: anonymous
+    save_as: anonymous
+  - use: http.request
+    method: GET
+    path: ./session-proof.php
+    auth_context: configured
+    save_as: configured
+  - use: response.auth_marker_observed
+    input: configured
+    baseline: anonymous
+    value: session_authenticated:vulnora-demo
+    save_as: observed
+result:
+  confirmed_when: observed
+  status: observed

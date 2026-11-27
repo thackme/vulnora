@@ -1,0 +1,21 @@
+id: server-session-cookie-issued
+name: Server session cookie issuance observation
+kind: observation
+severity: info
+description: Checks a server-issued PHP session cookie for nonempty value and safe basic attributes. Does not prove login.
+remediation: Not applicable to the local session fixture.
+steps:
+  - use: http.request
+    method: POST
+    path: ./session-lifecycle.php
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body: action=login
+    save_as: issued
+  - use: response.session_cookie_issued
+    input: issued
+    value: PHPSESSID
+    save_as: observed
+result:
+  confirmed_when: observed
+  status: observed

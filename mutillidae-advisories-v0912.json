@@ -1,0 +1,46 @@
+{
+  "target": "http://192.168.28.130/mutillidae/index.php?page=user-info.php",
+  "timestamp": "2026-11-11T15:41:57Z",
+  "status": "partial",
+  "checked_urls": [],
+  "rule_checked_urls": [],
+  "endpoints": [],
+  "forms": [],
+  "technologies": [],
+  "stats": {
+    "pages_crawled": 0,
+    "requests_total": 2,
+    "rule_requests": 0,
+    "errors": 1,
+    "auth_redirects": 0,
+    "active_requests": 0,
+    "authentication_posts": 0,
+    "prerequisite_posts": 0,
+    "sql_control_gets": 0,
+    "file_inclusion_requests": 0,
+    "workflow_requests": 0,
+    "workflow_http_gets": 0,
+    "workflows_skipped": 0,
+    "workflows_executed": 0
+  },
+  "findings": [],
+  "errors": [
+    "configured session did not establish cookie-dependent access to the approved verification resource"
+  ],
+  "scope": "path",
+  "auth_status": "session-verification-failed",
+  "session_verification": {
+    "authenticated_http_status": 0,
+    "anonymous_http_status": 0,
+    "authenticated_request_ok": false,
+    "anonymous_request_ok": false,
+    "authenticated_marker_present": false,
+    "anonymous_marker_present": false,
+    "authenticated_path_matches": false,
+    "anonymous_path_matches": false,
+    "authenticated_body_read_ok": false,
+    "anonymous_body_read_ok": false,
+    "authenticated_error_kind": "request_failed",
+    "anonymous_error_kind": "request_failed"
+  }
+}

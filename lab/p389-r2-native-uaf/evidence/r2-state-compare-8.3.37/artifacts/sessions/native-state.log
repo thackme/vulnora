@@ -1,0 +1,6 @@
+R2_NATIVE_RINIT phase=before pid=17 retained=0 poisoned=0
+R2_NATIVE_RINIT phase=after pid=17 retained=0 poisoned=0
+R2_NATIVE_RINIT phase=before pid=17 retained=0 poisoned=0
+R2_NATIVE_RINIT phase=after pid=17 retained=0 poisoned=0
+R2_NATIVE_RINIT phase=before pid=25 retained=0 poisoned=0
+R2_NATIVE_RINIT phase=after pid=25 retained=0 poisoned=0

@@ -1,0 +1,75 @@
+=================================================================
+==17==ERROR: AddressSanitizer: heap-use-after-free on address 0x606000019764 at pc 0x6419f414af2b bp 0x7fffeb17bc30 sp 0x7fffeb17bc28
+READ of size 4 at 0x606000019764 thread T0
+    #0 0x6419f414af2a in zend_string_release /opt/php/Zend/zend_string.h:424
+    #1 0x6419f414d860 in php_session_cleanup_filename /opt/php/ext/session/session.c:184
+    #2 0x6419f414db41 in php_rshutdown_session_globals /opt/php/ext/session/session.c:234
+    #3 0x6419f416008e in zm_deactivate_session /opt/php/ext/session/session.c:2943
+    #4 0x6419f45defb1 in zend_deactivate_modules /opt/php/Zend/zend_API.c:3274
+    #5 0x6419f4437cea in php_request_shutdown /opt/php/main/main.c:1928
+    #6 0x6419f49ca7d2 in main /opt/php/sapi/fpm/fpm/fpm_main.c:1972
+    #7 0x72b448a53249  (/lib/x86_64-linux-gnu/libc.so.6+0x27249)
+    #8 0x72b448a53304 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x27304)
+    #9 0x6419f3e02770 in _start (/opt/php/sapi/fpm/php-fpm+0x402770)
+
+0x606000019764 is located 4 bytes inside of 56-byte region [0x606000019760,0x606000019798)
+freed by thread T0 here:
+    #0 0x72b448da56a8 in __interceptor_free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x6419f451f065 in tracked_free_all /opt/php/Zend/zend_alloc.c:3240
+    #2 0x6419f451ac00 in zend_mm_shutdown /opt/php/Zend/zend_alloc.c:2405
+    #3 0x6419f451e53c in shutdown_memory_manager /opt/php/Zend/zend_alloc.c:3104
+    #4 0x6419f4438468 in php_request_shutdown /opt/php/main/main.c:1983
+    #5 0x6419f49ca7d2 in main /opt/php/sapi/fpm/fpm/fpm_main.c:1972
+    #6 0x72b448a53249  (/lib/x86_64-linux-gnu/libc.so.6+0x27249)
+
+previously allocated by thread T0 here:
+    #0 0x72b448da69cf in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x6419f451ea7d in tracked_malloc /opt/php/Zend/zend_alloc.c:3174
+    #2 0x6419f451c079 in _malloc_custom /opt/php/Zend/zend_alloc.c:2632
+    #3 0x6419f451c2da in _emalloc /opt/php/Zend/zend_alloc.c:2751
+    #4 0x6419f44965c7 in zend_string_falloc /opt/php/Zend/zend_string.h:176
+    #5 0x6419f44966d9 in zend_string_alloc /opt/php/Zend/zend_string.h:190
+    #6 0x6419f4496702 in zend_string_init /opt/php/Zend/zend_string.h:215
+    #7 0x6419f449b006 in _php_stream_fopen /opt/php/main/streams/plain_wrapper.c:1211
+    #8 0x6419f449b4a0 in php_plain_files_stream_opener /opt/php/main/streams/plain_wrapper.c:1266
+    #9 0x6419f448a3ca in _php_stream_open_wrapper_ex /opt/php/main/streams/streams.c:2317
+    #10 0x6419f443637f in php_stream_open_for_zend_ex /opt/php/main/main.c:1622
+    #11 0x6419f44361f6 in php_stream_open_for_zend /opt/php/main/main.c:1610
+    #12 0x6419f47d51fb in zend_stream_open /opt/php/Zend/zend_stream.c:88
+    #13 0x6419f444b45d in php_fopen_primary_script /opt/php/main/fopen_wrappers.c:481
+    #14 0x6419f49ca045 in main /opt/php/sapi/fpm/fpm/fpm_main.c:1916
+    #15 0x72b448a53249  (/lib/x86_64-linux-gnu/libc.so.6+0x27249)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /opt/php/Zend/zend_string.h:424 in zend_string_release
+Shadow bytes around the buggy address:
+  0x0c0c7fffb290: fd fd fd fa fa fa fa fa fd fd fd fd fd fd fd fa
+  0x0c0c7fffb2a0: fa fa fa fa fd fd fd fd fd fd fd fa fa fa fa fa
+  0x0c0c7fffb2b0: fd fd fd fd fd fd fd fa fa fa fa fa fd fd fd fd
+  0x0c0c7fffb2c0: fd fd fd fa fa fa fa fa fd fd fd fd fd fd fd fa
+  0x0c0c7fffb2d0: fa fa fa fa fd fd fd fd fd fd fd fa fa fa fa fa
+=>0x0c0c7fffb2e0: fd fd fd fd fd fd fd fa fa fa fa fa[fd]fd fd fd
+  0x0c0c7fffb2f0: fd fd fd fa fa fa fa fa fd fd fd fd fd fd fd fd
+  0x0c0c7fffb300: fa fa fa fa fd fd fd fd fd fd fd fa fa fa fa fa
+  0x0c0c7fffb310: fd fd fd fd fd fd fd fa fa fa fa fa fd fd fd fd
+  0x0c0c7fffb320: fd fd fd fd fa fa fa fa fd fd fd fd fd fd fd fa
+  0x0c0c7fffb330: fa fa fa fa fd fd fd fd fd fd fd fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==17==ABORTING

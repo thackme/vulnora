@@ -1,0 +1,24 @@
+id: php-error-disclosure-lab
+vulnerability_id: php.runtime_error_disclosure
+name: PHP error detail exposed in controlled lab
+severity: low
+description: PHP-format warning text exposes an internal source file path and line number.
+remediation: Disable display_errors and configure protected server-side error logging.
+steps:
+  - use: http.get
+    path: ./error-demo.php
+    save_as: base
+  - use: http.parameter_replace
+    input: base
+    parameter: show
+    value: 1
+    save_as: test_url
+  - use: http.get
+    input: test_url
+    save_as: probe
+  - use: php.error_detect
+    input: probe
+    save_as: detected
+result:
+  confirmed_when: detected
+  status: potential

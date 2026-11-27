@@ -1,0 +1,45 @@
+{
+    "status":  "completed",
+    "findings":  [
+
+                 ],
+    "target":  "http://127.0.0.1:8080/runtime-upload-review.php",
+    "php_runtime_evidence":  [
+                                 {
+                                     "endpoint":  "http://127.0.0.1:8080/runtime-upload-review.php",
+                                     "evidence":  "Three fixed benign multipart file controls",
+                                     "reviews":  [
+                                                     {
+                                                         "status":  "observed",
+                                                         "evidence":  "Three fixed text uploads matched digest=True",
+                                                         "remediation":  "Validate upload size and content policy.",
+                                                         "limitations":  "No arbitrary content or executable file tested.",
+                                                         "area":  "Benign file receipt"
+                                                     },
+                                                     {
+                                                         "status":  "observed",
+                                                         "evidence":  "Correct sample accepted and two disallowed metadata controls rejected=True",
+                                                         "remediation":  "Use server-side content checks and generated filenames.",
+                                                         "limitations":  "Fixture policy only; no execution or storage tested.",
+                                                         "area":  "Strict filename and MIME policy controls"
+                                                     },
+                                                     {
+                                                         "status":  "observed",
+                                                         "evidence":  "All three harmless samples accepted by content-only policy=True",
+                                                         "remediation":  "Review whether filename and declared MIME restrictions are required.",
+                                                         "limitations":  "Policy comparison only; not a vulnerability confirmation.",
+                                                         "area":  "Content-only policy comparison"
+                                                     },
+                                                     {
+                                                         "status":  "observed",
+                                                         "evidence":  "All three PHP upload temporary files removed=True",
+                                                         "remediation":  "Keep uploaded files outside public roots and remove transient files.",
+                                                         "limitations":  "Explicit fixture cleanup only; automatic session progress cleanup not assessed.",
+                                                         "area":  "Explicit temporary-file cleanup"
+                                                     }
+                                                 ],
+                                     "sapi":  "built-in http server"
+                                 }
+                             ],
+    "assessment":  "local_upload_policy_fixture"
+}

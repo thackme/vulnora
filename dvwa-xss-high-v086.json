@@ -1,0 +1,47 @@
+{
+  "target": "http://192.168.189.128/dvwa/",
+  "status": "completed",
+  "authentication": "authenticated_verified",
+  "security_level": "high",
+  "security_verified_before": true,
+  "security_verified_after": true,
+  "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+  "parameter": "name",
+  "probes": [
+    {
+      "name": "baseline",
+      "http_status": 200,
+      "body_sha256": "be05c9fa89f66f9c3a5fa983a1141c5716aa3e64c113ac6db36c30ea34f61481",
+      "raw_markup_reflected": false,
+      "encoded_markup_reflected": false
+    },
+    {
+      "name": "markup_b",
+      "http_status": 200,
+      "body_sha256": "332ba6ccced84398245fe8023543be0e9d04e64a134dcd0d95c7586adf4797c3",
+      "raw_markup_reflected": false,
+      "encoded_markup_reflected": false
+    },
+    {
+      "name": "markup_i",
+      "http_status": 200,
+      "body_sha256": "615693e11f85c71f56e57da58ca47d431a8686781de9f5c415279fd0f38e92ce",
+      "raw_markup_reflected": false,
+      "encoded_markup_reflected": false
+    },
+    {
+      "name": "baseline_repeat",
+      "http_status": 200,
+      "body_sha256": "be05c9fa89f66f9c3a5fa983a1141c5716aa3e64c113ac6db36c30ea34f61481",
+      "raw_markup_reflected": false,
+      "encoded_markup_reflected": false
+    }
+  ],
+  "assessment": "not_demonstrated",
+  "exploitability_assessment": "not_demonstrated",
+  "reason": "both independent raw markup probes were not reflected verbatim; no HTML injection or XSS claim",
+  "requests": 7,
+  "max_requests": 7,
+  "findings": [],
+  "note": "Authorized DVWA lab only. Raw reflected HTML is not proof of JavaScript execution. No cookies, input payloads, or response bodies are exported."
+}

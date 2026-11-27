@@ -1,0 +1,118 @@
+{
+  "id": "php-cross-weakness-vulnerable",
+  "kind": "chain",
+  "name": "Controlled PHP file-disclosure to SQL-injection data-dependent chain",
+  "severity": "info",
+  "description": "Stage one must retrieve an in-lab file outside the document root; its token is passed only in memory to the separate protected SQL fixture, where read-only boolean controls demonstrate a second weakness. No general exploitability or privilege escalation claim.",
+  "remediation": "Fix path control with server-side allowlists and fix SQL construction with bound parameters. Protect tokens and use proper access controls.",
+  "steps": [
+    {
+      "use": "http.get",
+      "path": "./chain/read-vulnerable.php",
+      "save_as": "read_baseline"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "read_baseline",
+      "parameter": "page",
+      "value": "../../chain-private/chain-key.txt",
+      "save_as": "private_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "private_url",
+      "save_as": "private_response"
+    },
+    {
+      "use": "response.chain_token_extract",
+      "input": "private_response",
+      "baseline": "read_baseline",
+      "save_as": "token_proof"
+    },
+    {
+      "use": "http.get",
+      "path": "./chain/sql-vulnerable.php",
+      "save_as": "sql_base"
+    },
+    {
+      "use": "http.chain_token_bind",
+      "input": "sql_base",
+      "baseline": "token_proof",
+      "save_as": "sql_authorized_url"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "sql_authorized_url",
+      "parameter": "item",
+      "value": "1",
+      "save_as": "reference_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "reference_url",
+      "save_as": "reference"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "sql_authorized_url",
+      "parameter": "item",
+      "value": "99999",
+      "save_as": "absent_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "absent_url",
+      "save_as": "absent"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "sql_authorized_url",
+      "parameter": "item",
+      "value": "1 AND 1=2",
+      "save_as": "falsity_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "falsity_url",
+      "save_as": "falsity"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "sql_authorized_url",
+      "parameter": "item",
+      "value": "1 AND 1=1",
+      "save_as": "truth_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "truth_url",
+      "save_as": "truth"
+    },
+    {
+      "use": "verify.php_sql_boolean",
+      "input": "truth",
+      "baseline": "falsity",
+      "reference_proof": "reference",
+      "tested_proof": "absent",
+      "parameter": "item",
+      "value": "VULNORA_SQL_ROW_LAB",
+      "deny_marker": "VULNORA_SQL_NO_ROW",
+      "save_as": "sql_proof"
+    },
+    {
+      "use": "verify.chain_dependency",
+      "input": "token_proof",
+      "baseline": "sql_proof",
+      "save_as": "chain_proof"
+    }
+  ],
+  "result": {
+    "confirmed_when": "chain_proof",
+    "status": "verified"
+  }
+}

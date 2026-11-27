@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "decision": "review_required",
+  "input_sha256": {
+    "historical_audit": "31073e54bb9e1022acf8b970c7a3eea1b7f6f59bb3ab09ed022d31f75c205a8b",
+    "integrated_r2": "4f14d5fa69c05e6c26cbc74cfb67bff974915f99a8e02bef615b96d5ec39530d"
+  },
+  "areas": [
+    {
+      "id": "R1",
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required"
+    },
+    {
+      "id": "R2",
+      "historical_status": "no_mapped_historical_evidence",
+      "later_r2_evidence": "32_scoped_checks_verified_in_integrated_report",
+      "acceptance": "review_required"
+    },
+    {
+      "id": "R3",
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required"
+    },
+    {
+      "id": "R4",
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required"
+    },
+    {
+      "id": "R5",
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required"
+    },
+    {
+      "id": "R6",
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required"
+    },
+    {
+      "id": "R7",
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required"
+    },
+    {
+      "id": "R8",
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required"
+    },
+    {
+      "id": "R9",
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required"
+    }
+  ],
+  "r2_sources": 3,
+  "r2_scoped_checks": 32,
+  "deployments": [
+    {
+      "name": "fpm_restricted",
+      "runtime": "fpm-fcgi",
+      "checks": [
+        {
+          "id": "runtime_identity",
+          "status": "passed",
+          "detail": ""
+        },
+        {
+          "id": "upload_setting",
+          "status": "passed",
+          "detail": ""
+        },
+        {
+          "id": "multipart_control",
+          "status": "passed",
+          "detail": ""
+        }
+      ],
+      "requests": 2,
+      "status": "passed_scoped"
+    },
+    {
+      "name": "fpm_observable",
+      "runtime": "fpm-fcgi",
+      "checks": [
+        {
+          "id": "runtime_identity",
+          "status": "passed",
+          "detail": ""
+        },
+        {
+          "id": "upload_setting",
+          "status": "passed",
+          "detail": ""
+        },
+        {
+          "id": "multipart_control",
+          "status": "passed",
+          "detail": ""
+        }
+      ],
+      "requests": 2,
+      "status": "passed_scoped"
+    },
+    {
+      "name": "cgi",
+      "runtime": "cgi-fcgi",
+      "checks": [
+        {
+          "id": "runtime_identity",
+          "status": "passed",
+          "detail": ""
+        },
+        {
+          "id": "query_parameter",
+          "status": "passed",
+          "detail": ""
+        }
+      ],
+      "requests": 2,
+      "status": "passed_scoped"
+    }
+  ],
+  "pending": [
+    "Validate all R1-R9 area-specific positive/negative controls and independently approve coverage",
+    "Provide distinct authorized application deployment attestations, including authentication and POST behavior",
+    "Resolve native R2 memory/CGI applicability and remaining severity reviews",
+    "Complete mentor and v1scope acceptance"
+  ],
+  "limitations": [
+    "This validates only named localhost fixture configurations, not arbitrary real-world PHP applications.",
+    "FPM/CGI controls do not establish R2 native memory safety or CGI argument-injection exploitability.",
+    "No authenticated application flow is tested; external deployment attestations and independent acceptance are still required."
+  ]
+}

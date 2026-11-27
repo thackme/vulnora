@@ -1,0 +1,187 @@
+{
+  "target": "http://127.0.0.1:8080/",
+  "mode": "reviewed_conditional_workflow",
+  "decision": "completed",
+  "max_assessment_requests": 4,
+  "assessment_requests": 4,
+  "max_network_requests": 6,
+  "network_requests": 6,
+  "runtime_validation_requests": 2,
+  "assessment_request_attempts": 4,
+  "steps": [
+    {
+      "id": "input_01_compare",
+      "operation": "response.compare",
+      "decision": "comparison_observed",
+      "reason": "repeatable input-dependent response difference observed; this is not a vulnerability confirmation",
+      "assessment_requests": 3,
+      "network_requests": 4,
+      "assessment": {
+        "target": "http://127.0.0.1:8080/",
+        "form_id": "form_cd82afed6f63934c",
+        "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php",
+        "parameter": "search",
+        "operation": "response.compare",
+        "decision": "comparison_observed",
+        "reason": "repeatable input-dependent response difference observed; this is not a vulnerability confirmation",
+        "assessment_requests": 3,
+        "evidence": [
+          {
+            "label": "baseline",
+            "status_code": 200,
+            "body_bytes": 253,
+            "body_sha256": "78a311c97e18f485f392f54bd4ef40e6864f9284e0807b64e584855734638522",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "label": "changed",
+            "status_code": 200,
+            "body_bytes": 253,
+            "body_sha256": "2a11eba1c0f15254ac35a5cc1a49319ffa75cdc521d1f47590cfb34fdeb140fc",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "label": "baseline_repeat",
+            "status_code": 200,
+            "body_bytes": 253,
+            "body_sha256": "78a311c97e18f485f392f54bd4ef40e6864f9284e0807b64e584855734638522",
+            "content_type": "text/html; charset=UTF-8"
+          }
+        ],
+        "baseline_stable": true,
+        "normalized_content_changed": true,
+        "baseline_input_reflected": true,
+        "changed_input_reflected": true,
+        "content_changed": true,
+        "note": "No vulnerability is confirmed by a changed response. No payloads, cookies, headers, or response bodies are exported.",
+        "verification": {
+          "kind": "response_difference",
+          "outcome": "behavior_observed",
+          "requirements": [
+            {
+              "name": "three_complete_responses",
+              "met": true,
+              "detail": "baseline, changed and repeated baseline captured"
+            },
+            {
+              "name": "successful_http_responses",
+              "met": true,
+              "detail": "all responses must be HTTP 2xx"
+            },
+            {
+              "name": "textual_response_types",
+              "met": true,
+              "detail": "text, JSON or XML content types required; absent type is treated as unspecified"
+            },
+            {
+              "name": "repeatable_baseline",
+              "met": true,
+              "detail": "baseline HTTP status and raw body SHA-256 must match"
+            },
+            {
+              "name": "input_dependent_difference",
+              "met": true,
+              "detail": "changed input affects status or raw response fingerprint"
+            }
+          ],
+          "note": "A response difference is not proof of any vulnerability."
+        },
+        "reflection": {
+          "outcome": "reflection_observed",
+          "literal_matches": 1,
+          "html_encoded_matches": 0,
+          "contexts": [
+            {
+              "context": "html_text",
+              "count": 1
+            }
+          ],
+          "note": "Lexical HTML location only. Reflection, output encoding and context do not establish XSS; no JavaScript executes."
+        }
+      }
+    },
+    {
+      "id": "input_01_headers",
+      "depends_on": "input_01_compare",
+      "operation": "response.header_observe",
+      "decision": "header_observed",
+      "reason": "one scoped GET header-presence observation completed",
+      "assessment_requests": 1,
+      "network_requests": 2,
+      "assessment": {
+        "assessment_requests": 1,
+        "decision": "header_observed",
+        "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php",
+        "form_id": "form_cd82afed6f63934c",
+        "header_observation": {
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "headers": [
+            {
+              "name": "Content-Security-Policy",
+              "present": false,
+              "applicable": true
+            },
+            {
+              "name": "X-Frame-Options",
+              "present": false,
+              "applicable": true
+            },
+            {
+              "name": "X-Content-Type-Options",
+              "present": false,
+              "applicable": true
+            },
+            {
+              "name": "Referrer-Policy",
+              "present": false,
+              "applicable": true
+            },
+            {
+              "name": "Strict-Transport-Security",
+              "present": false,
+              "applicable": false
+            }
+          ],
+          "note": "Header presence only, no security policy interpretation or vulnerability confirmation."
+        },
+        "note": "Header presence is configuration evidence only, not vulnerability confirmation; response bodies and arbitrary headers are not exported.",
+        "operation": "response.header_observe",
+        "parameter": "search",
+        "reason": "one scoped GET header-presence observation completed",
+        "target": "http://127.0.0.1:8080/",
+        "verification": {
+          "kind": "header_presence",
+          "outcome": "behavior_observed",
+          "requirements": [
+            {
+              "name": "runtime_form_matched",
+              "met": true,
+              "detail": "reviewed form matched current HTML"
+            },
+            {
+              "name": "successful_http_response",
+              "met": true,
+              "detail": "HTTP 2xx response"
+            },
+            {
+              "name": "one_bounded_get",
+              "met": true,
+              "detail": "one GET request for header observation"
+            }
+          ],
+          "note": "Presence or absence alone does not establish a vulnerability."
+        }
+      }
+    }
+  ],
+  "correlations": [
+    {
+      "from": "input_01_compare",
+      "to": "input_01_headers",
+      "outcome": "related_observations",
+      "reason": "both explicit steps observed behavior on the same reviewed binding; exploitability not established"
+    }
+  ],
+  "note": "Opt-in conditional execution: same-binding verified observations only; inconclusive results fail closed. No vulnerability confirmed."
+}

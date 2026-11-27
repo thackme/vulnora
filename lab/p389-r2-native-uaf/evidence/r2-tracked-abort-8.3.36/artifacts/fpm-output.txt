@@ -1,0 +1,7 @@
+[26-Nov-2026 22:53:56] NOTICE: fpm is running, pid 15
+[26-Nov-2026 22:53:56] NOTICE: ready to handle connections
+NOTICE: PHP message: PHP Fatal error:  controlled session shutdown bailout in /opt/php/r2direct/probe.php on line 29
+[26-Nov-2026 22:53:56] WARNING: [pool probe] child 17 exited on signal 6 (SIGABRT) after 0.311965 seconds from start
+[26-Nov-2026 22:53:56] NOTICE: [pool probe] child 28 started
+[26-Nov-2026 22:53:56] NOTICE: Terminating ...
+[26-Nov-2026 22:53:56] NOTICE: exiting, bye-bye!

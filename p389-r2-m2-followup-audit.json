@@ -1,0 +1,1551 @@
+{
+  "catalog_path": "intelligence/php-advisories.json",
+  "catalog_sha256": "2604c044ce52bfc295bff12cf4b2b0ce0bdb650813cca2390e4cbb7daf01e90f",
+  "curated": 3,
+  "discovered": 20,
+  "rejected": 0,
+  "last_successful_refresh": "2026-11-26T14:43:00Z",
+  "refresh_status": "recent_recorded",
+  "catalog_provenance": "NVD refresh timestamp is local catalog metadata, not independently authenticated remote retrieval. Review vendor and distribution security notices.",
+  "vendor_patch_status": "unverified",
+  "exploitability": "not_established",
+  "assessments": [
+    {
+      "php_version": "8.5.4",
+      "advisories": [
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 9.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618"
+          },
+          "id": "CVE-2026-109618",
+          "title": "PHP2Shell: Out-of-memory cleanup corruption",
+          "category": "php_runtime_memory_state",
+          "severity": "critical",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "upstream_affected_range",
+          "exposure_status": "potential",
+          "confidence": "medium",
+          "reason": "Observed version predates upstream fixed release 8.5.12; vendor backports and exploitation prerequisites are unverified",
+          "conditions_unverified": [
+            "Whether the deployment includes a vendor-backported patch",
+            "Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint",
+            "Whether the vendor has applied a patched build or backported security fix",
+            "Whether the relevant vulnerable request-processing condition is reachable"
+          ],
+          "references": [
+            "https://github.com/advisories/GHSA-w8hw-w9fx-j79w",
+            "https://www.php.net/archive/2026.php",
+            "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619"
+          ],
+          "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 9.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109619"
+          },
+          "id": "CVE-2026-109619",
+          "title": "PHP2Shell: Stale global request state",
+          "category": "php_runtime_memory_state",
+          "severity": "critical",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "upstream_affected_range",
+          "exposure_status": "potential",
+          "confidence": "medium",
+          "reason": "Observed version predates upstream fixed release 8.5.12; vendor backports and exploitation prerequisites are unverified",
+          "conditions_unverified": [
+            "Whether the deployment includes a vendor-backported patch",
+            "Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint",
+            "Whether the vendor has applied a patched build or backported security fix",
+            "Whether the relevant vulnerable request-processing condition is reachable"
+          ],
+          "references": [
+            "https://github.com/advisories/GHSA-6wmf-4rv5-p3rp",
+            "https://www.php.net/archive/2026.php",
+            "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619"
+          ],
+          "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+            "score": 9.2,
+            "source": "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7"
+          },
+          "id": "CVE-2026-129481",
+          "title": "PHP session shutdown: use-after-free after interrupted cleanup",
+          "category": "php_runtime_memory_state",
+          "severity": "critical",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "upstream_affected_range",
+          "exposure_status": "potential",
+          "confidence": "medium",
+          "reason": "Observed version predates upstream fixed release 8.5.13; vendor backports and exploitation prerequisites are unverified",
+          "conditions_unverified": [
+            "Whether the deployment includes a vendor-backported patch",
+            "Confirm the actual PHP interpreter build and any vendor backport; HTTP version strings alone are not authenticated binary evidence",
+            "Verify session handling plus an application- or extension-reachable callback that fatally interrupts session shutdown",
+            "Verify a subsequent request reaches the same PHP worker and encounters affected request-owned state",
+            "Verify memory ownership or use-after-free through authorized native instrumentation; version applicability does not prove exploitation",
+            "OPcache and worker-lifecycle settings affect reachability and must be evaluated in the deployment"
+          ],
+          "references": [
+            "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7"
+          ],
+          "remediation": "Upgrade to PHP 8.3.37, 8.4.28, 8.5.13 or a vendor-confirmed fixed backport as appropriate. For an isolated unpatched PHP-FPM deployment, single-request workers can prevent this demonstrated cross-request sequence; this is not a substitute for a patched runtime."
+        },
+        {
+          "id": "CVE-2000-0967",
+          "title": "PHP 3 and 4 do not properly cleanse user-injected format strings, which allows remote attackers to execute arbitrary commands by triggering error messages that are improperly written to the error logs.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2000-0967"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "id": "CVE-2006-3011",
+          "title": "The error_log function in basic_functions.c in PHP before 4.4.4 and 5.x before 5.1.5 allows local users to bypass safe mode and open_basedir restrictions via a \"php://\" or other scheme in the third argument, which disables safe mode.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2006-3011"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "score": 9.8,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2022-37454"
+          },
+          "id": "CVE-2022-37454",
+          "title": "The Keccak XKCP SHA-3 reference implementation before fdc6fef has an integer overflow and resultant buffer overflow that allows attackers to execute arbitrary code or eliminate expected cryptographic properties. This occurs in the sponge function interface.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-37454"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-1218"
+          },
+          "id": "CVE-2025-1218",
+          "title": "The mysqlnd wire protocol parser reads fields out of server packets before checking that the packet still holds enough bytes for them. A malicious or compromised MySQL server can send a truncated packet and make the client read past the end of the packet buffer, which is undefined behaviour and can crash the process.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-1218"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 6.3,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14177"
+          },
+          "id": "CVE-2025-14177",
+          "title": "In PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, the getimagesize() function may leak uninitialized heap memory into the APPn segments (e.g., APP1) when reading images in multi-chunk mode (such as via php://filter). This occurs due to a bug in php_read_stream_all_chunks() that overwrites the buffer without advancing the pointer, leaving tail bytes uninitialized. This may lead to information disclosure of sensitive heap data and affect the confidentiality of the target server.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14177"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+            "score": 8.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14178"
+          },
+          "id": "CVE-2025-14178",
+          "title": "In PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, a heap buffer overflow occurs in array_merge() when the total element count of packed arrays exceeds 32-bit limits or HT_MAX_SIZE, due to an integer overflow in the precomputation of element counts using zend_hash_num_elements(). This may lead to memory corruption or crashes and affect the integrity and availability of the target server.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14178"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 8.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14180"
+          },
+          "id": "CVE-2025-14180",
+          "title": "In PHP versions 8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1 when using the PDO PostgreSQL driver with PDO::ATTR_EMULATE_PREPARES enabled, an invalid character sequence (such as \\x99) in a prepared statement parameter may cause the quoting function PQescapeStringConn to return NULL, leading to a null pointer dereference in pdo_parse_params() function. This may lead to crashes (segmentation fault) and affect the availability of the target server.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14180"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+            "score": 6.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14181"
+          },
+          "id": "CVE-2025-14181",
+          "title": "The SOAP HTTP client guards its response buffer growth with a check that relies on signed integer overflow, which is undefined behaviour and is not guaranteed to trigger. When the check is optimised away, a malicious SOAP server can make the client allocate a buffer far smaller than the data it then writes into it, producing a heap buffer overflow.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14181"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:Y/R:U/V:X/RE:X/U:X",
+            "score": 8.1,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-17543"
+          },
+          "id": "CVE-2026-17543",
+          "title": "Improper escaping of backslashes in attacker-provided parameters would allow for trivial SQL injection in PHP versions from 8.2.* before 8.2.33, from 8.3.* before 8.3.33, from 8.4.* before 8.4.24, and from 8.5.* before 8.5.9.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-17543"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:N/R:X/V:X/RE:X/U:X",
+            "score": 8.1,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-17544"
+          },
+          "id": "CVE-2026-17544",
+          "title": "Attacker-provided inputs to bccomp() could lead to an out-of-bounds write with stack and heap corruption in PHP versions from 8.4.* before 8.4.24 and from 8.5.* before 8.5.9.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-17544"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 6.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-17545"
+          },
+          "id": "CVE-2026-17545",
+          "title": "On Windows, PHP's filesystem and stream APIs do not reject reserved device names such as CON, PRN, AUX, NUL, COM1 to COM9, LPT1 to LPT9, CONIN$ and CONOUT$ when they appear as a component of a path. An attacker-controlled filename therefore reaches CreateFileW() and opens a device instead of the regular file the application expected, which can block or hang the request and exhaust worker processes.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-17545"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+            "score": 3.3,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-6103"
+          },
+          "id": "CVE-2026-6103",
+          "title": "phar_tar_number() parses the octal size field of a TAR header into a uint32_t with no overflow check. The field is 11 octal digits wide and holds values up to 0x1FFFFFFFF, so a size above 0xFFFFFFFF silently wraps. The parser then skips the wrong number of data blocks and interprets attacker-controlled file content as the next TAR header, which lets a crafted archive inject entries that PharData reports and extracts as if they were genuine.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-6103"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 5.4,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-7260"
+          },
+          "id": "CVE-2026-7260",
+          "title": "Circular symbolic links in phar archives could lead to unbounded recursion, exhausting the C stack and crashing the PHP process, in PHP versions from 8.2.* before 8.2.33, from 8.3.* before 8.3.33, from 8.4.* before 8.4.24, and from 8.5.* before 8.5.9.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-7260"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91765"
+          },
+          "id": "CVE-2026-91765",
+          "title": "cleanup_xml_node() in the SOAP XML parser recurses once per XML nesting level with no depth limit. An unauthenticated attacker can post a SOAP request containing tens of thousands of nested elements to any SoapServer endpoint, exhaust the stack and crash the process. The same unbounded recursion exists in the SOAP value decoder and in the WSDL node search helper.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91765"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91766"
+          },
+          "id": "CVE-2026-91766",
+          "title": "When the http:// stream wrapper follows a redirect it forwards the user-supplied Authorization, Cookie and Proxy-Authorization headers unchanged, even when the redirect target is a different host, a different port, or a downgrade from HTTPS to HTTP. A server that can steer a redirect therefore receives credentials that were only meant for the original origin. This is the same class of issue that libcurl fixed in 7.58.0 ( CVE-2018-1000007 https://github.com/advisories/GHSA-g7x2-hrfp-pv5f ).",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91766"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 6.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91767"
+          },
+          "id": "CVE-2026-91767",
+          "title": "php_openssl_matches_wildcard_name() in ext/openssl/xp_ssl.c underflows the length argument passed to memchr() when a TLS server certificate presents a wildcard name whose literal characters are together longer than the hostname being verified. A malicious server presenting such a certificate makes the PHP client read up to SIZE_MAX bytes past the end of a heap allocation. The path is reachable from any default client stream, because verify_peer_name is enabled by default.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91767"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 6.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91768"
+          },
+          "id": "CVE-2026-91768",
+          "title": "The IPv6 branch of the FastCGI client access check compares only the first 12 bytes of a 16-byte IPv6 address, so listen.allowed_clients matches on a /96 prefix instead of the exact address. An attacker who can source an address sharing the first 96 bits with an allowed one passes the check and reaches the FastCGI endpoint.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91768"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "score": 4.3,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91769"
+          },
+          "id": "CVE-2026-91769",
+          "title": "PHP's OpenSSL stream peer verification checks the certificate's subjectAltName entries first and, whenever no entry matches, falls back to the Common Name. RFC 6125 requires the CN to be ignored once the certificate presents any service identity, so a certificate carrying a non-matching DNS SAN was still accepted when its CN matched the requested peer_name. A certificate trusted by the client for one name can therefore be used to impersonate another.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91769"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-92842"
+          },
+          "id": "CVE-2026-92842",
+          "title": "The convert.base64-encode, convert.quoted-printable-encode and convert.quoted-printable-decode stream filters accept a line-break-chars option whose length is tracked separately from the string itself. The filter constructors duplicate the value with pestrdup(), which stops at the first NUL byte, while keeping the original length. When the filter later emits a line break it copies the recorded length out of the truncated allocation, reading past its end and placing adjacent heap bytes into the filter output.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-92842"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N",
+            "score": 5.8,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-93682"
+          },
+          "id": "CVE-2026-93682",
+          "title": "When the HTTP stream wrapper follows a redirect and the response carries a Location header with an empty value, the redirect code reads one byte past the end of the heap buffer holding the location. The value of that out-of-bounds byte decides which redirect target is built, so a malicious server controls whether the client is sent to the host root or to the current directory.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.4",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-93682"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        }
+      ]
+    },
+    {
+      "php_version": "8.5.12",
+      "advisories": [
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 9.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618"
+          },
+          "id": "CVE-2026-109618",
+          "title": "PHP2Shell: Out-of-memory cleanup corruption",
+          "category": "php_runtime_memory_state",
+          "severity": "critical",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "upstream_fixed_range",
+          "exposure_status": "not_demonstrated",
+          "confidence": "medium",
+          "reason": "Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed",
+          "references": [
+            "https://github.com/advisories/GHSA-w8hw-w9fx-j79w",
+            "https://www.php.net/archive/2026.php",
+            "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619"
+          ],
+          "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 9.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109619"
+          },
+          "id": "CVE-2026-109619",
+          "title": "PHP2Shell: Stale global request state",
+          "category": "php_runtime_memory_state",
+          "severity": "critical",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "upstream_fixed_range",
+          "exposure_status": "not_demonstrated",
+          "confidence": "medium",
+          "reason": "Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed",
+          "references": [
+            "https://github.com/advisories/GHSA-6wmf-4rv5-p3rp",
+            "https://www.php.net/archive/2026.php",
+            "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619"
+          ],
+          "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+            "score": 9.2,
+            "source": "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7"
+          },
+          "id": "CVE-2026-129481",
+          "title": "PHP session shutdown: use-after-free after interrupted cleanup",
+          "category": "php_runtime_memory_state",
+          "severity": "critical",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "upstream_affected_range",
+          "exposure_status": "potential",
+          "confidence": "medium",
+          "reason": "Observed version predates upstream fixed release 8.5.13; vendor backports and exploitation prerequisites are unverified",
+          "conditions_unverified": [
+            "Whether the deployment includes a vendor-backported patch",
+            "Confirm the actual PHP interpreter build and any vendor backport; HTTP version strings alone are not authenticated binary evidence",
+            "Verify session handling plus an application- or extension-reachable callback that fatally interrupts session shutdown",
+            "Verify a subsequent request reaches the same PHP worker and encounters affected request-owned state",
+            "Verify memory ownership or use-after-free through authorized native instrumentation; version applicability does not prove exploitation",
+            "OPcache and worker-lifecycle settings affect reachability and must be evaluated in the deployment"
+          ],
+          "references": [
+            "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7"
+          ],
+          "remediation": "Upgrade to PHP 8.3.37, 8.4.28, 8.5.13 or a vendor-confirmed fixed backport as appropriate. For an isolated unpatched PHP-FPM deployment, single-request workers can prevent this demonstrated cross-request sequence; this is not a substitute for a patched runtime."
+        },
+        {
+          "id": "CVE-2000-0967",
+          "title": "PHP 3 and 4 do not properly cleanse user-injected format strings, which allows remote attackers to execute arbitrary commands by triggering error messages that are improperly written to the error logs.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2000-0967"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "id": "CVE-2006-3011",
+          "title": "The error_log function in basic_functions.c in PHP before 4.4.4 and 5.x before 5.1.5 allows local users to bypass safe mode and open_basedir restrictions via a \"php://\" or other scheme in the third argument, which disables safe mode.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2006-3011"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "score": 9.8,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2022-37454"
+          },
+          "id": "CVE-2022-37454",
+          "title": "The Keccak XKCP SHA-3 reference implementation before fdc6fef has an integer overflow and resultant buffer overflow that allows attackers to execute arbitrary code or eliminate expected cryptographic properties. This occurs in the sponge function interface.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-37454"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-1218"
+          },
+          "id": "CVE-2025-1218",
+          "title": "The mysqlnd wire protocol parser reads fields out of server packets before checking that the packet still holds enough bytes for them. A malicious or compromised MySQL server can send a truncated packet and make the client read past the end of the packet buffer, which is undefined behaviour and can crash the process.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-1218"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 6.3,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14177"
+          },
+          "id": "CVE-2025-14177",
+          "title": "In PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, the getimagesize() function may leak uninitialized heap memory into the APPn segments (e.g., APP1) when reading images in multi-chunk mode (such as via php://filter). This occurs due to a bug in php_read_stream_all_chunks() that overwrites the buffer without advancing the pointer, leaving tail bytes uninitialized. This may lead to information disclosure of sensitive heap data and affect the confidentiality of the target server.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14177"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+            "score": 8.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14178"
+          },
+          "id": "CVE-2025-14178",
+          "title": "In PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, a heap buffer overflow occurs in array_merge() when the total element count of packed arrays exceeds 32-bit limits or HT_MAX_SIZE, due to an integer overflow in the precomputation of element counts using zend_hash_num_elements(). This may lead to memory corruption or crashes and affect the integrity and availability of the target server.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14178"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 8.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14180"
+          },
+          "id": "CVE-2025-14180",
+          "title": "In PHP versions 8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1 when using the PDO PostgreSQL driver with PDO::ATTR_EMULATE_PREPARES enabled, an invalid character sequence (such as \\x99) in a prepared statement parameter may cause the quoting function PQescapeStringConn to return NULL, leading to a null pointer dereference in pdo_parse_params() function. This may lead to crashes (segmentation fault) and affect the availability of the target server.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14180"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+            "score": 6.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14181"
+          },
+          "id": "CVE-2025-14181",
+          "title": "The SOAP HTTP client guards its response buffer growth with a check that relies on signed integer overflow, which is undefined behaviour and is not guaranteed to trigger. When the check is optimised away, a malicious SOAP server can make the client allocate a buffer far smaller than the data it then writes into it, producing a heap buffer overflow.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14181"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:Y/R:U/V:X/RE:X/U:X",
+            "score": 8.1,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-17543"
+          },
+          "id": "CVE-2026-17543",
+          "title": "Improper escaping of backslashes in attacker-provided parameters would allow for trivial SQL injection in PHP versions from 8.2.* before 8.2.33, from 8.3.* before 8.3.33, from 8.4.* before 8.4.24, and from 8.5.* before 8.5.9.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-17543"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:N/R:X/V:X/RE:X/U:X",
+            "score": 8.1,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-17544"
+          },
+          "id": "CVE-2026-17544",
+          "title": "Attacker-provided inputs to bccomp() could lead to an out-of-bounds write with stack and heap corruption in PHP versions from 8.4.* before 8.4.24 and from 8.5.* before 8.5.9.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-17544"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 6.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-17545"
+          },
+          "id": "CVE-2026-17545",
+          "title": "On Windows, PHP's filesystem and stream APIs do not reject reserved device names such as CON, PRN, AUX, NUL, COM1 to COM9, LPT1 to LPT9, CONIN$ and CONOUT$ when they appear as a component of a path. An attacker-controlled filename therefore reaches CreateFileW() and opens a device instead of the regular file the application expected, which can block or hang the request and exhaust worker processes.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-17545"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+            "score": 3.3,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-6103"
+          },
+          "id": "CVE-2026-6103",
+          "title": "phar_tar_number() parses the octal size field of a TAR header into a uint32_t with no overflow check. The field is 11 octal digits wide and holds values up to 0x1FFFFFFFF, so a size above 0xFFFFFFFF silently wraps. The parser then skips the wrong number of data blocks and interprets attacker-controlled file content as the next TAR header, which lets a crafted archive inject entries that PharData reports and extracts as if they were genuine.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-6103"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 5.4,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-7260"
+          },
+          "id": "CVE-2026-7260",
+          "title": "Circular symbolic links in phar archives could lead to unbounded recursion, exhausting the C stack and crashing the PHP process, in PHP versions from 8.2.* before 8.2.33, from 8.3.* before 8.3.33, from 8.4.* before 8.4.24, and from 8.5.* before 8.5.9.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-7260"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91765"
+          },
+          "id": "CVE-2026-91765",
+          "title": "cleanup_xml_node() in the SOAP XML parser recurses once per XML nesting level with no depth limit. An unauthenticated attacker can post a SOAP request containing tens of thousands of nested elements to any SoapServer endpoint, exhaust the stack and crash the process. The same unbounded recursion exists in the SOAP value decoder and in the WSDL node search helper.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91765"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91766"
+          },
+          "id": "CVE-2026-91766",
+          "title": "When the http:// stream wrapper follows a redirect it forwards the user-supplied Authorization, Cookie and Proxy-Authorization headers unchanged, even when the redirect target is a different host, a different port, or a downgrade from HTTPS to HTTP. A server that can steer a redirect therefore receives credentials that were only meant for the original origin. This is the same class of issue that libcurl fixed in 7.58.0 ( CVE-2018-1000007 https://github.com/advisories/GHSA-g7x2-hrfp-pv5f ).",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91766"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 6.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91767"
+          },
+          "id": "CVE-2026-91767",
+          "title": "php_openssl_matches_wildcard_name() in ext/openssl/xp_ssl.c underflows the length argument passed to memchr() when a TLS server certificate presents a wildcard name whose literal characters are together longer than the hostname being verified. A malicious server presenting such a certificate makes the PHP client read up to SIZE_MAX bytes past the end of a heap allocation. The path is reachable from any default client stream, because verify_peer_name is enabled by default.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91767"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 6.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91768"
+          },
+          "id": "CVE-2026-91768",
+          "title": "The IPv6 branch of the FastCGI client access check compares only the first 12 bytes of a 16-byte IPv6 address, so listen.allowed_clients matches on a /96 prefix instead of the exact address. An attacker who can source an address sharing the first 96 bits with an allowed one passes the check and reaches the FastCGI endpoint.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91768"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "score": 4.3,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91769"
+          },
+          "id": "CVE-2026-91769",
+          "title": "PHP's OpenSSL stream peer verification checks the certificate's subjectAltName entries first and, whenever no entry matches, falls back to the Common Name. RFC 6125 requires the CN to be ignored once the certificate presents any service identity, so a certificate carrying a non-matching DNS SAN was still accepted when its CN matched the requested peer_name. A certificate trusted by the client for one name can therefore be used to impersonate another.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91769"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-92842"
+          },
+          "id": "CVE-2026-92842",
+          "title": "The convert.base64-encode, convert.quoted-printable-encode and convert.quoted-printable-decode stream filters accept a line-break-chars option whose length is tracked separately from the string itself. The filter constructors duplicate the value with pestrdup(), which stops at the first NUL byte, while keeping the original length. When the filter later emits a line break it copies the recorded length out of the truncated allocation, reading past its end and placing adjacent heap bytes into the filter output.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-92842"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N",
+            "score": 5.8,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-93682"
+          },
+          "id": "CVE-2026-93682",
+          "title": "When the HTTP stream wrapper follows a redirect and the response carries a Location header with an empty value, the redirect code reads one byte past the end of the heap buffer holding the location. The value of that out-of-bounds byte decides which redirect target is built, so a malicious server controls whether the client is sent to the host root or to the current directory.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.12",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-93682"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        }
+      ]
+    },
+    {
+      "php_version": "8.5.13",
+      "advisories": [
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 9.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618"
+          },
+          "id": "CVE-2026-109618",
+          "title": "PHP2Shell: Out-of-memory cleanup corruption",
+          "category": "php_runtime_memory_state",
+          "severity": "critical",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "upstream_fixed_range",
+          "exposure_status": "not_demonstrated",
+          "confidence": "medium",
+          "reason": "Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed",
+          "references": [
+            "https://github.com/advisories/GHSA-w8hw-w9fx-j79w",
+            "https://www.php.net/archive/2026.php",
+            "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619"
+          ],
+          "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 9.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109619"
+          },
+          "id": "CVE-2026-109619",
+          "title": "PHP2Shell: Stale global request state",
+          "category": "php_runtime_memory_state",
+          "severity": "critical",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "upstream_fixed_range",
+          "exposure_status": "not_demonstrated",
+          "confidence": "medium",
+          "reason": "Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed",
+          "references": [
+            "https://github.com/advisories/GHSA-6wmf-4rv5-p3rp",
+            "https://www.php.net/archive/2026.php",
+            "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619"
+          ],
+          "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+            "score": 9.2,
+            "source": "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7"
+          },
+          "id": "CVE-2026-129481",
+          "title": "PHP session shutdown: use-after-free after interrupted cleanup",
+          "category": "php_runtime_memory_state",
+          "severity": "critical",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "upstream_fixed_range",
+          "exposure_status": "not_demonstrated",
+          "confidence": "medium",
+          "reason": "Observed version is at or above upstream fix 8.5.13; deployment integrity and other weaknesses are not assessed",
+          "references": [
+            "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7"
+          ],
+          "remediation": "Upgrade to PHP 8.3.37, 8.4.28, 8.5.13 or a vendor-confirmed fixed backport as appropriate. For an isolated unpatched PHP-FPM deployment, single-request workers can prevent this demonstrated cross-request sequence; this is not a substitute for a patched runtime."
+        },
+        {
+          "id": "CVE-2000-0967",
+          "title": "PHP 3 and 4 do not properly cleanse user-injected format strings, which allows remote attackers to execute arbitrary commands by triggering error messages that are improperly written to the error logs.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2000-0967"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "id": "CVE-2006-3011",
+          "title": "The error_log function in basic_functions.c in PHP before 4.4.4 and 5.x before 5.1.5 allows local users to bypass safe mode and open_basedir restrictions via a \"php://\" or other scheme in the third argument, which disables safe mode.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2006-3011"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "score": 9.8,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2022-37454"
+          },
+          "id": "CVE-2022-37454",
+          "title": "The Keccak XKCP SHA-3 reference implementation before fdc6fef has an integer overflow and resultant buffer overflow that allows attackers to execute arbitrary code or eliminate expected cryptographic properties. This occurs in the sponge function interface.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-37454"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 5.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-1218"
+          },
+          "id": "CVE-2025-1218",
+          "title": "The mysqlnd wire protocol parser reads fields out of server packets before checking that the packet still holds enough bytes for them. A malicious or compromised MySQL server can send a truncated packet and make the client read past the end of the packet buffer, which is undefined behaviour and can crash the process.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-1218"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 6.3,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14177"
+          },
+          "id": "CVE-2025-14177",
+          "title": "In PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, the getimagesize() function may leak uninitialized heap memory into the APPn segments (e.g., APP1) when reading images in multi-chunk mode (such as via php://filter). This occurs due to a bug in php_read_stream_all_chunks() that overwrites the buffer without advancing the pointer, leaving tail bytes uninitialized. This may lead to information disclosure of sensitive heap data and affect the confidentiality of the target server.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14177"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+            "score": 8.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14178"
+          },
+          "id": "CVE-2025-14178",
+          "title": "In PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, a heap buffer overflow occurs in array_merge() when the total element count of packed arrays exceeds 32-bit limits or HT_MAX_SIZE, due to an integer overflow in the precomputation of element counts using zend_hash_num_elements(). This may lead to memory corruption or crashes and affect the integrity and availability of the target server.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14178"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 8.2,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14180"
+          },
+          "id": "CVE-2025-14180",
+          "title": "In PHP versions 8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1 when using the PDO PostgreSQL driver with PDO::ATTR_EMULATE_PREPARES enabled, an invalid character sequence (such as \\x99) in a prepared statement parameter may cause the quoting function PQescapeStringConn to return NULL, leading to a null pointer dereference in pdo_parse_params() function. This may lead to crashes (segmentation fault) and affect the availability of the target server.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14180"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+            "score": 6.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2025-14181"
+          },
+          "id": "CVE-2025-14181",
+          "title": "The SOAP HTTP client guards its response buffer growth with a check that relies on signed integer overflow, which is undefined behaviour and is not guaranteed to trigger. When the check is optimised away, a malicious SOAP server can make the client allocate a buffer far smaller than the data it then writes into it, producing a heap buffer overflow.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-14181"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:Y/R:U/V:X/RE:X/U:X",
+            "score": 8.1,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-17543"
+          },
+          "id": "CVE-2026-17543",
+          "title": "Improper escaping of backslashes in attacker-provided parameters would allow for trivial SQL injection in PHP versions from 8.2.* before 8.2.33, from 8.3.* before 8.3.33, from 8.4.* before 8.4.24, and from 8.5.* before 8.5.9.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-17543"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:N/R:X/V:X/RE:X/U:X",
+            "score": 8.1,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-17544"
+          },
+          "id": "CVE-2026-17544",
+          "title": "Attacker-provided inputs to bccomp() could lead to an out-of-bounds write with stack and heap corruption in PHP versions from 8.4.* before 8.4.24 and from 8.5.* before 8.5.9.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-17544"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 6.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-17545"
+          },
+          "id": "CVE-2026-17545",
+          "title": "On Windows, PHP's filesystem and stream APIs do not reject reserved device names such as CON, PRN, AUX, NUL, COM1 to COM9, LPT1 to LPT9, CONIN$ and CONOUT$ when they appear as a component of a path. An attacker-controlled filename therefore reaches CreateFileW() and opens a device instead of the regular file the application expected, which can block or hang the request and exhaust worker processes.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-17545"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+            "score": 3.3,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-6103"
+          },
+          "id": "CVE-2026-6103",
+          "title": "phar_tar_number() parses the octal size field of a TAR header into a uint32_t with no overflow check. The field is 11 octal digits wide and holds values up to 0x1FFFFFFFF, so a size above 0xFFFFFFFF silently wraps. The parser then skips the wrong number of data blocks and interprets attacker-controlled file content as the next TAR header, which lets a crafted archive inject entries that PharData reports and extracts as if they were genuine.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-6103"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "score": 5.4,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-7260"
+          },
+          "id": "CVE-2026-7260",
+          "title": "Circular symbolic links in phar archives could lead to unbounded recursion, exhausting the C stack and crashing the PHP process, in PHP versions from 8.2.* before 8.2.33, from 8.3.* before 8.3.33, from 8.4.* before 8.4.24, and from 8.5.* before 8.5.9.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-7260"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 7.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91765"
+          },
+          "id": "CVE-2026-91765",
+          "title": "cleanup_xml_node() in the SOAP XML parser recurses once per XML nesting level with no depth limit. An unauthenticated attacker can post a SOAP request containing tens of thousands of nested elements to any SoapServer endpoint, exhaust the stack and crash the process. The same unbounded recursion exists in the SOAP value decoder and in the WSDL node search helper.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91765"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91766"
+          },
+          "id": "CVE-2026-91766",
+          "title": "When the http:// stream wrapper follows a redirect it forwards the user-supplied Authorization, Cookie and Proxy-Authorization headers unchanged, even when the redirect target is a different host, a different port, or a downgrade from HTTPS to HTTP. A server that can steer a redirect therefore receives credentials that were only meant for the original origin. This is the same class of issue that libcurl fixed in 7.58.0 ( CVE-2018-1000007 https://github.com/advisories/GHSA-g7x2-hrfp-pv5f ).",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91766"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "score": 6.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91767"
+          },
+          "id": "CVE-2026-91767",
+          "title": "php_openssl_matches_wildcard_name() in ext/openssl/xp_ssl.c underflows the length argument passed to memchr() when a TLS server certificate presents a wildcard name whose literal characters are together longer than the hostname being verified. A malicious server presenting such a certificate makes the PHP client read up to SIZE_MAX bytes past the end of a heap allocation. The path is reachable from any default client stream, because verify_peer_name is enabled by default.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91767"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 6.5,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91768"
+          },
+          "id": "CVE-2026-91768",
+          "title": "The IPv6 branch of the FastCGI client access check compares only the first 12 bytes of a 16-byte IPv6 address, so listen.allowed_clients matches on a /96 prefix instead of the exact address. An attacker who can source an address sharing the first 96 bits with an allowed one passes the check and reaches the FastCGI endpoint.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91768"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "score": 4.3,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-91769"
+          },
+          "id": "CVE-2026-91769",
+          "title": "PHP's OpenSSL stream peer verification checks the certificate's subjectAltName entries first and, whenever no entry matches, falls back to the Common Name. RFC 6125 requires the CN to be ignored once the certificate presents any service identity, so a certificate carrying a non-matching DNS SAN was still accepted when its CN matched the requested peer_name. A certificate trusted by the client for one name can therefore be used to impersonate another.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-91769"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "score": 5.9,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-92842"
+          },
+          "id": "CVE-2026-92842",
+          "title": "The convert.base64-encode, convert.quoted-printable-encode and convert.quoted-printable-decode stream filters accept a line-break-chars option whose length is tracked separately from the string itself. The filter constructors duplicate the value with pestrdup(), which stops at the first NUL byte, while keeping the original length. When the filter later emits a line break it copies the recorded length out of the truncated allocation, reading past its end and placing adjacent heap bytes into the filter output.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-92842"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        },
+        {
+          "cvss": {
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N",
+            "score": 5.8,
+            "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-93682"
+          },
+          "id": "CVE-2026-93682",
+          "title": "When the HTTP stream wrapper follows a redirect and the response carries a Location header with an empty value, the redirect code reads one byte past the end of the heap buffer holding the location. The value of that out-of-bounds byte decides which redirect target is built, so a malicious server controls whether the client is sent to the host root or to the current directory.",
+          "category": "php_advisory_review",
+          "severity": "unrated",
+          "observed_version": "8.5.13",
+          "version_source": "offline catalog / operator-declared exact version",
+          "version_status": "unknown",
+          "exposure_status": "not_assessed",
+          "confidence": "low",
+          "reason": "NVD discovery only; affected versions and runtime conditions require review",
+          "references": [
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-93682"
+          ],
+          "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+        }
+      ]
+    }
+  ]
+}

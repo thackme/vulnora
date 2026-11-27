@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "decision": "review_required",
+  "target": "http://192.168.28.130:80",
+  "applications": [
+    {
+      "name": "dvwa",
+      "base": "http://192.168.28.130:80/dvwa/",
+      "checks": [
+        {
+          "name": "dvwa_login_page",
+          "status": "passed",
+          "http_status": 200,
+          "detail": "DVWA login page available and form markup observed",
+          "body_sha256": "c1aa765f646a5e5e3a2b64d8482d2905fdbf9775ec10c4672e1342019fecc822"
+        },
+        {
+          "name": "dvwa_guest_guard",
+          "status": "passed",
+          "http_status": 302,
+          "detail": "Guest access to DVWA index restricted",
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "dvwa_token_extract",
+          "status": "passed",
+          "http_status": 200,
+          "detail": "Session-bound CSRF login token extracted (not exported)",
+          "body_sha256": "0189bf88fea560424654ca835ae59f63c566b6c5c5ca21dad3c1601fb14c6040"
+        },
+        {
+          "name": "dvwa_login_post",
+          "status": "passed",
+          "http_status": 302,
+          "detail": "CSRF-protected login POST returns expected redirect",
+          "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "dvwa_authenticated_get",
+          "status": "passed",
+          "http_status": 200,
+          "detail": "Session-aware authenticated page reached",
+          "body_sha256": "fd98911f35d3ca9d4dd789615dc1026b0d5c3ba4e29121dabddd9ca4fffebf92"
+        }
+      ],
+      "requests": 5,
+      "decision": "passed_scoped"
+    },
+    {
+      "name": "mutillidae",
+      "base": "http://192.168.28.130:80/mutillidae/",
+      "checks": [
+        {
+          "name": "mutillidae_home",
+          "status": "passed",
+          "http_status": 200,
+          "detail": "Mutillidae index.php route with query parameter rendered",
+          "body_sha256": "548e36abbe4dbe046d859cd96df4c210ce3e2c811fb95eb5096288e5e397e5cd"
+        },
+        {
+          "name": "mutillidae_login_route",
+          "status": "passed",
+          "http_status": 200,
+          "detail": "Mutillidae alternate page route rendered",
+          "body_sha256": "536426d5b7f6c3e1e3dd9fdde0711054e67b741b432d27976a3322315557c50c"
+        }
+      ],
+      "requests": 2,
+      "decision": "passed_scoped"
+    }
+  ],
+  "pending": [
+    "Application smoke checks do not validate R1-R9 vulnerability detection, exploitability, or production compatibility.",
+    "R2 native-memory and CGI-specific prerequisites remain unresolved.",
+    "Independent category acceptance, XAMPP deployment provenance and mentor approval remain required."
+  ]
+}

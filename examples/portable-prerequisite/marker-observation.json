@@ -1,0 +1,26 @@
+{
+  "id": "portable-html-prerequisite-observation",
+  "name": "Controlled same-origin HTML prerequisite observation",
+  "kind": "observation",
+  "severity": "info",
+  "description": "Read-only bounded HTML marker observation; a marker does not establish authentication or a vulnerability.",
+  "remediation": "No security conclusion follows from this observation.",
+  "steps": [
+    {
+      "use": "http.request",
+      "method": "GET",
+      "path": "./portable-prerequisite/",
+      "save_as": "page"
+    },
+    {
+      "use": "verify.html_marker",
+      "input": "page",
+      "value": "VULNORA_PREREQUISITE_OK",
+      "save_as": "prerequisite"
+    }
+  ],
+  "result": {
+    "confirmed_when": "prerequisite",
+    "status": "observed"
+  }
+}

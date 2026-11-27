@@ -1,0 +1,361 @@
+{
+    "schema":  "v09948-r4r5-source-signals-v1",
+    "scanned_files":  340,
+    "errors":  0,
+    "signals":  [
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/content-security-policy.php",
+                        "line":  119,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/database-offline.php",
+                        "line":  40,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/database-offline.php",
+                        "line":  46,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/database-offline.php",
+                        "line":  52,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/database-offline.php",
+                        "line":  86,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/database-offline.php",
+                        "line":  92,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/database-offline.php",
+                        "line":  98,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/dns-lookup.php",
+                        "line":  165,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/echo.php",
+                        "line":  148,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/set-up-database.php",
+                        "line":  258,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/set-up-database.php",
+                        "line":  304,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/set-up-database.php",
+                        "line":  341,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/set-up-database.php",
+                        "line":  432,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/test-connectivity.php",
+                        "line":  95,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/classes/SQLQueryHandler.php",
+                        "line":  308,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/includes/ws-authenticate-jwt-token.php",
+                        "line":  5,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/includes/ws-authenticate-jwt-token.php",
+                        "line":  7,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/includes/ws-authenticate-jwt-token.php",
+                        "line":  9,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/includes/ws-authenticate-jwt-token.php",
+                        "line":  44,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/includes/ws-authenticate-jwt-token.php",
+                        "line":  45,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/includes/ws-authenticate-jwt-token.php",
+                        "line":  46,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/includes/ws-authenticate-jwt-token.php",
+                        "line":  66,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/includes/ws-authenticate-jwt-token.php",
+                        "line":  71,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/includes/ws-authenticate-jwt-token.php",
+                        "line":  73,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/includes/ws-authenticate-jwt-token.php",
+                        "line":  78,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/includes/ws-authenticate-jwt-token.php",
+                        "line":  82,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/rest/ws-dns-lookup.php",
+                        "line":  100,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/rest/ws-echo.php",
+                        "line":  95,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/soap/ws-dns-lookup.php",
+                        "line":  147,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "mutillidae/webservices/soap/ws-echo.php",
+                        "line":  131,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R4",
+                        "file":  "mutillidae/webservices/soap/lib/nusoap.php",
+                        "line":  8588,
+                        "kind":  "unserialize"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/login.php",
+                        "line":  46,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/setup.php",
+                        "line":  58,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/setup.php",
+                        "line":  61,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/setup.php",
+                        "line":  73,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/dvwa/includes/Parsedown.php",
+                        "line":  1036,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/api/index.php",
+                        "line":  33,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/api/src/HealthController.php",
+                        "line":  88,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/brute/source/high.php",
+                        "line":  19,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/brute/source/low.php",
+                        "line":  12,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/brute/source/medium.php",
+                        "line":  14,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/captcha/source/high.php",
+                        "line":  30,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/captcha/source/low.php",
+                        "line":  60,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/captcha/source/medium.php",
+                        "line":  68,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/csrf/test_credentials.php",
+                        "line":  21,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/csrf/source/high.php",
+                        "line":  43,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/csrf/source/low.php",
+                        "line":  16,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/csrf/source/medium.php",
+                        "line":  18,
+                        "kind":  "backtick_operator"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/exec/source/high.php",
+                        "line":  26,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/exec/source/high.php",
+                        "line":  30,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/exec/source/impossible.php",
+                        "line":  22,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/exec/source/impossible.php",
+                        "line":  26,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/exec/source/low.php",
+                        "line":  10,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/exec/source/low.php",
+                        "line":  14,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/exec/source/medium.php",
+                        "line":  19,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/exec/source/medium.php",
+                        "line":  23,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/sqli/help/help.php",
+                        "line":  11,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/upload/help/help.php",
+                        "line":  18,
+                        "kind":  "command_api"
+                    },
+                    {
+                        "area":  "R5",
+                        "file":  "dvwa/vulnerabilities/upload/help/help.php",
+                        "line":  19,
+                        "kind":  "command_api"
+                    }
+                ]
+}

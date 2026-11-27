@@ -1,0 +1,674 @@
+{
+  "generator_version": "0.99.23",
+  "generated_at": "2026-11-22T16:37:47Z",
+  "submission_summary": {
+    "executive_summary": "Offline review of 7 supplied completed reports: 3 source-confirmed findings, 4 potential findings, 0 observations, 3 scoped negative controls and 0 operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.",
+    "coverage": [
+      {
+        "source": "command-secure-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:6"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "command-secure-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:7"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "command-secure-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Controlled command injection",
+        "evidence_references": [
+          "negative_control:9"
+        ],
+        "outcomes": [
+          "not_observed"
+        ]
+      },
+      {
+        "source": "command-vulnerable-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Controlled PHP shell metacharacter interpretation in local lab",
+        "evidence_references": [
+          "confirmed:2"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "command-vulnerable-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:6"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "command-vulnerable-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:7"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "dvwa-command-high-v0881.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "high",
+        "category": "Command injection",
+        "evidence_references": [
+          "negative_control:10"
+        ],
+        "outcomes": [
+          "not_demonstrated"
+        ]
+      },
+      {
+        "source": "dvwa-command-low-v0881.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "low",
+        "category": "Command injection",
+        "evidence_references": [
+          "confirmed:3"
+        ],
+        "outcomes": [
+          "confirmed_in_approved_lab"
+        ]
+      },
+      {
+        "source": "dvwa-high-v085.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "high",
+        "category": "SQL injection",
+        "evidence_references": [
+          "negative_control:8"
+        ],
+        "outcomes": [
+          "not_demonstrated"
+        ]
+      },
+      {
+        "source": "dvwa-low-v085.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "low",
+        "category": "SQL injection",
+        "evidence_references": [
+          "confirmed:1"
+        ],
+        "outcomes": [
+          "confirmed_in_approved_lab"
+        ]
+      },
+      {
+        "source": "mutillidae-sql-auth-v090.json",
+        "target": "http://192.168.189.133/mutillidae/index.php?page=user-info.php",
+        "category": "PHP technology disclosure via workflow",
+        "evidence_references": [
+          "potential:4"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "mutillidae-sql-auth-v090.json",
+        "target": "http://192.168.189.133/mutillidae/index.php?page=user-info.php",
+        "category": "Potential PHP info disclosure via workflow",
+        "evidence_references": [
+          "potential:5"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      }
+    ],
+    "remediation_priorities": [
+      {
+        "reference": "confirmed:2",
+        "priority": "1 — Address confirmed finding",
+        "category": "Controlled PHP shell metacharacter interpretation in local lab",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Avoid shell execution on untrusted input; use direct APIs and strict server-side allowlists.",
+        "source": "command-vulnerable-v0961.json"
+      },
+      {
+        "reference": "confirmed:1",
+        "priority": "1 — Address confirmed finding",
+        "category": "SQL injection",
+        "severity": "unrated",
+        "risk_level": "not_rated",
+        "action": "Use parameterized queries for the id input, enforce input types, and apply least privilege to database access.",
+        "source": "dvwa-low-v085.json"
+      },
+      {
+        "reference": "confirmed:3",
+        "priority": "1 — Address confirmed finding",
+        "category": "Command injection",
+        "severity": "unrated",
+        "risk_level": "not_rated",
+        "action": "Avoid invoking shells with untrusted input; use direct system APIs and strict validation.",
+        "source": "dvwa-command-low-v0881.json"
+      },
+      {
+        "reference": "potential:5",
+        "priority": "2 — Validate potential finding",
+        "category": "Potential PHP info disclosure via workflow",
+        "severity": "medium",
+        "risk_level": "provisional_medium",
+        "action": "Restrict access to PHP configuration pages",
+        "source": "mutillidae-sql-auth-v090.json"
+      },
+      {
+        "reference": "potential:7",
+        "priority": "2 — Validate potential finding",
+        "category": "Potentially exposed phpinfo page",
+        "severity": "medium",
+        "risk_level": "provisional_medium",
+        "action": "Remove or restrict publicly accessible phpinfo pages.",
+        "source": "command-vulnerable-v0961.json, command-secure-v0961.json"
+      },
+      {
+        "reference": "potential:4",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP technology disclosure via workflow",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Disable unnecessary expose_php headers in production",
+        "source": "mutillidae-sql-auth-v090.json"
+      },
+      {
+        "reference": "potential:6",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP technology disclosure",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+        "source": "command-vulnerable-v0961.json, command-secure-v0961.json"
+      }
+    ]
+  },
+  "assessment_matrix": [
+    {
+      "reference": "confirmed:1",
+      "group": "confirmed",
+      "category": "SQL injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "confirmed_in_approved_lab",
+      "severity": "unrated",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "not_rated",
+      "risk_basis": "Source impact severity unavailable; operator review required.",
+      "impact_scope": "read-only conditional record-selection behavior demonstrated",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "bounded_boolean_query_influence_demonstrated",
+      "evidence": "two matching boolean predicate control sets with stable semantic record digests; see rounds",
+      "sources": "dvwa-low-v085.json",
+      "remediation": "Use parameterized queries for the id input, enforce input types, and apply least privilege to database access.",
+      "limitations": "DVWA-specific controlled proof. No enumeration, exfiltration, privilege escalation or broader impact demonstrated."
+    },
+    {
+      "reference": "confirmed:2",
+      "group": "confirmed",
+      "category": "Controlled PHP shell metacharacter interpretation in local lab",
+      "endpoint": "http://127.0.0.1:8080/command-vulnerable.php?input=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-78",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "Fixed harmless shell separator marker (source-described); arbitrary execution not established",
+      "evidence": "Workflow matched: verified",
+      "sources": "command-vulnerable-v0961.json",
+      "remediation": "Avoid shell execution on untrusted input; use direct APIs and strict server-side allowlists.",
+      "limitations": "Fixed harmless echo marker demonstrates command separator interpretation only within a deliberately vulnerable localhost PHP fixture; no arbitrary command execution or system access claim."
+    },
+    {
+      "reference": "confirmed:3",
+      "group": "confirmed",
+      "category": "Command injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "classification": "confirmed_in_approved_lab",
+      "severity": "unrated",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "not_rated",
+      "risk_basis": "Source impact severity unavailable; operator review required.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-78",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "bounded_shell_separator_echo_demonstrated",
+      "evidence": "Two distinct controlled shell separator echo markers returned as complete command-output lines; see probes",
+      "sources": "dvwa-command-low-v0881.json",
+      "remediation": "Avoid invoking shells with untrusted input; use direct system APIs and strict validation.",
+      "limitations": "DVWA-specific non-destructive command interpretation. No arbitrary OS access, privilege escalation, or data access established."
+    },
+    {
+      "reference": "potential:4",
+      "group": "potential",
+      "category": "PHP technology disclosure via workflow",
+      "endpoint": "http://192.168.189.133/mutillidae/",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Workflow matched: detected",
+      "sources": "mutillidae-sql-auth-v090.json",
+      "remediation": "Disable unnecessary expose_php headers in production",
+      "limitations": "PHP technology revealed through HTTP header"
+    },
+    {
+      "reference": "potential:5",
+      "group": "potential",
+      "category": "Potential PHP info disclosure via workflow",
+      "endpoint": "http://192.168.189.133/mutillidae/phpinfo.php",
+      "classification": "potential",
+      "severity": "medium",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_medium",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Workflow matched: match",
+      "sources": "mutillidae-sql-auth-v090.json",
+      "remediation": "Restrict access to PHP configuration pages",
+      "limitations": "PHP information page may expose configuration"
+    },
+    {
+      "reference": "potential:6",
+      "group": "potential",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "sources": "command-vulnerable-v0961.json, command-secure-v0961.json",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version."
+    },
+    {
+      "reference": "potential:7",
+      "group": "potential",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "severity": "medium",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_medium",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "response body contains \"PHP Version\"",
+      "sources": "command-vulnerable-v0961.json, command-secure-v0961.json",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify."
+    },
+    {
+      "reference": "negative_control:8",
+      "group": "negative_control",
+      "category": "SQL injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "not_demonstrated",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_demonstrated",
+      "evidence": "two control sets did not both establish stable boolean query influence; no vulnerability claim",
+      "sources": "dvwa-high-v085.json",
+      "remediation": "",
+      "limitations": ""
+    },
+    {
+      "reference": "negative_control:9",
+      "group": "negative_control",
+      "category": "Controlled command injection",
+      "endpoint": "http://127.0.0.1:8080/command-secure.php",
+      "parameter": "input",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-78",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "baseline and independent control matched; fixture proof did not match",
+      "sources": "command-secure-v0961.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:10",
+      "group": "negative_control",
+      "category": "Command injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "classification": "not_demonstrated",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-78",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_demonstrated",
+      "evidence": "two approved command-output markers were not both observed; no vulnerability claim",
+      "sources": "dvwa-command-high-v0881.json",
+      "remediation": "",
+      "limitations": ""
+    }
+  ],
+  "schema_version": 2,
+  "report_type": "php_vulnerability_evidence_summary",
+  "mode": "offline_aggregation_no_network",
+  "sources": [
+    {
+      "file": "command-secure-v0961.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "command-vulnerable-v0961.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 3
+    },
+    {
+      "file": "dvwa-command-high-v0881.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "not_demonstrated",
+      "status": "completed",
+      "security_level": "high",
+      "authentication": "authenticated_verified",
+      "findings": 0,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-command-low-v0881.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "confirmed_lab_post_command_interpretation",
+      "status": "completed",
+      "security_level": "low",
+      "authentication": "authenticated_verified",
+      "findings": 1,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-high-v085.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "not_demonstrated",
+      "status": "completed",
+      "security_level": "high",
+      "authentication": "authenticated_verified",
+      "findings": 0,
+      "requests": 11
+    },
+    {
+      "file": "dvwa-low-v085.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "confirmed_lab_boolean_sqli",
+      "status": "completed",
+      "security_level": "low",
+      "authentication": "authenticated_verified",
+      "findings": 1,
+      "requests": 11
+    },
+    {
+      "file": "mutillidae-sql-auth-v090.json",
+      "target": "http://192.168.189.133/mutillidae/index.php?page=user-info.php",
+      "status": "completed",
+      "authentication": "authenticated_verified_with_cookie",
+      "findings": 2
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "category": "SQL injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "confirmed_in_approved_lab",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-low-v085.json",
+      "source_files": [
+        "dvwa-low-v085.json"
+      ],
+      "evidence_count": 1,
+      "impact_scope": "read-only conditional record-selection behavior demonstrated",
+      "evidence": "two matching boolean predicate control sets with stable semantic record digests; see rounds",
+      "exploitability": "bounded_boolean_query_influence_demonstrated",
+      "severity": "unrated",
+      "limitations": "DVWA-specific controlled proof. No enumeration, exfiltration, privilege escalation or broader impact demonstrated.",
+      "remediation": "Use parameterized queries for the id input, enforce input types, and apply least privilege to database access.",
+      "security_level": "low",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "vulnerability_id": "php.controlled_command_injection",
+      "category": "Controlled PHP shell metacharacter interpretation in local lab",
+      "endpoint": "http://127.0.0.1:8080/command-vulnerable.php?input=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-vulnerable-v0961.json",
+      "source_files": [
+        "command-vulnerable-v0961.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "exploitability": "Fixed harmless shell separator marker (source-described); arbitrary execution not established",
+      "severity": "medium",
+      "limitations": "Fixed harmless echo marker demonstrates command separator interpretation only within a deliberately vulnerable localhost PHP fixture; no arbitrary command execution or system access claim.",
+      "remediation": "Avoid shell execution on untrusted input; use direct APIs and strict server-side allowlists.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Command injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "classification": "confirmed_in_approved_lab",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-command-low-v0881.json",
+      "source_files": [
+        "dvwa-command-low-v0881.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Two distinct controlled shell separator echo markers returned as complete command-output lines; see probes",
+      "exploitability": "bounded_shell_separator_echo_demonstrated",
+      "severity": "unrated",
+      "limitations": "DVWA-specific non-destructive command interpretation. No arbitrary OS access, privilege escalation, or data access established.",
+      "remediation": "Avoid invoking shells with untrusted input; use direct system APIs and strict validation.",
+      "security_level": "low",
+      "authentication": "authenticated_verified"
+    }
+  ],
+  "potential_findings": [
+    {
+      "category": "PHP technology disclosure via workflow",
+      "endpoint": "http://192.168.189.133/mutillidae/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "mutillidae-sql-auth-v090.json",
+      "source_files": [
+        "mutillidae-sql-auth-v090.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: detected",
+      "severity": "info",
+      "limitations": "PHP technology revealed through HTTP header",
+      "remediation": "Disable unnecessary expose_php headers in production",
+      "authentication": "authenticated_verified_with_cookie"
+    },
+    {
+      "category": "Potential PHP info disclosure via workflow",
+      "endpoint": "http://192.168.189.133/mutillidae/phpinfo.php",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "mutillidae-sql-auth-v090.json",
+      "source_files": [
+        "mutillidae-sql-auth-v090.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: match",
+      "severity": "medium",
+      "limitations": "PHP information page may expose configuration",
+      "remediation": "Restrict access to PHP configuration pages",
+      "authentication": "authenticated_verified_with_cookie"
+    },
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-vulnerable-v0961.json",
+      "source_files": [
+        "command-vulnerable-v0961.json",
+        "command-secure-v0961.json"
+      ],
+      "evidence_count": 2,
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "severity": "info",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "authentication": "not-configured"
+    },
+    {
+      "vulnerability_id": "php.configuration_exposure",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-vulnerable-v0961.json",
+      "source_files": [
+        "command-vulnerable-v0961.json",
+        "command-secure-v0961.json"
+      ],
+      "evidence_count": 2,
+      "evidence": "response body contains \"PHP Version\"",
+      "severity": "medium",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "authentication": "not-configured"
+    }
+  ],
+  "observations": [],
+  "negative_controls": [
+    {
+      "category": "SQL injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "not_demonstrated",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-high-v085.json",
+      "evidence": "two control sets did not both establish stable boolean query influence; no vulnerability claim",
+      "exploitability": "not_demonstrated",
+      "security_level": "high",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "Controlled command injection",
+      "endpoint": "http://127.0.0.1:8080/command-secure.php",
+      "parameter": "input",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-secure-v0961.json",
+      "source_files": [
+        "command-secure-v0961.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "baseline and independent control matched; fixture proof did not match",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Command injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "classification": "not_demonstrated",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-command-high-v0881.json",
+      "evidence": "two approved command-output markers were not both observed; no vulnerability claim",
+      "exploitability": "not_demonstrated",
+      "security_level": "high",
+      "authentication": "authenticated_verified"
+    }
+  ],
+  "manual_evidence": [],
+  "summary": {
+    "confirmed_findings": 3,
+    "manual_evidence": 0,
+    "negative_controls": 3,
+    "observations": 0,
+    "potential_findings": 4,
+    "sources": 7
+  },
+  "limitations": [
+    "Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.",
+    "Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.",
+    "A negative control means the configured test did not demonstrate the issue; it does not prove absence of vulnerabilities.",
+    "Manually submitted browser evidence is operator-attested and is never counted as an automatically verified Vulnora finding.",
+    "Legacy command, deserialization and loose-comparison reports without explicit controls remain inconclusive. Neither a filename nor absence of a finding establishes security."
+  ]
+}

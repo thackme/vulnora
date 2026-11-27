@@ -1,0 +1,21 @@
+{
+  "target": "http://127.0.0.1:8080/",
+  "mode": "runtime_form_validation_only",
+  "checks": [
+    {
+      "form_id": "form_cd82afed6f63934c",
+      "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php",
+      "parameter": "search",
+      "decision": "runtime_form_matched",
+      "reason": "form identity, method, action, encoding and control structure match; authentication, values and execution remain unverified"
+    },
+    {
+      "form_id": "form_17520b27f456a10e",
+      "endpoint": "http://127.0.0.1:8080/echo.php",
+      "parameter": "message",
+      "decision": "blocked",
+      "reason": "not eligible for runtime verification"
+    }
+  ],
+  "note": "No form submissions, input values, active vulnerability probes, or approvals for assessment execution. A matched form does not establish authentication or safe execution."
+}

@@ -1,0 +1,3685 @@
+{
+  "workflow_outcomes": [
+    {
+      "id": "dvwa-sql-blind-status",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 0,
+      "parameter_assessments": 1,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "dvwa-sql-region",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 0,
+      "parameter_assessments": 1,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "fi-canary",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "generic-path-traversal",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "generic-sql-get",
+      "outcome": "inconclusive",
+      "reason": "some inputs assessed without a finding, but other inputs skipped; no complete negative conclusion",
+      "findings": 0,
+      "parameter_assessments": 2,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "generic-sql-post",
+      "outcome": "not_assessed",
+      "reason": "no eligible read-only POST form with explicit local configuration on target page",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "php-controlled-command-secure",
+      "outcome": "not_assessed",
+      "reason": "not_applicable: R5 control requires explicit authorization and an exact loopback endpoint",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "php-header-workflow",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 1,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "php-runtime-error",
+      "outcome": "not_assessed",
+      "reason": "no verified workflow assessment executed",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "php2shell-memory-advisory",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "php2shell-stale-state-advisory",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "phpinfo-workflow",
+      "outcome": "assessed_no_finding",
+      "reason": "workflow-specific parameter assessments recorded without a positive finding; independent scanner findings may differ",
+      "findings": 0,
+      "parameter_assessments": 1,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "r2-cgi-prerequisite",
+      "outcome": "not_assessed",
+      "reason": "no separately authorized in-scope -cgi-check-url configured",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "r2-session-upload-progress",
+      "outcome": "not_assessed",
+      "reason": "no explicitly approved loopback -r2-progress-url endpoint configured",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "r3-generic-upload-policy-bounded",
+      "outcome": "not_assessed",
+      "reason": "R3 generic upload requires exact loopback path, -active -authorize-lab, finite -max-requests and -r3-control-file",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "r3-mutillidae-upload-bounded",
+      "outcome": "not_assessed",
+      "reason": "requires -authorize-lab -active -scope path and private HTTP /mutillidae/ root",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "r3-upload-form-surface",
+      "outcome": "applicability_observed",
+      "reason": "read-only form surface identified; no vulnerability or exploitability assessment performed",
+      "findings": 0,
+      "parameter_assessments": 1,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "r4-php-serialized-post-bounded",
+      "outcome": "not_assessed",
+      "reason": "R4 bounded POST requires exact loopback lab, -active -authorize-lab and -r4-control-file",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "r4-serialization-input-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "r5-dvwa-command-bounded",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 1,
+      "parameter_assessments": 1,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "r8-authentication-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "r8-controlled-session-lifecycle",
+      "outcome": "not_assessed",
+      "reason": "requires -active -authorize-lab and VULNORA_R8_LIFECYCLE_APPROVED=YES",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    },
+    {
+      "id": "r8-session-access-evidence",
+      "outcome": "not_assessed",
+      "reason": "no verified cookie-dependent protected-resource access; configure -session-verify-url and -session-verify-marker with authorized session",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "dvwa-cvss-new.json"
+    }
+  ],
+  "advisory_review": [
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2000-0967",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2000-0967"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2006-3011",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2006-3011"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2022-37454",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-37454"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2025-1218",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-1218"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2025-14177",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14177"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2025-14178",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14178"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2025-14180",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14180"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2025-14181",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14181"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-109618",
+      "version_status": "upstream_affected_range",
+      "exposure_status": "potential",
+      "source_severity": "critical",
+      "source_confidence": "medium",
+      "review_decision": "runtime_prerequisite_review_required",
+      "reason": "Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "conditions_unverified": [
+        "Whether the deployment includes a vendor-backported patch",
+        "Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint",
+        "Whether the vendor has applied a patched build or backported security fix",
+        "Whether the relevant vulnerable request-processing condition is reachable"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-w8hw-w9fx-j79w",
+        "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+        "https://www.php.net/archive/2026.php"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-109619",
+      "version_status": "upstream_affected_range",
+      "exposure_status": "potential",
+      "source_severity": "critical",
+      "source_confidence": "medium",
+      "review_decision": "runtime_prerequisite_review_required",
+      "reason": "Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "conditions_unverified": [
+        "Whether the deployment includes a vendor-backported patch",
+        "Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint",
+        "Whether the vendor has applied a patched build or backported security fix",
+        "Whether the relevant vulnerable request-processing condition is reachable"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-6wmf-4rv5-p3rp",
+        "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+        "https://www.php.net/archive/2026.php"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-17543",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-17543"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-17544",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-17544"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-17545",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-17545"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-6103",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-6103"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-7260",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-7260"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-91765",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91765"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-91766",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91766"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-91767",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91767"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-91768",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91768"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-91769",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91769"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-92842",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-92842"
+      ]
+    },
+    {
+      "source": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "target": "http://192.168.28.130/dvwa/",
+      "id": "CVE-2026-93682",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-93682"
+      ]
+    }
+  ],
+  "application_compatibility_review": [
+    {
+      "source": "dvwa-cvss-new.json",
+      "target": "http://192.168.28.130/dvwa/",
+      "authentication": "login-page-observed-with-cookie",
+      "get_forms": 6,
+      "post_forms": 11,
+      "other_forms": 0,
+      "get_parameter_assessments": 11,
+      "post_parameter_assessments": 2,
+      "other_parameter_assessments": 0,
+      "status": "metadata_only",
+      "limitations": "Source-reported metadata only. No new requests, POST replay, authorization or broad application compatibility established."
+    }
+  ],
+  "evidence_integrity": {
+    "risk_review_queue": [
+      {
+        "reference": "confirmed:1",
+        "category": "Exposed PHP configuration page",
+        "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+        "sources": "dvwa-cvss-new.json",
+        "risk_level": "medium",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "confirmed:2",
+        "category": "Bounded command interpretation in explicitly authorized DVWA Low lab",
+        "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/exec/",
+        "sources": "dvwa-cvss-new.json",
+        "risk_level": "medium",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:3",
+        "category": "PHP runtime advisory CVE-2026-109618",
+        "endpoint": "http://192.168.28.130/dvwa/",
+        "sources": "dvwa-cvss-new.json",
+        "risk_level": "provisional_critical",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:4",
+        "category": "PHP runtime advisory CVE-2026-109619",
+        "endpoint": "http://192.168.28.130/dvwa/",
+        "sources": "dvwa-cvss-new.json",
+        "risk_level": "provisional_critical",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:5",
+        "category": "Possible PHP error disclosure",
+        "endpoint": "http://192.168.28.130/dvwa/instructions.php",
+        "sources": "dvwa-cvss-new.json",
+        "risk_level": "provisional_low",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:6",
+        "category": "PHP technology disclosure via workflow",
+        "endpoint": "http://192.168.28.130/dvwa/",
+        "sources": "dvwa-cvss-new.json",
+        "risk_level": "provisional_informational",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:7",
+        "category": "Reflected input (XSS requires further verification)",
+        "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+        "sources": "dvwa-cvss-new.json",
+        "risk_level": "provisional_informational",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:8",
+        "category": "Reflected input (XSS requires further verification)",
+        "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/fi/?page=file1.php",
+        "sources": "dvwa-cvss-new.json",
+        "risk_level": "provisional_informational",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      }
+    ],
+    "confirmed_missing_severity": [],
+    "negative_controls_by_source": [
+      {
+        "source": "dvwa-cvss-new.json",
+        "count": 5
+      }
+    ],
+    "note": "SHA-256 identifies the source bytes consumed, not their authenticity. Missing severity requires operator review. Negative counts describe supplied evidence only."
+  },
+  "generator_version": "0.99.50",
+  "generated_at": "2026-11-26T14:56:43Z",
+  "submission_summary": {
+    "executive_summary": "Offline review of 1 supplied completed reports: 2 source-confirmed findings, 6 potential findings, 46 observations, 5 scoped negative controls and 0 operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.",
+    "coverage": [
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "Exposed PHP configuration page",
+        "evidence_references": [
+          "confirmed:1"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "Bounded command interpretation in explicitly authorized DVWA Low lab",
+        "evidence_references": [
+          "confirmed:2"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP runtime advisory CVE-2026-109618",
+        "evidence_references": [
+          "potential:3"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP runtime advisory CVE-2026-109619",
+        "evidence_references": [
+          "potential:4"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "Possible PHP error disclosure",
+        "evidence_references": [
+          "potential:5"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP technology disclosure via workflow",
+        "evidence_references": [
+          "potential:6"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "Reflected input (XSS requires further verification)",
+        "evidence_references": [
+          "potential:7",
+          "potential:8"
+        ],
+        "outcomes": [
+          "potential",
+          "potential"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP version reconciliation",
+        "evidence_references": [
+          "observation:9"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:10"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP configuration: memory_limit",
+        "evidence_references": [
+          "observation:11"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP configuration: file_uploads",
+        "evidence_references": [
+          "observation:12"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP configuration: post_max_size",
+        "evidence_references": [
+          "observation:13"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP configuration: upload_max_filesize",
+        "evidence_references": [
+          "observation:14"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP configuration: session.upload_progress.enabled",
+        "evidence_references": [
+          "observation:15"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP configuration: session.upload_progress.cleanup",
+        "evidence_references": [
+          "observation:16"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP configuration: cgi.force_redirect",
+        "evidence_references": [
+          "observation:17"
+        ],
+        "outcomes": [
+          "not_assessed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP configuration: display_errors",
+        "evidence_references": [
+          "observation:18"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP runtime review: Memory policy",
+        "evidence_references": [
+          "observation:19"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP runtime review: Multipart and upload policy",
+        "evidence_references": [
+          "observation:20"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP runtime review: Session upload policy",
+        "evidence_references": [
+          "observation:21"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP runtime review: CGI configuration policy",
+        "evidence_references": [
+          "observation:22"
+        ],
+        "outcomes": [
+          "not_assessed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory catalog freshness",
+        "evidence_references": [
+          "observation:23"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2000-0967",
+        "evidence_references": [
+          "observation:24"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2006-3011",
+        "evidence_references": [
+          "observation:25"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2022-37454",
+        "evidence_references": [
+          "observation:26"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2025-1218",
+        "evidence_references": [
+          "observation:27"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2025-14177",
+        "evidence_references": [
+          "observation:28"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2025-14178",
+        "evidence_references": [
+          "observation:29"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2025-14180",
+        "evidence_references": [
+          "observation:30"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2025-14181",
+        "evidence_references": [
+          "observation:31"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-17543",
+        "evidence_references": [
+          "observation:32"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-17544",
+        "evidence_references": [
+          "observation:33"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-17545",
+        "evidence_references": [
+          "observation:34"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-6103",
+        "evidence_references": [
+          "observation:35"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-7260",
+        "evidence_references": [
+          "observation:36"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-91765",
+        "evidence_references": [
+          "observation:37"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-91766",
+        "evidence_references": [
+          "observation:38"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-91767",
+        "evidence_references": [
+          "observation:39"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-91768",
+        "evidence_references": [
+          "observation:40"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-91769",
+        "evidence_references": [
+          "observation:41"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-92842",
+        "evidence_references": [
+          "observation:42"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP advisory CVE-2026-93682",
+        "evidence_references": [
+          "observation:43"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "Upload form metadata review",
+        "evidence_references": [
+          "observation:44"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "Bounded SQL boolean compatibility observation",
+        "evidence_references": [
+          "observation:45",
+          "observation:46"
+        ],
+        "outcomes": [
+          "observed",
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP2Shell memory cleanup upstream version exposure",
+        "evidence_references": [
+          "observation:47"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "PHP2Shell stale request state upstream version exposure",
+        "evidence_references": [
+          "observation:48"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "Parameter assessment",
+        "evidence_references": [
+          "observation:49",
+          "observation:50",
+          "observation:52",
+          "observation:53",
+          "observation:54",
+          "negative_control:56",
+          "negative_control:57",
+          "negative_control:58",
+          "negative_control:59"
+        ],
+        "outcomes": [
+          "observed",
+          "observed",
+          "observed",
+          "inconclusive",
+          "observed",
+          "not_observed",
+          "not_observed",
+          "not_observed",
+          "not_observed"
+        ]
+      },
+      {
+        "source": "dvwa-cvss-new.json",
+        "target": "http://192.168.28.130/dvwa/",
+        "category": "SQL injection",
+        "evidence_references": [
+          "observation:51",
+          "negative_control:55"
+        ],
+        "outcomes": [
+          "skipped",
+          "not_observed"
+        ]
+      }
+    ],
+    "remediation_priorities": [
+      {
+        "reference": "confirmed:1",
+        "priority": "1 — Address confirmed finding",
+        "category": "Exposed PHP configuration page",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Remove or restrict access to phpinfo pages in deployed environments.",
+        "source": "dvwa-cvss-new.json"
+      },
+      {
+        "reference": "confirmed:2",
+        "priority": "1 — Address confirmed finding",
+        "category": "Bounded command interpretation in explicitly authorized DVWA Low lab",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Do not concatenate untrusted input into shell commands; use safe APIs and strict input validation.",
+        "source": "dvwa-cvss-new.json"
+      },
+      {
+        "reference": "potential:3",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP runtime advisory CVE-2026-109618",
+        "severity": "critical",
+        "risk_level": "provisional_critical",
+        "action": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+        "source": "dvwa-cvss-new.json"
+      },
+      {
+        "reference": "potential:4",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP runtime advisory CVE-2026-109619",
+        "severity": "critical",
+        "risk_level": "provisional_critical",
+        "action": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+        "source": "dvwa-cvss-new.json"
+      },
+      {
+        "reference": "potential:5",
+        "priority": "2 — Validate potential finding",
+        "category": "Possible PHP error disclosure",
+        "severity": "low",
+        "risk_level": "provisional_low",
+        "action": "Disable detailed error display in production and log diagnostics privately.",
+        "source": "dvwa-cvss-new.json"
+      },
+      {
+        "reference": "potential:6",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP technology disclosure via workflow",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Disable unnecessary expose_php headers in production",
+        "source": "dvwa-cvss-new.json"
+      },
+      {
+        "reference": "potential:7",
+        "priority": "2 — Validate potential finding",
+        "category": "Reflected input (XSS requires further verification)",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Apply context-appropriate output encoding and review the reflection context.",
+        "source": "dvwa-cvss-new.json"
+      },
+      {
+        "reference": "potential:8",
+        "priority": "2 — Validate potential finding",
+        "category": "Reflected input (XSS requires further verification)",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Apply context-appropriate output encoding and review the reflection context.",
+        "source": "dvwa-cvss-new.json"
+      }
+    ]
+  },
+  "assessment_matrix": [
+    {
+      "reference": "confirmed:1",
+      "group": "confirmed",
+      "category": "Exposed PHP configuration page",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed finding and reported severity; exploitability is not established. Scope, business impact and risk require review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Source classified the finding as confirmed, but no explicit effect was supplied.",
+      "evidence": "HTTP 200 HTML response includes PHP Version and phpinfo-specific markers",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Remove or restrict access to phpinfo pages in deployed environments.",
+      "limitations": "A phpinfo-style page is accessible within the authorized crawl scope; this verifies exposure, not code execution."
+    },
+    {
+      "reference": "confirmed:2",
+      "group": "confirmed",
+      "category": "Bounded command interpretation in explicitly authorized DVWA Low lab",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/exec/",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed finding and reported severity; exploitability is not established. Scope, business impact and risk require review.",
+      "impact_scope": "Not established beyond source evidence",
+      "verified_effect": "Approved DVWA Low workflow verified bounded shell separator interpretation; broader command execution and system access remain unverified",
+      "confidence": "source_confirmed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Bounded effect verified",
+      "confidence_basis": "Source classified the finding as confirmed, but no explicit effect was supplied.",
+      "evidence": "Workflow matched: verified",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Do not concatenate untrusted input into shell commands; use safe APIs and strict input validation.",
+      "limitations": "Automatic catalog entry for an opt-in, private DVWA Low fixture. Fixed ping and echo controls only; a positive result demonstrates lab shell separator interpretation, not arbitrary access."
+    },
+    {
+      "reference": "potential:3",
+      "group": "potential",
+      "category": "PHP runtime advisory CVE-2026-109618",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "potential",
+      "severity": "critical",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_critical",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "cvss": {
+        "version": "4.0",
+        "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 9.2,
+        "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618",
+        "rating_type": "advisory_reference_published_advisory_reference"
+      },
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "upstream_affected_range / potential: Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified; source confidence=medium; source references: https://github.com/advisories/GHSA-w8hw-w9fx-j79w; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified. Unverified conditions: Whether the deployment includes a vendor-backported patch; Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint; Whether the vendor has applied a patched build or backported security fix; Whether the relevant vulnerable request-processing condition is reachable"
+    },
+    {
+      "reference": "potential:4",
+      "group": "potential",
+      "category": "PHP runtime advisory CVE-2026-109619",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "potential",
+      "severity": "critical",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_critical",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "cvss": {
+        "version": "4.0",
+        "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 9.2,
+        "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109619",
+        "rating_type": "advisory_reference_published_advisory_reference"
+      },
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "upstream_affected_range / potential: Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified; source confidence=medium; source references: https://github.com/advisories/GHSA-6wmf-4rv5-p3rp; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified. Unverified conditions: Whether the deployment includes a vendor-backported patch; Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint; Whether the vendor has applied a patched build or backported security fix; Whether the relevant vulnerable request-processing condition is reachable"
+    },
+    {
+      "reference": "potential:5",
+      "group": "potential",
+      "category": "Possible PHP error disclosure",
+      "endpoint": "http://192.168.28.130/dvwa/instructions.php",
+      "classification": "potential",
+      "severity": "low",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_low",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "Response resembles a PHP runtime error and references PHP",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Disable detailed error display in production and log diagnostics privately.",
+      "limitations": "A publicly visible error may disclose implementation details or paths."
+    },
+    {
+      "reference": "potential:6",
+      "group": "potential",
+      "category": "PHP technology disclosure via workflow",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "Workflow matched: detected",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Disable unnecessary expose_php headers in production",
+      "limitations": "PHP technology revealed through HTTP header"
+    },
+    {
+      "reference": "potential:7",
+      "group": "potential",
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"name\"; inert HTML metacharacters returned without escaping; context and XSS execution unverified",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS."
+    },
+    {
+      "reference": "potential:8",
+      "group": "potential",
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/fi/?page=file1.php",
+      "parameter": "page",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"page\"; HTML metacharacters appear escaped; XSS execution not established",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS."
+    },
+    {
+      "reference": "observation:9",
+      "group": "observation",
+      "category": "PHP version reconciliation",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "8.2.12: Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified.",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Version disclosure does not establish installed security backports or exploitation."
+    },
+    {
+      "reference": "observation:10",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "phpinfo-style response disclosed Server API: apache 2.0 handler; CGI/FastCGI deployment not indicated by disclosed SAPI; other deployments and runtime conditions remain unverified.",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:11",
+      "group": "observation",
+      "category": "PHP configuration: memory_limit",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Disclosed local=512M; master=512M",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Memory limit disclosure only; allocation failures and memory safety are not established."
+    },
+    {
+      "reference": "observation:12",
+      "group": "observation",
+      "category": "PHP configuration: file_uploads",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Disclosed local=on; master=on",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "File upload configuration disclosure; upload endpoint behavior is not established. Enabled configuration warrants review of authorized upload endpoints; no upload is performed by this check."
+    },
+    {
+      "reference": "observation:13",
+      "group": "observation",
+      "category": "PHP configuration: post_max_size",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Disclosed local=40M; master=40M",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Request body size policy disclosure; multipart processing behavior is not established."
+    },
+    {
+      "reference": "observation:14",
+      "group": "observation",
+      "category": "PHP configuration: upload_max_filesize",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Disclosed local=40M; master=40M",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Upload size policy disclosure; file type validation is not established."
+    },
+    {
+      "reference": "observation:15",
+      "group": "observation",
+      "category": "PHP configuration: session.upload_progress.enabled",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Disclosed local=on; master=on",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Session upload progress configuration disclosure; unsafe state handling is not established."
+    },
+    {
+      "reference": "observation:16",
+      "group": "observation",
+      "category": "PHP configuration: session.upload_progress.cleanup",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Disclosed local=on; master=on",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Upload progress cleanup configuration disclosure; cross-request state reuse is not established."
+    },
+    {
+      "reference": "observation:17",
+      "group": "observation",
+      "category": "PHP configuration: cgi.force_redirect",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "not_assessed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Configuration value not established",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "CGI redirect policy disclosure; reachable CGI argument handling is not established."
+    },
+    {
+      "reference": "observation:18",
+      "group": "observation",
+      "category": "PHP configuration: display_errors",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Disclosed local=on; master=on",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Error display configuration disclosure; sensitive output is not established. Review production error-display policy and private logging."
+    },
+    {
+      "reference": "observation:19",
+      "group": "observation",
+      "category": "PHP runtime review: Memory policy",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review resource limits and vendor security updates with the administrator.",
+      "limitations": "Memory safety, allocation failures and process behavior not assessed."
+    },
+    {
+      "reference": "observation:20",
+      "group": "observation",
+      "category": "PHP runtime review: Multipart and upload policy",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review upload size and content policies; validate using approved benign fixtures.",
+      "limitations": "Request parsing and upload behavior not assessed."
+    },
+    {
+      "reference": "observation:21",
+      "group": "observation",
+      "category": "PHP runtime review: Session upload policy",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review session cleanup and isolation configuration with the administrator.",
+      "limitations": "Cross-request state and worker isolation not assessed."
+    },
+    {
+      "reference": "observation:22",
+      "group": "observation",
+      "category": "PHP runtime review: CGI configuration policy",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "not_assessed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "One or more required configuration disclosures are missing.",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review deployment configuration and vendor security guidance.",
+      "limitations": "Direct reachability and argument handling not assessed."
+    },
+    {
+      "reference": "observation:23",
+      "group": "observation",
+      "category": "PHP advisory catalog freshness",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Source snapshot: curated=2; discovered=20; freshness=recent; last successful refresh=2026-11-26T14:43:00Z; evaluated=2026-11-26T14:50:54Z",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor notices and refresh advisory metadata regularly.",
+      "limitations": "Refresh recency is measured at scan time; it does not establish complete catalog coverage or advisory accuracy."
+    },
+    {
+      "reference": "observation:24",
+      "group": "observation",
+      "category": "PHP advisory CVE-2000-0967",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2000-0967",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:25",
+      "group": "observation",
+      "category": "PHP advisory CVE-2006-3011",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2006-3011",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:26",
+      "group": "observation",
+      "category": "PHP advisory CVE-2022-37454",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2022-37454",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:27",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-1218",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-1218",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:28",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14177",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14177",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:29",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14178",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14178",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:30",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14180",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14180",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:31",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14181",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14181",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:32",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17543",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17543",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:33",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17544",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17544",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:34",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17545",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17545",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:35",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-6103",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-6103",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:36",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-7260",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-7260",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:37",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91765",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91765",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:38",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91766",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91766",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:39",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91767",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91767",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:40",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91768",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91768",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:41",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91769",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91769",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:42",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-92842",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-92842",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:43",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-93682",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-93682",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:44",
+      "group": "observation",
+      "category": "Upload form metadata review",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/upload/",
+      "parameter": "uploaded",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Enabled named file input in a POST multipart form; submission and server-side policy not tested.",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review server-side file type and size allowlists, generated filenames, storage outside public web roots and authorized retrieval.",
+      "limitations": "File acceptance, type validation, filename handling, storage authorization and executable risk not assessed by form metadata."
+    },
+    {
+      "reference": "observation:45",
+      "group": "observation",
+      "category": "Bounded SQL boolean compatibility observation",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+      "parameter": "id",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Repeatable GET boolean differential observed on parameter \"id\" with independent baseline/true/false controls; SQL injection not independently confirmed",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review database query parameterization and verify independently.",
+      "limitations": "Repeatable boolean control observation on an explicitly configured application endpoint; not verified SQL exploitability."
+    },
+    {
+      "reference": "observation:46",
+      "group": "observation",
+      "category": "Bounded SQL boolean compatibility observation",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Repeatable GET boolean differential observed on parameter \"id\" with independent baseline/true/false controls; SQL injection not independently confirmed",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Review database query parameterization and verify independently.",
+      "limitations": "Repeatable boolean control observation on an explicitly configured application endpoint; not verified SQL exploitability."
+    },
+    {
+      "reference": "observation:47",
+      "group": "observation",
+      "category": "PHP2Shell memory cleanup upstream version exposure",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Advisory CVE-2026-109618: version in upstream affected range; exposure potential, exploitation not verified",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Update PHP to an upstream fixed version or verify a vendor security backport.",
+      "limitations": "Report an observed PHP version within the upstream affected range for CVE-2026-109618. Runtime reachability and backported fixes are not confirmed."
+    },
+    {
+      "reference": "observation:48",
+      "group": "observation",
+      "category": "PHP2Shell stale request state upstream version exposure",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Advisory CVE-2026-109619: version in upstream affected range; exposure potential, exploitation not verified",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "Update PHP to an upstream fixed version or verify a vendor security backport.",
+      "limitations": "Report an observed PHP version within the upstream affected range for CVE-2026-109619. Runtime reachability and backported fixes are not confirmed."
+    },
+    {
+      "reference": "observation:49",
+      "group": "observation",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/?id=1",
+      "parameter": "id",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "repeatable configured HTTP 404 false-branch difference; cause and SQL exploitability unverified",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:50",
+      "group": "observation",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli/?id=1",
+      "parameter": "id",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "repeatable application-result differential; exploitability not confirmed",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:51",
+      "group": "observation",
+      "category": "SQL injection",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/brute/?username=1",
+      "parameter": "username",
+      "classification": "skipped",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "safety filter",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:52",
+      "group": "observation",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "inert HTML metacharacters returned without escaping; context and XSS execution unverified",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:53",
+      "group": "observation",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/open_redirect/source/low.php?redirect=info.php?id=1",
+      "parameter": "redirect",
+      "classification": "inconclusive",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "request failed or response was not an eligible HTML response",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:54",
+      "group": "observation",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/fi/?page=file1.php",
+      "parameter": "page",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "HTML metacharacters appear escaped; XSS execution not established",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:55",
+      "group": "negative_control",
+      "category": "SQL injection",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/?name=1",
+      "parameter": "name",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "true and false controls produced equivalent responses",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:56",
+      "group": "negative_control",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "anonymous request redirected; public PHPinfo exposure not demonstrated",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:57",
+      "group": "negative_control",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:58",
+      "group": "negative_control",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+      "parameter": "id",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:59",
+      "group": "negative_control",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/instructions.php?doc=PDF",
+      "parameter": "doc",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "sources": "dvwa-cvss-new.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    }
+  ],
+  "schema_version": 2,
+  "report_type": "php_vulnerability_evidence_summary",
+  "mode": "offline_aggregation_no_network",
+  "sources": [
+    {
+      "file": "dvwa-cvss-new.json",
+      "sha256": "7f1de086ac6cb5145a2bc06a2abd3914ce1a0eb074a0c93f963308858964b2a0",
+      "target": "http://192.168.28.130/dvwa/",
+      "status": "completed",
+      "authentication": "login-page-observed-with-cookie",
+      "findings": 6
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "category": "Exposed PHP configuration page",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "HTTP 200 HTML response includes PHP Version and phpinfo-specific markers",
+      "severity": "medium",
+      "limitations": "A phpinfo-style page is accessible within the authorized crawl scope; this verifies exposure, not code execution.",
+      "remediation": "Remove or restrict access to phpinfo pages in deployed environments.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "vulnerability_id": "php.command_injection",
+      "category": "Bounded command interpretation in explicitly authorized DVWA Low lab",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/exec/",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "verified_effect": "Approved DVWA Low workflow verified bounded shell separator interpretation; broader command execution and system access remain unverified",
+      "exploitability_status": "bounded_effect_verified",
+      "severity": "medium",
+      "limitations": "Automatic catalog entry for an opt-in, private DVWA Low fixture. Fixed ping and echo controls only; a positive result demonstrates lab shell separator interpretation, not arbitrary access.",
+      "remediation": "Do not concatenate untrusted input into shell commands; use safe APIs and strict input validation.",
+      "authentication": "login-page-observed-with-cookie"
+    }
+  ],
+  "potential_findings": [
+    {
+      "category": "PHP runtime advisory CVE-2026-109618",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "cvss": {
+        "version": "4.0",
+        "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 9.2,
+        "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618",
+        "rating_type": "advisory_reference_published_advisory_reference"
+      },
+      "evidence": "upstream_affected_range / potential: Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified; source confidence=medium; source references: https://github.com/advisories/GHSA-w8hw-w9fx-j79w; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "exploitability": "not_established",
+      "severity": "critical",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified. Unverified conditions: Whether the deployment includes a vendor-backported patch; Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint; Whether the vendor has applied a patched build or backported security fix; Whether the relevant vulnerable request-processing condition is reachable",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP runtime advisory CVE-2026-109619",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "cvss": {
+        "version": "4.0",
+        "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 9.2,
+        "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109619",
+        "rating_type": "advisory_reference_published_advisory_reference"
+      },
+      "evidence": "upstream_affected_range / potential: Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified; source confidence=medium; source references: https://github.com/advisories/GHSA-6wmf-4rv5-p3rp; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "exploitability": "not_established",
+      "severity": "critical",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified. Unverified conditions: Whether the deployment includes a vendor-backported patch; Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint; Whether the vendor has applied a patched build or backported security fix; Whether the relevant vulnerable request-processing condition is reachable",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Possible PHP error disclosure",
+      "endpoint": "http://192.168.28.130/dvwa/instructions.php",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Response resembles a PHP runtime error and references PHP",
+      "severity": "low",
+      "limitations": "A publicly visible error may disclose implementation details or paths.",
+      "remediation": "Disable detailed error display in production and log diagnostics privately.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP technology disclosure via workflow",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: detected",
+      "severity": "info",
+      "limitations": "PHP technology revealed through HTTP header",
+      "remediation": "Disable unnecessary expose_php headers in production",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"name\"; inert HTML metacharacters returned without escaping; context and XSS execution unverified",
+      "severity": "info",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS.",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/fi/?page=file1.php",
+      "parameter": "page",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"page\"; HTML metacharacters appear escaped; XSS execution not established",
+      "severity": "info",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS.",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "authentication": "login-page-observed-with-cookie"
+    }
+  ],
+  "observations": [
+    {
+      "category": "PHP version reconciliation",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "8.2.12: Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified.",
+      "exploitability": "not_established",
+      "limitations": "Version disclosure does not establish installed security backports or exploitation.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "phpinfo-style response disclosed Server API: apache 2.0 handler; CGI/FastCGI deployment not indicated by disclosed SAPI; other deployments and runtime conditions remain unverified.",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP configuration: memory_limit",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Disclosed local=512M; master=512M",
+      "exploitability": "not_established",
+      "limitations": "Memory limit disclosure only; allocation failures and memory safety are not established.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP configuration: file_uploads",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Disclosed local=on; master=on",
+      "exploitability": "not_established",
+      "limitations": "File upload configuration disclosure; upload endpoint behavior is not established. Enabled configuration warrants review of authorized upload endpoints; no upload is performed by this check.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP configuration: post_max_size",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Disclosed local=40M; master=40M",
+      "exploitability": "not_established",
+      "limitations": "Request body size policy disclosure; multipart processing behavior is not established.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP configuration: upload_max_filesize",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Disclosed local=40M; master=40M",
+      "exploitability": "not_established",
+      "limitations": "Upload size policy disclosure; file type validation is not established.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP configuration: session.upload_progress.enabled",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Disclosed local=on; master=on",
+      "exploitability": "not_established",
+      "limitations": "Session upload progress configuration disclosure; unsafe state handling is not established.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP configuration: session.upload_progress.cleanup",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Disclosed local=on; master=on",
+      "exploitability": "not_established",
+      "limitations": "Upload progress cleanup configuration disclosure; cross-request state reuse is not established.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP configuration: cgi.force_redirect",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "not_assessed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Configuration value not established",
+      "exploitability": "not_established",
+      "limitations": "CGI redirect policy disclosure; reachable CGI argument handling is not established.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP configuration: display_errors",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Disclosed local=on; master=on",
+      "exploitability": "not_established",
+      "limitations": "Error display configuration disclosure; sensitive output is not established. Review production error-display policy and private logging.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP runtime review: Memory policy",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "exploitability": "not_established",
+      "limitations": "Memory safety, allocation failures and process behavior not assessed.",
+      "remediation": "Review resource limits and vendor security updates with the administrator.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP runtime review: Multipart and upload policy",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "exploitability": "not_established",
+      "limitations": "Request parsing and upload behavior not assessed.",
+      "remediation": "Review upload size and content policies; validate using approved benign fixtures.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP runtime review: Session upload policy",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "exploitability": "not_established",
+      "limitations": "Cross-request state and worker isolation not assessed.",
+      "remediation": "Review session cleanup and isolation configuration with the administrator.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP runtime review: CGI configuration policy",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "not_assessed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "One or more required configuration disclosures are missing.",
+      "exploitability": "not_established",
+      "limitations": "Direct reachability and argument handling not assessed.",
+      "remediation": "Review deployment configuration and vendor security guidance.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory catalog freshness",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Source snapshot: curated=2; discovered=20; freshness=recent; last successful refresh=2026-11-26T14:43:00Z; evaluated=2026-11-26T14:50:54Z",
+      "exploitability": "not_established",
+      "limitations": "Refresh recency is measured at scan time; it does not establish complete catalog coverage or advisory accuracy.",
+      "remediation": "Review vendor notices and refresh advisory metadata regularly.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2000-0967",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2000-0967",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2006-3011",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2006-3011",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2022-37454",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2022-37454",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2025-1218",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-1218",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14177",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14177",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14178",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14178",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14180",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14180",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14181",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14181",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17543",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17543",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17544",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17544",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17545",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17545",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-6103",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-6103",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-7260",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-7260",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91765",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91765",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91766",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91766",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91767",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91767",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91768",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91768",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91769",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91769",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-92842",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-92842",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP advisory CVE-2026-93682",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-93682",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Upload form metadata review",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/upload/",
+      "parameter": "uploaded",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "evidence": "Enabled named file input in a POST multipart form; submission and server-side policy not tested.",
+      "exploitability": "not_established",
+      "limitations": "File acceptance, type validation, filename handling, storage authorization and executable risk not assessed by form metadata.",
+      "remediation": "Review server-side file type and size allowlists, generated filenames, storage outside public web roots and authorized retrieval.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Bounded SQL boolean compatibility observation",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+      "parameter": "id",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Repeatable GET boolean differential observed on parameter \"id\" with independent baseline/true/false controls; SQL injection not independently confirmed",
+      "exploitability": "not_established",
+      "limitations": "Repeatable boolean control observation on an explicitly configured application endpoint; not verified SQL exploitability.",
+      "remediation": "Review database query parameterization and verify independently.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Bounded SQL boolean compatibility observation",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Repeatable GET boolean differential observed on parameter \"id\" with independent baseline/true/false controls; SQL injection not independently confirmed",
+      "exploitability": "not_established",
+      "limitations": "Repeatable boolean control observation on an explicitly configured application endpoint; not verified SQL exploitability.",
+      "remediation": "Review database query parameterization and verify independently.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP2Shell memory cleanup upstream version exposure",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Advisory CVE-2026-109618: version in upstream affected range; exposure potential, exploitation not verified",
+      "exploitability": "not_established",
+      "limitations": "Report an observed PHP version within the upstream affected range for CVE-2026-109618. Runtime reachability and backported fixes are not confirmed.",
+      "remediation": "Update PHP to an upstream fixed version or verify a vendor security backport.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "PHP2Shell stale request state upstream version exposure",
+      "endpoint": "http://192.168.28.130/dvwa/",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Advisory CVE-2026-109619: version in upstream affected range; exposure potential, exploitation not verified",
+      "exploitability": "not_established",
+      "limitations": "Report an observed PHP version within the upstream affected range for CVE-2026-109619. Runtime reachability and backported fixes are not confirmed.",
+      "remediation": "Update PHP to an upstream fixed version or verify a vendor security backport.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/?id=1",
+      "parameter": "id",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "repeatable configured HTTP 404 false-branch difference; cause and SQL exploitability unverified",
+      "exploitability": "not_established",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli/?id=1",
+      "parameter": "id",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "repeatable application-result differential; exploitability not confirmed",
+      "exploitability": "not_established",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "SQL injection",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/brute/?username=1",
+      "parameter": "username",
+      "classification": "skipped",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "safety filter",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "inert HTML metacharacters returned without escaping; context and XSS execution unverified",
+      "exploitability": "not_established",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/open_redirect/source/low.php?redirect=info.php?id=1",
+      "parameter": "redirect",
+      "classification": "inconclusive",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "request failed or response was not an eligible HTML response",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/fi/?page=file1.php",
+      "parameter": "page",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "HTML metacharacters appear escaped; XSS execution not established",
+      "exploitability": "not_established",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "login-page-observed-with-cookie"
+    }
+  ],
+  "negative_controls": [
+    {
+      "category": "SQL injection",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/?name=1",
+      "parameter": "name",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "true and false controls produced equivalent responses",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/phpinfo.php",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "anonymous request redirected; public PHPinfo exposure not demonstrated",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+      "parameter": "id",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "login-page-observed-with-cookie"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/dvwa/instructions.php?doc=PDF",
+      "parameter": "doc",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-cvss-new.json",
+      "source_files": [
+        "dvwa-cvss-new.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "login-page-observed-with-cookie"
+    }
+  ],
+  "manual_evidence": [],
+  "summary": {
+    "confirmed_findings": 2,
+    "manual_evidence": 0,
+    "negative_controls": 5,
+    "observations": 46,
+    "potential_findings": 6,
+    "sources": 1
+  },
+  "limitations": [
+    "Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.",
+    "Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.",
+    "A negative control means the configured test did not demonstrate the issue; it does not prove absence of vulnerabilities.",
+    "Manually submitted browser evidence is operator-attested and is never counted as an automatically verified Vulnora finding.",
+    "Legacy command, deserialization and loose-comparison reports without explicit controls remain inconclusive. Neither a filename nor absence of a finding establishes security."
+  ]
+}

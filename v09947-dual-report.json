@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "decision": "review_required",
+  "input_hashes": [
+    {
+      "file": "r2-runtime-versions.json",
+      "sha256": "fcb49883e2eb65d7809a749873b0a544fe9960b094302b44a6c37282f89f6024"
+    },
+    {
+      "file": "v09947-chain-example.json",
+      "sha256": "10d09727a977e2efef5c173177fd101ca2242a68450f0736a0cbb67ab270b721"
+    }
+  ],
+  "advisory_findings": [
+    {
+      "advisory": "GHSA-2fjv-p558-g82m",
+      "runtime": "cli",
+      "php_version": "8.5.12",
+      "classification": "upstream_affected_range",
+      "provenance": "operator_observed_cli_version: C:\\php\\php.exe -v on 2026-11-23; Windows PHP CLI",
+      "reference": "https://github.com/php/php-src/security/advisories/GHSA-2fjv-p558-g82m",
+      "limitation": "Version range does not establish deployed package patch provenance, reachable prerequisites, or exploitability"
+    },
+    {
+      "advisory": "GHSA-g3vh-838c-65v7",
+      "runtime": "cli",
+      "php_version": "8.5.12",
+      "classification": "upstream_affected_range",
+      "provenance": "operator_observed_cli_version: C:\\php\\php.exe -v on 2026-11-23; Windows PHP CLI",
+      "reference": "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7",
+      "limitation": "Version range does not establish deployed package patch provenance, reachable prerequisites, or exploitability"
+    },
+    {
+      "advisory": "GHSA-g3vh-838c-65v7",
+      "runtime": "fpm",
+      "php_version": "8.3.37",
+      "classification": "upstream_fixed_range",
+      "provenance": "operator_observed_container_version: docker compose exec fpm-restricted php -v and fpm-observable php -v on 2026-11-23",
+      "reference": "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7",
+      "limitation": "Version range does not establish deployed package patch provenance, reachable prerequisites, or exploitability"
+    }
+  ],
+  "chain_steps": [
+    {
+      "id": "compare_response",
+      "status": "observed",
+      "reason": "operator-attested replay only; not live execution",
+      "requests": 3
+    },
+    {
+      "id": "header_review",
+      "status": "observed",
+      "reason": "operator-attested replay only; not live execution",
+      "requests": 1
+    }
+  ],
+  "requests_used": 4,
+  "pending": [
+    "Confirm effective vendor/distro patch provenance and vulnerability prerequisites; these are upstream version comparisons only",
+    "Validate actual authorized multi-step execution against the workflow engine and security budgets",
+    "Independent review and v1 scope acceptance remain outstanding"
+  ]
+}

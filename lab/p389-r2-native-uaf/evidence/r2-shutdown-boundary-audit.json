@@ -1,0 +1,29 @@
+{
+  "status": "interrupted_shutdown_cleanup_bypass_correlated_no_uaf_proven",
+  "affected_valid": true,
+  "fixed_valid": true,
+  "affected_same_worker": true,
+  "affected_shutdown_entered_with_retained_pointer": true,
+  "affected_producer_cleanup_skipped_before_next_request": true,
+  "affected_consumer_started_with_retained_pointer": true,
+  "affected_consumer_released_and_cleared_pointer": true,
+  "fixed_worker_replaced": true,
+  "fixed_consumer_cleared_after_initialization": true,
+  "native_uaf_evidence": "not_established",
+  "broader_exploitability": "not_established",
+  "limitations": [
+    "Session pointer retention and skipped cleanup do not establish use-after-free or code execution.",
+    "No new PHP or network request was executed; conclusions are limited to existing traces."
+  ],
+  "evidence_sha256": {
+    "r2-lifetime-8.3.36/artifacts/requests.txt": "5bf699480749ff0ebb92e98c39e0cbf75e38ad01393017bef61d719fa2d2c866",
+    "r2-lifetime-8.3.36/artifacts/sessions/lifecycle.log": "e4af88e4addd22da29ac94cbaa1c16c444166a231290977cbd6e032718780c77",
+    "r2-lifetime-8.3.36/artifacts/sessions/native-lifetime.log": "4fe098d7b48a45269c7e149a3f81e9457fa88bfdc79c1dd8a3515b342615f4fd",
+    "r2-lifetime-8.3.36/artifacts/sessions/native-state.log": "e9d5b8822c9e5c2a80077553bb138c8f8578313c1b183b4973ef940518757eb1",
+    "r2-lifetime-8.3.36/r2-direct-result.json": "96512a697cca95b854c5a01d54dff4a928eb022917d0119eb1a5f3ee6e70c6e1",
+    "r2-state-compare-8.3.37/artifacts/requests.txt": "a3e6486c9afaf5f4e59cc2290368285e8cbdae1ba11649c6860cca84dbb279d0",
+    "r2-state-compare-8.3.37/artifacts/sessions/lifecycle.log": "e4af88e4addd22da29ac94cbaa1c16c444166a231290977cbd6e032718780c77",
+    "r2-state-compare-8.3.37/artifacts/sessions/native-state.log": "bbe07869568cbb24b7a81f0e58ae6d1d2c1e42c9e8fa8a1befd8042e185c51d3",
+    "r2-state-compare-8.3.37/r2-direct-result.json": "c0063ac83c2e71e031bb0163c4c2526c13f0f06723032afcf18fbe7a32fa0b39"
+  }
+}

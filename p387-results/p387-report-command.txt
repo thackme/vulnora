@@ -1,0 +1,2 @@
+Offline evidence summary: 1 sources | confirmed=6 potential=1 negative=9 manual=0 | D:\EST_Test\EST_3\vulnora\p387-results\p387-report.json (no HTTP requests)
+

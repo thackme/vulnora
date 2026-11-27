@@ -1,0 +1,32 @@
+id: mapped-page-reflection
+kind: observation
+for_each: get_parameter
+name: Benign reflection observation for file path input GET input
+severity: info
+description: Only benign reflection is assessed. Input category does not prove file inclusion, SQL injection or XSS.
+remediation: Review output encoding in the appropriate rendering context.
+steps:
+  - use: http.get
+    path: "@candidate"
+    save_as: baseline
+  - use: http.parameter_replace
+    input: baseline
+    parameter: "@parameter"
+    value: "@probe_marker"
+    save_as: probe_url
+  - use: http.get
+    input: probe_url
+    save_as: probe
+  - use: response.reflection_new
+    input: probe
+    baseline: baseline
+    value: "@probe_marker"
+    save_as: reflected
+  - use: response.reflection_context_observed
+    input: probe
+    baseline: baseline
+    value: "@probe_marker"
+    save_as: reflection_context
+result:
+  confirmed_when: reflected
+  status: observed

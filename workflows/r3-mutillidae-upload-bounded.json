@@ -1,0 +1,19 @@
+{
+  "id": "r3-mutillidae-upload-bounded",
+  "kind": "observation",
+  "name": "Bounded inert upload policy controls in explicitly approved Mutillidae lab",
+  "severity": "info",
+  "description": "One authenticated read-only preflight and two inert multipart controls at a validated Mutillidae security level. Automatically considered; executes only with specific lab consent and valid session. Test files require manual cleanup.",
+  "remediation": "Review actual storage, extension policy, content validation and server execution configuration independently.",
+  "steps": [
+    {
+      "use": "verify.mutillidae_upload_bounded",
+      "value": "validated",
+      "save_as": "policy"
+    }
+  ],
+  "result": {
+    "confirmed_when": "policy",
+    "status": "observed"
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "finding_id": "confirmed:3",
+    "category": "SQL injection",
+    "source_file": "dvwa-low-v085.json",
+    "proposed_severity": "high",
+    "basis": "Confirmed repeatable boolean SQL predicate influence over record selection in an authenticated DVWA low-security lab. High is a vulnerability-class-oriented provisional rating because an attacker who can alter query logic may affect confidentiality or integrity; no database enumeration, exfiltration, write, authentication bypass or privilege escalation was demonstrated. Final severity depends on data sensitivity, permissions, and real deployment context.",
+    "next_evidence": "Review database account grants, application business impact and whether impact extends beyond the tested account without performing unauthorized extraction.",
+    "status": "proposal_only_not_approved"
+  },
+  {
+    "finding_id": "confirmed:4",
+    "category": "Reflected HTML injection",
+    "source_file": "dvwa-xss-low-v086.json",
+    "proposed_severity": "low",
+    "basis": "Two inert HTML markup probes were reflected without escaping. This is an output-encoding weakness, but this record alone does not demonstrate script execution or DOM event handling. Low is a provisional separate-record severity, not evidence of confirmed XSS. The related browser-confirmed finding is reviewed separately to avoid upgrading this record via unrelated proof.",
+    "next_evidence": "Determine whether this record is a distinct issue or a lower-confidence manifestation of the same endpoint and parameter as confirmed:7; preserve both source records.",
+    "status": "proposal_only_not_approved"
+  },
+  {
+    "finding_id": "confirmed:6",
+    "category": "Command injection",
+    "source_file": "dvwa-command-low-v0881.json",
+    "proposed_severity": "high",
+    "basis": "Two independent shell-separator marker probes produced distinct command-output lines in an authenticated DVWA low-security lab. This supports server-side shell interpretation, a class with potentially severe consequences. High is provisional because actual server privileges, file/network access, and production exposure were not measured.",
+    "next_evidence": "Review the intended process privileges and exposure within the approved lab; document assumptions used for any final impact rating.",
+    "status": "proposal_only_not_approved"
+  },
+  {
+    "finding_id": "confirmed:7",
+    "category": "Reflected XSS",
+    "source_file": "dvwa-xss-browser-low-v089.json",
+    "proposed_severity": "medium",
+    "basis": "Two independent event-handler probes produced observable DOM attribute mutation in Chromium with clean baselines, supporting reflected JavaScript execution in the authenticated DVWA lab. Medium is provisional because victim interaction, session scope, confidentiality consequences, and deployment mitigations were not assessed.",
+    "next_evidence": "Document whether victim interaction is needed and evaluate browser/session mitigation assumptions without exposing private session data.",
+    "status": "proposal_only_not_approved"
+  }
+]

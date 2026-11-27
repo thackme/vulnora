@@ -1,0 +1,3162 @@
+{
+  "workflow_outcomes": [
+    {
+      "id": "dvwa-sql-blind-status",
+      "outcome": "not_assessed",
+      "reason": "no eligible in-scope GET parameters after workflow candidate selection and safety filtering",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "dvwa-sql-region",
+      "outcome": "not_assessed",
+      "reason": "no eligible in-scope GET parameters after workflow candidate selection and safety filtering",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "fi-canary",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "generic-path-traversal",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "generic-sql-get",
+      "outcome": "not_assessed",
+      "reason": "required GET form context unavailable for eligible candidates",
+      "findings": 0,
+      "parameter_assessments": 1,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "generic-sql-post",
+      "outcome": "not_assessed",
+      "reason": "no eligible read-only POST form with explicit local configuration on target page",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "php-controlled-command-secure",
+      "outcome": "not_assessed",
+      "reason": "not_applicable: R5 control requires explicit authorization and an exact loopback endpoint",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "php-controlled-command-vulnerable",
+      "outcome": "not_assessed",
+      "reason": "not_applicable: R5 control requires explicit authorization and an exact loopback endpoint",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "php-controlled-deserialization-vulnerable",
+      "outcome": "inconclusive",
+      "reason": "at least one parameter assessment inconclusive",
+      "findings": 0,
+      "parameter_assessments": 1,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "php-header-workflow",
+      "outcome": "not_assessed",
+      "reason": "no verified workflow assessment executed",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "php-runtime-error",
+      "outcome": "not_assessed",
+      "reason": "no verified workflow assessment executed",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "php-session-shutdown-uaf-advisory",
+      "outcome": "not_assessed",
+      "reason": "no verified workflow assessment executed",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "php2shell-memory-advisory",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "php2shell-stale-state-advisory",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "phpinfo-workflow",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 1,
+      "parameter_assessments": 1,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r2-cgi-prerequisite",
+      "outcome": "not_assessed",
+      "reason": "no separately authorized in-scope -cgi-check-url configured",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r2-session-upload-progress",
+      "outcome": "not_assessed",
+      "reason": "no explicitly approved loopback -r2-progress-url endpoint configured",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r3-generic-upload-policy-bounded",
+      "outcome": "not_assessed",
+      "reason": "R3 generic upload requires exact loopback path, -active -authorize-lab, finite -max-requests and -r3-control-file",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r3-mutillidae-upload-bounded",
+      "outcome": "not_assessed",
+      "reason": "explicit VULNORA_R3_UPLOAD_APPROVED=YES required for two inert file submissions",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r3-upload-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r4-php-serialized-post-bounded",
+      "outcome": "not_assessed",
+      "reason": "R4 bounded POST requires exact loopback lab, -active -authorize-lab and -r4-control-file",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r4-serialization-input-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r5-dvwa-command-bounded",
+      "outcome": "not_assessed",
+      "reason": "requires -authorize-lab -active -scope path and a private HTTP /dvwa/ root",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r8-authentication-form-surface",
+      "outcome": "applicability_observed",
+      "reason": "read-only form surface identified; no vulnerability or exploitability assessment performed",
+      "findings": 0,
+      "parameter_assessments": 4,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r8-controlled-authorization",
+      "outcome": "not_assessed",
+      "reason": "requires explicit R8 authorization fixture approval",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r8-controlled-session-lifecycle",
+      "outcome": "not_assessed",
+      "reason": "requires -active -authorize-lab and VULNORA_R8_LIFECYCLE_APPROVED=YES",
+      "findings": 0,
+      "parameter_assessments": 0,
+      "source_file": "17-mutillidae-authenticated.json"
+    },
+    {
+      "id": "r8-session-access-evidence",
+      "outcome": "applicability_observed",
+      "reason": "verified cookie-dependent protected-resource access; no authentication vulnerability demonstrated",
+      "findings": 0,
+      "parameter_assessments": 1,
+      "source_file": "17-mutillidae-authenticated.json"
+    }
+  ],
+  "advisory_review": [
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2000-0967",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2000-0967"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2006-3011",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2006-3011"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2022-37454",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-37454"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2025-1218",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-1218"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2025-14177",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14177"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2025-14178",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14178"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2025-14180",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14180"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2025-14181",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14181"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-109618",
+      "version_status": "upstream_affected_range",
+      "exposure_status": "potential",
+      "source_severity": "critical",
+      "source_confidence": "medium",
+      "review_decision": "runtime_prerequisite_review_required",
+      "reason": "Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "conditions_unverified": [
+        "Whether the deployment includes a vendor-backported patch",
+        "Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint",
+        "Whether the vendor has applied a patched build or backported security fix",
+        "Whether the relevant vulnerable request-processing condition is reachable"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-w8hw-w9fx-j79w",
+        "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+        "https://www.php.net/archive/2026.php"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-109619",
+      "version_status": "upstream_affected_range",
+      "exposure_status": "potential",
+      "source_severity": "critical",
+      "source_confidence": "medium",
+      "review_decision": "runtime_prerequisite_review_required",
+      "reason": "Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "conditions_unverified": [
+        "Whether the deployment includes a vendor-backported patch",
+        "Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint",
+        "Whether the vendor has applied a patched build or backported security fix",
+        "Whether the relevant vulnerable request-processing condition is reachable"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-6wmf-4rv5-p3rp",
+        "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+        "https://www.php.net/archive/2026.php"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-129481",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "critical",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "No defined upstream fixed-version rule for PHP branch 8.2; vendor and EOL status require separate investigation",
+      "remediation": "Upgrade to PHP 8.3.37, 8.4.28, 8.5.13 or a vendor-confirmed fixed backport as appropriate. For an isolated unpatched PHP-FPM deployment, single-request workers can prevent this demonstrated cross-request sequence; this is not a substitute for a patched runtime.",
+      "conditions_unverified": [],
+      "references": [
+        "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-17543",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-17543"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-17544",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-17544"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-17545",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-17545"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-6103",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-6103"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-7260",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-7260"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-91765",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91765"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-91766",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91766"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-91767",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91767"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-91768",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91768"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-91769",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91769"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-92842",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-92842"
+      ]
+    },
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "target": "http://192.168.28.130/mutillidae/",
+      "id": "CVE-2026-93682",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "source_severity": "unrated",
+      "source_confidence": "low",
+      "review_decision": "applicability_review_required",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "conditions_unverified": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-93682"
+      ]
+    }
+  ],
+  "application_compatibility_review": [
+    {
+      "source": "17-mutillidae-authenticated.json",
+      "target": "http://192.168.28.130/mutillidae/",
+      "authentication": "authenticated_verified_with_credentials",
+      "get_forms": 1,
+      "post_forms": 10,
+      "other_forms": 0,
+      "get_parameter_assessments": 14,
+      "post_parameter_assessments": 4,
+      "other_parameter_assessments": 0,
+      "status": "metadata_only",
+      "limitations": "Source-reported metadata only. No new requests, POST replay, authorization or broad application compatibility established."
+    }
+  ],
+  "evidence_integrity": {
+    "risk_review_queue": [
+      {
+        "reference": "confirmed:1",
+        "category": "PHP diagnostic internal path disclosure",
+        "endpoint": "http://192.168.28.130/mutillidae/index.php?page=pen-test-tool-lookup.php",
+        "sources": "17-mutillidae-authenticated.json",
+        "risk_level": "low",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "broader_exploitability_not_demonstrated",
+          "cvss_scenario_assumptions_and_impact"
+        ]
+      },
+      {
+        "reference": "confirmed:2",
+        "category": "Public PHP configuration information disclosure",
+        "endpoint": "http://192.168.28.130/mutillidae/phpinfo.php",
+        "sources": "17-mutillidae-authenticated.json",
+        "risk_level": "medium",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:3",
+        "category": "PHP runtime advisory CVE-2026-109618",
+        "endpoint": "http://192.168.28.130/mutillidae/",
+        "sources": "17-mutillidae-authenticated.json",
+        "risk_level": "provisional_critical",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:4",
+        "category": "PHP runtime advisory CVE-2026-109619",
+        "endpoint": "http://192.168.28.130/mutillidae/",
+        "sources": "17-mutillidae-authenticated.json",
+        "risk_level": "provisional_critical",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:5",
+        "category": "Reflected input (XSS requires further verification)",
+        "endpoint": "http://192.168.28.130/mutillidae/includes/pop-up-help-context-generator.php?pagename=C:\\xampp\\htdocs\\mutillidae/page-not-found.php",
+        "sources": "17-mutillidae-authenticated.json",
+        "risk_level": "provisional_informational",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:6",
+        "category": "Reflected input (XSS requires further verification)",
+        "endpoint": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+        "sources": "17-mutillidae-authenticated.json",
+        "risk_level": "provisional_informational",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:7",
+        "category": "Reflected input (XSS requires further verification)",
+        "endpoint": "http://192.168.28.130/mutillidae/index.php?page=password-generator.php\u0026username=admin",
+        "sources": "17-mutillidae-authenticated.json",
+        "risk_level": "provisional_informational",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      },
+      {
+        "reference": "potential:8",
+        "category": "Reflected input (XSS requires further verification)",
+        "endpoint": "http://192.168.28.130/mutillidae/index.php?page=styling-frame.php\u0026page-to-frame=styling.php%3Fpage-title%3DStyling+with+Mutillidae",
+        "sources": "17-mutillidae-authenticated.json",
+        "risk_level": "provisional_informational",
+        "required_reviews": [
+          "deployment_and_business_impact",
+          "validate_finding",
+          "effect_evidence",
+          "impact_scope"
+        ]
+      }
+    ],
+    "confirmed_missing_severity": [],
+    "negative_controls_by_source": [
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "count": 5
+      }
+    ],
+    "note": "SHA-256 identifies the source bytes consumed, not their authenticity. Missing severity requires operator review. Negative counts describe supplied evidence only."
+  },
+  "generator_version": "0.99.50",
+  "generated_at": "2026-11-27T13:16:06Z",
+  "submission_summary": {
+    "executive_summary": "Offline review of 1 supplied completed reports: 2 source-confirmed findings, 6 potential findings, 32 observations, 5 scoped negative controls and 0 operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.",
+    "coverage": [
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP diagnostic internal path disclosure",
+        "evidence_references": [
+          "confirmed:1"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "Public PHP configuration information disclosure",
+        "evidence_references": [
+          "confirmed:2"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP runtime advisory CVE-2026-109618",
+        "evidence_references": [
+          "potential:3"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP runtime advisory CVE-2026-109619",
+        "evidence_references": [
+          "potential:4"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "Reflected input (XSS requires further verification)",
+        "evidence_references": [
+          "potential:5",
+          "potential:6",
+          "potential:7",
+          "potential:8"
+        ],
+        "outcomes": [
+          "potential",
+          "potential",
+          "potential",
+          "potential"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP version reconciliation",
+        "evidence_references": [
+          "observation:9"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory catalog freshness",
+        "evidence_references": [
+          "observation:10"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP runtime advisory CVE-2026-129481",
+        "evidence_references": [
+          "observation:11"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2000-0967",
+        "evidence_references": [
+          "observation:12"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2006-3011",
+        "evidence_references": [
+          "observation:13"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2022-37454",
+        "evidence_references": [
+          "observation:14"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2025-1218",
+        "evidence_references": [
+          "observation:15"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2025-14177",
+        "evidence_references": [
+          "observation:16"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2025-14178",
+        "evidence_references": [
+          "observation:17"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2025-14180",
+        "evidence_references": [
+          "observation:18"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2025-14181",
+        "evidence_references": [
+          "observation:19"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-17543",
+        "evidence_references": [
+          "observation:20"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-17544",
+        "evidence_references": [
+          "observation:21"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-17545",
+        "evidence_references": [
+          "observation:22"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-6103",
+        "evidence_references": [
+          "observation:23"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-7260",
+        "evidence_references": [
+          "observation:24"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-91765",
+        "evidence_references": [
+          "observation:25"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-91766",
+        "evidence_references": [
+          "observation:26"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-91767",
+        "evidence_references": [
+          "observation:27"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-91768",
+        "evidence_references": [
+          "observation:28"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-91769",
+        "evidence_references": [
+          "observation:29"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-92842",
+        "evidence_references": [
+          "observation:30"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP advisory CVE-2026-93682",
+        "evidence_references": [
+          "observation:31"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP2Shell memory cleanup upstream version exposure",
+        "evidence_references": [
+          "observation:32"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "PHP2Shell stale request state upstream version exposure",
+        "evidence_references": [
+          "observation:33"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "SQL injection",
+        "evidence_references": [
+          "observation:34"
+        ],
+        "outcomes": [
+          "not_assessed"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "Controlled PHP deserialization",
+        "evidence_references": [
+          "observation:35"
+        ],
+        "outcomes": [
+          "inconclusive"
+        ]
+      },
+      {
+        "source": "17-mutillidae-authenticated.json",
+        "target": "http://192.168.28.130/mutillidae/",
+        "category": "Parameter assessment",
+        "evidence_references": [
+          "observation:36",
+          "observation:37",
+          "observation:38",
+          "observation:39",
+          "observation:40",
+          "negative_control:41",
+          "negative_control:42",
+          "negative_control:43",
+          "negative_control:44",
+          "negative_control:45"
+        ],
+        "outcomes": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "inconclusive",
+          "not_observed",
+          "not_observed",
+          "not_observed",
+          "not_observed",
+          "not_observed"
+        ]
+      }
+    ],
+    "remediation_priorities": [
+      {
+        "reference": "confirmed:2",
+        "priority": "1 — Address confirmed finding",
+        "category": "Public PHP configuration information disclosure",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Remove phpinfo pages from deployed environments or restrict access.",
+        "source": "17-mutillidae-authenticated.json"
+      },
+      {
+        "reference": "confirmed:1",
+        "priority": "1 — Address confirmed finding",
+        "category": "PHP diagnostic internal path disclosure",
+        "severity": "low",
+        "risk_level": "low",
+        "action": "Disable detailed error display in production and log diagnostics privately.",
+        "source": "17-mutillidae-authenticated.json"
+      },
+      {
+        "reference": "potential:3",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP runtime advisory CVE-2026-109618",
+        "severity": "critical",
+        "risk_level": "provisional_critical",
+        "action": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+        "source": "17-mutillidae-authenticated.json"
+      },
+      {
+        "reference": "potential:4",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP runtime advisory CVE-2026-109619",
+        "severity": "critical",
+        "risk_level": "provisional_critical",
+        "action": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+        "source": "17-mutillidae-authenticated.json"
+      },
+      {
+        "reference": "potential:5",
+        "priority": "2 — Validate potential finding",
+        "category": "Reflected input (XSS requires further verification)",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Apply context-appropriate output encoding and review the reflection context.",
+        "source": "17-mutillidae-authenticated.json"
+      },
+      {
+        "reference": "potential:6",
+        "priority": "2 — Validate potential finding",
+        "category": "Reflected input (XSS requires further verification)",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Apply context-appropriate output encoding and review the reflection context.",
+        "source": "17-mutillidae-authenticated.json"
+      },
+      {
+        "reference": "potential:7",
+        "priority": "2 — Validate potential finding",
+        "category": "Reflected input (XSS requires further verification)",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Apply context-appropriate output encoding and review the reflection context.",
+        "source": "17-mutillidae-authenticated.json"
+      },
+      {
+        "reference": "potential:8",
+        "priority": "2 — Validate potential finding",
+        "category": "Reflected input (XSS requires further verification)",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Apply context-appropriate output encoding and review the reflection context.",
+        "source": "17-mutillidae-authenticated.json"
+      }
+    ]
+  },
+  "assessment_matrix": [
+    {
+      "reference": "confirmed:1",
+      "group": "confirmed",
+      "category": "PHP diagnostic internal path disclosure",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=pen-test-tool-lookup.php",
+      "classification": "confirmed",
+      "severity": "low",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "low",
+      "risk_basis": "Only the bounded behavior described by the evidence was verified. Business impact, additional prerequisites and unrestricted exploitation require separate validation.",
+      "impact_scope": "Verified bounded behavior: PHP diagnostic disclosed an internal PHP path and line number; actual file contents, credentials and further exploitation were not demonstrated; broader impact not established",
+      "cvss": {
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+        "score": 4.3,
+        "source": "scanner:conditional-evidence-profile",
+        "rating_type": "conditional_scenario_not_verified_impact",
+        "assumptions": "AV:N (network scope not proven); AC:L (repeatability assumed); PR:L (test authentication assumed); UI:N and S:U (interaction/scope assumed); C:L (security impact of path disclosure assumed)",
+        "observed_evidence": "PHP diagnostic revealed an internal server-side file path and line number; no file contents or credentials retained"
+      },
+      "priority_score": {
+        "value": 3.5,
+        "scale": "0-10",
+        "model": "vulnora-priority-v1",
+        "basis": "source severity=low (base 3.0); classification=confirmed (factor 1.00); documented bounded effect (+0.5); broader exploitation not inferred",
+        "provisional": false
+      },
+      "verified_effect": "PHP diagnostic disclosed an internal PHP path and line number; actual file contents, credentials and further exploitation were not demonstrated",
+      "confidence": "source_confirmed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Bounded effect verified",
+      "confidence_basis": "Verified bounded effect documented by the source; further exploitation and broader security impact remain unestablished.",
+      "evidence": "PHP diagnostic exposed an absolute internal PHP file path and line number (values redacted)",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Disable detailed error display in production and log diagnostics privately.",
+      "limitations": "A publicly visible error may disclose implementation details or paths."
+    },
+    {
+      "reference": "confirmed:2",
+      "group": "confirmed",
+      "category": "Public PHP configuration information disclosure",
+      "endpoint": "http://192.168.28.130/mutillidae/phpinfo.php",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed finding and reported severity; exploitability is not established. Scope, business impact and risk require review.",
+      "impact_scope": "Not established beyond source evidence",
+      "priority_score": {
+        "value": 5.5,
+        "scale": "0-10",
+        "model": "vulnora-priority-v1",
+        "basis": "source severity=medium (base 5.5); classification=confirmed (factor 1.00)",
+        "provisional": false
+      },
+      "confidence": "source_confirmed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Source classified the finding as confirmed, but no explicit effect was supplied.",
+      "evidence": "Anonymous GET returned HTTP 200 HTML with PHPinfo-specific structural markers; public information disclosure verified, not code execution",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Remove phpinfo pages from deployed environments or restrict access.",
+      "limitations": "A PHP configuration page can disclose runtime configuration to an unauthenticated HTTP client."
+    },
+    {
+      "reference": "potential:3",
+      "group": "potential",
+      "category": "PHP runtime advisory CVE-2026-109618",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "potential",
+      "severity": "critical",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_critical",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "cvss": {
+        "version": "4.0",
+        "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 9.2,
+        "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618",
+        "rating_type": "advisory_reference_published_advisory_reference"
+      },
+      "priority_score": {
+        "value": 5.9,
+        "scale": "0-10",
+        "model": "vulnora-priority-v1",
+        "basis": "source severity=critical (base 9.0); classification=potential (factor 0.65); provisional until independently verified",
+        "provisional": true
+      },
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "upstream_affected_range / potential: Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified; source confidence=medium; source references: https://github.com/advisories/GHSA-w8hw-w9fx-j79w; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified. Unverified conditions: Whether the deployment includes a vendor-backported patch; Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint; Whether the vendor has applied a patched build or backported security fix; Whether the relevant vulnerable request-processing condition is reachable"
+    },
+    {
+      "reference": "potential:4",
+      "group": "potential",
+      "category": "PHP runtime advisory CVE-2026-109619",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "potential",
+      "severity": "critical",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_critical",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "cvss": {
+        "version": "4.0",
+        "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 9.2,
+        "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109619",
+        "rating_type": "advisory_reference_published_advisory_reference"
+      },
+      "priority_score": {
+        "value": 5.9,
+        "scale": "0-10",
+        "model": "vulnora-priority-v1",
+        "basis": "source severity=critical (base 9.0); classification=potential (factor 0.65); provisional until independently verified",
+        "provisional": true
+      },
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "upstream_affected_range / potential: Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified; source confidence=medium; source references: https://github.com/advisories/GHSA-6wmf-4rv5-p3rp; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified. Unverified conditions: Whether the deployment includes a vendor-backported patch; Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint; Whether the vendor has applied a patched build or backported security fix; Whether the relevant vulnerable request-processing condition is reachable"
+    },
+    {
+      "reference": "potential:5",
+      "group": "potential",
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/mutillidae/includes/pop-up-help-context-generator.php?pagename=C:\\xampp\\htdocs\\mutillidae/page-not-found.php",
+      "parameter": "pagename",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "priority_score": {
+        "value": 0.7,
+        "scale": "0-10",
+        "model": "vulnora-priority-v1",
+        "basis": "source severity=info (base 1.0); classification=potential (factor 0.65); provisional until independently verified",
+        "provisional": true
+      },
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"pagename\"; inert HTML metacharacters returned without escaping; context and XSS execution unverified",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS."
+    },
+    {
+      "reference": "potential:6",
+      "group": "potential",
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+      "parameter": "PathToDocument",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "priority_score": {
+        "value": 0.7,
+        "scale": "0-10",
+        "model": "vulnora-priority-v1",
+        "basis": "source severity=info (base 1.0); classification=potential (factor 0.65); provisional until independently verified",
+        "provisional": true
+      },
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"PathToDocument\"; benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS."
+    },
+    {
+      "reference": "potential:7",
+      "group": "potential",
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=password-generator.php\u0026username=admin",
+      "parameter": "username",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "priority_score": {
+        "value": 0.7,
+        "scale": "0-10",
+        "model": "vulnora-priority-v1",
+        "basis": "source severity=info (base 1.0); classification=potential (factor 0.65); provisional until independently verified",
+        "provisional": true
+      },
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"username\"; benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS."
+    },
+    {
+      "reference": "potential:8",
+      "group": "potential",
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=styling-frame.php\u0026page-to-frame=styling.php%3Fpage-title%3DStyling+with+Mutillidae",
+      "parameter": "page-to-frame",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "priority_score": {
+        "value": 0.7,
+        "scale": "0-10",
+        "model": "vulnora-priority-v1",
+        "basis": "source severity=info (base 1.0); classification=potential (factor 0.65); provisional until independently verified",
+        "provisional": true
+      },
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"page-to-frame\"; benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS."
+    },
+    {
+      "reference": "observation:9",
+      "group": "observation",
+      "category": "PHP version reconciliation",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "8.2.12: Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified.",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Version disclosure does not establish installed security backports or exploitation."
+    },
+    {
+      "reference": "observation:10",
+      "group": "observation",
+      "category": "PHP advisory catalog freshness",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Source snapshot: curated=3; discovered=20; freshness=recent; last successful refresh=2026-11-26T14:43:00Z; evaluated=2026-11-27T13:15:40Z",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor notices and refresh advisory metadata regularly.",
+      "limitations": "Refresh recency is measured at scan time; it does not establish complete catalog coverage or advisory accuracy."
+    },
+    {
+      "reference": "observation:11",
+      "group": "observation",
+      "category": "PHP runtime advisory CVE-2026-129481",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: No defined upstream fixed-version rule for PHP branch 8.2; vendor and EOL status require separate investigation; source confidence=low; source references: https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Upgrade to PHP 8.3.37, 8.4.28, 8.5.13 or a vendor-confirmed fixed backport as appropriate. For an isolated unpatched PHP-FPM deployment, single-request workers can prevent this demonstrated cross-request sequence; this is not a substitute for a patched runtime.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:12",
+      "group": "observation",
+      "category": "PHP advisory CVE-2000-0967",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2000-0967",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:13",
+      "group": "observation",
+      "category": "PHP advisory CVE-2006-3011",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2006-3011",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:14",
+      "group": "observation",
+      "category": "PHP advisory CVE-2022-37454",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2022-37454",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:15",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-1218",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-1218",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:16",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14177",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14177",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:17",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14178",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14178",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:18",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14180",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14180",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:19",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14181",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14181",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:20",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17543",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17543",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:21",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17544",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17544",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:22",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17545",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17545",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:23",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-6103",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-6103",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:24",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-7260",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-7260",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:25",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91765",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91765",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:26",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91766",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91766",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:27",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91767",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91767",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:28",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91768",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91768",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:29",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91769",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91769",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:30",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-92842",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-92842",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:31",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-93682",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-93682",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:32",
+      "group": "observation",
+      "category": "PHP2Shell memory cleanup upstream version exposure",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Advisory CVE-2026-109618: version in upstream affected range; exposure potential, exploitation not verified",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Update PHP to an upstream fixed version or verify a vendor security backport.",
+      "limitations": "Report an observed PHP version within the upstream affected range for CVE-2026-109618. Runtime reachability and backported fixes are not confirmed."
+    },
+    {
+      "reference": "observation:33",
+      "group": "observation",
+      "category": "PHP2Shell stale request state upstream version exposure",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Advisory CVE-2026-109619: version in upstream affected range; exposure potential, exploitation not verified",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "Update PHP to an upstream fixed version or verify a vendor security backport.",
+      "limitations": "Report an observed PHP version within the upstream affected range for CVE-2026-109619. Runtime reachability and backported fixes are not confirmed."
+    },
+    {
+      "reference": "observation:34",
+      "group": "observation",
+      "category": "SQL injection",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=password-generator.php\u0026username=admin",
+      "parameter": "username",
+      "classification": "not_assessed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "required GET form context unavailable; see form_context_limitations",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:35",
+      "group": "observation",
+      "category": "Controlled PHP deserialization",
+      "endpoint": "http://192.168.28.130/mutillidae/deser-vulnerable.php",
+      "parameter": "data",
+      "classification": "inconclusive",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "fixed deserialization controls returned unexpected status or failed independent marker validation",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:36",
+      "group": "observation",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/includes/pop-up-help-context-generator.php?pagename=C:\\xampp\\htdocs\\mutillidae/page-not-found.php",
+      "parameter": "pagename",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "inert HTML metacharacters returned without escaping; context and XSS execution unverified",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:37",
+      "group": "observation",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+      "parameter": "PathToDocument",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:38",
+      "group": "observation",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=password-generator.php\u0026username=admin",
+      "parameter": "username",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:39",
+      "group": "observation",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=styling-frame.php\u0026page-to-frame=styling.php%3Fpage-title%3DStyling+with+Mutillidae",
+      "parameter": "page-to-frame",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:40",
+      "group": "observation",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/webservices/soap/ws-user-account.php?wsdl",
+      "parameter": "wsdl",
+      "classification": "inconclusive",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "request failed or response was not an eligible HTML response",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:41",
+      "group": "negative_control",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=edit-account-profile.php\u0026uid=1",
+      "parameter": "uid",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:42",
+      "group": "negative_control",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=home.php\u0026popUpNotificationCode=HPH0",
+      "parameter": "popUpNotificationCode",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:43",
+      "group": "negative_control",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=view-user-privilege-level.php\u0026iv=6bc24fc1ab650b25b4114e93a98f1eba",
+      "parameter": "iv",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:44",
+      "group": "negative_control",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/?page=add-to-your-blog.php",
+      "parameter": "page",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:45",
+      "group": "negative_control",
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=./documentation/vulnerabilities.php",
+      "parameter": "page",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "sources": "17-mutillidae-authenticated.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    }
+  ],
+  "schema_version": 2,
+  "report_type": "php_vulnerability_evidence_summary",
+  "mode": "offline_aggregation_no_network",
+  "sources": [
+    {
+      "file": "17-mutillidae-authenticated.json",
+      "sha256": "573b96fefdbaee3b0bcc82f1b1fd349cc845ce6a0238e75d2e1e992d46bf7510",
+      "target": "http://192.168.28.130/mutillidae/",
+      "status": "completed",
+      "authentication": "authenticated_verified_with_credentials",
+      "findings": 6
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "category": "PHP diagnostic internal path disclosure",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=pen-test-tool-lookup.php",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "cvss": {
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+        "score": 4.3,
+        "source": "scanner:conditional-evidence-profile",
+        "rating_type": "conditional_scenario_not_verified_impact",
+        "assumptions": "AV:N (network scope not proven); AC:L (repeatability assumed); PR:L (test authentication assumed); UI:N and S:U (interaction/scope assumed); C:L (security impact of path disclosure assumed)",
+        "observed_evidence": "PHP diagnostic revealed an internal server-side file path and line number; no file contents or credentials retained"
+      },
+      "evidence": "PHP diagnostic exposed an absolute internal PHP file path and line number (values redacted)",
+      "verified_effect": "PHP diagnostic disclosed an internal PHP path and line number; actual file contents, credentials and further exploitation were not demonstrated",
+      "exploitability_status": "bounded_effect_verified",
+      "severity": "low",
+      "limitations": "A publicly visible error may disclose implementation details or paths.",
+      "remediation": "Disable detailed error display in production and log diagnostics privately.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Public PHP configuration information disclosure",
+      "endpoint": "http://192.168.28.130/mutillidae/phpinfo.php",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Anonymous GET returned HTTP 200 HTML with PHPinfo-specific structural markers; public information disclosure verified, not code execution",
+      "severity": "medium",
+      "limitations": "A PHP configuration page can disclose runtime configuration to an unauthenticated HTTP client.",
+      "remediation": "Remove phpinfo pages from deployed environments or restrict access.",
+      "authentication": "authenticated_verified_with_credentials"
+    }
+  ],
+  "potential_findings": [
+    {
+      "category": "PHP runtime advisory CVE-2026-109618",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "cvss": {
+        "version": "4.0",
+        "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 9.2,
+        "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618",
+        "rating_type": "advisory_reference_published_advisory_reference"
+      },
+      "evidence": "upstream_affected_range / potential: Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified; source confidence=medium; source references: https://github.com/advisories/GHSA-w8hw-w9fx-j79w; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "exploitability": "not_established",
+      "severity": "critical",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified. Unverified conditions: Whether the deployment includes a vendor-backported patch; Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint; Whether the vendor has applied a patched build or backported security fix; Whether the relevant vulnerable request-processing condition is reachable",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP runtime advisory CVE-2026-109619",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "cvss": {
+        "version": "4.0",
+        "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 9.2,
+        "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-109619",
+        "rating_type": "advisory_reference_published_advisory_reference"
+      },
+      "evidence": "upstream_affected_range / potential: Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified; source confidence=medium; source references: https://github.com/advisories/GHSA-6wmf-4rv5-p3rp; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "exploitability": "not_established",
+      "severity": "critical",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified. Unverified conditions: Whether the deployment includes a vendor-backported patch; Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint; Whether the vendor has applied a patched build or backported security fix; Whether the relevant vulnerable request-processing condition is reachable",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/mutillidae/includes/pop-up-help-context-generator.php?pagename=C:\\xampp\\htdocs\\mutillidae/page-not-found.php",
+      "parameter": "pagename",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"pagename\"; inert HTML metacharacters returned without escaping; context and XSS execution unverified",
+      "severity": "info",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS.",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+      "parameter": "PathToDocument",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"PathToDocument\"; benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "severity": "info",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS.",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=password-generator.php\u0026username=admin",
+      "parameter": "username",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"username\"; benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "severity": "info",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS.",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Reflected input (XSS requires further verification)",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=styling-frame.php\u0026page-to-frame=styling.php%3Fpage-title%3DStyling+with+Mutillidae",
+      "parameter": "page-to-frame",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"page-to-frame\"; benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "severity": "info",
+      "limitations": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS.",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context.",
+      "authentication": "authenticated_verified_with_credentials"
+    }
+  ],
+  "observations": [
+    {
+      "category": "PHP version reconciliation",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "evidence": "8.2.12: Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified.",
+      "exploitability": "not_established",
+      "limitations": "Version disclosure does not establish installed security backports or exploitation.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory catalog freshness",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "evidence": "Source snapshot: curated=3; discovered=20; freshness=recent; last successful refresh=2026-11-26T14:43:00Z; evaluated=2026-11-27T13:15:40Z",
+      "exploitability": "not_established",
+      "limitations": "Refresh recency is measured at scan time; it does not establish complete catalog coverage or advisory accuracy.",
+      "remediation": "Review vendor notices and refresh advisory metadata regularly.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP runtime advisory CVE-2026-129481",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: No defined upstream fixed-version rule for PHP branch 8.2; vendor and EOL status require separate investigation; source confidence=low; source references: https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Upgrade to PHP 8.3.37, 8.4.28, 8.5.13 or a vendor-confirmed fixed backport as appropriate. For an isolated unpatched PHP-FPM deployment, single-request workers can prevent this demonstrated cross-request sequence; this is not a substitute for a patched runtime.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2000-0967",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2000-0967",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2006-3011",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2006-3011",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2022-37454",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2022-37454",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2025-1218",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-1218",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14177",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14177",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14178",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14178",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14180",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14180",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14181",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14181",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17543",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17543",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17544",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17544",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17545",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17545",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-6103",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-6103",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-7260",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-7260",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91765",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91765",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91766",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91766",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91767",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91767",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91768",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91768",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91769",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91769",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-92842",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-92842",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP advisory CVE-2026-93682",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-93682",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP2Shell memory cleanup upstream version exposure",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Advisory CVE-2026-109618: version in upstream affected range; exposure potential, exploitation not verified",
+      "exploitability": "not_established",
+      "limitations": "Report an observed PHP version within the upstream affected range for CVE-2026-109618. Runtime reachability and backported fixes are not confirmed.",
+      "remediation": "Update PHP to an upstream fixed version or verify a vendor security backport.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "PHP2Shell stale request state upstream version exposure",
+      "endpoint": "http://192.168.28.130/mutillidae/",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Advisory CVE-2026-109619: version in upstream affected range; exposure potential, exploitation not verified",
+      "exploitability": "not_established",
+      "limitations": "Report an observed PHP version within the upstream affected range for CVE-2026-109619. Runtime reachability and backported fixes are not confirmed.",
+      "remediation": "Update PHP to an upstream fixed version or verify a vendor security backport.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "SQL injection",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=password-generator.php\u0026username=admin",
+      "parameter": "username",
+      "classification": "not_assessed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "required GET form context unavailable; see form_context_limitations",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Controlled PHP deserialization",
+      "endpoint": "http://192.168.28.130/mutillidae/deser-vulnerable.php",
+      "parameter": "data",
+      "classification": "inconclusive",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "fixed deserialization controls returned unexpected status or failed independent marker validation",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/includes/pop-up-help-context-generator.php?pagename=C:\\xampp\\htdocs\\mutillidae/page-not-found.php",
+      "parameter": "pagename",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "inert HTML metacharacters returned without escaping; context and XSS execution unverified",
+      "exploitability": "not_established",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+      "parameter": "PathToDocument",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "exploitability": "not_established",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=password-generator.php\u0026username=admin",
+      "parameter": "username",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "exploitability": "not_established",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=styling-frame.php\u0026page-to-frame=styling.php%3Fpage-title%3DStyling+with+Mutillidae",
+      "parameter": "page-to-frame",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established",
+      "exploitability": "not_established",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/webservices/soap/ws-user-account.php?wsdl",
+      "parameter": "wsdl",
+      "classification": "inconclusive",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "request failed or response was not an eligible HTML response",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    }
+  ],
+  "negative_controls": [
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=edit-account-profile.php\u0026uid=1",
+      "parameter": "uid",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=home.php\u0026popUpNotificationCode=HPH0",
+      "parameter": "popUpNotificationCode",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=view-user-privilege-level.php\u0026iv=6bc24fc1ab650b25b4114e93a98f1eba",
+      "parameter": "iv",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/?page=add-to-your-blog.php",
+      "parameter": "page",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    },
+    {
+      "category": "Parameter assessment",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=./documentation/vulnerabilities.php",
+      "parameter": "page",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "17-mutillidae-authenticated.json",
+      "source_files": [
+        "17-mutillidae-authenticated.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "benign marker not reflected in an eligible HTML response",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "authenticated_verified_with_credentials"
+    }
+  ],
+  "manual_evidence": [],
+  "summary": {
+    "confirmed_findings": 2,
+    "manual_evidence": 0,
+    "negative_controls": 5,
+    "observations": 32,
+    "potential_findings": 6,
+    "sources": 1
+  },
+  "limitations": [
+    "Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.",
+    "Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.",
+    "A negative control means the configured test did not demonstrate the issue; it does not prove absence of vulnerabilities.",
+    "Manually submitted browser evidence is operator-attested and is never counted as an automatically verified Vulnora finding.",
+    "Legacy command, deserialization and loose-comparison reports without explicit controls remain inconclusive. Neither a filename nor absence of a finding establishes security."
+  ]
+}

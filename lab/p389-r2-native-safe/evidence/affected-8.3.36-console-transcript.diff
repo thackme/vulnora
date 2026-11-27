@@ -1,0 +1,19 @@
+001- bool(true)
+001+ ERROR: The WARNING does not match expected message
+002+
+003+ LOGS:
+004+ --------------------------------------------------------------------
+005+ [26-Nov-2026 20:51:36] NOTICE: fpm is running, pid 16
+006+ [26-Nov-2026 20:51:36] NOTICE: ready to handle connections
+007+ --------------------------------------------------------------------
+008+
+009+ ERROR: The NOTICE does not match expected message
+010+
+011+ LOGS:
+012+ --------------------------------------------------------------------
+013+ [26-Nov-2026 20:51:36] NOTICE: fpm is running, pid 16
+014+ [26-Nov-2026 20:51:36] NOTICE: ready to handle connections
+015+ --------------------------------------------------------------------
+016+
+017+ bool(false)
+     Done

@@ -1,0 +1,22 @@
+# Declarative lab compatibility; not a generic SQL injection assertion.
+id: dvwa-sql-blind-status
+kind: observation
+for_each: get_parameter
+candidate_parameters: id
+candidate_paths: /dvwa/vulnerabilities/sqli_blind/
+name: Bounded SQL boolean compatibility observation
+severity: medium
+description: Repeatable boolean control observation on an explicitly configured application endpoint; not verified SQL exploitability.
+remediation: Review database query parameterization and verify independently.
+steps:
+  - use: http.get
+    path: "@candidate"
+    save_as: baseline
+  - use: verify.sql_boolean_get
+    input: baseline
+    parameter: "@parameter"
+    false_http_status: 404
+    save_as: sql_observed
+result:
+  confirmed_when: sql_observed
+  status: observed

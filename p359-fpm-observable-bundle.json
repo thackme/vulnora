@@ -1,0 +1,18 @@
+{
+    "schema_version":  1,
+    "deployment_id":  "fpm-observable",
+    "environment":  {
+                        "os":  "Linux",
+                        "web_server":  "nginx",
+                        "php_version":  "",
+                        "sapi":  "fpm-fcgi"
+                    },
+    "evidence":  [
+                     {
+                         "file":  "p359-fpm-observable-scan.json",
+                         "sha256":  "ce1b4e13157dae3441846b35f489fe5a8018f4f153ada96167660acd4efaa76f",
+                         "target":  "http://127.0.0.1:18291/p290/",
+                         "scan_status":  "completed"
+                     }
+                 ]
+}

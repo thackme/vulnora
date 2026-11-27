@@ -1,0 +1,3 @@
+IDENTITY {"ok":true,"response":"worker=17","reason":""}
+PRODUCER {"ok":true,"response":"producer_worker=17","reason":""}
+CONSUMER {"ok":true,"response":"consumer_worker=25","reason":""}

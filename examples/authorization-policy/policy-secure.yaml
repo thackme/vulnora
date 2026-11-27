@@ -1,0 +1,26 @@
+id: policy-secure
+name: Explicit protected resource policy check (policy-secure)
+kind: observation
+severity: info
+description: Compares an analyst-allowed lab marker against a viewer-denied policy. Matching content is an exposure candidate, not a confirmed defect.
+remediation: Review application access policy when the protected marker is returned to the lower privileged context.
+steps:
+  - use: http.request
+    method: GET
+    path: ./protected-report.php
+    auth_context: analyst
+    save_as: authorized
+  - use: http.request
+    method: GET
+    path: ./protected-report.php
+    auth_context: viewer
+    save_as: lower
+  - use: response.policy_violation_observed
+    input: lower
+    baseline: authorized
+    value: protected_record:LAB_2026_SAFE
+    deny_marker: ACCESS_DENIED
+    save_as: exposure_candidate
+result:
+  confirmed_when: exposure_candidate
+  status: observed

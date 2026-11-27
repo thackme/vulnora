@@ -1,0 +1,5 @@
+P366 local source repairs (catalog safety + workflow outcome ledger).
+Back up your local repository before extracting this ZIP at its root.
+No remote Git actions.
+Focused validation executed: go test ./internal/scanner ./internal/workflow -count=1; go vet ./internal/scanner ./internal/workflow.
+These passes do not close P366; R1-R9 and PHP deployment compatibility remain open.

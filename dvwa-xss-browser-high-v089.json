@@ -1,0 +1,44 @@
+{
+  "target": "http://192.168.189.128/dvwa/",
+  "status": "completed",
+  "assessment": "not_demonstrated",
+  "authentication": "authenticated_verified",
+  "security_level": "high",
+  "security_verified_before": true,
+  "security_verified_after": true,
+  "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+  "parameter": "name",
+  "evidence_origin": "automated_browser_playwright",
+  "probes": [
+    {
+      "name": "baseline",
+      "http_status": 200,
+      "dom_marker_matched": true,
+      "dom_marker_observed": false
+    },
+    {
+      "name": "dom_a",
+      "http_status": 200,
+      "dom_marker_matched": false,
+      "dom_marker_observed": false
+    },
+    {
+      "name": "dom_b",
+      "http_status": 200,
+      "dom_marker_matched": false,
+      "dom_marker_observed": false
+    },
+    {
+      "name": "baseline_repeat",
+      "http_status": 200,
+      "dom_marker_matched": true,
+      "dom_marker_observed": false
+    }
+  ],
+  "findings": [],
+  "reason": "configured markers did not establish repeatable browser execution; not proof of XSS immunity",
+  "browser_requests": 30,
+  "requests": 7,
+  "note": "Playwright Chromium browser execution only. Fixed non-networking DOM marker. No payload bodies, cookies, or screenshots exported. Lab-only.",
+  "exploitability_assessment": "not_demonstrated"
+}

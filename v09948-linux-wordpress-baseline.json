@@ -1,0 +1,665 @@
+{
+  "target": "http://127.0.0.1:8091/",
+  "timestamp": "2026-11-24T17:51:44Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8091/",
+    "http://127.0.0.1:8091/?author=1",
+    "http://127.0.0.1:8091/?cat=1",
+    "http://127.0.0.1:8091/?feed=comments-rss2",
+    "http://127.0.0.1:8091/?feed=rss2",
+    "http://127.0.0.1:8091/?p=1",
+    "http://127.0.0.1:8091/?page_id=2",
+    "http://127.0.0.1:8091/index.php?rest_route=/",
+    "http://127.0.0.1:8091/index.php?rest_route=/wp/v2/pages/2",
+    "http://127.0.0.1:8091/index.php?rest_route=/wp/v2/posts/1",
+    "http://127.0.0.1:8091/index.php?rest_route=/wp/v2/users/1",
+    "http://127.0.0.1:8091/wp-admin/load-styles.php?c=0\u0026dir=ltr\u0026load%5Bchunk_0%5D=dashicons,buttons,forms,l10n,wp-base-styles,wp-tooltip,login\u0026ver=7.1.5",
+    "http://127.0.0.1:8091/wp-login.php?action=lostpassword",
+    "http://127.0.0.1:8091/wp-login.php?redirect_to=http%3A%2F%2F127.0.0.1%3A8091%2Fwp-admin%2F\u0026reauth=1",
+    "http://127.0.0.1:8091/xmlrpc.php?rsd"
+  ],
+  "rule_checked_urls": [
+    "http://127.0.0.1:8091/",
+    "http://127.0.0.1:8091/phpinfo.php"
+  ],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8091/",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8091/?author=1",
+      "parameters": [
+        "author"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/?cat=1",
+      "parameters": [
+        "cat"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/?feed=comments-rss2",
+      "parameters": [
+        "feed"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/?feed=rss2",
+      "parameters": [
+        "feed"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/?p=1",
+      "parameters": [
+        "p"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/?p=2",
+      "parameters": [
+        "p"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/?page_id=2",
+      "parameters": [
+        "page_id"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/index.php?rest_route=/",
+      "parameters": [
+        "rest_route"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/index.php?rest_route=/wp/v2/categories/1",
+      "parameters": [
+        "rest_route"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/index.php?rest_route=/wp/v2/pages/2",
+      "parameters": [
+        "rest_route"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/index.php?rest_route=/wp/v2/posts/1",
+      "parameters": [
+        "rest_route"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/index.php?rest_route=/wp/v2/users/1",
+      "parameters": [
+        "rest_route"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/wp-admin/",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8091/wp-admin/load-styles.php?c=0\u0026dir=ltr\u0026load%5Bchunk_0%5D=dashicons,buttons,forms,l10n,wp-base-styles,wp-tooltip,login\u0026ver=7.1.5",
+      "parameters": [
+        "c",
+        "dir",
+        "load[chunk_0]",
+        "ver"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/wp-login.php",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8091/wp-login.php?action=lostpassword",
+      "parameters": [
+        "action"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/wp-login.php?redirect_to=http%3A%2F%2F127.0.0.1%3A8091%2Fwp-admin%2F\u0026reauth=1",
+      "parameters": [
+        "reauth",
+        "redirect_to"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/xmlrpc.php?rsd",
+      "parameters": [
+        "rsd"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "form_id": "form_038411fd5731cebf",
+      "page": "http://127.0.0.1:8091/?p=1",
+      "action": "http://127.0.0.1:8091/wp-comments-post.php",
+      "method": "POST",
+      "fields": [
+        "author",
+        "comment",
+        "comment_parent",
+        "comment_post_ID",
+        "email",
+        "submit",
+        "url",
+        "wp-comment-cookies-consent"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "author",
+          "type": "text",
+          "role": "testable_input",
+          "required": true
+        },
+        {
+          "name": "comment",
+          "type": "textarea",
+          "role": "testable_input",
+          "required": true
+        },
+        {
+          "name": "comment_parent",
+          "type": "hidden",
+          "role": "support_field"
+        },
+        {
+          "name": "comment_post_ID",
+          "type": "hidden",
+          "role": "support_field"
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "role": "testable_input",
+          "required": true
+        },
+        {
+          "name": "submit",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "url",
+          "type": "url",
+          "role": "testable_input"
+        },
+        {
+          "name": "wp-comment-cookies-consent",
+          "type": "checkbox",
+          "role": "choice_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_5eae313f5d220c8f",
+      "page": "http://127.0.0.1:8091/wp-login.php?action=lostpassword",
+      "action": "http://127.0.0.1:8091/wp-login.php?action=lostpassword",
+      "method": "POST",
+      "fields": [
+        "redirect_to",
+        "user_login",
+        "wp-submit"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "redirect_to",
+          "type": "hidden",
+          "role": "support_field"
+        },
+        {
+          "name": "user_login",
+          "type": "text",
+          "role": "testable_input",
+          "required": true
+        },
+        {
+          "name": "wp-submit",
+          "type": "submit",
+          "role": "submit_control"
+        }
+      ]
+    },
+    {
+      "form_id": "form_bf4cd9034466b565",
+      "page": "http://127.0.0.1:8091/wp-login.php?redirect_to=http%3A%2F%2F127.0.0.1%3A8091%2Fwp-admin%2F\u0026reauth=1",
+      "action": "http://127.0.0.1:8091/wp-login.php",
+      "method": "POST",
+      "fields": [
+        "log",
+        "pwd",
+        "redirect_to",
+        "rememberme",
+        "testcookie",
+        "wp-submit"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "log",
+          "type": "text",
+          "role": "testable_input",
+          "required": true
+        },
+        {
+          "name": "pwd",
+          "type": "password",
+          "role": "sensitive_input",
+          "required": true
+        },
+        {
+          "name": "redirect_to",
+          "type": "hidden",
+          "role": "support_field"
+        },
+        {
+          "name": "rememberme",
+          "type": "checkbox",
+          "role": "choice_input"
+        },
+        {
+          "name": "testcookie",
+          "type": "hidden",
+          "role": "support_field"
+        },
+        {
+          "name": "wp-submit",
+          "type": "submit",
+          "role": "submit_control"
+        }
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "HTTP Server",
+      "evidence": "Server: Apache/2.4.71 (Debian)",
+      "confidence": "medium"
+    },
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.3.37",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.3.37",
+      "confidence": "high"
+    }
+  ],
+  "php_version_evidence": {
+    "status": "observed",
+    "version": "8.3.37",
+    "reason": "Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified."
+  },
+  "stats": {
+    "pages_crawled": 15,
+    "requests_total": 20,
+    "rule_requests": 1,
+    "errors": 0,
+    "auth_redirects": 2,
+    "active_requests": 0,
+    "authentication_posts": 0,
+    "prerequisite_posts": 0,
+    "sql_control_gets": 0,
+    "sql_control_posts": 0,
+    "file_inclusion_requests": 0,
+    "workflow_requests": 1,
+    "workflow_http_gets": 1,
+    "workflows_skipped": 14,
+    "workflows_executed": 3
+  },
+  "parameter_assessments": [
+    {
+      "workflow": "phpinfo-workflow",
+      "method": "GET",
+      "url": "http://127.0.0.1:8091/phpinfo.php",
+      "parameter": "",
+      "outcome": "not_observed",
+      "reason": "anonymous access denied or PHPinfo resource absent"
+    }
+  ],
+  "skipped_workflows": [
+    {
+      "id": "fi-canary",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "id": "generic-path-traversal",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "id": "generic-sql-get",
+      "reason": "requires -active for controlled GET probes"
+    },
+    {
+      "id": "generic-sql-post",
+      "reason": "requires -active and a POST form explicitly approved as read-only"
+    },
+    {
+      "id": "r2-cgi-prerequisite",
+      "reason": "no separately authorized in-scope -cgi-check-url configured"
+    },
+    {
+      "id": "r3-mutillidae-upload-bounded",
+      "reason": "requires -authorize-lab -active -scope path and private HTTP /mutillidae/ root"
+    },
+    {
+      "id": "r3-upload-form-surface",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "id": "r4-serialization-input-surface",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "id": "r5-dvwa-command-bounded",
+      "reason": "requires -authorize-lab -active -scope path and a private HTTP /dvwa/ root"
+    },
+    {
+      "id": "r8-authentication-form-surface",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "id": "r8-controlled-session-lifecycle",
+      "reason": "requires -active -authorize-lab and VULNORA_R8_LIFECYCLE_APPROVED=YES"
+    },
+    {
+      "id": "r8-session-access-evidence",
+      "reason": "no verified cookie-dependent protected-resource access; configure -session-verify-url and -session-verify-marker with authorized session"
+    },
+    {
+      "id": "php2shell-memory-advisory",
+      "reason": "advisory database not configured"
+    },
+    {
+      "id": "php2shell-stale-state-advisory",
+      "reason": "advisory database not configured"
+    }
+  ],
+  "workflow_outcomes": [
+    {
+      "id": "fi-canary",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "generic-path-traversal",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "generic-sql-get",
+      "outcome": "not_assessed",
+      "reason": "requires -active for controlled GET probes",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "generic-sql-post",
+      "outcome": "not_assessed",
+      "reason": "requires -active and a POST form explicitly approved as read-only",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php-header-workflow",
+      "outcome": "evaluated_no_finding",
+      "reason": "no positive finding from workflow; not evidence of absence",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php-runtime-error",
+      "outcome": "evaluated_no_finding",
+      "reason": "no positive finding from workflow; not evidence of absence",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php2shell-memory-advisory",
+      "outcome": "not_assessed",
+      "reason": "advisory database not configured",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php2shell-stale-state-advisory",
+      "outcome": "not_assessed",
+      "reason": "advisory database not configured",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "phpinfo-workflow",
+      "outcome": "assessed_no_finding",
+      "reason": "parameter assessments recorded without a positive finding",
+      "findings": 0,
+      "parameter_assessments": 1
+    },
+    {
+      "id": "r2-cgi-prerequisite",
+      "outcome": "not_assessed",
+      "reason": "no separately authorized in-scope -cgi-check-url configured",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r3-mutillidae-upload-bounded",
+      "outcome": "not_assessed",
+      "reason": "requires -authorize-lab -active -scope path and private HTTP /mutillidae/ root",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r3-upload-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r4-serialization-input-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r5-dvwa-command-bounded",
+      "outcome": "not_assessed",
+      "reason": "requires -authorize-lab -active -scope path and a private HTTP /dvwa/ root",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r8-authentication-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r8-controlled-session-lifecycle",
+      "outcome": "not_assessed",
+      "reason": "requires -active -authorize-lab and VULNORA_R8_LIFECYCLE_APPROVED=YES",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r8-session-access-evidence",
+      "outcome": "not_assessed",
+      "reason": "no verified cookie-dependent protected-resource access; configure -session-verify-url and -session-verify-marker with authorized session",
+      "findings": 0,
+      "parameter_assessments": 0
+    }
+  ],
+  "findings": [
+    {
+      "detected_by": [
+        "php-error-disclosure"
+      ],
+      "rule_id": "php-error-disclosure",
+      "name": "Possible PHP error disclosure",
+      "severity": "low",
+      "status": "potential",
+      "url": "http://127.0.0.1:8091/wp-admin/load-styles.php?c=0\u0026dir=ltr\u0026load%5Bchunk_0%5D=dashicons,buttons,forms,l10n,wp-base-styles,wp-tooltip,login\u0026ver=7.1.5",
+      "evidence": "Response resembles a PHP runtime error and references PHP",
+      "description": "A publicly visible error may disclose implementation details or paths.",
+      "remediation": "Disable detailed error display in production and log diagnostics privately."
+    },
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "detected_by": [
+        "php-version-header",
+        "php-header-workflow"
+      ],
+      "evidence_records": [
+        {
+          "operation": "response.header_contains",
+          "observation": "condition satisfied"
+        }
+      ],
+      "rule_id": "php-version-header",
+      "name": "PHP technology disclosure",
+      "severity": "info",
+      "status": "potential",
+      "url": "http://127.0.0.1:8091/",
+      "evidence": "response header X-Powered-By contains \"PHP\"; additional evidence: Workflow matched: detected",
+      "description": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure."
+    }
+  ],
+  "assessment_results": [
+    {
+      "source_kind": "vulnerability",
+      "source_id": "php-error-disclosure",
+      "resource_url": "http://127.0.0.1:8091/wp-admin/load-styles.php?c=0\u0026dir=ltr\u0026load%5Bchunk_0%5D=dashicons,buttons,forms,l10n,wp-base-styles,wp-tooltip,login\u0026ver=7.1.5",
+      "outcome": "potential",
+      "verification_sources": [
+        "php-error-disclosure"
+      ]
+    },
+    {
+      "source_kind": "vulnerability",
+      "source_id": "php-version-header",
+      "resource_url": "http://127.0.0.1:8091/",
+      "outcome": "potential",
+      "evidence_operations": [
+        "response.header_contains"
+      ],
+      "verification_sources": [
+        "php-version-header",
+        "php-header-workflow"
+      ]
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "phpinfo-workflow",
+      "resource_url": "http://127.0.0.1:8091/phpinfo.php",
+      "outcome": "not_observed",
+      "reason": "anonymous access denied or PHPinfo resource absent",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "fi-canary",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "generic-path-traversal",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "generic-sql-get",
+      "outcome": "not_assessed",
+      "reason": "requires -active for controlled GET probes"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "generic-sql-post",
+      "outcome": "not_assessed",
+      "reason": "requires -active and a POST form explicitly approved as read-only"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r2-cgi-prerequisite",
+      "outcome": "not_assessed",
+      "reason": "no separately authorized in-scope -cgi-check-url configured"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r3-mutillidae-upload-bounded",
+      "outcome": "not_assessed",
+      "reason": "requires -authorize-lab -active -scope path and private HTTP /mutillidae/ root"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r3-upload-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r4-serialization-input-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r5-dvwa-command-bounded",
+      "outcome": "not_assessed",
+      "reason": "requires -authorize-lab -active -scope path and a private HTTP /dvwa/ root"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r8-authentication-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r8-controlled-session-lifecycle",
+      "outcome": "not_assessed",
+      "reason": "requires -active -authorize-lab and VULNORA_R8_LIFECYCLE_APPROVED=YES"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r8-session-access-evidence",
+      "outcome": "not_assessed",
+      "reason": "no verified cookie-dependent protected-resource access; configure -session-verify-url and -session-verify-marker with authorized session"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "php2shell-memory-advisory",
+      "outcome": "not_assessed",
+      "reason": "advisory database not configured"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "php2shell-stale-state-advisory",
+      "outcome": "not_assessed",
+      "reason": "advisory database not configured"
+    }
+  ],
+  "scope": "path",
+  "auth_status": "login-page-observed"
+}

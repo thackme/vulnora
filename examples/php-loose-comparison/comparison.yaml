@@ -1,0 +1,49 @@
+id: php-controlled-loose-comparison-vulnerable
+vulnerability_id: php.loose_comparison_bypass
+kind: vulnerability
+name: Controlled PHP numeric-string loose comparison allows mismatched token
+severity: medium
+description: Lab-only policy proof that a different numeric-looking string is accepted like an exact reference. No real authentication or production credential claim.
+remediation: Use strict typed validation and hash_equals for appropriate string secrets. Avoid loose equality for authorization decisions.
+steps:
+  - use: http.get
+    path: ./type-juggle-vulnerable.php
+    save_as: base
+  - use: http.parameter_replace
+    input: base
+    parameter: token
+    value: VULNORA_INVALID_CONTROL
+    save_as: denied_url
+  - use: http.request
+    method: GET
+    input: denied_url
+    save_as: denied
+  - use: http.parameter_replace
+    input: base
+    parameter: token
+    value: 0e123456789012
+    save_as: reference_url
+  - use: http.request
+    method: GET
+    input: reference_url
+    save_as: reference
+  - use: http.parameter_replace
+    input: base
+    parameter: token
+    value: 0e987654321098
+    save_as: probe_url
+  - use: http.request
+    method: GET
+    input: probe_url
+    save_as: probe
+  - use: verify.php_loose_comparison
+    input: probe
+    baseline: denied
+    reference_proof: reference
+    parameter: token
+    value: VULNORA_ACCESS_GRANTED_LAB_ONLY
+    deny_marker: VULNORA_ACCESS_DENIED
+    save_as: verified
+result:
+  confirmed_when: verified
+  status: confirmed

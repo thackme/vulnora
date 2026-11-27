@@ -1,0 +1,127 @@
+{
+  "target": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+  "timestamp": "2026-11-22T07:26:47Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt"
+  ],
+  "rule_checked_urls": [
+    "http://127.0.0.1:8080/",
+    "http://127.0.0.1:8080/phpinfo.php"
+  ],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+      "parameters": [
+        "file"
+      ]
+    }
+  ],
+  "forms": [],
+  "technologies": [
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.5.12",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.5.12",
+      "confidence": "high"
+    }
+  ],
+  "php_runtime_evidence": [
+    {
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "sapi": "built-in http server",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server"
+    }
+  ],
+  "stats": {
+    "pages_crawled": 1,
+    "requests_total": 6,
+    "rule_requests": 2,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 3,
+    "authentication_posts": 0,
+    "prerequisite_posts": 0,
+    "sql_control_gets": 0,
+    "sql_control_posts": 0,
+    "file_inclusion_requests": 3,
+    "workflow_requests": 3,
+    "workflow_http_gets": 0,
+    "workflows_skipped": 0,
+    "workflows_executed": 1
+  },
+  "parameter_assessments": [
+    {
+      "workflow": "generic-path-traversal",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+      "parameter": "file",
+      "outcome": "not_observed",
+      "reason": "bounded controls completed without marker observation"
+    }
+  ],
+  "findings": [
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "detected_by": [
+        "php-version-header"
+      ],
+      "rule_id": "php-version-header",
+      "name": "PHP technology disclosure",
+      "severity": "info",
+      "status": "potential",
+      "url": "http://127.0.0.1:8080/",
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "description": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure."
+    },
+    {
+      "vulnerability_id": "php.configuration_exposure",
+      "detected_by": [
+        "phpinfo-exposed"
+      ],
+      "rule_id": "phpinfo-exposed",
+      "name": "Potentially exposed phpinfo page",
+      "severity": "medium",
+      "status": "potential",
+      "url": "http://127.0.0.1:8080/phpinfo.php",
+      "evidence": "response body contains \"PHP Version\"",
+      "description": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages."
+    }
+  ],
+  "assessment_results": [
+    {
+      "source_kind": "vulnerability",
+      "source_id": "php-version-header",
+      "resource_url": "http://127.0.0.1:8080/",
+      "outcome": "potential",
+      "verification_sources": [
+        "php-version-header"
+      ]
+    },
+    {
+      "source_kind": "vulnerability",
+      "source_id": "phpinfo-exposed",
+      "resource_url": "http://127.0.0.1:8080/phpinfo.php",
+      "outcome": "potential",
+      "verification_sources": [
+        "phpinfo-exposed"
+      ]
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "generic-path-traversal",
+      "resource_url": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+      "outcome": "not_observed",
+      "reason": "bounded controls completed without marker observation",
+      "verification_scope": "configured_parameter_controls"
+    }
+  ],
+  "scope": "path",
+  "auth_status": "not-configured"
+}

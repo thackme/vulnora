@@ -1,0 +1,77 @@
+{
+  "version": "v0.99.48",
+  "decision": "review_required",
+  "target": "http://192.168.28.130",
+  "requests": 7,
+  "checks": [
+    {
+      "name": "phpinfo_guest",
+      "area": "R9",
+      "status": "exposure_candidate",
+      "http_status": 200,
+      "duration_ms": 16157,
+      "body_sha256": "d84b4e1c91971809175bfe53ea611ea76be5ac816c39632d6e8d1e64649efc77",
+      "detail": "unauthenticated HTTP 200; 5/5 PHP-info structural markers; values withheld"
+    },
+    {
+      "name": "upload_guest",
+      "area": "R3",
+      "status": "passed_scoped",
+      "http_status": 302,
+      "duration_ms": 16118,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "detail": "unauthenticated upload redirected to approved in-app login"
+    },
+    {
+      "name": "mutillidae_login_form",
+      "area": "R8",
+      "status": "passed_scoped",
+      "http_status": 200,
+      "duration_ms": 16114,
+      "body_sha256": "536426d5b7f6c3e1e3dd9fdde0711054e67b741b432d27976a3322315557c50c",
+      "detail": "POST form discovered and login target in scope; input values withheld"
+    },
+    {
+      "name": "mutillidae_login_post",
+      "area": "R8",
+      "status": "observed",
+      "http_status": 302,
+      "duration_ms": 16108,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "detail": "HTTP 302; credentials and cookies withheld"
+    },
+    {
+      "name": "upload_authenticated",
+      "area": "R3",
+      "status": "passed_scoped",
+      "http_status": 200,
+      "duration_ms": 16106,
+      "body_sha256": "03fa68fcda3d464b5231ea34876e99c7ec9bc58867630a0677228d8dbb7932d4",
+      "detail": "authenticated multipart form observed; no upload performed yet"
+    },
+    {
+      "name": "benign_png_upload",
+      "area": "R3",
+      "status": "rejected_observed",
+      "http_status": 200,
+      "duration_ms": 16122,
+      "body_sha256": "46fef2f3918f810c89a24bed3a92f35ea11a5e3e07a68184818eea867d344281",
+      "detail": "upload rejection reason(s): move_failed; response values withheld"
+    },
+    {
+      "name": "inert_extension_control",
+      "area": "R3",
+      "status": "rejected_observed",
+      "http_status": 200,
+      "duration_ms": 16111,
+      "body_sha256": "3e33ef6d0f3a23e2ae4b7ddea679d819cfe5d80abe47b43eae0f4e0b654afdd6",
+      "detail": "upload rejection reason(s): move_failed; response values withheld"
+    }
+  ],
+  "pending": [
+    "R3: successful form execution does not independently prove safe upload policy or vulnerability exploitability.",
+    "R9: phpinfo marker exposure requires review of effective access policy and severity.",
+    "R1, R2, R4, R5, R6, R7, R8 and all mentor/v1scope acceptance remain subject to separate evidence.",
+    "Inspect and remove any vulnora-evidence-v09948.png or .invalidext artifacts from the configured PHP temporary destination after testing; no executable content was submitted or fetched."
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "target": "http://127.0.0.1:8080/fi/",
+  "timestamp": "2026-11-08T03:00:10Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8080/fi/",
+    "http://127.0.0.1:8080/fi/?page=default.php"
+  ],
+  "rule_checked_urls": [],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/fi/",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8080/fi/?page=default.php",
+      "parameters": [
+        "page"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "page": "http://127.0.0.1:8080/fi/",
+      "action": "http://127.0.0.1:8080/fi/",
+      "method": "GET",
+      "fields": [
+        "page"
+      ]
+    },
+    {
+      "page": "http://127.0.0.1:8080/fi/?page=default.php",
+      "action": "http://127.0.0.1:8080/fi/",
+      "method": "GET",
+      "fields": [
+        "page"
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.5.12",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.5.12",
+      "confidence": "high"
+    }
+  ],
+  "stats": {
+    "pages_crawled": 2,
+    "requests_total": 4,
+    "rule_requests": 0,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 4,
+    "file_inclusion_requests": 4,
+    "workflow_requests": 2,
+    "workflows_skipped": 0,
+    "workflows_executed": 2
+  },
+  "verified_capabilities": [
+    {
+      "name": "controlled_file_read",
+      "source_workflow": "fi-canary",
+      "source_url": "http://127.0.0.1:8080/fi/",
+      "parameter": "page",
+      "evidence_operations": [
+        "response.compare",
+        "verify.canary"
+      ]
+    },
+    {
+      "name": "controlled_parent_file_read",
+      "source_workflow": "controlled-parent-directory-read",
+      "source_url": "http://127.0.0.1:8080/fi/",
+      "parameter": "page",
+      "evidence_operations": [
+        "response.compare",
+        "verify.canary"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "vulnerability_id": "php.file_path_control",
+      "detected_by": [
+        "controlled-parent-directory-read",
+        "fi-canary"
+      ],
+      "provides": [
+        "controlled_parent_file_read",
+        "controlled_file_read"
+      ],
+      "evidence_records": [
+        {
+          "operation": "response.compare",
+          "observation": "condition satisfied",
+          "http_status": 200,
+          "baseline_status": 200,
+          "body_sha256": "870420514dfffebbb0ff3a16186e5b1caf3ae9956da5762641324a812f6e9186",
+          "baseline_body_sha256": "f12061ea37a01a4e25df134a3b63f757f65141ad672a036c9978616552de120f",
+          "input_step": "probe",
+          "baseline_step": "baseline"
+        },
+        {
+          "operation": "verify.canary",
+          "observation": "condition satisfied",
+          "http_status": 200,
+          "baseline_status": 200,
+          "body_sha256": "870420514dfffebbb0ff3a16186e5b1caf3ae9956da5762641324a812f6e9186",
+          "baseline_body_sha256": "f12061ea37a01a4e25df134a3b63f757f65141ad672a036c9978616552de120f",
+          "input_step": "probe",
+          "baseline_step": "baseline"
+        }
+      ],
+      "rule_id": "controlled-parent-directory-read",
+      "parameter": "page",
+      "name": "Controlled outside-document-root canary read in PHP lab",
+      "severity": "medium",
+      "status": "confirmed",
+      "url": "http://127.0.0.1:8080/fi/",
+      "evidence": "Controlled canary matched for GET parameter \"page\"; marker absent from baseline",
+      "description": "A benign lab-owned canary was read from one directory above the vulnerable PHP script. This does not demonstrate arbitrary system file access or code execution.",
+      "remediation": "Map user-selected identifiers to fixed server-side resources and reject traversal path segments."
+    }
+  ],
+  "assessment_results": [
+    {
+      "source_kind": "vulnerability",
+      "source_id": "controlled-parent-directory-read",
+      "resource_url": "http://127.0.0.1:8080/fi/",
+      "outcome": "confirmed",
+      "verification_scope": "workflow_evidence",
+      "evidence_operations": [
+        "response.compare",
+        "verify.canary"
+      ]
+    }
+  ],
+  "scope": "path",
+  "auth_status": "not-configured"
+}

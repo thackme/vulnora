@@ -1,0 +1,156 @@
+{
+  "target": "http://127.0.0.1:8080/verification/",
+  "timestamp": "2026-11-08T06:39:45Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8080/verification/",
+    "http://127.0.0.1:8080/verification/fi/?page=default.php",
+    "http://127.0.0.1:8080/verification/reflection.php?search=hello",
+    "http://127.0.0.1:8080/verification/sql.php?item=1"
+  ],
+  "rule_checked_urls": [
+    "http://127.0.0.1:8080/verification/post/"
+  ],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/verification/",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8080/verification/fi/?page=default.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8080/verification/reflection.php?search=hello",
+      "parameters": [
+        "search"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8080/verification/sql.php?item=1",
+      "parameters": [
+        "item"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "page": "http://127.0.0.1:8080/verification/",
+      "action": "http://127.0.0.1:8080/verification/fi/",
+      "method": "GET",
+      "fields": [
+        "page"
+      ]
+    },
+    {
+      "page": "http://127.0.0.1:8080/verification/",
+      "action": "http://127.0.0.1:8080/verification/reflection.php",
+      "method": "GET",
+      "fields": [
+        "search"
+      ]
+    },
+    {
+      "page": "http://127.0.0.1:8080/verification/",
+      "action": "http://127.0.0.1:8080/verification/sql.php",
+      "method": "GET",
+      "fields": [
+        "item"
+      ]
+    },
+    {
+      "page": "http://127.0.0.1:8080/verification/fi/?page=default.php",
+      "action": "http://127.0.0.1:8080/verification/fi/",
+      "method": "GET",
+      "fields": [
+        "page"
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.5.12",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.5.12",
+      "confidence": "high"
+    }
+  ],
+  "stats": {
+    "pages_crawled": 4,
+    "requests_total": 8,
+    "rule_requests": 0,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 3,
+    "file_inclusion_requests": 0,
+    "workflow_requests": 4,
+    "workflow_http_gets": 1,
+    "workflows_skipped": 0,
+    "workflows_executed": 1
+  },
+  "findings": [],
+  "observations": [
+    {
+      "kind": "observation",
+      "evidence_records": [
+        {
+          "operation": "http.form_extract",
+          "observation": "approved HTML form state extracted; field values redacted"
+        },
+        {
+          "operation": "http.form_field_replace",
+          "observation": "one approved form field replaced; field values redacted"
+        },
+        {
+          "operation": "http.form_field_replace",
+          "observation": "one approved form field replaced; field values redacted"
+        },
+        {
+          "operation": "response.post_reflection_new",
+          "observation": "condition satisfied",
+          "request_method": "POST",
+          "http_status": 200,
+          "baseline_status": 200,
+          "body_sha256": "08ead84913209c4109129ea46e1ec472f097684cb440f735761b8d9ee1882922",
+          "baseline_body_sha256": "d4e52d55600f42a207dd81be57281594812735989808281b91ab11a0a3cfce10",
+          "input_step": "probe",
+          "baseline_step": "baseline"
+        },
+        {
+          "operation": "response.post_session_policy",
+          "observation": "condition satisfied"
+        }
+      ],
+      "rule_id": "approved-session-post-observation",
+      "name": "Approved session-bound non-mutating POST response verification",
+      "severity": "info",
+      "status": "observed",
+      "url": "http://127.0.0.1:8080/verification/post/",
+      "evidence": "Workflow matched: token_policy_observed",
+      "description": "Demonstrates isolated PHP session cookie reuse, hidden CSRF token preservation and harmless POST reflection. This is not a vulnerability or exploitability claim.",
+      "remediation": "No remediation indicated by a successful controlled POST demonstration."
+    }
+  ],
+  "assessment_results": [
+    {
+      "source_kind": "observation",
+      "source_id": "approved-session-post-observation",
+      "resource_url": "http://127.0.0.1:8080/verification/post/",
+      "outcome": "observed",
+      "evidence_operations": [
+        "http.form_extract",
+        "http.form_field_replace",
+        "response.post_reflection_new",
+        "response.post_session_policy"
+      ]
+    }
+  ],
+  "scope": "path",
+  "auth_status": "not-configured"
+}

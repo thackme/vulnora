@@ -1,0 +1,50 @@
+{
+  "target": "http://192.168.189.128/dvwa/",
+  "status": "completed",
+  "authentication": "authenticated_verified",
+  "security_level": "low",
+  "security_verified_before": true,
+  "security_verified_after": true,
+  "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+  "parameter": "id",
+  "control_names": [
+    "baseline",
+    "truth",
+    "falsity",
+    "missing"
+  ],
+  "http_statuses": [
+    200,
+    200,
+    200,
+    200
+  ],
+  "body_sha256": [
+    "98ad1d53914e63e69140abfe5a07ee54a8bf4191c75d5130aeab5e39915bc1cd",
+    "e6ae94e6970b50a1af901105b25afa64b389dbbccc32d5eb70a49e522b71882a",
+    "e1460194d99679fe29182f8c0374fcfe951211c08c78da687027709fc0b86193",
+    "e1460194d99679fe29182f8c0374fcfe951211c08c78da687027709fc0b86193"
+  ],
+  "semantic_evidence": {
+    "rule": "captured_result_fields",
+    "record_counts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "record_digests": [
+      "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+      "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "control_relationship_verified": true,
+    "explanation": "semantic controls require a nonempty known record; true must match known; false and missing must contain no captured records"
+  },
+  "assessment": "observed",
+  "reason": "known/true and missing/false semantic records match; consistent with a boolean SQLi response differential, not confirmed exploitation",
+  "requests": 7,
+  "findings": [],
+  "note": "Lab-only evidence. No credentials, cookies, request payloads, or response bodies exported. An observed boolean differential is not standalone proof of exploitability."
+}

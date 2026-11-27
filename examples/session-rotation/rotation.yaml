@@ -1,0 +1,28 @@
+id: server-session-id-rotation
+name: Session identifier rotation after lab login
+kind: observation
+severity: info
+description: Checks that a PHP session identifier emitted before login changes after the configured login POST. The fixture reissues the pre-login cookie only for test comparison.
+remediation: Not applicable to local test fixture.
+steps:
+  - use: http.request
+    method: GET
+    path: ./session-rotation.php
+    auth_context: authenticated
+    save_as: before
+  - use: http.request
+    method: POST
+    path: ./session-rotation.php
+    auth_context: authenticated
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body: action=login
+    save_as: after
+  - use: response.session_id_rotated
+    baseline: before
+    input: after
+    value: PHPSESSID
+    save_as: observed
+result:
+  confirmed_when: observed
+  status: observed

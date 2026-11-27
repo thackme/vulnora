@@ -1,0 +1,2 @@
+Offline evidence summary: 1 sources | confirmed=6 potential=3 negative=9 manual=0 | /mnt/d/EST_Test/EST_3/vulnora/p388-linux-live-results/p387-report.json (no HTTP requests)
+

@@ -1,0 +1,28 @@
+id: generic-path-traversal
+kind: observation
+for_each: file_parameter
+name: Controlled relative path traversal canary response
+severity: medium
+description: Reads only an explicitly configured lab-owned canary using two bounded relative path prefixes. A match suggests path normalization or traversal behavior; it does not demonstrate arbitrary file access.
+remediation: Use fixed server-side path allowlists, canonicalize paths, and reject untrusted parent-directory references.
+steps:
+  - use: http.get
+    path: "@candidate"
+    save_as: baseline
+  - use: http.parameter_replace
+    input: baseline
+    parameter: "@parameter"
+    value: "@fi_canary"
+    save_as: direct_url
+  - use: http.get
+    input: direct_url
+    save_as: direct
+  - use: verify.traversal_canary
+    input: baseline
+    baseline: direct
+    parameter: "@parameter"
+    value: "@fi_marker"
+    save_as: observed
+result:
+  confirmed_when: observed
+  status: observed

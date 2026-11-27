@@ -1,0 +1,232 @@
+{
+  "profile": {
+    "id": "php-lab-approved-verification",
+    "name": "Approved Target-Aware PHP Verification: verification",
+    "coverage": [
+      {
+        "category": "file_path_input",
+        "applicability_confidence": "high",
+        "applicability_reason": "Explicitly approved PHP lab file selector with controlled canary; confidence is applicability only",
+        "workflow_id": "mapped-approved-fi-canary",
+        "mode": "active",
+        "outcome": "confirmed",
+        "reason": "evidence-backed finding"
+      },
+      {
+        "category": "identifier_input",
+        "applicability_confidence": "high",
+        "applicability_reason": "Explicitly approved read-only SQLite fixture with known row and negative controls",
+        "workflow_id": "mapped-approved-sql-boolean",
+        "mode": "active",
+        "outcome": "confirmed",
+        "reason": "evidence-backed finding"
+      }
+    ]
+  },
+  "target": "http://127.0.0.1:8080/verification/",
+  "timestamp": "2026-11-08T05:09:19Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8080/verification/",
+    "http://127.0.0.1:8080/verification/fi/?page=default.php",
+    "http://127.0.0.1:8080/verification/sql.php?item=1"
+  ],
+  "rule_checked_urls": [
+    "http://127.0.0.1:8080/verification/sql.php?item=1",
+    "http://127.0.0.1:8080/verification/sql.php?item=1+AND+1%3D1",
+    "http://127.0.0.1:8080/verification/sql.php?item=1+AND+1%3D2",
+    "http://127.0.0.1:8080/verification/sql.php?item=99999"
+  ],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/verification/",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8080/verification/fi/?page=default.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8080/verification/sql.php?item=1",
+      "parameters": [
+        "item"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "page": "http://127.0.0.1:8080/verification/",
+      "action": "http://127.0.0.1:8080/verification/fi/",
+      "method": "GET",
+      "fields": [
+        "page"
+      ]
+    },
+    {
+      "page": "http://127.0.0.1:8080/verification/",
+      "action": "http://127.0.0.1:8080/verification/sql.php",
+      "method": "GET",
+      "fields": [
+        "item"
+      ]
+    },
+    {
+      "page": "http://127.0.0.1:8080/verification/fi/?page=default.php",
+      "action": "http://127.0.0.1:8080/verification/fi/",
+      "method": "GET",
+      "fields": [
+        "page"
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.5.12",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.5.12",
+      "confidence": "high"
+    }
+  ],
+  "stats": {
+    "pages_crawled": 3,
+    "requests_total": 8,
+    "rule_requests": 0,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 6,
+    "file_inclusion_requests": 2,
+    "workflow_requests": 5,
+    "workflow_http_gets": 3,
+    "workflows_skipped": 0,
+    "workflows_executed": 2
+  },
+  "parameter_assessments": [
+    {
+      "workflow": "mapped-approved-sql-boolean",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/verification/sql.php",
+      "parameter": "item",
+      "outcome": "confirmed"
+    }
+  ],
+  "verified_capabilities": [
+    {
+      "name": "controlled_file_read",
+      "source_workflow": "mapped-approved-fi-canary",
+      "source_url": "http://127.0.0.1:8080/verification/fi/",
+      "parameter": "page",
+      "evidence_operations": [
+        "response.compare",
+        "verify.canary"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "vulnerability_id": "php.file_path_control",
+      "detected_by": [
+        "mapped-approved-fi-canary"
+      ],
+      "provides": [
+        "controlled_file_read"
+      ],
+      "evidence_records": [
+        {
+          "operation": "response.compare",
+          "observation": "condition satisfied",
+          "http_status": 200,
+          "baseline_status": 200,
+          "body_sha256": "9996c8723408c304cb5639171137b2f9b62ec94f23a1f456be00f018e9391921",
+          "baseline_body_sha256": "8021a19e54bbf56d41bbdd8cd4847d408d06b8475072b798e34f78b6aa102193",
+          "input_step": "probe",
+          "baseline_step": "baseline"
+        },
+        {
+          "operation": "verify.canary",
+          "observation": "condition satisfied",
+          "http_status": 200,
+          "baseline_status": 200,
+          "body_sha256": "9996c8723408c304cb5639171137b2f9b62ec94f23a1f456be00f018e9391921",
+          "baseline_body_sha256": "8021a19e54bbf56d41bbdd8cd4847d408d06b8475072b798e34f78b6aa102193",
+          "input_step": "probe",
+          "baseline_step": "baseline"
+        }
+      ],
+      "rule_id": "mapped-approved-fi-canary",
+      "parameter": "page",
+      "name": "Approved discovered file parameter returned controlled canary",
+      "severity": "medium",
+      "status": "confirmed",
+      "url": "http://127.0.0.1:8080/verification/fi/",
+      "evidence": "Controlled canary matched for GET parameter \"page\"; marker absent from baseline",
+      "description": "A controlled test file was returned through a user-controlled file parameter; this does not prove unrestricted file access or execution.",
+      "remediation": "Use a fixed allowlist of page identifiers and resolve only approved files."
+    },
+    {
+      "vulnerability_id": "php.sql_boolean_injection",
+      "kind": "vulnerability",
+      "detected_by": [
+        "mapped-approved-sql-boolean"
+      ],
+      "evidence_records": [
+        {
+          "operation": "verify.php_sql_boolean",
+          "observation": "condition satisfied",
+          "request_method": "GET",
+          "http_status": 200,
+          "baseline_status": 200,
+          "body_sha256": "adbbc0513ce45c17b1accd5462e7299a0ad9f461d19e8f473d6453e878f27af2",
+          "baseline_body_sha256": "74ded98d6b2c90e64980c1e7a2e9c0b93c0055c46e7f7ee4a9b23700b84c7487",
+          "input_step": "truth",
+          "baseline_step": "falsity"
+        }
+      ],
+      "rule_id": "mapped-approved-sql-boolean",
+      "parameter": "item",
+      "name": "Approved discovered record parameter with controlled SQL boolean proof",
+      "severity": "medium",
+      "status": "confirmed",
+      "url": "http://127.0.0.1:8080/verification/sql.php",
+      "evidence": "Controlled GET marker newly reflected for parameter \"item\"; not proof of XSS",
+      "description": "Fixed read-only boolean verification on explicitly approved localhost PHP SQL fixture only.",
+      "remediation": "Use parameterized SQL and validate input types."
+    }
+  ],
+  "assessment_results": [
+    {
+      "source_kind": "vulnerability",
+      "source_id": "mapped-approved-fi-canary",
+      "resource_url": "http://127.0.0.1:8080/verification/fi/",
+      "outcome": "confirmed",
+      "verification_scope": "workflow_evidence",
+      "evidence_operations": [
+        "response.compare",
+        "verify.canary"
+      ],
+      "verification_sources": [
+        "mapped-approved-fi-canary"
+      ]
+    },
+    {
+      "source_kind": "vulnerability",
+      "source_id": "mapped-approved-sql-boolean",
+      "resource_url": "http://127.0.0.1:8080/verification/sql.php",
+      "outcome": "confirmed",
+      "verification_scope": "workflow_evidence",
+      "evidence_operations": [
+        "verify.php_sql_boolean"
+      ],
+      "verification_sources": [
+        "mapped-approved-sql-boolean"
+      ]
+    }
+  ],
+  "scope": "path",
+  "auth_status": "not-configured"
+}

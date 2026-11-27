@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "deployment_id": "p368-live-sqlite-chain",
+  "environment": {
+    "os": "Windows PHP fixture (operator-reported)",
+    "sapi": "not independently verified",
+    "web_server": "PHP local loopback"
+  },
+  "evidence": [
+    {
+      "file": "p368-attached-chain.json",
+      "sha256": "b18afe23d13b564c7ac6a2d280fdcf9f8fe011eed77c0eb831aed556bcc053ac",
+      "target": "http://127.0.0.1:8080/",
+      "scan_status": "completed"
+    }
+  ]
+}

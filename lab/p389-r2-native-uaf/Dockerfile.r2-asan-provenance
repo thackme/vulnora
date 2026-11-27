@@ -1,0 +1,11 @@
+# Source-only, incremental instrumentation; no PHP source download or full build.
+FROM vulnora-p389-php-8.3.36-r2origin:latest
+WORKDIR /opt/php
+COPY instrument-session-asan-provenance.awk /opt/php/r2-asan-provenance.awk
+RUN set -eu; \
+    grep -q 'R2_FILENAME_ORIGIN' ext/session/session.c; \
+    test "$(grep -c 'R2_ASAN_PROVENANCE' ext/session/session.c || true)" -eq 0; \
+    awk -f /opt/php/r2-asan-provenance.awk ext/session/session.c > ext/session/session.c.r2-new; \
+    mv ext/session/session.c.r2-new ext/session/session.c; \
+    make -j2 sapi/fpm/php-fpm; \
+    test -x sapi/fpm/php-fpm

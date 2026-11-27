@@ -1,0 +1,22 @@
+server {
+    listen 8080;
+    server_name localhost;
+    root /var/www/html;
+    location / { return 404; }
+    location ~ ^/(runtime|multipart|worker)\.php$ {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html$fastcgi_script_name;
+        fastcgi_pass fpm-restricted:9000;
+    }
+}
+server {
+    listen 8081;
+    server_name localhost;
+    root /var/www/html;
+    location / { return 404; }
+    location ~ ^/(runtime|multipart|worker)\.php$ {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME /var/www/html$fastcgi_script_name;
+        fastcgi_pass fpm-observable:9000;
+    }
+}

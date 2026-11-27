@@ -1,0 +1,25 @@
+{
+  "id": "phpinfo-workflow",
+  "name": "Public PHP configuration information disclosure",
+  "severity": "medium",
+  "description": "A PHP configuration page can disclose runtime configuration to an unauthenticated HTTP client.",
+  "remediation": "Remove phpinfo pages from deployed environments or restrict access.",
+  "steps": [
+    {
+      "use": "http.request",
+      "method": "GET",
+      "auth_context": "anonymous",
+      "path": "./phpinfo.php",
+      "save_as": "page"
+    },
+    {
+      "use": "response.phpinfo_public",
+      "input": "page",
+      "save_as": "public"
+    }
+  ],
+  "result": {
+    "confirmed_when": "public",
+    "status": "confirmed"
+  }
+}

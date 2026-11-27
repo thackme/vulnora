@@ -1,0 +1,4139 @@
+{
+  "generator_version": "0.99.27",
+  "generated_at": "2026-11-22T17:27:04Z",
+  "submission_summary": {
+    "executive_summary": "Offline review of 34 supplied completed reports: 10 source-confirmed findings, 4 potential findings, 43 observations, 9 scoped negative controls and 0 operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.",
+    "coverage": [
+      {
+        "source": "absolute-timeout.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "absolute-timeout.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "absolute-timeout.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Server-side absolute session timeout policy assessment",
+        "evidence_references": [
+          "observation:54"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "auth-session-v065.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "auth-session-v065.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "auth-session-v065.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Approved isolated PHP form login and session observation",
+        "evidence_references": [
+          "observation:47"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "authorization-decision-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "authorization-decision-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "authorization-decision-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Explicit authorization policy decision for policy-insecure",
+        "evidence_references": [
+          "observation:56"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "authorization-decision-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Explicit authorization policy decision for policy-secure",
+        "evidence_references": [
+          "observation:57"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "command-secure-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "command-secure-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "command-secure-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Controlled command injection",
+        "evidence_references": [
+          "negative_control:60"
+        ],
+        "outcomes": [
+          "not_observed"
+        ]
+      },
+      {
+        "source": "command-vulnerable-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Controlled PHP shell metacharacter interpretation in local lab",
+        "evidence_references": [
+          "confirmed:2"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "command-vulnerable-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "command-vulnerable-v0961.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "deser-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "deser-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "deser-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP object deserialization",
+        "evidence_references": [
+          "observation:44"
+        ],
+        "outcomes": [
+          "inconclusive"
+        ]
+      },
+      {
+        "source": "deser-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Controlled PHP object instantiation during deserialization",
+        "evidence_references": [
+          "confirmed:9"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "deser-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "deser-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "dvwa-command-high-v0881.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "high",
+        "category": "Command injection",
+        "evidence_references": [
+          "negative_control:65"
+        ],
+        "outcomes": [
+          "not_demonstrated"
+        ]
+      },
+      {
+        "source": "dvwa-command-low-v0881.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "low",
+        "category": "Command injection",
+        "evidence_references": [
+          "confirmed:6"
+        ],
+        "outcomes": [
+          "confirmed_in_approved_lab"
+        ]
+      },
+      {
+        "source": "dvwa-fi-high-v086.json",
+        "target": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+        "category": "Controlled file inclusion",
+        "evidence_references": [
+          "negative_control:64"
+        ],
+        "outcomes": [
+          "not_observed"
+        ]
+      },
+      {
+        "source": "dvwa-fi-low-v086.json",
+        "target": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+        "category": "Controlled local file inclusion canary observed",
+        "evidence_references": [
+          "confirmed:5"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "dvwa-high-v085.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "high",
+        "category": "SQL injection",
+        "evidence_references": [
+          "negative_control:62"
+        ],
+        "outcomes": [
+          "not_demonstrated"
+        ]
+      },
+      {
+        "source": "dvwa-low-v085.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "low",
+        "category": "SQL injection",
+        "evidence_references": [
+          "confirmed:3"
+        ],
+        "outcomes": [
+          "confirmed_in_approved_lab"
+        ]
+      },
+      {
+        "source": "dvwa-xss-browser-high-v089.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "high",
+        "category": "Reflected XSS",
+        "evidence_references": [
+          "negative_control:66"
+        ],
+        "outcomes": [
+          "not_demonstrated"
+        ]
+      },
+      {
+        "source": "dvwa-xss-browser-low-v089.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "low",
+        "category": "Reflected XSS",
+        "evidence_references": [
+          "confirmed:7"
+        ],
+        "outcomes": [
+          "confirmed_in_approved_lab"
+        ]
+      },
+      {
+        "source": "dvwa-xss-high-v086.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "high",
+        "category": "Reflected XSS",
+        "evidence_references": [
+          "negative_control:63"
+        ],
+        "outcomes": [
+          "not_demonstrated"
+        ]
+      },
+      {
+        "source": "dvwa-xss-low-v086.json",
+        "target": "http://192.168.189.128/dvwa/",
+        "security_level": "low",
+        "category": "Reflected HTML injection",
+        "evidence_references": [
+          "confirmed:4"
+        ],
+        "outcomes": [
+          "confirmed_raw_markup_reflection_in_approved_lab"
+        ]
+      },
+      {
+        "source": "fi-secure-v095.json",
+        "target": "http://127.0.0.1:8080/fi-secure/",
+        "category": "Controlled file inclusion",
+        "evidence_references": [
+          "negative_control:58",
+          "negative_control:59"
+        ],
+        "outcomes": [
+          "not_observed",
+          "not_observed"
+        ]
+      },
+      {
+        "source": "fi-vulnerable-v095.json",
+        "target": "http://127.0.0.1:8080/fi/",
+        "category": "Controlled local file inclusion canary observed",
+        "evidence_references": [
+          "confirmed:1"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "idle-timeout.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "idle-timeout.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "idle-timeout.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Server-side idle session timeout policy assessment",
+        "evidence_references": [
+          "observation:55"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "loose-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "loose-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "loose-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP loose comparison bypass",
+        "evidence_references": [
+          "observation:43"
+        ],
+        "outcomes": [
+          "inconclusive"
+        ]
+      },
+      {
+        "source": "loose-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Controlled PHP numeric-string loose comparison allows mismatched token",
+        "evidence_references": [
+          "confirmed:8"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "loose-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "loose-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "mutillidae-sql-auth-v090.json",
+        "target": "http://192.168.189.133/mutillidae/index.php?page=user-info.php",
+        "category": "PHP technology disclosure via workflow",
+        "evidence_references": [
+          "potential:13"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "mutillidae-sql-auth-v090.json",
+        "target": "http://192.168.189.133/mutillidae/index.php?page=user-info.php",
+        "category": "Potential PHP info disclosure via workflow",
+        "evidence_references": [
+          "potential:14"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "mutillidae-traversal-v094.json",
+        "target": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+        "category": "Controlled path traversal",
+        "evidence_references": [
+          "observation:45"
+        ],
+        "outcomes": [
+          "inconclusive"
+        ]
+      },
+      {
+        "source": "php-upload-secure.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "php-upload-secure.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "php-upload-secure.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Secure upload fixture review",
+        "evidence_references": [
+          "observation:46"
+        ],
+        "outcomes": [
+          "inconclusive"
+        ]
+      },
+      {
+        "source": "php-upload.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Approved harmless upload is publicly retrievable",
+        "evidence_references": [
+          "confirmed:10"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "php-upload.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "php-upload.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:18"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP runtime advisory CVE-2026-109618",
+        "evidence_references": [
+          "observation:19"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP runtime advisory CVE-2026-109619",
+        "evidence_references": [
+          "observation:20"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2000-0967",
+        "evidence_references": [
+          "observation:21"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2006-3011",
+        "evidence_references": [
+          "observation:22"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2022-37454",
+        "evidence_references": [
+          "observation:23"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2025-1218",
+        "evidence_references": [
+          "observation:24"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2025-14177",
+        "evidence_references": [
+          "observation:25"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2025-14178",
+        "evidence_references": [
+          "observation:26"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2025-14180",
+        "evidence_references": [
+          "observation:27"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2025-14181",
+        "evidence_references": [
+          "observation:28"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-17543",
+        "evidence_references": [
+          "observation:29"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-17544",
+        "evidence_references": [
+          "observation:30"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-17545",
+        "evidence_references": [
+          "observation:31"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-6103",
+        "evidence_references": [
+          "observation:32"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-7260",
+        "evidence_references": [
+          "observation:33"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-91765",
+        "evidence_references": [
+          "observation:34"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-91766",
+        "evidence_references": [
+          "observation:35"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-91767",
+        "evidence_references": [
+          "observation:36"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-91768",
+        "evidence_references": [
+          "observation:37"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-91769",
+        "evidence_references": [
+          "observation:38"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-92842",
+        "evidence_references": [
+          "observation:39"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-93682",
+        "evidence_references": [
+          "observation:40"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v0992.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "SQL injection",
+        "evidence_references": [
+          "observation:41",
+          "observation:42"
+        ],
+        "outcomes": [
+          "skipped",
+          "skipped"
+        ]
+      },
+      {
+        "source": "session-expiry.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "session-expiry.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "session-expiry.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Server session invalidation observation",
+        "evidence_references": [
+          "observation:51"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "session-issue.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "session-issue.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "session-issue.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Server session cookie issuance observation",
+        "evidence_references": [
+          "observation:53"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "session-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "session-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "session-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Application-defined marker continuity observation",
+        "evidence_references": [
+          "observation:48"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "session-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Application-defined authentication marker observation",
+        "evidence_references": [
+          "observation:49"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "session-reuse.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "session-reuse.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "session-reuse.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Session reuse denied after logout",
+        "evidence_references": [
+          "observation:52"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "session-rotation.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "session-rotation.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "session-rotation.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Session identifier rotation after lab login",
+        "evidence_references": [
+          "observation:50"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "traversal-positive-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "traversal-positive-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "traversal-positive-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:15"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "traversal-positive-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+        "category": "Controlled path traversal",
+        "evidence_references": [
+          "observation:16"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "traversal-secure-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:11"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "traversal-secure-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:12"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "traversal-secure-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:17"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "traversal-secure-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+        "category": "Controlled path traversal",
+        "evidence_references": [
+          "negative_control:61"
+        ],
+        "outcomes": [
+          "not_observed"
+        ]
+      }
+    ],
+    "remediation_priorities": [
+      {
+        "reference": "confirmed:1",
+        "priority": "1 — Address confirmed finding",
+        "category": "Controlled local file inclusion canary observed",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Use a fixed allowlist of page identifiers and resolve only approved files.",
+        "source": "fi-vulnerable-v095.json"
+      },
+      {
+        "reference": "confirmed:2",
+        "priority": "1 — Address confirmed finding",
+        "category": "Controlled PHP shell metacharacter interpretation in local lab",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Avoid shell execution on untrusted input; use direct APIs and strict server-side allowlists.",
+        "source": "command-vulnerable-v0961.json"
+      },
+      {
+        "reference": "confirmed:5",
+        "priority": "1 — Address confirmed finding",
+        "category": "Controlled local file inclusion canary observed",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Use a fixed allowlist of page identifiers and resolve only approved files.",
+        "source": "dvwa-fi-low-v086.json"
+      },
+      {
+        "reference": "confirmed:8",
+        "priority": "1 — Address confirmed finding",
+        "category": "Controlled PHP numeric-string loose comparison allows mismatched token",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Use strict typed validation and hash_equals for appropriate string secrets. Avoid loose equality for authorization decisions.",
+        "source": "loose-vulnerable-v086.json"
+      },
+      {
+        "reference": "confirmed:9",
+        "priority": "1 — Address confirmed finding",
+        "category": "Controlled PHP object instantiation during deserialization",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Avoid unserialize on untrusted input; prefer JSON and typed validation, or reject objects.",
+        "source": "deser-vulnerable-v086.json"
+      },
+      {
+        "reference": "confirmed:10",
+        "priority": "1 — Address confirmed finding",
+        "category": "Approved harmless upload is publicly retrievable",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Store uploads outside the public web root; restrict retrieval through authorization and enforce server-side file policies.",
+        "source": "php-upload.json"
+      },
+      {
+        "reference": "confirmed:3",
+        "priority": "1 — Address confirmed finding",
+        "category": "SQL injection",
+        "severity": "unrated",
+        "risk_level": "not_rated",
+        "action": "Use parameterized queries for the id input, enforce input types, and apply least privilege to database access.",
+        "source": "dvwa-low-v085.json"
+      },
+      {
+        "reference": "confirmed:4",
+        "priority": "1 — Address confirmed finding",
+        "category": "Reflected HTML injection",
+        "severity": "unrated",
+        "risk_level": "not_rated",
+        "action": "Contextually encode untrusted output and use templating with automatic HTML escaping",
+        "source": "dvwa-xss-low-v086.json"
+      },
+      {
+        "reference": "confirmed:6",
+        "priority": "1 — Address confirmed finding",
+        "category": "Command injection",
+        "severity": "unrated",
+        "risk_level": "not_rated",
+        "action": "Avoid invoking shells with untrusted input; use direct system APIs and strict validation.",
+        "source": "dvwa-command-low-v0881.json"
+      },
+      {
+        "reference": "confirmed:7",
+        "priority": "1 — Address confirmed finding",
+        "category": "Reflected XSS",
+        "severity": "unrated",
+        "risk_level": "not_rated",
+        "action": "Use context-sensitive output encoding and a restrictive Content Security Policy.",
+        "source": "dvwa-xss-browser-low-v089.json"
+      },
+      {
+        "reference": "potential:12",
+        "priority": "2 — Validate potential finding",
+        "category": "Potentially exposed phpinfo page",
+        "severity": "medium",
+        "risk_level": "provisional_medium",
+        "action": "Remove or restrict publicly accessible phpinfo pages.",
+        "source": "command-vulnerable-v0961.json, command-secure-v0961.json, traversal-positive-v0993.json, traversal-secure-v0993.json, runtime-v0992.json, loose-vulnerable-v086.json, loose-secure-v086.json, deser-vulnerable-v086.json, deser-secure-v086.json, php-upload.json, php-upload-secure.json, auth-session-v065.json, session-report.json, session-rotation.json, session-expiry.json, session-reuse.json, session-issue.json, absolute-timeout.json, idle-timeout.json, authorization-decision-report.json"
+      },
+      {
+        "reference": "potential:14",
+        "priority": "2 — Validate potential finding",
+        "category": "Potential PHP info disclosure via workflow",
+        "severity": "medium",
+        "risk_level": "provisional_medium",
+        "action": "Restrict access to PHP configuration pages",
+        "source": "mutillidae-sql-auth-v090.json"
+      },
+      {
+        "reference": "potential:11",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP technology disclosure",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+        "source": "command-vulnerable-v0961.json, command-secure-v0961.json, traversal-positive-v0993.json, traversal-secure-v0993.json, runtime-v0992.json, loose-vulnerable-v086.json, loose-secure-v086.json, deser-vulnerable-v086.json, deser-secure-v086.json, php-upload.json, php-upload-secure.json, auth-session-v065.json, session-report.json, session-rotation.json, session-expiry.json, session-reuse.json, session-issue.json, absolute-timeout.json, idle-timeout.json, authorization-decision-report.json"
+      },
+      {
+        "reference": "potential:13",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP technology disclosure via workflow",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Disable unnecessary expose_php headers in production",
+        "source": "mutillidae-sql-auth-v090.json"
+      }
+    ]
+  },
+  "assessment_matrix": [
+    {
+      "reference": "confirmed:1",
+      "group": "confirmed",
+      "category": "Controlled local file inclusion canary observed",
+      "endpoint": "http://127.0.0.1:8080/fi/",
+      "parameter": "page",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-98",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "Controlled canary file inclusion (source-described); unrestricted access not established",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "Controlled canary file inclusion (source-described); unrestricted access not established",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "Controlled canary matched for GET parameter \"page\"; marker absent from baseline",
+      "sources": "fi-vulnerable-v095.json",
+      "remediation": "Use a fixed allowlist of page identifiers and resolve only approved files.",
+      "limitations": "A controlled test file was returned through a user-controlled file parameter; this does not prove unrestricted file access or execution."
+    },
+    {
+      "reference": "confirmed:2",
+      "group": "confirmed",
+      "category": "Controlled PHP shell metacharacter interpretation in local lab",
+      "endpoint": "http://127.0.0.1:8080/command-vulnerable.php?input=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-78",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "Fixed harmless shell separator marker (source-described); arbitrary execution not established",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "Fixed harmless shell separator marker (source-described); arbitrary execution not established",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "Workflow matched: verified",
+      "sources": "command-vulnerable-v0961.json",
+      "remediation": "Avoid shell execution on untrusted input; use direct APIs and strict server-side allowlists.",
+      "limitations": "Fixed harmless echo marker demonstrates command separator interpretation only within a deliberately vulnerable localhost PHP fixture; no arbitrary command execution or system access claim."
+    },
+    {
+      "reference": "confirmed:3",
+      "group": "confirmed",
+      "category": "SQL injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "confirmed_in_approved_lab",
+      "severity": "unrated",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "not_rated",
+      "risk_basis": "Source impact severity unavailable; operator review required.",
+      "impact_scope": "read-only conditional record-selection behavior demonstrated",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "bounded_boolean_query_influence_demonstrated",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "bounded_boolean_query_influence_demonstrated",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "two matching boolean predicate control sets with stable semantic record digests; see rounds",
+      "sources": "dvwa-low-v085.json",
+      "remediation": "Use parameterized queries for the id input, enforce input types, and apply least privilege to database access.",
+      "limitations": "DVWA-specific controlled proof. No enumeration, exfiltration, privilege escalation or broader impact demonstrated."
+    },
+    {
+      "reference": "confirmed:4",
+      "group": "confirmed",
+      "category": "Reflected HTML injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "confirmed_raw_markup_reflection_in_approved_lab",
+      "severity": "unrated",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "not_rated",
+      "risk_basis": "Source impact severity unavailable; operator review required.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "mapping_basis": "unmapped",
+      "exploitability": "unescaped_html_markup_reflection_demonstrated",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "unescaped_html_markup_reflection_demonstrated",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "two independent inert markup probes were returned unescaped",
+      "sources": "dvwa-xss-low-v086.json",
+      "remediation": "Contextually encode untrusted output and use templating with automatic HTML escaping",
+      "limitations": "Not a confirmed XSS finding; no JavaScript execution or browser DOM inspection performed"
+    },
+    {
+      "reference": "confirmed:5",
+      "group": "confirmed",
+      "category": "Controlled local file inclusion canary observed",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+      "parameter": "page",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-98",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "Controlled canary file inclusion (source-described); unrestricted access not established",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "Controlled canary file inclusion (source-described); unrestricted access not established",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "Controlled canary matched for GET parameter \"page\"; marker absent from baseline",
+      "sources": "dvwa-fi-low-v086.json",
+      "remediation": "Use a fixed allowlist of page identifiers and resolve only approved files.",
+      "limitations": "A controlled test file was returned through a user-controlled file parameter; this does not prove unrestricted file access or execution."
+    },
+    {
+      "reference": "confirmed:6",
+      "group": "confirmed",
+      "category": "Command injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "classification": "confirmed_in_approved_lab",
+      "severity": "unrated",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "not_rated",
+      "risk_basis": "Source impact severity unavailable; operator review required.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-78",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "bounded_shell_separator_echo_demonstrated",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "bounded_shell_separator_echo_demonstrated",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "Two distinct controlled shell separator echo markers returned as complete command-output lines; see probes",
+      "sources": "dvwa-command-low-v0881.json",
+      "remediation": "Avoid invoking shells with untrusted input; use direct system APIs and strict validation.",
+      "limitations": "DVWA-specific non-destructive command interpretation. No arbitrary OS access, privilege escalation, or data access established."
+    },
+    {
+      "reference": "confirmed:7",
+      "group": "confirmed",
+      "category": "Reflected XSS",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "confirmed_in_approved_lab",
+      "severity": "unrated",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "not_rated",
+      "risk_basis": "Source impact severity unavailable; operator review required.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-79",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "bounded_browser_dom_mutation_demonstrated",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "bounded_browser_dom_mutation_demonstrated",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "two independent event-handler DOM attribute markers observed by Chromium automation with clean baselines",
+      "sources": "dvwa-xss-browser-low-v089.json",
+      "remediation": "Use context-sensitive output encoding and a restrictive Content Security Policy.",
+      "limitations": "Confirms JavaScript execution only in the approved DVWA browser lab. No cookie access, data exfiltration, or impact beyond DOM mutation."
+    },
+    {
+      "reference": "confirmed:8",
+      "group": "confirmed",
+      "category": "Controlled PHP numeric-string loose comparison allows mismatched token",
+      "endpoint": "http://127.0.0.1:8080/type-juggle-vulnerable.php?token=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "mapping_basis": "unmapped",
+      "exploitability": "Mismatched numeric-string token accepted by fixture (source-described); no real account bypass",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "Mismatched numeric-string token accepted by fixture (source-described); no real account bypass",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "Workflow matched: verified",
+      "sources": "loose-vulnerable-v086.json",
+      "remediation": "Use strict typed validation and hash_equals for appropriate string secrets. Avoid loose equality for authorization decisions.",
+      "limitations": "Lab-only policy proof that a different numeric-looking string is accepted like an exact reference. No real authentication or production credential claim."
+    },
+    {
+      "reference": "confirmed:9",
+      "group": "confirmed",
+      "category": "Controlled PHP object instantiation during deserialization",
+      "endpoint": "http://127.0.0.1:8080/deser-vulnerable.php?data=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-502",
+      "owasp": "A08:2025 Software or Data Integrity Failures",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "Harmless PHP __wakeup marker invoked (source-described); no gadget chain demonstrated",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "Harmless PHP __wakeup marker invoked (source-described); no gadget chain demonstrated",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "Workflow matched: verified",
+      "sources": "deser-vulnerable-v086.json",
+      "remediation": "Avoid unserialize on untrusted input; prefer JSON and typed validation, or reject objects.",
+      "limitations": "Fixed property-free lab object triggered a harmless __wakeup marker. Does not prove a gadget chain or arbitrary code execution."
+    },
+    {
+      "reference": "confirmed:10",
+      "group": "confirmed",
+      "category": "Approved harmless upload is publicly retrievable",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/received/vulnora-proof.txt",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "mapping_basis": "unmapped",
+      "exploitability": "Harmless text upload and retrieval (source-described); executable upload and arbitrary code execution not established",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "Harmless text upload and retrieval (source-described); executable upload and arbitrary code execution not established",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "Workflow matched: verified",
+      "sources": "php-upload.json",
+      "remediation": "Store uploads outside the public web root; restrict retrieval through authorization and enforce server-side file policies.",
+      "limitations": "A non-executable lab text upload was accessible at a known public URL after an explicitly approved multipart POST. This does not demonstrate executable uploads or code execution."
+    },
+    {
+      "reference": "potential:11",
+      "group": "potential",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "sources": "command-vulnerable-v0961.json, command-secure-v0961.json, traversal-positive-v0993.json, traversal-secure-v0993.json, runtime-v0992.json, loose-vulnerable-v086.json, loose-secure-v086.json, deser-vulnerable-v086.json, deser-secure-v086.json, php-upload.json, php-upload-secure.json, auth-session-v065.json, session-report.json, session-rotation.json, session-expiry.json, session-reuse.json, session-issue.json, absolute-timeout.json, idle-timeout.json, authorization-decision-report.json",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version."
+    },
+    {
+      "reference": "potential:12",
+      "group": "potential",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "severity": "medium",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_medium",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "response body contains \"PHP Version\"",
+      "sources": "command-vulnerable-v0961.json, command-secure-v0961.json, traversal-positive-v0993.json, traversal-secure-v0993.json, runtime-v0992.json, loose-vulnerable-v086.json, loose-secure-v086.json, deser-vulnerable-v086.json, deser-secure-v086.json, php-upload.json, php-upload-secure.json, auth-session-v065.json, session-report.json, session-rotation.json, session-expiry.json, session-reuse.json, session-issue.json, absolute-timeout.json, idle-timeout.json, authorization-decision-report.json",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify."
+    },
+    {
+      "reference": "potential:13",
+      "group": "potential",
+      "category": "PHP technology disclosure via workflow",
+      "endpoint": "http://192.168.189.133/mutillidae/",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "Workflow matched: detected",
+      "sources": "mutillidae-sql-auth-v090.json",
+      "remediation": "Disable unnecessary expose_php headers in production",
+      "limitations": "PHP technology revealed through HTTP header"
+    },
+    {
+      "reference": "potential:14",
+      "group": "potential",
+      "category": "Potential PHP info disclosure via workflow",
+      "endpoint": "http://192.168.189.133/mutillidae/phpinfo.php",
+      "classification": "potential",
+      "severity": "medium",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_medium",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "Workflow matched: match",
+      "sources": "mutillidae-sql-auth-v090.json",
+      "remediation": "Restrict access to PHP configuration pages",
+      "limitations": "PHP information page may expose configuration"
+    },
+    {
+      "reference": "observation:15",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server",
+      "sources": "traversal-positive-v0993.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:16",
+      "group": "observation",
+      "category": "Controlled path traversal",
+      "endpoint": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+      "parameter": "file",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "cwe": "CWE-22",
+      "owasp": "A01:2025 Broken Access Control",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "controlled canary marker observed",
+      "sources": "traversal-positive-v0993.json",
+      "remediation": "Use fixed file identifiers and enforce canonical path containment.",
+      "limitations": "Controlled marker response only; arbitrary file access and directory boundary crossing are not established."
+    },
+    {
+      "reference": "observation:17",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server",
+      "sources": "traversal-secure-v0993.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:18",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server",
+      "sources": "runtime-v0992.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:19",
+      "group": "observation",
+      "category": "PHP runtime advisory CVE-2026-109618",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: Exact PHP patch version not observed; applicability cannot be established; source confidence=low; source references: https://github.com/advisories/GHSA-w8hw-w9fx-j79w; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "sources": "runtime-v0992.json",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:20",
+      "group": "observation",
+      "category": "PHP runtime advisory CVE-2026-109619",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: Exact PHP patch version not observed; applicability cannot be established; source confidence=low; source references: https://github.com/advisories/GHSA-6wmf-4rv5-p3rp; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "sources": "runtime-v0992.json",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:21",
+      "group": "observation",
+      "category": "PHP advisory CVE-2000-0967",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2000-0967",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:22",
+      "group": "observation",
+      "category": "PHP advisory CVE-2006-3011",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2006-3011",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:23",
+      "group": "observation",
+      "category": "PHP advisory CVE-2022-37454",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2022-37454",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:24",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-1218",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-1218",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:25",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14177",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14177",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:26",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14178",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14178",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:27",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14180",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14180",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:28",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14181",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14181",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:29",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17543",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17543",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:30",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17544",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17544",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:31",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17545",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17545",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:32",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-6103",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-6103",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:33",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-7260",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-7260",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:34",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91765",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91765",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:35",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91766",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91766",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:36",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91767",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91767",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:37",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91768",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91768",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:38",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91769",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91769",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:39",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-92842",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-92842",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:40",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-93682",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-93682",
+      "sources": "runtime-v0992.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:41",
+      "group": "observation",
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/echo.php",
+      "parameter": "message",
+      "classification": "skipped",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "POST form requires a separately approved generic SQL POST workflow",
+      "sources": "runtime-v0992.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:42",
+      "group": "observation",
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php?search=1",
+      "parameter": "search",
+      "classification": "skipped",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "requires -active",
+      "sources": "runtime-v0992.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:43",
+      "group": "observation",
+      "category": "PHP loose comparison bypass",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Legacy fixture report lacks an explicit category-specific control outcome.",
+      "sources": "loose-secure-v086.json",
+      "remediation": "",
+      "limitations": "Absence of a finding does not establish secure behavior."
+    },
+    {
+      "reference": "observation:44",
+      "group": "observation",
+      "category": "PHP object deserialization",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Legacy fixture report lacks an explicit category-specific control outcome.",
+      "sources": "deser-secure-v086.json",
+      "remediation": "",
+      "limitations": "Absence of a finding does not establish secure behavior."
+    },
+    {
+      "reference": "observation:45",
+      "group": "observation",
+      "category": "Controlled path traversal",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+      "parameter": "page",
+      "classification": "inconclusive",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "cwe": "CWE-22",
+      "owasp": "A01:2025 Broken Access Control",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Parameter assessment workflow generic-path-traversal: not_observed; required completed-source diagnostic or binding not established",
+      "sources": "mutillidae-traversal-v094.json",
+      "remediation": "Use fixed file identifiers and enforce canonical path containment.",
+      "limitations": "Controlled marker response only; arbitrary file access and directory boundary crossing are not established."
+    },
+    {
+      "reference": "observation:46",
+      "group": "observation",
+      "category": "Secure upload fixture review",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "No confirmed upload finding; explicit upload control outcome not retained in legacy report.",
+      "sources": "php-upload-secure.json",
+      "remediation": "",
+      "limitations": "Upload rejection, retrieval denial and policy enforcement are not established."
+    },
+    {
+      "reference": "observation:47",
+      "group": "observation",
+      "category": "Approved isolated PHP form login and session observation",
+      "endpoint": "http://127.0.0.1:8080/auth-session/protected.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: authenticated",
+      "sources": "auth-session-v065.json",
+      "remediation": "No remediation inferred from a session demonstration.",
+      "limitations": "Local-only form authentication and protected resource verification; this does not prove a vulnerability."
+    },
+    {
+      "reference": "observation:48",
+      "group": "observation",
+      "category": "Application-defined marker continuity observation",
+      "endpoint": "http://127.0.0.1:8080/session-proof.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: observed",
+      "sources": "session-report.json",
+      "remediation": "Not applicable; diagnostic observation only.",
+      "limitations": "Observes the same local diagnostic marker in two configured-context requests. Does not verify authorization."
+    },
+    {
+      "reference": "observation:49",
+      "group": "observation",
+      "category": "Application-defined authentication marker observation",
+      "endpoint": "http://127.0.0.1:8080/session-proof.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: observed",
+      "sources": "session-report.json",
+      "remediation": "Not applicable; diagnostic observation only.",
+      "limitations": "Compares an application-specific response marker between anonymous and configured cookie contexts. Not a vulnerability finding."
+    },
+    {
+      "reference": "observation:50",
+      "group": "observation",
+      "category": "Session identifier rotation after lab login",
+      "endpoint": "http://127.0.0.1:8080/session-rotation.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: observed",
+      "sources": "session-rotation.json",
+      "remediation": "Not applicable to local test fixture.",
+      "limitations": "Checks that a PHP session identifier emitted before login changes after the configured login POST. The fixture reissues the pre-login cookie only for test comparison."
+    },
+    {
+      "reference": "observation:51",
+      "group": "observation",
+      "category": "Server session invalidation observation",
+      "endpoint": "http://127.0.0.1:8080/session-lifecycle.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: observed",
+      "sources": "session-expiry.json",
+      "remediation": "Not applicable to the local session fixture.",
+      "limitations": "Checks protected marker before logout and HTTP 401 denial afterward under the same server session context."
+    },
+    {
+      "reference": "observation:52",
+      "group": "observation",
+      "category": "Session reuse denied after logout",
+      "endpoint": "http://127.0.0.1:8080/session-lifecycle.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: observed",
+      "sources": "session-reuse.json",
+      "remediation": "Not applicable to local test fixture.",
+      "limitations": "Checks that an explicitly logged-out PHP session cannot access its former protected resource."
+    },
+    {
+      "reference": "observation:53",
+      "group": "observation",
+      "category": "Server session cookie issuance observation",
+      "endpoint": "http://127.0.0.1:8080/session-lifecycle.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: observed",
+      "sources": "session-issue.json",
+      "remediation": "Not applicable to the local session fixture.",
+      "limitations": "Checks a server-issued PHP session cookie for nonempty value and safe basic attributes. Does not prove login."
+    },
+    {
+      "reference": "observation:54",
+      "group": "observation",
+      "category": "Server-side absolute session timeout policy assessment",
+      "endpoint": "http://127.0.0.1:8080/session-absolute.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: assessment; source session timeout: absolute; outcome=secure; policy=4s; elapsed=4.006s; HTTP 200 to 401; scoped source control only",
+      "sources": "absolute-timeout.json",
+      "remediation": "Apply documented server-side session policy where needed.",
+      "limitations": "Compares protected-resource accessibility around an explicitly measured interval; inconclusive is not a vulnerability."
+    },
+    {
+      "reference": "observation:55",
+      "group": "observation",
+      "category": "Server-side idle session timeout policy assessment",
+      "endpoint": "http://127.0.0.1:8080/session-idle.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: assessment; source session timeout: idle; outcome=secure; policy=2s; elapsed=2.003s; HTTP 200 to 401; scoped source control only",
+      "sources": "idle-timeout.json",
+      "remediation": "Apply documented server-side session policy where needed.",
+      "limitations": "Compares protected-resource accessibility around an explicitly measured interval; inconclusive is not a vulnerability."
+    },
+    {
+      "reference": "observation:56",
+      "group": "observation",
+      "category": "Explicit authorization policy decision for policy-insecure",
+      "endpoint": "http://127.0.0.1:8080/protected-report-insecure.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: matched; source policy outcome: violation_candidate; expected access: deny",
+      "sources": "authorization-decision-report.json",
+      "remediation": "Review protected-resource policy if an unexpected access outcome occurs.",
+      "limitations": "Application-specific policy assessment; named cookies are not independently identity-verified."
+    },
+    {
+      "reference": "observation:57",
+      "group": "observation",
+      "category": "Explicit authorization policy decision for policy-secure",
+      "endpoint": "http://127.0.0.1:8080/protected-report.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: matched; source policy outcome: denied; expected access: deny",
+      "sources": "authorization-decision-report.json",
+      "remediation": "Review protected-resource policy if an unexpected access outcome occurs.",
+      "limitations": "Application-specific policy assessment; named cookies are not independently identity-verified."
+    },
+    {
+      "reference": "negative_control:58",
+      "group": "negative_control",
+      "category": "Controlled file inclusion",
+      "endpoint": "http://127.0.0.1:8080/fi-secure/",
+      "parameter": "page",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-98",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "Parameter assessment workflow fi-canary: not_observed",
+      "sources": "fi-secure-v095.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:59",
+      "group": "negative_control",
+      "category": "Controlled file inclusion",
+      "endpoint": "http://127.0.0.1:8080/fi-secure/?page=default",
+      "parameter": "page",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-98",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "Parameter assessment workflow fi-canary: not_observed",
+      "sources": "fi-secure-v095.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:60",
+      "group": "negative_control",
+      "category": "Controlled command injection",
+      "endpoint": "http://127.0.0.1:8080/command-secure.php",
+      "parameter": "input",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-78",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "baseline and independent control matched; fixture proof did not match",
+      "sources": "command-secure-v0961.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:61",
+      "group": "negative_control",
+      "category": "Controlled path traversal",
+      "endpoint": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+      "parameter": "file",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-22",
+      "owasp": "A01:2025 Broken Access Control",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "bounded controls completed without marker observation",
+      "sources": "traversal-secure-v0993.json",
+      "remediation": "Use fixed file identifiers and enforce canonical path containment.",
+      "limitations": "Controlled marker response only; arbitrary file access and directory boundary crossing are not established."
+    },
+    {
+      "reference": "negative_control:62",
+      "group": "negative_control",
+      "category": "SQL injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "not_demonstrated",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_demonstrated",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "two control sets did not both establish stable boolean query influence; no vulnerability claim",
+      "sources": "dvwa-high-v085.json",
+      "remediation": "",
+      "limitations": ""
+    },
+    {
+      "reference": "negative_control:63",
+      "group": "negative_control",
+      "category": "Reflected XSS",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "not_demonstrated",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-79",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_demonstrated",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "both independent raw markup probes were not reflected verbatim; no HTML injection or XSS claim",
+      "sources": "dvwa-xss-high-v086.json",
+      "remediation": "",
+      "limitations": ""
+    },
+    {
+      "reference": "negative_control:64",
+      "group": "negative_control",
+      "category": "Controlled file inclusion",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+      "parameter": "page",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-98",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "Parameter assessment workflow fi-canary: not_observed",
+      "sources": "dvwa-fi-high-v086.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:65",
+      "group": "negative_control",
+      "category": "Command injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "classification": "not_demonstrated",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-78",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_demonstrated",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "two approved command-output markers were not both observed; no vulnerability claim",
+      "sources": "dvwa-command-high-v0881.json",
+      "remediation": "",
+      "limitations": ""
+    },
+    {
+      "reference": "negative_control:66",
+      "group": "negative_control",
+      "category": "Reflected XSS",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "not_demonstrated",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-79",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_demonstrated",
+      "confidence_basis": "Only the configured control outcome is established, not absence of vulnerability.",
+      "evidence": "configured markers did not establish repeatable browser execution; not proof of XSS immunity",
+      "sources": "dvwa-xss-browser-high-v089.json",
+      "remediation": "",
+      "limitations": ""
+    }
+  ],
+  "schema_version": 2,
+  "report_type": "php_vulnerability_evidence_summary",
+  "mode": "offline_aggregation_no_network",
+  "sources": [
+    {
+      "file": "absolute-timeout.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "auth-session-v065.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "isolated_workflow_session_verified",
+      "findings": 2
+    },
+    {
+      "file": "authorization-decision-report.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "named-contexts-supplied-unverified",
+      "findings": 2
+    },
+    {
+      "file": "command-secure-v0961.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "command-vulnerable-v0961.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 3
+    },
+    {
+      "file": "deser-secure-v086.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "deser-vulnerable-v086.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 3
+    },
+    {
+      "file": "dvwa-command-high-v0881.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "not_demonstrated",
+      "status": "completed",
+      "security_level": "high",
+      "authentication": "authenticated_verified",
+      "findings": 0,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-command-low-v0881.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "confirmed_lab_post_command_interpretation",
+      "status": "completed",
+      "security_level": "low",
+      "authentication": "authenticated_verified",
+      "findings": 1,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-fi-high-v086.json",
+      "target": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+      "status": "completed",
+      "authentication": "cookie-supplied-unverified",
+      "findings": 0
+    },
+    {
+      "file": "dvwa-fi-low-v086.json",
+      "target": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+      "status": "completed",
+      "authentication": "cookie-supplied-unverified",
+      "findings": 1
+    },
+    {
+      "file": "dvwa-high-v085.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "not_demonstrated",
+      "status": "completed",
+      "security_level": "high",
+      "authentication": "authenticated_verified",
+      "findings": 0,
+      "requests": 11
+    },
+    {
+      "file": "dvwa-low-v085.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "confirmed_lab_boolean_sqli",
+      "status": "completed",
+      "security_level": "low",
+      "authentication": "authenticated_verified",
+      "findings": 1,
+      "requests": 11
+    },
+    {
+      "file": "dvwa-xss-browser-high-v089.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "not_demonstrated",
+      "status": "completed",
+      "security_level": "high",
+      "authentication": "authenticated_verified",
+      "findings": 0,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-xss-browser-low-v089.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "confirmed_browser_xss_execution",
+      "status": "completed",
+      "security_level": "low",
+      "authentication": "authenticated_verified",
+      "findings": 1,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-xss-high-v086.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "not_demonstrated",
+      "status": "completed",
+      "security_level": "high",
+      "authentication": "authenticated_verified",
+      "findings": 0,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-xss-low-v086.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "raw_html_reflection_observed",
+      "status": "completed",
+      "security_level": "low",
+      "authentication": "authenticated_verified",
+      "findings": 1,
+      "requests": 7
+    },
+    {
+      "file": "fi-secure-v095.json",
+      "target": "http://127.0.0.1:8080/fi-secure/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 0
+    },
+    {
+      "file": "fi-vulnerable-v095.json",
+      "target": "http://127.0.0.1:8080/fi/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 1
+    },
+    {
+      "file": "idle-timeout.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "loose-secure-v086.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "loose-vulnerable-v086.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 3
+    },
+    {
+      "file": "mutillidae-sql-auth-v090.json",
+      "target": "http://192.168.189.133/mutillidae/index.php?page=user-info.php",
+      "status": "completed",
+      "authentication": "authenticated_verified_with_cookie",
+      "findings": 2
+    },
+    {
+      "file": "mutillidae-traversal-v094.json",
+      "target": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 0
+    },
+    {
+      "file": "php-upload-secure.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "php-upload.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 3
+    },
+    {
+      "file": "runtime-v0992.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "session-expiry.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "named-contexts-supplied-unverified",
+      "findings": 2
+    },
+    {
+      "file": "session-issue.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "session-report.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "cookie-supplied-unverified",
+      "findings": 2
+    },
+    {
+      "file": "session-reuse.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "named-contexts-supplied-unverified",
+      "findings": 2
+    },
+    {
+      "file": "session-rotation.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "named-contexts-supplied-unverified",
+      "findings": 2
+    },
+    {
+      "file": "traversal-positive-v0993.json",
+      "target": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "traversal-secure-v0993.json",
+      "target": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "vulnerability_id": "php.file_path_control",
+      "category": "Controlled local file inclusion canary observed",
+      "endpoint": "http://127.0.0.1:8080/fi/",
+      "parameter": "page",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "fi-vulnerable-v095.json",
+      "source_files": [
+        "fi-vulnerable-v095.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Controlled canary matched for GET parameter \"page\"; marker absent from baseline",
+      "exploitability": "Controlled canary file inclusion (source-described); unrestricted access not established",
+      "severity": "medium",
+      "limitations": "A controlled test file was returned through a user-controlled file parameter; this does not prove unrestricted file access or execution.",
+      "remediation": "Use a fixed allowlist of page identifiers and resolve only approved files.",
+      "authentication": "not-configured"
+    },
+    {
+      "vulnerability_id": "php.controlled_command_injection",
+      "category": "Controlled PHP shell metacharacter interpretation in local lab",
+      "endpoint": "http://127.0.0.1:8080/command-vulnerable.php?input=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-vulnerable-v0961.json",
+      "source_files": [
+        "command-vulnerable-v0961.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "exploitability": "Fixed harmless shell separator marker (source-described); arbitrary execution not established",
+      "severity": "medium",
+      "limitations": "Fixed harmless echo marker demonstrates command separator interpretation only within a deliberately vulnerable localhost PHP fixture; no arbitrary command execution or system access claim.",
+      "remediation": "Avoid shell execution on untrusted input; use direct APIs and strict server-side allowlists.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "SQL injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "confirmed_in_approved_lab",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-low-v085.json",
+      "source_files": [
+        "dvwa-low-v085.json"
+      ],
+      "evidence_count": 1,
+      "impact_scope": "read-only conditional record-selection behavior demonstrated",
+      "evidence": "two matching boolean predicate control sets with stable semantic record digests; see rounds",
+      "exploitability": "bounded_boolean_query_influence_demonstrated",
+      "severity": "unrated",
+      "limitations": "DVWA-specific controlled proof. No enumeration, exfiltration, privilege escalation or broader impact demonstrated.",
+      "remediation": "Use parameterized queries for the id input, enforce input types, and apply least privilege to database access.",
+      "security_level": "low",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "Reflected HTML injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "confirmed_raw_markup_reflection_in_approved_lab",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-xss-low-v086.json",
+      "source_files": [
+        "dvwa-xss-low-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "two independent inert markup probes were returned unescaped",
+      "exploitability": "unescaped_html_markup_reflection_demonstrated",
+      "severity": "unrated",
+      "limitations": "Not a confirmed XSS finding; no JavaScript execution or browser DOM inspection performed",
+      "remediation": "Contextually encode untrusted output and use templating with automatic HTML escaping",
+      "security_level": "low",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "vulnerability_id": "php.file_path_control",
+      "category": "Controlled local file inclusion canary observed",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+      "parameter": "page",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-fi-low-v086.json",
+      "source_files": [
+        "dvwa-fi-low-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Controlled canary matched for GET parameter \"page\"; marker absent from baseline",
+      "exploitability": "Controlled canary file inclusion (source-described); unrestricted access not established",
+      "severity": "medium",
+      "limitations": "A controlled test file was returned through a user-controlled file parameter; this does not prove unrestricted file access or execution.",
+      "remediation": "Use a fixed allowlist of page identifiers and resolve only approved files.",
+      "authentication": "cookie-supplied-unverified"
+    },
+    {
+      "category": "Command injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "classification": "confirmed_in_approved_lab",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-command-low-v0881.json",
+      "source_files": [
+        "dvwa-command-low-v0881.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Two distinct controlled shell separator echo markers returned as complete command-output lines; see probes",
+      "exploitability": "bounded_shell_separator_echo_demonstrated",
+      "severity": "unrated",
+      "limitations": "DVWA-specific non-destructive command interpretation. No arbitrary OS access, privilege escalation, or data access established.",
+      "remediation": "Avoid invoking shells with untrusted input; use direct system APIs and strict validation.",
+      "security_level": "low",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "Reflected XSS",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "confirmed_in_approved_lab",
+      "evidence_origin": "source_reported_playwright_browser_automation",
+      "source_file": "dvwa-xss-browser-low-v089.json",
+      "source_files": [
+        "dvwa-xss-browser-low-v089.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "two independent event-handler DOM attribute markers observed by Chromium automation with clean baselines",
+      "exploitability": "bounded_browser_dom_mutation_demonstrated",
+      "severity": "unrated",
+      "limitations": "Confirms JavaScript execution only in the approved DVWA browser lab. No cookie access, data exfiltration, or impact beyond DOM mutation.",
+      "remediation": "Use context-sensitive output encoding and a restrictive Content Security Policy.",
+      "security_level": "low",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "vulnerability_id": "php.loose_comparison_bypass",
+      "category": "Controlled PHP numeric-string loose comparison allows mismatched token",
+      "endpoint": "http://127.0.0.1:8080/type-juggle-vulnerable.php?token=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "loose-vulnerable-v086.json",
+      "source_files": [
+        "loose-vulnerable-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "exploitability": "Mismatched numeric-string token accepted by fixture (source-described); no real account bypass",
+      "severity": "medium",
+      "limitations": "Lab-only policy proof that a different numeric-looking string is accepted like an exact reference. No real authentication or production credential claim.",
+      "remediation": "Use strict typed validation and hash_equals for appropriate string secrets. Avoid loose equality for authorization decisions.",
+      "authentication": "not-configured"
+    },
+    {
+      "vulnerability_id": "php.unsafe_object_deserialization",
+      "category": "Controlled PHP object instantiation during deserialization",
+      "endpoint": "http://127.0.0.1:8080/deser-vulnerable.php?data=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "deser-vulnerable-v086.json",
+      "source_files": [
+        "deser-vulnerable-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "exploitability": "Harmless PHP __wakeup marker invoked (source-described); no gadget chain demonstrated",
+      "severity": "medium",
+      "limitations": "Fixed property-free lab object triggered a harmless __wakeup marker. Does not prove a gadget chain or arbitrary code execution.",
+      "remediation": "Avoid unserialize on untrusted input; prefer JSON and typed validation, or reject objects.",
+      "authentication": "not-configured"
+    },
+    {
+      "vulnerability_id": "php.public_upload_retrieval",
+      "category": "Approved harmless upload is publicly retrievable",
+      "endpoint": "http://127.0.0.1:8080/upload-vulnerable/received/vulnora-proof.txt",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "php-upload.json",
+      "source_files": [
+        "php-upload.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "exploitability": "Harmless text upload and retrieval (source-described); executable upload and arbitrary code execution not established",
+      "severity": "medium",
+      "limitations": "A non-executable lab text upload was accessible at a known public URL after an explicitly approved multipart POST. This does not demonstrate executable uploads or code execution.",
+      "remediation": "Store uploads outside the public web root; restrict retrieval through authorization and enforce server-side file policies.",
+      "authentication": "not-configured"
+    }
+  ],
+  "potential_findings": [
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-vulnerable-v0961.json",
+      "source_files": [
+        "command-vulnerable-v0961.json",
+        "command-secure-v0961.json",
+        "traversal-positive-v0993.json",
+        "traversal-secure-v0993.json",
+        "runtime-v0992.json",
+        "loose-vulnerable-v086.json",
+        "loose-secure-v086.json",
+        "deser-vulnerable-v086.json",
+        "deser-secure-v086.json",
+        "php-upload.json",
+        "php-upload-secure.json",
+        "auth-session-v065.json",
+        "session-report.json",
+        "session-rotation.json",
+        "session-expiry.json",
+        "session-reuse.json",
+        "session-issue.json",
+        "absolute-timeout.json",
+        "idle-timeout.json",
+        "authorization-decision-report.json"
+      ],
+      "evidence_count": 20,
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "severity": "info",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "authentication": "not-configured"
+    },
+    {
+      "vulnerability_id": "php.configuration_exposure",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-vulnerable-v0961.json",
+      "source_files": [
+        "command-vulnerable-v0961.json",
+        "command-secure-v0961.json",
+        "traversal-positive-v0993.json",
+        "traversal-secure-v0993.json",
+        "runtime-v0992.json",
+        "loose-vulnerable-v086.json",
+        "loose-secure-v086.json",
+        "deser-vulnerable-v086.json",
+        "deser-secure-v086.json",
+        "php-upload.json",
+        "php-upload-secure.json",
+        "auth-session-v065.json",
+        "session-report.json",
+        "session-rotation.json",
+        "session-expiry.json",
+        "session-reuse.json",
+        "session-issue.json",
+        "absolute-timeout.json",
+        "idle-timeout.json",
+        "authorization-decision-report.json"
+      ],
+      "evidence_count": 20,
+      "evidence": "response body contains \"PHP Version\"",
+      "severity": "medium",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP technology disclosure via workflow",
+      "endpoint": "http://192.168.189.133/mutillidae/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "mutillidae-sql-auth-v090.json",
+      "source_files": [
+        "mutillidae-sql-auth-v090.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: detected",
+      "severity": "info",
+      "limitations": "PHP technology revealed through HTTP header",
+      "remediation": "Disable unnecessary expose_php headers in production",
+      "authentication": "authenticated_verified_with_cookie"
+    },
+    {
+      "category": "Potential PHP info disclosure via workflow",
+      "endpoint": "http://192.168.189.133/mutillidae/phpinfo.php",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "mutillidae-sql-auth-v090.json",
+      "source_files": [
+        "mutillidae-sql-auth-v090.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: match",
+      "severity": "medium",
+      "limitations": "PHP information page may expose configuration",
+      "remediation": "Restrict access to PHP configuration pages",
+      "authentication": "authenticated_verified_with_cookie"
+    }
+  ],
+  "observations": [
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "traversal-positive-v0993.json",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Controlled path traversal",
+      "endpoint": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+      "parameter": "file",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "traversal-positive-v0993.json",
+      "source_files": [
+        "traversal-positive-v0993.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "controlled canary marker observed",
+      "exploitability": "not_established",
+      "limitations": "Controlled marker response only; arbitrary file access and directory boundary crossing are not established.",
+      "remediation": "Use fixed file identifiers and enforce canonical path containment.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "traversal-secure-v0993.json",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime advisory CVE-2026-109618",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: Exact PHP patch version not observed; applicability cannot be established; source confidence=low; source references: https://github.com/advisories/GHSA-w8hw-w9fx-j79w; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime advisory CVE-2026-109619",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: Exact PHP patch version not observed; applicability cannot be established; source confidence=low; source references: https://github.com/advisories/GHSA-6wmf-4rv5-p3rp; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2000-0967",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2000-0967",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2006-3011",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2006-3011",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2022-37454",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2022-37454",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2025-1218",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-1218",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14177",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14177",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14178",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14178",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14180",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14180",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14181",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14181",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17543",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17543",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17544",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17544",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17545",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17545",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-6103",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-6103",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-7260",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-7260",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91765",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91765",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91766",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91766",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91767",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91767",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91768",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91768",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91769",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91769",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-92842",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-92842",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-93682",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-93682",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/echo.php",
+      "parameter": "message",
+      "classification": "skipped",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "POST form requires a separately approved generic SQL POST workflow",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php?search=1",
+      "parameter": "search",
+      "classification": "skipped",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v0992.json",
+      "source_files": [
+        "runtime-v0992.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "requires -active",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP loose comparison bypass",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "loose-secure-v086.json",
+      "evidence": "Legacy fixture report lacks an explicit category-specific control outcome.",
+      "exploitability": "not_established",
+      "limitations": "Absence of a finding does not establish secure behavior.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP object deserialization",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "deser-secure-v086.json",
+      "evidence": "Legacy fixture report lacks an explicit category-specific control outcome.",
+      "exploitability": "not_established",
+      "limitations": "Absence of a finding does not establish secure behavior.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Controlled path traversal",
+      "endpoint": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+      "parameter": "page",
+      "classification": "inconclusive",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "mutillidae-traversal-v094.json",
+      "source_files": [
+        "mutillidae-traversal-v094.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Parameter assessment workflow generic-path-traversal: not_observed; required completed-source diagnostic or binding not established",
+      "exploitability": "not_established",
+      "limitations": "Controlled marker response only; arbitrary file access and directory boundary crossing are not established.",
+      "remediation": "Use fixed file identifiers and enforce canonical path containment.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Secure upload fixture review",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "php-upload-secure.json",
+      "evidence": "No confirmed upload finding; explicit upload control outcome not retained in legacy report.",
+      "limitations": "Upload rejection, retrieval denial and policy enforcement are not established.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Approved isolated PHP form login and session observation",
+      "endpoint": "http://127.0.0.1:8080/auth-session/protected.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "auth-session-v065.json",
+      "source_files": [
+        "auth-session-v065.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: authenticated",
+      "exploitability": "not_established",
+      "limitations": "Local-only form authentication and protected resource verification; this does not prove a vulnerability.",
+      "remediation": "No remediation inferred from a session demonstration.",
+      "authentication": "isolated_workflow_session_verified"
+    },
+    {
+      "category": "Application-defined marker continuity observation",
+      "endpoint": "http://127.0.0.1:8080/session-proof.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "session-report.json",
+      "source_files": [
+        "session-report.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: observed",
+      "exploitability": "not_established",
+      "limitations": "Observes the same local diagnostic marker in two configured-context requests. Does not verify authorization.",
+      "remediation": "Not applicable; diagnostic observation only.",
+      "authentication": "cookie-supplied-unverified"
+    },
+    {
+      "category": "Application-defined authentication marker observation",
+      "endpoint": "http://127.0.0.1:8080/session-proof.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "session-report.json",
+      "source_files": [
+        "session-report.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: observed",
+      "exploitability": "not_established",
+      "limitations": "Compares an application-specific response marker between anonymous and configured cookie contexts. Not a vulnerability finding.",
+      "remediation": "Not applicable; diagnostic observation only.",
+      "authentication": "cookie-supplied-unverified"
+    },
+    {
+      "category": "Session identifier rotation after lab login",
+      "endpoint": "http://127.0.0.1:8080/session-rotation.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "session-rotation.json",
+      "source_files": [
+        "session-rotation.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: observed",
+      "exploitability": "not_established",
+      "limitations": "Checks that a PHP session identifier emitted before login changes after the configured login POST. The fixture reissues the pre-login cookie only for test comparison.",
+      "remediation": "Not applicable to local test fixture.",
+      "authentication": "named-contexts-supplied-unverified"
+    },
+    {
+      "category": "Server session invalidation observation",
+      "endpoint": "http://127.0.0.1:8080/session-lifecycle.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "session-expiry.json",
+      "source_files": [
+        "session-expiry.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: observed",
+      "exploitability": "not_established",
+      "limitations": "Checks protected marker before logout and HTTP 401 denial afterward under the same server session context.",
+      "remediation": "Not applicable to the local session fixture.",
+      "authentication": "named-contexts-supplied-unverified"
+    },
+    {
+      "category": "Session reuse denied after logout",
+      "endpoint": "http://127.0.0.1:8080/session-lifecycle.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "session-reuse.json",
+      "source_files": [
+        "session-reuse.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: observed",
+      "exploitability": "not_established",
+      "limitations": "Checks that an explicitly logged-out PHP session cannot access its former protected resource.",
+      "remediation": "Not applicable to local test fixture.",
+      "authentication": "named-contexts-supplied-unverified"
+    },
+    {
+      "category": "Server session cookie issuance observation",
+      "endpoint": "http://127.0.0.1:8080/session-lifecycle.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "session-issue.json",
+      "source_files": [
+        "session-issue.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: observed",
+      "exploitability": "not_established",
+      "limitations": "Checks a server-issued PHP session cookie for nonempty value and safe basic attributes. Does not prove login.",
+      "remediation": "Not applicable to the local session fixture.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Server-side absolute session timeout policy assessment",
+      "endpoint": "http://127.0.0.1:8080/session-absolute.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "absolute-timeout.json",
+      "source_files": [
+        "absolute-timeout.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: assessment; source session timeout: absolute; outcome=secure; policy=4s; elapsed=4.006s; HTTP 200 to 401; scoped source control only",
+      "exploitability": "not_established",
+      "limitations": "Compares protected-resource accessibility around an explicitly measured interval; inconclusive is not a vulnerability.",
+      "remediation": "Apply documented server-side session policy where needed.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Server-side idle session timeout policy assessment",
+      "endpoint": "http://127.0.0.1:8080/session-idle.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "idle-timeout.json",
+      "source_files": [
+        "idle-timeout.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: assessment; source session timeout: idle; outcome=secure; policy=2s; elapsed=2.003s; HTTP 200 to 401; scoped source control only",
+      "exploitability": "not_established",
+      "limitations": "Compares protected-resource accessibility around an explicitly measured interval; inconclusive is not a vulnerability.",
+      "remediation": "Apply documented server-side session policy where needed.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Explicit authorization policy decision for policy-insecure",
+      "endpoint": "http://127.0.0.1:8080/protected-report-insecure.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "authorization-decision-report.json",
+      "source_files": [
+        "authorization-decision-report.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: matched; source policy outcome: violation_candidate; expected access: deny",
+      "exploitability": "not_established",
+      "limitations": "Application-specific policy assessment; named cookies are not independently identity-verified.",
+      "remediation": "Review protected-resource policy if an unexpected access outcome occurs.",
+      "authentication": "named-contexts-supplied-unverified"
+    },
+    {
+      "category": "Explicit authorization policy decision for policy-secure",
+      "endpoint": "http://127.0.0.1:8080/protected-report.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "authorization-decision-report.json",
+      "source_files": [
+        "authorization-decision-report.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: matched; source policy outcome: denied; expected access: deny",
+      "exploitability": "not_established",
+      "limitations": "Application-specific policy assessment; named cookies are not independently identity-verified.",
+      "remediation": "Review protected-resource policy if an unexpected access outcome occurs.",
+      "authentication": "named-contexts-supplied-unverified"
+    }
+  ],
+  "negative_controls": [
+    {
+      "category": "Controlled file inclusion",
+      "endpoint": "http://127.0.0.1:8080/fi-secure/",
+      "parameter": "page",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "fi-secure-v095.json",
+      "source_files": [
+        "fi-secure-v095.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Parameter assessment workflow fi-canary: not_observed",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Controlled file inclusion",
+      "endpoint": "http://127.0.0.1:8080/fi-secure/?page=default",
+      "parameter": "page",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "fi-secure-v095.json",
+      "source_files": [
+        "fi-secure-v095.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Parameter assessment workflow fi-canary: not_observed",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Controlled command injection",
+      "endpoint": "http://127.0.0.1:8080/command-secure.php",
+      "parameter": "input",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-secure-v0961.json",
+      "source_files": [
+        "command-secure-v0961.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "baseline and independent control matched; fixture proof did not match",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Controlled path traversal",
+      "endpoint": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+      "parameter": "file",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "traversal-secure-v0993.json",
+      "source_files": [
+        "traversal-secure-v0993.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "bounded controls completed without marker observation",
+      "exploitability": "not_established",
+      "limitations": "Controlled marker response only; arbitrary file access and directory boundary crossing are not established.",
+      "remediation": "Use fixed file identifiers and enforce canonical path containment.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "SQL injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "not_demonstrated",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-high-v085.json",
+      "evidence": "two control sets did not both establish stable boolean query influence; no vulnerability claim",
+      "exploitability": "not_demonstrated",
+      "security_level": "high",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "Reflected XSS",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "not_demonstrated",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-xss-high-v086.json",
+      "evidence": "both independent raw markup probes were not reflected verbatim; no HTML injection or XSS claim",
+      "exploitability": "not_demonstrated",
+      "security_level": "high",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "Controlled file inclusion",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+      "parameter": "page",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-fi-high-v086.json",
+      "source_files": [
+        "dvwa-fi-high-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Parameter assessment workflow fi-canary: not_observed",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "cookie-supplied-unverified"
+    },
+    {
+      "category": "Command injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "classification": "not_demonstrated",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-command-high-v0881.json",
+      "evidence": "two approved command-output markers were not both observed; no vulnerability claim",
+      "exploitability": "not_demonstrated",
+      "security_level": "high",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "Reflected XSS",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "not_demonstrated",
+      "evidence_origin": "source_reported_playwright_browser_automation",
+      "source_file": "dvwa-xss-browser-high-v089.json",
+      "evidence": "configured markers did not establish repeatable browser execution; not proof of XSS immunity",
+      "exploitability": "not_demonstrated",
+      "security_level": "high",
+      "authentication": "authenticated_verified"
+    }
+  ],
+  "manual_evidence": [],
+  "summary": {
+    "confirmed_findings": 10,
+    "manual_evidence": 0,
+    "negative_controls": 9,
+    "observations": 43,
+    "potential_findings": 4,
+    "sources": 34
+  },
+  "limitations": [
+    "Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.",
+    "Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.",
+    "A negative control means the configured test did not demonstrate the issue; it does not prove absence of vulnerabilities.",
+    "Manually submitted browser evidence is operator-attested and is never counted as an automatically verified Vulnora finding.",
+    "Legacy command, deserialization and loose-comparison reports without explicit controls remain inconclusive. Neither a filename nor absence of a finding establishes security."
+  ]
+}

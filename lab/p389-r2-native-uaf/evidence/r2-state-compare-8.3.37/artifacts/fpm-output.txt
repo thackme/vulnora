@@ -1,0 +1,6 @@
+[26-Nov-2026 22:05:21] NOTICE: fpm is running, pid 16
+[26-Nov-2026 22:05:21] NOTICE: ready to handle connections
+[26-Nov-2026 22:05:21] WARNING: [pool probe] child 17 exited with code 1 after 0.245433 seconds from start
+[26-Nov-2026 22:05:21] NOTICE: [pool probe] child 25 started
+[26-Nov-2026 22:05:21] NOTICE: Terminating ...
+[26-Nov-2026 22:05:21] NOTICE: exiting, bye-bye!

@@ -1,0 +1,12 @@
+{
+ "id":"first-class-session-observation",
+ "name":"Approved isolated PHP form login and session observation",
+ "kind":"observation", "severity":"info",
+ "description":"Local-only form authentication and protected resource verification; this does not prove a vulnerability.",
+ "remediation":"No remediation inferred from a session demonstration.",
+ "steps":[
+  {"use":"auth.form_login", "path":"./auth-session/login.php", "auth_context":"workflow_session", "save_as":"login"},
+  {"use":"auth.verify_session", "input":"login", "path":"./auth-session/protected.php", "auth_context":"workflow_session", "value":"VULNORA_AUTHENTICATED_LAB_MARKER", "save_as":"authenticated"}
+ ],
+ "result":{"confirmed_when":"authenticated","status":"observed"}
+}

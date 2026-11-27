@@ -1,0 +1,18 @@
+{
+    "schema_version":  1,
+    "deployment_id":  "windows-xampp",
+    "environment":  {
+                        "os":  "Windows",
+                        "web_server":  "Apache",
+                        "php_version":  "",
+                        "sapi":  "apache2handler"
+                    },
+    "evidence":  [
+                     {
+                         "file":  "p359-windows-xampp-scan.json",
+                         "sha256":  "ec190b3afd283aa82930a3a6b4fa985e70b938d8dbbe8b786196dbfbfaa5f27a",
+                         "target":  "http://192.168.28.130/p290/",
+                         "scan_status":  "completed"
+                     }
+                 ]
+}

@@ -1,0 +1,55 @@
+{
+  "target": "http://127.0.0.1:8080/",
+  "mode": "offline_compatibility_report",
+  "eligible_forms": 1,
+  "skipped_forms": 1,
+  "candidates": [
+    {
+      "form_id": "form_cd82afed6f63934c",
+      "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php",
+      "parameter": "search",
+      "operations": [
+        "response.compare",
+        "response.header_observe"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "form_id": "form_17520b27f456a10e",
+      "endpoint": "http://127.0.0.1:8080/echo.php",
+      "parameter": "message",
+      "reason": "not an eligible GET assessment candidate"
+    }
+  ],
+  "selection_review": {
+    "rows": [
+      {
+        "form_id": "form_cd82afed6f63934c",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php",
+        "parameter": "search",
+        "decision": "candidate_review",
+        "reason": "Existing bounded comparison contract selected; not authorized or verified."
+      },
+      {
+        "form_id": "form_17520b27f456a10e",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:8080/echo.php",
+        "parameter": "message",
+        "decision": "needs_approval",
+        "reason": "Original inventory requires explicit approval."
+      }
+    ],
+    "dependency_review": [
+      {
+        "from": "input_01_compare",
+        "to": "input_01_headers",
+        "status": "review_only",
+        "reason": "Same reviewed binding; observations may be compared after independent authorized testing. Not an execution dependency."
+      }
+    ],
+    "note": "Offline compatibility and dependency review only. No execution, vulnerability confirmation or authorization."
+  },
+  "note": "Read-only compatibility report. No executable workflow generated, no HTTP requests made."
+}

@@ -1,0 +1,77 @@
+{
+  "id": "controlled-sql-semantic-observation",
+  "name": "Controlled semantic SQL result comparison",
+  "kind": "observation",
+  "severity": "info",
+  "description": "Read-only observation of four controlled SQL response groups; not a vulnerability confirmation.",
+  "remediation": "No remediation inferred from an observation.",
+  "steps": [
+    {
+      "use": "http.get",
+      "path": "./verification/sql.php",
+      "save_as": "base"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "item",
+      "value": "1",
+      "save_as": "known_url"
+    },
+    {
+      "use": "http.get",
+      "input": "known_url",
+      "save_as": "known"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "item",
+      "value": "1 AND 1=1",
+      "save_as": "truth_url"
+    },
+    {
+      "use": "http.get",
+      "input": "truth_url",
+      "save_as": "truth"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "item",
+      "value": "1 AND 1=2",
+      "save_as": "falsity_url"
+    },
+    {
+      "use": "http.get",
+      "input": "falsity_url",
+      "save_as": "falsity"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "item",
+      "value": "99999",
+      "save_as": "absent_url"
+    },
+    {
+      "use": "http.get",
+      "input": "absent_url",
+      "save_as": "absent"
+    },
+    {
+      "use": "verify.sql_semantic_controls",
+      "reference_proof": "known",
+      "input": "truth",
+      "baseline": "falsity",
+      "tested_proof": "absent",
+      "parameter": "item",
+      "value": "(VULNORA_SQL_ROW_LAB)",
+      "save_as": "proof"
+    }
+  ],
+  "result": {
+    "confirmed_when": "proof",
+    "status": "observed"
+  }
+}

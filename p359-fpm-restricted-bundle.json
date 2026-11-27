@@ -1,0 +1,18 @@
+{
+    "schema_version":  1,
+    "deployment_id":  "fpm-restricted",
+    "environment":  {
+                        "os":  "Linux",
+                        "web_server":  "nginx",
+                        "php_version":  "",
+                        "sapi":  "fpm-fcgi"
+                    },
+    "evidence":  [
+                     {
+                         "file":  "p359-fpm-restricted-scan.json",
+                         "sha256":  "47065c22d38932b185335a6244387ca7f6dc46b3be71fee59627a3a0e22a3da7",
+                         "target":  "http://127.0.0.1:18290/p290/",
+                         "scan_status":  "completed"
+                     }
+                 ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "deployment_id": "p368-authorized-eight-scan-batch",
+  "environment": {
+    "os": "Windows host (operator-reported)",
+    "sapi": "PHP built-in server for localhost fixtures; Apache PHP DVWA; not independently verified",
+    "web_server": "local PHP fixtures and authorized private DVWA"
+  },
+  "evidence": [
+    {
+      "file": "p368-automatic-attached-php-general.json",
+      "sha256": "abfa7a081c2d8121c0d11a3a7c57061e67959d55894e77e9d07d2445b7c0eb22",
+      "target": "http://127.0.0.1:8080/",
+      "scan_status": "completed"
+    },
+    {
+      "file": "p368-automatic-attached-php-fi-positive.json",
+      "sha256": "b79e7a9408f84487d65348319f73565893d667f121cbfd64dc5e8e86579db2b0",
+      "target": "http://127.0.0.1:8080/fi/",
+      "scan_status": "completed"
+    },
+    {
+      "file": "p368-automatic-attached-php-fi-secure.json",
+      "sha256": "d8e150a2627bfc8cd80ce1d4d3699753c0c52d88bb3f0b32801d1953429839f5",
+      "target": "http://127.0.0.1:8080/fi-secure/",
+      "scan_status": "completed"
+    },
+    {
+      "file": "p368-automatic-attached-r3-upload-policy.json",
+      "sha256": "f61e730646dbd2524d209b94379ff8daa2b889d6b039a05e8cf914cd6d4259a0",
+      "target": "http://127.0.0.1:8080/r3lab/",
+      "scan_status": "completed"
+    },
+    {
+      "file": "p368-automatic-attached-r4-deserialization-controls.json",
+      "sha256": "1595abeb74be8c1ba8d78668dd85f8e7456e9a7631a8e0d3f5007caa03ee16d2",
+      "target": "http://127.0.0.1:8080/r4lab/reader.php",
+      "scan_status": "completed"
+    },
+    {
+      "file": "p368-automatic-attached-r8-session-lifecycle.json",
+      "sha256": "3627d800cb4741d83c834a0d9aaf038b9fc13de2938b5e386ebd65c57fb3a042",
+      "target": "http://127.0.0.1:8080/r8-session-fixture.php",
+      "scan_status": "completed"
+    },
+    {
+      "file": "p368-automatic-attached-php-verified-chain.json",
+      "sha256": "0a50bc6090c14e4167378d89000e59cb1088f89795192e72bef28b1a6555bf43",
+      "target": "http://127.0.0.1:8080/",
+      "scan_status": "completed"
+    },
+    {
+      "file": "p368-automatic-attached-dvwa-authorized-auto.json",
+      "sha256": "fe26d3a44b71804a50492a199b58e625bc5e82bf60a5927cfdd57d2f13456bd6",
+      "target": "http://192.168.28.130/dvwa/",
+      "scan_status": "completed"
+    }
+  ]
+}

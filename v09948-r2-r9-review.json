@@ -1,0 +1,44 @@
+{
+  "version": "v0.99.48",
+  "decision": "review_required",
+  "inventory_sha256": "c7a2955cd79217667e6f5402649c3a828bcac4de7a607932f4d92b38bc0c0704",
+  "guest_evidence_sha256": "6a2b9c059f6c5fe5e39c80eafdc518bdab627cb0b454cc35d1402d2f4300f033",
+  "checks": [
+    {
+      "area": "R2",
+      "name": "windows_php_cli",
+      "status": "observed",
+      "detail": "PHP CLI 8.2.12 on Windows; not evidence of web SAPI or affected CVE"
+    },
+    {
+      "area": "R2",
+      "name": "apache_integration_indicators",
+      "status": "review_required",
+      "detail": "module_and_cgi_directives_observed; 16 config files examined; 2 Apache processes; effective handler unverified"
+    },
+    {
+      "area": "R2",
+      "name": "php2shell_applicability",
+      "status": "not_determined",
+      "detail": "Neither native stale state nor raw CGI argument exposure was tested; independent SAPI prerequisites required"
+    },
+    {
+      "area": "R9",
+      "name": "cli_ini_policy_indicators",
+      "status": "observed",
+      "detail": "CLI-only policy summary: 3 enabled, 4 disabled among selected flags; actual Apache settings unverified"
+    },
+    {
+      "area": "R9",
+      "name": "phpinfo_guest",
+      "status": "exposure_candidate",
+      "detail": "Prior unauthenticated HTTP 200 response matched all five PHP-info structural markers; body and values excluded"
+    }
+  ],
+  "pending": [
+    "R2: CLI version and Apache configuration indicators do not establish Apache SAPI/version, CGI argument exposure, or native-memory preconditions.",
+    "R2: advisory applicability and fixed ranges must be reconciled with authoritative advisory evidence; no exploitability claim.",
+    "R9: unauthenticated phpinfo is an exposure candidate, not a severity rating; confirm server-side access policy and runtime settings.",
+    "R1-R9 real-deployment acceptance and 31/31 mentor review remain open."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "target": "http://192.168.189.133:3000/",
+  "mode": "offline_discovery_only",
+  "inputs": null,
+  "summary": {
+    "total": 0,
+    "manual_review": 0,
+    "needs_approval": 0,
+    "candidate_only": 0
+  },
+  "note": "Input names and forms are applicability hints, never vulnerability findings or approval to test. No network requests or payloads executed."
+}

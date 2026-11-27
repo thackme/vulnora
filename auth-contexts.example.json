@@ -1,0 +1,4 @@
+{
+  "viewer": {"type": "cookie", "cookie_env": "VULNORA_VIEWER_COOKIE"},
+  "analyst": {"type": "cookie", "cookie_env": "VULNORA_ANALYST_COOKIE"}
+}

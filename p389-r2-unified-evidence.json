@@ -1,0 +1,163 @@
+{
+  "workflow_outcomes": null,
+  "advisory_review": [],
+  "application_compatibility_review": [
+    {
+      "source": "p389-r2-native-evidence.json",
+      "target": "local PHP-FPM regression fixtures (8.3.36 vs 8.3.37)",
+      "authentication": "",
+      "get_forms": 0,
+      "post_forms": 0,
+      "other_forms": 0,
+      "get_parameter_assessments": 0,
+      "post_parameter_assessments": 0,
+      "other_parameter_assessments": 0,
+      "status": "metadata_only",
+      "limitations": "Source-reported metadata only. No new requests, POST replay, authorization or broad application compatibility established."
+    }
+  ],
+  "evidence_integrity": {
+    "risk_review_queue": [],
+    "confirmed_missing_severity": [],
+    "negative_controls_by_source": [
+      {
+        "source": "p389-r2-native-evidence.json",
+        "count": 0
+      }
+    ],
+    "note": "SHA-256 identifies the source bytes consumed, not their authenticity. Missing severity requires operator review. Negative counts describe supplied evidence only."
+  },
+  "generator_version": "0.99.50",
+  "generated_at": "2026-11-26T20:57:08Z",
+  "submission_summary": {
+    "executive_summary": "Offline review of 1 supplied completed reports: 0 source-confirmed findings, 0 potential findings, 2 observations, 0 scoped negative controls and 0 operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.",
+    "coverage": [
+      {
+        "source": "p389-r2-native-evidence.json",
+        "target": "local PHP-FPM regression fixtures (8.3.36 vs 8.3.37)",
+        "category": "PHP-FPM worker shutdown security regression (CVE-2026-129481)",
+        "evidence_references": [
+          "observation:1"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "p389-r2-native-evidence.json",
+        "target": "local PHP-FPM regression fixtures (8.3.36 vs 8.3.37)",
+        "category": "Assessment coverage",
+        "evidence_references": [
+          "observation:2"
+        ],
+        "outcomes": [
+          "no_reported_findings"
+        ]
+      }
+    ],
+    "remediation_priorities": []
+  },
+  "assessment_matrix": [
+    {
+      "reference": "observation:1",
+      "group": "observation",
+      "category": "PHP-FPM worker shutdown security regression (CVE-2026-129481)",
+      "endpoint": "local PHP-FPM regression fixtures (8.3.36 vs 8.3.37)",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Upstream FPM regression on official PHP 8.3.36 failed (1 failed, 0 passed); PHP 8.3.37 passed (0 failed, 1 passed). Affected-version .diff: expected bool(true), actual bool(false); missing expected PHP-FPM WARNING/NOTICE worker shutdown messages; evidence SHA-256: affected=7ef462c222787a7281554a761f6b036fd5846cc9b85d0d82d645069396042074, fixed=0f0ba23db364c566c228401eb65ab671e6a678c93d531794d790598260906c9a, diff=7cabe32a7b11bec0a92ef5eb611ec126e0800934bdef7c401e4765a3ae17b93a",
+      "sources": "p389-r2-native-evidence.json",
+      "remediation": "Use fixed upstream PHP release or vendor-patched package, validating deployment-specific backports.",
+      "limitations": "Local test-suite worker-lifecycle differential only. The original logs are operator-provided; hashes identify inputs, not their authenticity. No ASan use-after-free, remote exploitation, vendor backport or scanned-target effect is established."
+    },
+    {
+      "reference": "observation:2",
+      "group": "observation",
+      "category": "Assessment coverage",
+      "endpoint": "",
+      "classification": "no_reported_findings",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "exploitability_assessment": "Not established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "No findings in completed report; no assertion of secure configuration.",
+      "sources": "p389-r2-native-evidence.json",
+      "remediation": "",
+      "limitations": ""
+    }
+  ],
+  "schema_version": 2,
+  "report_type": "php_vulnerability_evidence_summary",
+  "mode": "offline_aggregation_no_network",
+  "sources": [
+    {
+      "file": "p389-r2-native-evidence.json",
+      "sha256": "8d95dab06de067f2320f63a0e1a9dc45a6eb6ab9cc2ee860166412a3edcdfd45",
+      "target": "local PHP-FPM regression fixtures (8.3.36 vs 8.3.37)",
+      "assessment": "local_r2_worker_lifecycle_regression",
+      "status": "completed",
+      "findings": 0
+    }
+  ],
+  "confirmed_findings": [],
+  "potential_findings": [],
+  "observations": [
+    {
+      "category": "PHP-FPM worker shutdown security regression (CVE-2026-129481)",
+      "endpoint": "local PHP-FPM regression fixtures (8.3.36 vs 8.3.37)",
+      "classification": "observed",
+      "evidence_origin": "operator_supplied_upstream_php_fpm_regression_logs",
+      "source_file": "p389-r2-native-evidence.json",
+      "source_files": [
+        "p389-r2-native-evidence.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Upstream FPM regression on official PHP 8.3.36 failed (1 failed, 0 passed); PHP 8.3.37 passed (0 failed, 1 passed). Affected-version .diff: expected bool(true), actual bool(false); missing expected PHP-FPM WARNING/NOTICE worker shutdown messages; evidence SHA-256: affected=7ef462c222787a7281554a761f6b036fd5846cc9b85d0d82d645069396042074, fixed=0f0ba23db364c566c228401eb65ab671e6a678c93d531794d790598260906c9a, diff=7cabe32a7b11bec0a92ef5eb611ec126e0800934bdef7c401e4765a3ae17b93a",
+      "exploitability": "not_established",
+      "limitations": "Local test-suite worker-lifecycle differential only. The original logs are operator-provided; hashes identify inputs, not their authenticity. No ASan use-after-free, remote exploitation, vendor backport or scanned-target effect is established.",
+      "remediation": "Use fixed upstream PHP release or vendor-patched package, validating deployment-specific backports."
+    },
+    {
+      "category": "Assessment coverage",
+      "classification": "no_reported_findings",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "p389-r2-native-evidence.json",
+      "evidence": "No findings in completed report; no assertion of secure configuration."
+    }
+  ],
+  "negative_controls": [],
+  "manual_evidence": [],
+  "summary": {
+    "confirmed_findings": 0,
+    "manual_evidence": 0,
+    "negative_controls": 0,
+    "observations": 2,
+    "potential_findings": 0,
+    "sources": 1
+  },
+  "limitations": [
+    "Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.",
+    "Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.",
+    "A negative control means the configured test did not demonstrate the issue; it does not prove absence of vulnerabilities.",
+    "Manually submitted browser evidence is operator-attested and is never counted as an automatically verified Vulnora finding.",
+    "Legacy command, deserialization and loose-comparison reports without explicit controls remain inconclusive. Neither a filename nor absence of a finding establishes security."
+  ]
+}

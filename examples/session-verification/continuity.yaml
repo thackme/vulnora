@@ -1,0 +1,25 @@
+id: session-continuity-observation
+name: Application-defined marker continuity observation
+kind: observation
+severity: info
+description: Observes the same local diagnostic marker in two configured-context requests. Does not verify authorization.
+remediation: Not applicable; diagnostic observation only.
+steps:
+  - use: http.request
+    method: GET
+    path: ./session-proof.php
+    auth_context: configured
+    save_as: first
+  - use: http.request
+    method: GET
+    path: ./session-proof.php
+    auth_context: configured
+    save_as: second
+  - use: response.session_continuity_observed
+    input: second
+    baseline: first
+    value: session_authenticated:vulnora-demo
+    save_as: observed
+result:
+  confirmed_when: observed
+  status: observed

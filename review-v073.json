@@ -1,0 +1,60 @@
+{
+  "target": "http://127.0.0.1:8080/",
+  "mode": "offline_review_only",
+  "requests": [
+    {
+      "form_id": "form_cd82afed6f63934c",
+      "source_page": "http://127.0.0.1:8080/dynamic-parameters.php?search=hello",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php",
+      "parameter": "search",
+      "operation": "response.compare",
+      "decision": "needs_runtime_confirmation",
+      "supporting_controls": [
+        {
+          "name": "search",
+          "role": "assessment_input",
+          "type": "text"
+        }
+      ],
+      "outstanding": [
+        "explicit_operator_approval",
+        "verified_complete_form_contract",
+        "approved_scope",
+        "approved_active_scope",
+        "full_form_contract",
+        "no_xss_confirmation_without_browser",
+        "approved_baseline_values_required",
+        "runtime_authentication_and_form_state_required"
+      ]
+    },
+    {
+      "form_id": "form_17520b27f456a10e",
+      "source_page": "http://127.0.0.1:8080/dynamic-parameters.php?search=hello",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:8080/echo.php",
+      "parameter": "message",
+      "decision": "needs_manual_review",
+      "supporting_controls": [
+        {
+          "name": "message",
+          "role": "assessment_input",
+          "type": "text"
+        }
+      ],
+      "outstanding": [
+        "explicit_operator_approval",
+        "verified_complete_form_contract",
+        "approved_scope",
+        "non_destructive_test_controls"
+      ]
+    }
+  ],
+  "note": "No HTTP requests, field values, secrets, payloads or authorization. This is not an executable request and does not establish safety or vulnerability.",
+  "summary": {
+    "total": 2,
+    "needs_runtime_confirmation": 1,
+    "needs_manual_review": 1,
+    "blocked": 0
+  }
+}

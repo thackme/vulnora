@@ -1,0 +1,69 @@
+{
+  "id": "php-controlled-deserialization-vulnerable",
+  "vulnerability_id": "php.unsafe_object_deserialization",
+  "kind": "vulnerability",
+  "name": "Controlled PHP object instantiation during deserialization",
+  "severity": "medium",
+  "description": "Fixed property-free lab object triggered a harmless __wakeup marker. Does not prove a gadget chain or arbitrary code execution.",
+  "remediation": "Avoid unserialize on untrusted input; prefer JSON and typed validation, or reject objects.",
+  "steps": [
+    {
+      "use": "http.get",
+      "path": "./deser-vulnerable.php",
+      "save_as": "base"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "data",
+      "value": "s:4:\"safe\";",
+      "save_as": "scalar_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "scalar_url",
+      "save_as": "scalar"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "data",
+      "value": "VULNORA_MALFORMED_CONTROL",
+      "save_as": "malformed_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "malformed_url",
+      "save_as": "malformed"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "data",
+      "value": "O:16:\"VulnoraLabCanary\":0:{}",
+      "save_as": "object_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "object_url",
+      "save_as": "object"
+    },
+    {
+      "use": "verify.php_deserialization_canary",
+      "input": "object",
+      "baseline": "scalar",
+      "reference_proof": "malformed",
+      "parameter": "data",
+      "value": "VULNORA_WAKEUP_LAB_ONLY",
+      "deny_marker": "VULNORA_SAFE_SCALAR",
+      "save_as": "verified"
+    }
+  ],
+  "result": {
+    "confirmed_when": "verified",
+    "status": "confirmed"
+  }
+}

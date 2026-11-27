@@ -1,0 +1,169 @@
+{
+  "target": "http://127.0.0.1:8080/",
+  "timestamp": "2026-11-08T03:21:52Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8080/",
+    "http://127.0.0.1:8080/about.php",
+    "http://127.0.0.1:8080/dynamic-parameters.php?search=hello"
+  ],
+  "rule_checked_urls": [
+    "http://127.0.0.1:8080/",
+    "http://127.0.0.1:8080/phpinfo.php",
+    "http://127.0.0.1:8080/type-juggle-vulnerable.php",
+    "http://127.0.0.1:8080/type-juggle-vulnerable.php?token=0e123456789012",
+    "http://127.0.0.1:8080/type-juggle-vulnerable.php?token=0e987654321098",
+    "http://127.0.0.1:8080/type-juggle-vulnerable.php?token=VULNORA_INVALID_CONTROL"
+  ],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8080/about.php",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8080/dynamic-parameters.php?search=hello",
+      "parameters": [
+        "search"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "page": "http://127.0.0.1:8080/dynamic-parameters.php?search=hello",
+      "action": "http://127.0.0.1:8080/dynamic-parameters.php",
+      "method": "GET",
+      "fields": [
+        "search"
+      ]
+    },
+    {
+      "page": "http://127.0.0.1:8080/dynamic-parameters.php?search=hello",
+      "action": "http://127.0.0.1:8080/echo.php",
+      "method": "POST",
+      "fields": [
+        "message"
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.x",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8",
+      "confidence": "high"
+    }
+  ],
+  "stats": {
+    "pages_crawled": 3,
+    "requests_total": 8,
+    "rule_requests": 1,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 3,
+    "file_inclusion_requests": 0,
+    "workflow_requests": 4,
+    "workflows_skipped": 0,
+    "workflows_executed": 1
+  },
+  "findings": [
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "detected_by": [
+        "php-version-header"
+      ],
+      "rule_id": "php-version-header",
+      "name": "PHP technology disclosure",
+      "severity": "info",
+      "status": "potential",
+      "url": "http://127.0.0.1:8080/",
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "description": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure."
+    },
+    {
+      "vulnerability_id": "php.configuration_exposure",
+      "detected_by": [
+        "phpinfo-exposed"
+      ],
+      "rule_id": "phpinfo-exposed",
+      "name": "Potentially exposed phpinfo page",
+      "severity": "medium",
+      "status": "potential",
+      "url": "http://127.0.0.1:8080/phpinfo.php",
+      "evidence": "response body contains \"PHP Version\"",
+      "description": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages."
+    },
+    {
+      "vulnerability_id": "php.loose_comparison_bypass",
+      "kind": "vulnerability",
+      "detected_by": [
+        "php-controlled-loose-comparison-vulnerable"
+      ],
+      "evidence_records": [
+        {
+          "operation": "verify.php_loose_comparison",
+          "observation": "condition satisfied",
+          "request_method": "GET",
+          "http_status": 200,
+          "baseline_status": 403,
+          "body_sha256": "a77c066a32ebe0817965a3d972692ac977f14916c1bf48ea9dd752b09127ff48",
+          "baseline_body_sha256": "0bb249827b667c440470c0735a22eae293accf76fc07ae3c448edfb02f0bec88",
+          "input_step": "probe",
+          "baseline_step": "denied"
+        }
+      ],
+      "rule_id": "php-controlled-loose-comparison-vulnerable",
+      "name": "Controlled PHP numeric-string loose comparison allows mismatched token",
+      "severity": "medium",
+      "status": "confirmed",
+      "url": "http://127.0.0.1:8080/type-juggle-vulnerable.php?token=0e987654321098",
+      "evidence": "Workflow matched: verified",
+      "description": "Lab-only policy proof that a different numeric-looking string is accepted like an exact reference. No real authentication or production credential claim.",
+      "remediation": "Use strict typed validation and hash_equals for appropriate string secrets. Avoid loose equality for authorization decisions."
+    }
+  ],
+  "assessment_results": [
+    {
+      "source_kind": "vulnerability",
+      "source_id": "php-version-header",
+      "resource_url": "http://127.0.0.1:8080/",
+      "outcome": "potential",
+      "verification_sources": [
+        "php-version-header"
+      ]
+    },
+    {
+      "source_kind": "vulnerability",
+      "source_id": "phpinfo-exposed",
+      "resource_url": "http://127.0.0.1:8080/phpinfo.php",
+      "outcome": "potential",
+      "verification_sources": [
+        "phpinfo-exposed"
+      ]
+    },
+    {
+      "source_kind": "vulnerability",
+      "source_id": "php-controlled-loose-comparison-vulnerable",
+      "resource_url": "http://127.0.0.1:8080/type-juggle-vulnerable.php?token=0e987654321098",
+      "outcome": "confirmed",
+      "verification_scope": "workflow_evidence",
+      "evidence_operations": [
+        "verify.php_loose_comparison"
+      ],
+      "verification_sources": [
+        "php-controlled-loose-comparison-vulnerable"
+      ]
+    }
+  ],
+  "scope": "path",
+  "auth_status": "not-configured"
+}

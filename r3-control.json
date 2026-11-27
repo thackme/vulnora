@@ -1,0 +1,6 @@
+{
+  "action_url": "http://127.0.0.1:8080/r3lab/upload.php",
+  "parameter": "file",
+  "accept_marker": "R3_TEXT_UPLOAD_ACCEPTED",
+  "reject_marker": "R3_UNSUPPORTED_EXTENSION_REJECTED"
+}

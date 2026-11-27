@@ -1,0 +1,36 @@
+P368: Attach the existing eight-scan authorized batch to the ORIGINAL acceptance manifest
+
+Copy tools/p368batchattach/ into the corresponding tools folder in your Vulnora repo.
+
+Your completed batch already lives in p368-automatic-results/.
+DO NOT rerun the eight scans merely to attach them. Do not include cookies in chat or source control.
+
+From D:\EST_Test\EST_3\vulnora in PowerShell:
+
+ go test ./tools/p368batchattach -count=1
+
+ go run ./tools/p368batchattach `
+   -scans ".\p368-automatic-results" `
+   -manifest ".\release\v09948-deployments-p368-chain.json" `
+   -dvwa-target "http://192.168.28.130/dvwa/"
+
+This creates release/v09948-deployments-p368-automatic.json and a SHA-256-checked 8-report bundle. It DOES NOT modify source manifests or release/v1-scope.json, re-run network scans, or approve requirements. Existing outputs are protected against overwrite.
+
+Then run the original acceptance audit ONCE:
+
+ go run ./tools/v09948full `
+   -root "." `
+   -report "evidence-consolidated-v09936.json" `
+   -scope "release/v1-scope.json" `
+   -deployments "release/v09948-deployments-p368-automatic.json" `
+   -output "p368-v09948-automatic-review.json"
+
+Check:
+
+ $r = Get-Content ".\p368-v09948-automatic-review.json" -Raw | ConvertFrom-Json
+ $r | Select-Object decision, live_evidence_verified
+ $r.deployments | Select-Object id,status,reason | Format-Table -AutoSize
+
+The outcome may legitimately remain review_required because formal mentor approvals and native PHP exploitability/deployment-specific criteria have not been established. This code does not fabricate those outcomes.
+
+Security: The earlier terminal paste contained a DVWA session identifier. Log out/revoke it and create a fresh session before future authenticated scans. Do not paste session values into reports.

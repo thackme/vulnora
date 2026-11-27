@@ -1,0 +1,745 @@
+{
+  "generator_version": "0.99.20",
+  "generated_at": "2026-11-22T16:10:29Z",
+  "submission_summary": {
+    "executive_summary": "Offline review of 5 supplied completed reports: 1 source-confirmed findings, 2 potential findings, 8 observations, 3 scoped negative controls and 0 operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.",
+    "coverage": [
+      {
+        "source": "fi-secure-v095.json",
+        "target": "http://127.0.0.1:8080/fi-secure/",
+        "category": "Controlled file inclusion",
+        "evidence_references": [
+          "negative_control:12",
+          "negative_control:13"
+        ],
+        "outcomes": [
+          "not_observed",
+          "not_observed"
+        ]
+      },
+      {
+        "source": "fi-vulnerable-v095.json",
+        "target": "http://127.0.0.1:8080/fi/",
+        "category": "Controlled local file inclusion canary observed",
+        "evidence_references": [
+          "confirmed:1"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "runtime-path-v09920.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:7"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-path-v09920.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Path traversal: canonical directory boundary",
+        "evidence_references": [
+          "observation:8"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-path-v09920.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: File inclusion: fixed identifier allowlist",
+        "evidence_references": [
+          "observation:9"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-path-v09920.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Synthetic path fixture cleanup",
+        "evidence_references": [
+          "observation:10"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-path-v09920.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "Assessment coverage",
+        "evidence_references": [
+          "observation:11"
+        ],
+        "outcomes": [
+          "no_reported_findings"
+        ]
+      },
+      {
+        "source": "traversal-positive-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:2"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "traversal-positive-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:3"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "traversal-positive-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:4"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "traversal-positive-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+        "category": "Controlled path traversal",
+        "evidence_references": [
+          "observation:5"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "traversal-secure-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:2"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "traversal-secure-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:3"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "traversal-secure-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:6"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "traversal-secure-v0993.json",
+        "target": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+        "category": "Controlled path traversal",
+        "evidence_references": [
+          "negative_control:14"
+        ],
+        "outcomes": [
+          "not_observed"
+        ]
+      }
+    ],
+    "remediation_priorities": [
+      {
+        "reference": "confirmed:1",
+        "priority": "1 — Address confirmed finding",
+        "category": "Controlled local file inclusion canary observed",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Use a fixed allowlist of page identifiers and resolve only approved files.",
+        "source": "fi-vulnerable-v095.json"
+      },
+      {
+        "reference": "potential:3",
+        "priority": "2 — Validate potential finding",
+        "category": "Potentially exposed phpinfo page",
+        "severity": "medium",
+        "risk_level": "provisional_medium",
+        "action": "Remove or restrict publicly accessible phpinfo pages.",
+        "source": "traversal-positive-v0993.json, traversal-secure-v0993.json"
+      },
+      {
+        "reference": "potential:2",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP technology disclosure",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+        "source": "traversal-positive-v0993.json, traversal-secure-v0993.json"
+      }
+    ]
+  },
+  "assessment_matrix": [
+    {
+      "reference": "confirmed:1",
+      "group": "confirmed",
+      "category": "Controlled local file inclusion canary observed",
+      "endpoint": "http://127.0.0.1:8080/fi/",
+      "parameter": "page",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-98",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "Controlled canary file inclusion (source-described); unrestricted access not established",
+      "evidence": "Controlled canary matched for GET parameter \"page\"; marker absent from baseline",
+      "sources": "fi-vulnerable-v095.json",
+      "remediation": "Use a fixed allowlist of page identifiers and resolve only approved files.",
+      "limitations": "A controlled test file was returned through a user-controlled file parameter; this does not prove unrestricted file access or execution."
+    },
+    {
+      "reference": "potential:2",
+      "group": "potential",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "sources": "traversal-positive-v0993.json, traversal-secure-v0993.json",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version."
+    },
+    {
+      "reference": "potential:3",
+      "group": "potential",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "severity": "medium",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_medium",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "response body contains \"PHP Version\"",
+      "sources": "traversal-positive-v0993.json, traversal-secure-v0993.json",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify."
+    },
+    {
+      "reference": "observation:4",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server",
+      "sources": "traversal-positive-v0993.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:5",
+      "group": "observation",
+      "category": "Controlled path traversal",
+      "endpoint": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+      "parameter": "file",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "cwe": "CWE-22",
+      "owasp": "A01:2025 Broken Access Control",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "controlled canary marker observed",
+      "sources": "traversal-positive-v0993.json",
+      "remediation": "Use fixed file identifiers and enforce canonical path containment.",
+      "limitations": "Controlled marker response only; arbitrary file access and directory boundary crossing are not established."
+    },
+    {
+      "reference": "observation:6",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server",
+      "sources": "traversal-secure-v0993.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:7",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Synthetic directory and identifier policy diagnostic",
+      "sources": "runtime-path-v09920.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:8",
+      "group": "observation",
+      "category": "PHP runtime review: Path traversal: canonical directory boundary",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Inside path accepted=true; sibling path rejected=true",
+      "sources": "runtime-path-v09920.json",
+      "remediation": "Resolve canonical paths and enforce a directory separator boundary before opening files.",
+      "limitations": "Local synthetic path policy only; no application endpoint or arbitrary file access tested."
+    },
+    {
+      "reference": "observation:9",
+      "group": "observation",
+      "category": "PHP runtime review: File inclusion: fixed identifier allowlist",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Known identifier accepted=true; unknown identifier rejected=true",
+      "sources": "runtime-path-v09920.json",
+      "remediation": "Map approved identifiers to fixed server-side files.",
+      "limitations": "Selection policy only; no PHP include or execution performed."
+    },
+    {
+      "reference": "observation:10",
+      "group": "observation",
+      "category": "PHP runtime review: Synthetic path fixture cleanup",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Temporary fixture root removed=true",
+      "sources": "runtime-path-v09920.json",
+      "remediation": "Keep diagnostic artifacts separate from production data.",
+      "limitations": "Only files created by this diagnostic were reviewed."
+    },
+    {
+      "reference": "observation:11",
+      "group": "observation",
+      "category": "Assessment coverage",
+      "endpoint": "",
+      "classification": "no_reported_findings",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "No findings in completed report; no assertion of secure configuration.",
+      "sources": "runtime-path-v09920.json",
+      "remediation": "",
+      "limitations": ""
+    },
+    {
+      "reference": "negative_control:12",
+      "group": "negative_control",
+      "category": "Controlled file inclusion",
+      "endpoint": "http://127.0.0.1:8080/fi-secure/",
+      "parameter": "page",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-98",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "Parameter assessment workflow fi-canary: not_observed",
+      "sources": "fi-secure-v095.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:13",
+      "group": "negative_control",
+      "category": "Controlled file inclusion",
+      "endpoint": "http://127.0.0.1:8080/fi-secure/?page=default",
+      "parameter": "page",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-98",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "Parameter assessment workflow fi-canary: not_observed",
+      "sources": "fi-secure-v095.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "negative_control:14",
+      "group": "negative_control",
+      "category": "Controlled path traversal",
+      "endpoint": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+      "parameter": "file",
+      "classification": "not_observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "scoped_non_demonstration",
+      "cwe": "CWE-22",
+      "owasp": "A01:2025 Broken Access Control",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "bounded controls completed without marker observation",
+      "sources": "traversal-secure-v0993.json",
+      "remediation": "Use fixed file identifiers and enforce canonical path containment.",
+      "limitations": "Controlled marker response only; arbitrary file access and directory boundary crossing are not established."
+    }
+  ],
+  "schema_version": 2,
+  "report_type": "php_vulnerability_evidence_summary",
+  "mode": "offline_aggregation_no_network",
+  "sources": [
+    {
+      "file": "fi-secure-v095.json",
+      "target": "http://127.0.0.1:8080/fi-secure/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 0
+    },
+    {
+      "file": "fi-vulnerable-v095.json",
+      "target": "http://127.0.0.1:8080/fi/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 1
+    },
+    {
+      "file": "runtime-path-v09920.json",
+      "target": "local PHP CLI (operator-owned)",
+      "assessment": "local_runtime_diagnostic",
+      "status": "completed",
+      "findings": 0
+    },
+    {
+      "file": "traversal-positive-v0993.json",
+      "target": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "traversal-secure-v0993.json",
+      "target": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "vulnerability_id": "php.file_path_control",
+      "category": "Controlled local file inclusion canary observed",
+      "endpoint": "http://127.0.0.1:8080/fi/",
+      "parameter": "page",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "fi-vulnerable-v095.json",
+      "source_files": [
+        "fi-vulnerable-v095.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Controlled canary matched for GET parameter \"page\"; marker absent from baseline",
+      "exploitability": "Controlled canary file inclusion (source-described); unrestricted access not established",
+      "severity": "medium",
+      "limitations": "A controlled test file was returned through a user-controlled file parameter; this does not prove unrestricted file access or execution.",
+      "remediation": "Use a fixed allowlist of page identifiers and resolve only approved files.",
+      "authentication": "not-configured"
+    }
+  ],
+  "potential_findings": [
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "traversal-positive-v0993.json",
+      "source_files": [
+        "traversal-positive-v0993.json",
+        "traversal-secure-v0993.json"
+      ],
+      "evidence_count": 2,
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "severity": "info",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "authentication": "not-configured"
+    },
+    {
+      "vulnerability_id": "php.configuration_exposure",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "traversal-positive-v0993.json",
+      "source_files": [
+        "traversal-positive-v0993.json",
+        "traversal-secure-v0993.json"
+      ],
+      "evidence_count": 2,
+      "evidence": "response body contains \"PHP Version\"",
+      "severity": "medium",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "authentication": "not-configured"
+    }
+  ],
+  "observations": [
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "traversal-positive-v0993.json",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Controlled path traversal",
+      "endpoint": "http://127.0.0.1:8080/traversal-positive.php?file=readme.txt",
+      "parameter": "file",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "traversal-positive-v0993.json",
+      "source_files": [
+        "traversal-positive-v0993.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "controlled canary marker observed",
+      "exploitability": "not_established",
+      "limitations": "Controlled marker response only; arbitrary file access and directory boundary crossing are not established.",
+      "remediation": "Use fixed file identifiers and enforce canonical path containment.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "traversal-secure-v0993.json",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-path-v09920.json",
+      "evidence": "Synthetic directory and identifier policy diagnostic",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "category": "PHP runtime review: Path traversal: canonical directory boundary",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-path-v09920.json",
+      "evidence": "Inside path accepted=true; sibling path rejected=true",
+      "exploitability": "not_established",
+      "limitations": "Local synthetic path policy only; no application endpoint or arbitrary file access tested.",
+      "remediation": "Resolve canonical paths and enforce a directory separator boundary before opening files."
+    },
+    {
+      "category": "PHP runtime review: File inclusion: fixed identifier allowlist",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-path-v09920.json",
+      "evidence": "Known identifier accepted=true; unknown identifier rejected=true",
+      "exploitability": "not_established",
+      "limitations": "Selection policy only; no PHP include or execution performed.",
+      "remediation": "Map approved identifiers to fixed server-side files."
+    },
+    {
+      "category": "PHP runtime review: Synthetic path fixture cleanup",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-path-v09920.json",
+      "evidence": "Temporary fixture root removed=true",
+      "exploitability": "not_established",
+      "limitations": "Only files created by this diagnostic were reviewed.",
+      "remediation": "Keep diagnostic artifacts separate from production data."
+    },
+    {
+      "category": "Assessment coverage",
+      "classification": "no_reported_findings",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-path-v09920.json",
+      "evidence": "No findings in completed report; no assertion of secure configuration."
+    }
+  ],
+  "negative_controls": [
+    {
+      "category": "Controlled file inclusion",
+      "endpoint": "http://127.0.0.1:8080/fi-secure/",
+      "parameter": "page",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "fi-secure-v095.json",
+      "source_files": [
+        "fi-secure-v095.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Parameter assessment workflow fi-canary: not_observed",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Controlled file inclusion",
+      "endpoint": "http://127.0.0.1:8080/fi-secure/?page=default",
+      "parameter": "page",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "fi-secure-v095.json",
+      "source_files": [
+        "fi-secure-v095.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Parameter assessment workflow fi-canary: not_observed",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Controlled path traversal",
+      "endpoint": "http://127.0.0.1:8080/traversal-secure.php?file=readme.txt",
+      "parameter": "file",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "traversal-secure-v0993.json",
+      "source_files": [
+        "traversal-secure-v0993.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "bounded controls completed without marker observation",
+      "exploitability": "not_established",
+      "limitations": "Controlled marker response only; arbitrary file access and directory boundary crossing are not established.",
+      "remediation": "Use fixed file identifiers and enforce canonical path containment.",
+      "authentication": "not-configured"
+    }
+  ],
+  "manual_evidence": [],
+  "summary": {
+    "confirmed_findings": 1,
+    "manual_evidence": 0,
+    "negative_controls": 3,
+    "observations": 8,
+    "potential_findings": 2,
+    "sources": 5
+  },
+  "limitations": [
+    "Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.",
+    "Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.",
+    "A negative control means the configured test did not demonstrate the issue; it does not prove absence of vulnerabilities.",
+    "Manually submitted browser evidence is operator-attested and is never counted as an automatically verified Vulnora finding.",
+    "Legacy named command fixture non-demonstrations are inferred from source naming and absence of a matching finding; legacy deserialization and loose-comparison reports without explicit controls remain inconclusive. Neither establishes general security."
+  ]
+}

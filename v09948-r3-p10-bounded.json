@@ -1,0 +1,282 @@
+{
+  "target": "http://192.168.28.130/mutillidae/",
+  "timestamp": "2026-11-24T10:55:42Z",
+  "status": "failed",
+  "checked_urls": [],
+  "rule_checked_urls": [],
+  "endpoints": [],
+  "forms": [],
+  "technologies": [],
+  "php_version_evidence": {
+    "status": "not_assessed",
+    "reason": "No exact PHP patch version observed."
+  },
+  "stats": {
+    "pages_crawled": 0,
+    "requests_total": 3,
+    "rule_requests": 0,
+    "errors": 7,
+    "auth_redirects": 0,
+    "active_requests": 0,
+    "authentication_posts": 0,
+    "prerequisite_posts": 0,
+    "sql_control_gets": 0,
+    "sql_control_posts": 0,
+    "file_inclusion_requests": 0,
+    "workflow_requests": 2,
+    "workflow_http_gets": 1,
+    "workflows_skipped": 11,
+    "workflows_executed": 4
+  },
+  "parameter_assessments": [
+    {
+      "workflow": "r3-mutillidae-upload-bounded",
+      "method": "POST",
+      "url": "http://192.168.28.130/mutillidae/index.php?page=upload-file.php",
+      "parameter": "filename",
+      "outcome": "inconclusive",
+      "reason": "bounded R3 control failed; prerequisites or transport unavailable"
+    }
+  ],
+  "skipped_workflows": [
+    {
+      "id": "fi-canary",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "id": "generic-path-traversal",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "id": "generic-sql-get",
+      "reason": "no eligible in-scope GET parameters after workflow candidate selection and safety filtering"
+    },
+    {
+      "id": "generic-sql-post",
+      "reason": "no eligible read-only POST form with explicit local configuration on target page"
+    },
+    {
+      "id": "r3-upload-form-surface",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "id": "r4-serialization-input-surface",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "id": "r5-dvwa-command-bounded",
+      "reason": "requires -authorize-lab -active -scope path and a private HTTP /dvwa/ root"
+    },
+    {
+      "id": "r8-authentication-form-surface",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "id": "r8-session-access-evidence",
+      "reason": "no verified cookie-dependent protected-resource access; configure -session-verify-url and -session-verify-marker with authorized session"
+    },
+    {
+      "id": "php2shell-memory-advisory",
+      "reason": "advisory database not configured"
+    },
+    {
+      "id": "php2shell-stale-state-advisory",
+      "reason": "advisory database not configured"
+    }
+  ],
+  "workflow_outcomes": [
+    {
+      "id": "fi-canary",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "generic-path-traversal",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "generic-sql-get",
+      "outcome": "not_assessed",
+      "reason": "no eligible in-scope GET parameters after workflow candidate selection and safety filtering",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "generic-sql-post",
+      "outcome": "not_assessed",
+      "reason": "no eligible read-only POST form with explicit local configuration on target page",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php-header-workflow",
+      "outcome": "inconclusive",
+      "reason": "workflow execution reported an error; see scan errors",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php-runtime-error",
+      "outcome": "inconclusive",
+      "reason": "workflow execution reported an error; see scan errors",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php2shell-memory-advisory",
+      "outcome": "not_assessed",
+      "reason": "advisory database not configured",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php2shell-stale-state-advisory",
+      "outcome": "not_assessed",
+      "reason": "advisory database not configured",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "phpinfo-workflow",
+      "outcome": "inconclusive",
+      "reason": "workflow execution reported an error; see scan errors",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r3-mutillidae-upload-bounded",
+      "outcome": "inconclusive",
+      "reason": "workflow execution reported an error; see scan errors",
+      "findings": 0,
+      "parameter_assessments": 1
+    },
+    {
+      "id": "r3-upload-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r4-serialization-input-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r5-dvwa-command-bounded",
+      "outcome": "not_assessed",
+      "reason": "requires -authorize-lab -active -scope path and a private HTTP /dvwa/ root",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r8-authentication-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r8-session-access-evidence",
+      "outcome": "not_assessed",
+      "reason": "no verified cookie-dependent protected-resource access; configure -session-verify-url and -session-verify-marker with authorized session",
+      "findings": 0,
+      "parameter_assessments": 0
+    }
+  ],
+  "findings": [],
+  "assessment_results": [
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "r3-mutillidae-upload-bounded",
+      "resource_url": "http://192.168.28.130/mutillidae/index.php?page=upload-file.php",
+      "outcome": "inconclusive",
+      "reason": "bounded R3 control failed; prerequisites or transport unavailable",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "fi-canary",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "generic-path-traversal",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "generic-sql-get",
+      "outcome": "not_assessed",
+      "reason": "no eligible in-scope GET parameters after workflow candidate selection and safety filtering"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "generic-sql-post",
+      "outcome": "not_assessed",
+      "reason": "no eligible read-only POST form with explicit local configuration on target page"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r3-upload-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r4-serialization-input-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r5-dvwa-command-bounded",
+      "outcome": "not_assessed",
+      "reason": "requires -authorize-lab -active -scope path and a private HTTP /dvwa/ root"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r8-authentication-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r8-session-access-evidence",
+      "outcome": "not_assessed",
+      "reason": "no verified cookie-dependent protected-resource access; configure -session-verify-url and -session-verify-marker with authorized session"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "php2shell-memory-advisory",
+      "outcome": "not_assessed",
+      "reason": "advisory database not configured"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "php2shell-stale-state-advisory",
+      "outcome": "not_assessed",
+      "reason": "advisory database not configured"
+    }
+  ],
+  "errors": [
+    "http://192.168.28.130/mutillidae/: Get \"http://192.168.28.130/mutillidae/\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)",
+    "workflow php-header-workflow: step \"homepage\": request failed for workflow path ./",
+    "workflow php-runtime-error: step \"homepage\": request failed for workflow path ./",
+    "http://192.168.28.130/mutillidae/phpinfo.php: Get \"http://192.168.28.130/mutillidae/phpinfo.php\": context deadline exceeded",
+    "workflow phpinfo-workflow: step \"page\": request failed for workflow path ./phpinfo.php",
+    "workflow r3-mutillidae-upload-bounded: bounded R3 assessment error",
+    "no crawl pages could be processed; findings cannot be interpreted as a clean scan"
+  ],
+  "scope": "path",
+  "auth_status": "cookie-supplied-unverified"
+}

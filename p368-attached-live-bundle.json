@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "deployment_id": "p368-live-bounded-r3-r4-r8",
+  "environment": {
+    "os": "Windows or Linux; see source scans",
+    "sapi": "built-in HTTP server; independent SAPI verification required",
+    "web_server": "PHP local loopback fixtures; see source scans"
+  },
+  "evidence": [
+    {
+      "file": "p368-attached-r3.json",
+      "sha256": "f2c9a5b3a3f6c267920abc19a0b92528b43940b79fc6fce70dbd9059d22a3ac8",
+      "target": "http://127.0.0.1:8080/r3lab/",
+      "scan_status": "completed"
+    },
+    {
+      "file": "p368-attached-r4.json",
+      "sha256": "62e2180886b7bafbb143803674ef87f12adc6b9f6039d8dcabf4f1a6bb2e688e",
+      "target": "http://127.0.0.1:8080/r4lab/reader.php",
+      "scan_status": "completed"
+    },
+    {
+      "file": "p368-attached-r8.json",
+      "sha256": "9f75f387820d849ed96a4c5af40dcc4c627d31438921cfb0a229fd9b3408c1e9",
+      "target": "http://127.0.0.1:8080/r8-session-fixture.php",
+      "scan_status": "completed"
+    }
+  ]
+}

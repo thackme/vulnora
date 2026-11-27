@@ -1,0 +1,8 @@
+phase=php_cli
+PHP_CLI_PASS
+phase=asan_canary_nopie
+ASAN_CANARY_PASS
+phase=fpm_direct_config
+FPM_CONFIG_PASS
+FPM_START_PASS
+FPM_SMOKE_PASS

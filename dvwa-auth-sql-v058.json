@@ -1,0 +1,200 @@
+{
+  "status": "completed",
+  "scope": "path",
+  "checked_urls": [
+    "http://192.168.189.128/dvwa/index.php",
+    "http://192.168.189.128/dvwa/",
+    "http://192.168.189.128/dvwa/instructions.php",
+    "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+    "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+    "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+    "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+    "http://192.168.189.128/dvwa/vulnerabilities/sqli_blind/",
+    "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+    "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+    "http://192.168.189.128/dvwa/vulnerabilities/xss_s/",
+    "http://192.168.189.128/dvwa/phpinfo.php",
+    "http://192.168.189.128/dvwa/about.php"
+  ],
+  "endpoints": [
+    {
+      "url": "http://192.168.189.128/dvwa/index.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/instructions.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/sqli_blind/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/xss_s/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/phpinfo.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/about.php",
+      "parameters": []
+    }
+  ],
+  "target": "http://192.168.189.128/dvwa/",
+  "auth_status": "authenticated_verified",
+  "authenticated": true,
+  "verified_url": "http://192.168.189.128/dvwa/index.php",
+  "pages": [
+    "http://192.168.189.128/dvwa/index.php",
+    "http://192.168.189.128/dvwa/",
+    "http://192.168.189.128/dvwa/instructions.php",
+    "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+    "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+    "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+    "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+    "http://192.168.189.128/dvwa/vulnerabilities/sqli_blind/",
+    "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+    "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+    "http://192.168.189.128/dvwa/vulnerabilities/xss_s/",
+    "http://192.168.189.128/dvwa/phpinfo.php",
+    "http://192.168.189.128/dvwa/about.php"
+  ],
+  "forms": [
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+      "method": "GET",
+      "fields": [
+        "Login",
+        "password",
+        "username"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "method": "POST",
+      "fields": [
+        "ip",
+        "submit"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+      "method": "GET",
+      "fields": [
+        "Change",
+        "password_conf",
+        "password_current",
+        "password_new"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "method": "GET",
+      "fields": [
+        "Submit",
+        "id"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/sqli_blind/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/sqli_blind/",
+      "method": "GET",
+      "fields": [
+        "Submit",
+        "id"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+      "method": "POST",
+      "fields": [
+        "MAX_FILE_SIZE",
+        "Upload",
+        "uploaded"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "method": "GET",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/xss_s/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/xss_s/",
+      "method": "POST",
+      "fields": [
+        "btnSign",
+        "txtName"
+      ]
+    }
+  ],
+  "requests": 19,
+  "skipped_non_html": 0,
+  "sql_assessment": {
+    "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+    "parameter": "id",
+    "outcome": "inconclusive",
+    "reason": "the four responses did not establish a stable true/false differential; no vulnerability conclusion",
+    "requests": 4,
+    "http_statuses": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "body_sha256": [
+      "95992d7f9121c64b3027d82bfaf82890ec04dbdd0f7e52f28eb0c98d800cc448",
+      "5954e93d85b642c6ea09fbd6cd53c93cf02363bfb0808b6a129d656ac2f17ca2",
+      "5954e93d85b642c6ea09fbd6cd53c93cf02363bfb0808b6a129d656ac2f17ca2",
+      "5954e93d85b642c6ea09fbd6cd53c93cf02363bfb0808b6a129d656ac2f17ca2"
+    ],
+    "evidence_operation": "verify.authenticated_sql_boolean",
+    "evidence_scope": "read_only_boolean_differential",
+    "form_submit_field": "Submit",
+    "response_paths": [
+      "/dvwa/vulnerabilities/sqli/",
+      "/dvwa/vulnerabilities/sqli/",
+      "/dvwa/vulnerabilities/sqli/",
+      "/dvwa/vulnerabilities/sqli/"
+    ]
+  },
+  "note": "Authenticated discovery and explicitly approved bounded read-only SQL differential; outcome applies only to selected endpoint and parameter. Credentials, cookies, response bodies and submitted values are not stored."
+}

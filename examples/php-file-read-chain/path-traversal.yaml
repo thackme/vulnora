@@ -1,0 +1,33 @@
+id: controlled-parent-directory-read
+vulnerability_id: php.file_path_control
+name: Controlled outside-document-root canary read in PHP lab
+severity: medium
+provides: controlled_parent_file_read
+requires: controlled_file_read
+for_each: file_parameter
+description: A benign lab-owned canary was read from one directory above the vulnerable PHP script. This does not demonstrate arbitrary system file access or code execution.
+remediation: Map user-selected identifiers to fixed server-side resources and reject traversal path segments.
+steps:
+  - use: http.get
+    path: "@candidate"
+    save_as: baseline
+  - use: http.parameter_replace
+    input: baseline
+    parameter: "@parameter"
+    value: "@traversal_canary"
+    save_as: probe_url
+  - use: http.get
+    input: probe_url
+    save_as: probe
+  - use: response.compare
+    input: probe
+    baseline: baseline
+    save_as: changed
+  - use: verify.canary
+    input: probe
+    baseline: baseline
+    value: "@fi_marker"
+    save_as: verified
+result:
+  confirmed_when: verified
+  status: confirmed

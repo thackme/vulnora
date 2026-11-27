@@ -1,0 +1,44 @@
+{
+    "schema_version":  1,
+    "scope":  "authorized_deployment_review",
+    "target":  "http://192.168.28.130/",
+    "authorization_reference":  "authorized-local-xampp-lab",
+    "observations":  [
+                         {
+                             "evidence_sha256":  "791876ab51f37637624cdb44ee08c9b7a00c908b6a9d0fc719496de1e0e8524b",
+                             "key":  "cgi_handler_exposed",
+                             "source":  "httpd-xampp.conf",
+                             "value":  "yes"
+                         },
+                         {
+                             "evidence_sha256":  "be51e46077bf6b5b56e3d75bf6cb28c7109caa460dd32f14ef806361addc9a51",
+                             "key":  "file_uploads",
+                             "source":  "php-settings.txt",
+                             "value":  "on"
+                         },
+                         {
+                             "evidence_sha256":  "be51e46077bf6b5b56e3d75bf6cb28c7109caa460dd32f14ef806361addc9a51",
+                             "key":  "memory_limit",
+                             "source":  "php-settings.txt",
+                             "value":  "bounded"
+                         },
+                         {
+                             "key":  "php_sapi",
+                             "value":  "apache2handler",
+                             "source":  "apache-runtime.json",
+                             "evidence_sha256":  "597655dfdcc3dd587ef19c331062f551d8e71d6a6cdbd460b450b37deb6dc83e"
+                         },
+                         {
+                             "key":  "session_upload_progress_enabled",
+                             "value":  "on",
+                             "source":  "apache-runtime.json",
+                             "evidence_sha256":  "597655dfdcc3dd587ef19c331062f551d8e71d6a6cdbd460b450b37deb6dc83e"
+                         },
+                         {
+                             "key":  "session_upload_progress_cleanup",
+                             "value":  "on",
+                             "source":  "apache-runtime.json",
+                             "evidence_sha256":  "597655dfdcc3dd587ef19c331062f551d8e71d6a6cdbd460b450b37deb6dc83e"
+                         }
+                     ]
+}

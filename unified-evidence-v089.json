@@ -1,0 +1,470 @@
+{
+  "schema_version": 2,
+  "report_type": "php_vulnerability_evidence_summary",
+  "mode": "offline_aggregation_no_network",
+  "sources": [
+    {
+      "file": "command-secure-v086.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "command-vulnerable-v086.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 3
+    },
+    {
+      "file": "deser-secure-v086.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "deser-vulnerable-v086.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 3
+    },
+    {
+      "file": "dvwa-command-high-v0881.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "not_demonstrated",
+      "status": "completed",
+      "security_level": "high",
+      "authentication": "authenticated_verified",
+      "findings": 0,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-command-low-v0881.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "confirmed_lab_post_command_interpretation",
+      "status": "completed",
+      "security_level": "low",
+      "authentication": "authenticated_verified",
+      "findings": 1,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-fi-high-v086.json",
+      "target": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+      "status": "completed",
+      "authentication": "cookie-supplied-unverified",
+      "findings": 0
+    },
+    {
+      "file": "dvwa-fi-low-v086.json",
+      "target": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+      "status": "completed",
+      "authentication": "cookie-supplied-unverified",
+      "findings": 1
+    },
+    {
+      "file": "dvwa-high-v085.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "not_demonstrated",
+      "status": "completed",
+      "security_level": "high",
+      "authentication": "authenticated_verified",
+      "findings": 0,
+      "requests": 11
+    },
+    {
+      "file": "dvwa-low-v085.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "confirmed_lab_boolean_sqli",
+      "status": "completed",
+      "security_level": "low",
+      "authentication": "authenticated_verified",
+      "findings": 1,
+      "requests": 11
+    },
+    {
+      "file": "dvwa-xss-browser-high-v089.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "not_demonstrated",
+      "status": "completed",
+      "security_level": "high",
+      "authentication": "authenticated_verified",
+      "findings": 0,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-xss-browser-low-v089.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "confirmed_browser_xss_execution",
+      "status": "completed",
+      "security_level": "low",
+      "authentication": "authenticated_verified",
+      "findings": 1,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-xss-high-v086.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "not_demonstrated",
+      "status": "completed",
+      "security_level": "high",
+      "authentication": "authenticated_verified",
+      "findings": 0,
+      "requests": 7
+    },
+    {
+      "file": "dvwa-xss-low-v086.json",
+      "target": "http://192.168.189.128/dvwa/",
+      "assessment": "raw_html_reflection_observed",
+      "status": "completed",
+      "security_level": "low",
+      "authentication": "authenticated_verified",
+      "findings": 1,
+      "requests": 7
+    },
+    {
+      "file": "loose-secure-v086.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "loose-vulnerable-v086.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 3
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "category": "SQL injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "confirmed_in_approved_lab",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-low-v085.json",
+      "source_files": [
+        "dvwa-low-v085.json"
+      ],
+      "evidence_count": 1,
+      "impact_scope": "read-only conditional record-selection behavior demonstrated",
+      "evidence": "two matching boolean predicate control sets with stable semantic record digests; see rounds",
+      "exploitability": "bounded_boolean_query_influence_demonstrated",
+      "severity": "unrated",
+      "limitations": "DVWA-specific controlled proof. No enumeration, exfiltration, privilege escalation or broader impact demonstrated.",
+      "remediation": "Use parameterized queries for the id input, enforce input types, and apply least privilege to database access.",
+      "security_level": "low",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "Reflected HTML injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "confirmed_raw_markup_reflection_in_approved_lab",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-xss-low-v086.json",
+      "source_files": [
+        "dvwa-xss-low-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "two independent inert markup probes were returned unescaped",
+      "exploitability": "unescaped_html_markup_reflection_demonstrated",
+      "severity": "unrated",
+      "limitations": "Not a confirmed XSS finding; no JavaScript execution or browser DOM inspection performed",
+      "remediation": "Contextually encode untrusted output and use templating with automatic HTML escaping",
+      "security_level": "low",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "Controlled local file inclusion canary observed",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+      "parameter": "page",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-fi-low-v086.json",
+      "source_files": [
+        "dvwa-fi-low-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Controlled canary matched for GET parameter \"page\"; marker absent from baseline",
+      "exploitability": "Controlled canary file inclusion (source-described); unrestricted access not established",
+      "severity": "medium",
+      "limitations": "A controlled test file was returned through a user-controlled file parameter; this does not prove unrestricted file access or execution.",
+      "remediation": "Use a fixed allowlist of page identifiers and resolve only approved files.",
+      "authentication": "cookie-supplied-unverified"
+    },
+    {
+      "category": "Controlled PHP shell metacharacter interpretation in local lab",
+      "endpoint": "http://127.0.0.1:8080/command-vulnerable.php?input=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-vulnerable-v086.json",
+      "source_files": [
+        "command-vulnerable-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "exploitability": "Fixed harmless shell separator marker (source-described); arbitrary execution not established",
+      "severity": "medium",
+      "limitations": "Fixed harmless echo marker demonstrates command separator interpretation only within a deliberately vulnerable localhost PHP fixture; no arbitrary command execution or system access claim.",
+      "remediation": "Avoid shell execution on untrusted input; use direct APIs and strict server-side allowlists.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Controlled PHP numeric-string loose comparison allows mismatched token",
+      "endpoint": "http://127.0.0.1:8080/type-juggle-vulnerable.php?token=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "loose-vulnerable-v086.json",
+      "source_files": [
+        "loose-vulnerable-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "exploitability": "Mismatched numeric-string token accepted by fixture (source-described); no real account bypass",
+      "severity": "medium",
+      "limitations": "Lab-only policy proof that a different numeric-looking string is accepted like an exact reference. No real authentication or production credential claim.",
+      "remediation": "Use strict typed validation and hash_equals for appropriate string secrets. Avoid loose equality for authorization decisions.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Controlled PHP object instantiation during deserialization",
+      "endpoint": "http://127.0.0.1:8080/deser-vulnerable.php?data=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "deser-vulnerable-v086.json",
+      "source_files": [
+        "deser-vulnerable-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "exploitability": "Harmless PHP __wakeup marker invoked (source-described); no gadget chain demonstrated",
+      "severity": "medium",
+      "limitations": "Fixed property-free lab object triggered a harmless __wakeup marker. Does not prove a gadget chain or arbitrary code execution.",
+      "remediation": "Avoid unserialize on untrusted input; prefer JSON and typed validation, or reject objects.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Command injection",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "classification": "confirmed_in_approved_lab",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-command-low-v0881.json",
+      "source_files": [
+        "dvwa-command-low-v0881.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Two distinct controlled shell separator echo markers returned as complete command-output lines; see probes",
+      "exploitability": "bounded_shell_separator_echo_demonstrated",
+      "severity": "unrated",
+      "limitations": "DVWA-specific non-destructive command interpretation. No arbitrary OS access, privilege escalation, or data access established.",
+      "remediation": "Avoid invoking shells with untrusted input; use direct system APIs and strict validation.",
+      "security_level": "low",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "Reflected XSS",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "confirmed_in_approved_lab",
+      "evidence_origin": "source_reported_playwright_browser_automation",
+      "source_file": "dvwa-xss-browser-low-v089.json",
+      "source_files": [
+        "dvwa-xss-browser-low-v089.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "two independent event-handler DOM attribute markers observed by Chromium automation with clean baselines",
+      "exploitability": "bounded_browser_dom_mutation_demonstrated",
+      "severity": "unrated",
+      "limitations": "Confirms JavaScript execution only in the approved DVWA browser lab. No cookie access, data exfiltration, or impact beyond DOM mutation.",
+      "remediation": "Use context-sensitive output encoding and a restrictive Content Security Policy.",
+      "security_level": "low",
+      "authentication": "authenticated_verified"
+    }
+  ],
+  "potential_findings": [
+    {
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-vulnerable-v086.json",
+      "source_files": [
+        "command-vulnerable-v086.json",
+        "command-secure-v086.json",
+        "loose-vulnerable-v086.json",
+        "loose-secure-v086.json",
+        "deser-vulnerable-v086.json",
+        "deser-secure-v086.json"
+      ],
+      "evidence_count": 6,
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "severity": "info",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-vulnerable-v086.json",
+      "source_files": [
+        "command-vulnerable-v086.json",
+        "command-secure-v086.json",
+        "loose-vulnerable-v086.json",
+        "loose-secure-v086.json",
+        "deser-vulnerable-v086.json",
+        "deser-secure-v086.json"
+      ],
+      "evidence_count": 6,
+      "evidence": "response body contains \"PHP Version\"",
+      "severity": "medium",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "authentication": "not-configured"
+    }
+  ],
+  "observations": [],
+  "negative_controls": [
+    {
+      "category": "DVWA assessment",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "classification": "not_demonstrated",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-high-v085.json",
+      "evidence": "two control sets did not both establish stable boolean query influence; no vulnerability claim",
+      "exploitability": "not_demonstrated",
+      "security_level": "high",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "DVWA assessment",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "not_demonstrated",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-xss-high-v086.json",
+      "evidence": "both independent raw markup probes were not reflected verbatim; no HTML injection or XSS claim",
+      "exploitability": "not_demonstrated",
+      "security_level": "high",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "Controlled file inclusion",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+      "parameter": "page",
+      "classification": "not_observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-fi-high-v086.json",
+      "source_files": [
+        "dvwa-fi-high-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Parameter assessment workflow fi-canary did not observe the configured canary",
+      "limitations": "Effective DVWA security level was not independently verified in this source report.",
+      "authentication": "cookie-supplied-unverified"
+    },
+    {
+      "category": "Controlled command injection",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "not_demonstrated_in_secure_fixture",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "command-secure-v086.json",
+      "source_files": [
+        "command-secure-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "No matching category-specific confirmed finding in the completed secure-fixture report",
+      "limitations": "Classification is scoped to the named fixture and the executed workflow, not a general security assertion.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP loose comparison bypass",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "not_demonstrated_in_secure_fixture",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "loose-secure-v086.json",
+      "source_files": [
+        "loose-secure-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "No matching category-specific confirmed finding in the completed secure-fixture report",
+      "limitations": "Classification is scoped to the named fixture and the executed workflow, not a general security assertion.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP object deserialization",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "not_demonstrated_in_secure_fixture",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "deser-secure-v086.json",
+      "source_files": [
+        "deser-secure-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "No matching category-specific confirmed finding in the completed secure-fixture report",
+      "limitations": "Classification is scoped to the named fixture and the executed workflow, not a general security assertion.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "DVWA assessment",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "classification": "not_demonstrated",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "dvwa-command-high-v0881.json",
+      "evidence": "two approved command-output markers were not both observed; no vulnerability claim",
+      "exploitability": "not_demonstrated",
+      "security_level": "high",
+      "authentication": "authenticated_verified"
+    },
+    {
+      "category": "DVWA assessment",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "classification": "not_demonstrated",
+      "evidence_origin": "source_reported_playwright_browser_automation",
+      "source_file": "dvwa-xss-browser-high-v089.json",
+      "evidence": "configured markers did not establish repeatable browser execution; not proof of XSS immunity",
+      "exploitability": "not_demonstrated",
+      "security_level": "high",
+      "authentication": "authenticated_verified"
+    }
+  ],
+  "manual_evidence": [
+    {
+      "category": "Reflected XSS",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "classification": "manual_browser_execution_observed",
+      "evidence_origin": "operator_manual_not_automated",
+      "source_file": "manual_xss_operator_v0871.json",
+      "evidence": "Operator-reported marker comparison; evidence reference: REPLACE_WITH_YOUR_LOCAL_SCREENSHOT_PATH",
+      "limitations": "Self-attested browser observation; screenshot and authenticated security level require independent review.",
+      "security_level": "low"
+    }
+  ],
+  "summary": {
+    "confirmed_findings": 8,
+    "manual_evidence": 1,
+    "negative_controls": 8,
+    "observations": 0,
+    "potential_findings": 2,
+    "sources": 16
+  },
+  "limitations": [
+    "Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.",
+    "Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.",
+    "A negative control means the configured test did not demonstrate the issue; it does not prove absence of vulnerabilities.",
+    "Manually submitted browser evidence is operator-attested and is never counted as an automatically verified Vulnora finding.",
+    "Secure-fixture negative results are classified as scoped non-demonstrations from explicit secure-fixture naming and absence of the matching vulnerability finding; they do not prove absence of other vulnerabilities."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "requirement": "R2",
+  "decision": "review_required",
+  "track_a_native_state_proxy": [
+    {
+      "id": "fpm_request_01",
+      "status": "passed",
+      "detail": "Request-local counter and bounded PHP-reported memory observation; not native-state isolation evidence"
+    },
+    {
+      "id": "fpm_request_02",
+      "status": "passed",
+      "detail": "Request-local counter and bounded PHP-reported memory observation; not native-state isolation evidence"
+    },
+    {
+      "id": "fpm_request_03",
+      "status": "passed",
+      "detail": "Request-local counter and bounded PHP-reported memory observation; not native-state isolation evidence"
+    },
+    {
+      "id": "fpm_request_04",
+      "status": "passed",
+      "detail": "Request-local counter and bounded PHP-reported memory observation; not native-state isolation evidence"
+    },
+    {
+      "id": "fpm_request_05",
+      "status": "passed",
+      "detail": "Request-local counter and bounded PHP-reported memory observation; not native-state isolation evidence"
+    },
+    {
+      "id": "fpm_request_06",
+      "status": "passed",
+      "detail": "Request-local counter and bounded PHP-reported memory observation; not native-state isolation evidence"
+    },
+    {
+      "id": "fpm_request_07",
+      "status": "passed",
+      "detail": "Request-local counter and bounded PHP-reported memory observation; not native-state isolation evidence"
+    },
+    {
+      "id": "fpm_request_08",
+      "status": "passed",
+      "detail": "Request-local counter and bounded PHP-reported memory observation; not native-state isolation evidence"
+    }
+  ],
+  "track_b_cgi_argument_context": [
+    {
+      "id": "cgi_named_value_01",
+      "status": "passed",
+      "detail": "Harmless value inside named parameter; no raw CGI interpreter arguments transmitted"
+    },
+    {
+      "id": "cgi_named_value_02",
+      "status": "passed",
+      "detail": "Harmless value inside named parameter; no raw CGI interpreter arguments transmitted"
+    }
+  ],
+  "requests": 10,
+  "fpm_worker_pids": [
+    9,
+    7,
+    8
+  ],
+  "fixture_sha256": {
+    "lab/r2cgi/Dockerfile": "3d744c47152534c08121e380a150276e9de0a990483c38403b0eb90b845cf7cd",
+    "lab/r2cgi/app/argument_probe.php": "fb15450427bf92d212cb9bd477a51e11b325c8d7a2217e423c66152401310160",
+    "lab/r2cgi/compose.yaml": "fd6807856a70971a5e758e50bc060afefaa0b814c313f6604bb95d897487cf33",
+    "lab/r2cgi/lighttpd.conf": "7bec0a3355613494552426a2f4589565a352fb8cc87bd79c1913fd23d68a3f7b",
+    "lab/r2fpm/app/state_probe.php": "744ea60a9278915c3a0f41b92240e4d8c3a13bbfa8eca679053f4f67e51cf520",
+    "lab/r2fpm/compose.yaml": "8d51449e2211b07a4a6efd08f9dd9df992fac8e30a7987038b4b173852778ce8"
+  },
+  "pending": [
+    "Native out-of-memory, stale-global and use-after-free prerequisites require separate authorized native instrumentation and vendor-validated controls",
+    "CGI argument injection requires platform/advisory-specific review; named query parameters do not exercise interpreter option parsing",
+    "Review vendor and distribution patch status and independent R2 acceptance before updating v1scope"
+  ],
+  "limitations": [
+    "Bounded PHP userland memory observations and static variable resets do not prove native memory safety or absence of stale native globals.",
+    "This does not allocate excessive memory, trigger OOM, inspect native process memory or execute exploits.",
+    "Named query parameter parsing does not validate PHP-CGI command-line option handling or Windows codepage vulnerabilities.",
+    "A passing scoped probe is supporting fixture evidence only; R2 and v1.0.0 remain review_required."
+  ]
+}

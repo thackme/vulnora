@@ -1,0 +1,13 @@
+{
+  "id": "r5-dvwa-command-bounded",
+  "vulnerability_id": "php.command_injection",
+  "kind": "vulnerability",
+  "name": "Bounded command interpretation in explicitly authorized DVWA Low lab",
+  "severity": "medium",
+  "description": "Automatic catalog entry for an opt-in, private DVWA Low fixture. Fixed ping and echo controls only; a positive result demonstrates lab shell separator interpretation, not arbitrary access.",
+  "remediation": "Do not concatenate untrusted input into shell commands; use safe APIs and strict input validation.",
+  "steps": [
+    { "use": "verify.dvwa_command_bounded", "value": "low", "save_as": "verified" }
+  ],
+  "result": { "confirmed_when": "verified", "status": "confirmed" }
+}

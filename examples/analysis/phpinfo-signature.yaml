@@ -1,0 +1,16 @@
+vulnerability_id: php.configuration_exposure
+id: phpinfo-signature-v010
+name: Potential PHP configuration page discovered by PHP-aware signature
+severity: medium
+description: A publicly accessible PHP information page may disclose configuration details. This signature is heuristic.
+remediation: Remove or restrict access to phpinfo output.
+steps:
+  - use: http.get
+    path: ./phpinfo.php
+    save_as: page
+  - use: php.info_page_detect
+    input: page
+    save_as: signature
+result:
+  confirmed_when: signature
+  status: potential

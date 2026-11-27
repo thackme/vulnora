@@ -1,0 +1,22 @@
+id: generic-sql-get
+kind: observation
+for_each: get_parameter
+candidate_parameters: id,user_id,product_id,item_id,item,record_id,search,query,q,name,username,keyword,term,lookup
+context_required_parameters: username
+# Narrow, explicit overrides use dedicated configured checks.
+exclude_candidate_paths: /dvwa/vulnerabilities/sqli/,/dvwa/vulnerabilities/sqli_blind/,/dvwa/vulnerabilities/open_redirect/source/info.php
+name: Repeatable SQL boolean differential on GET parameter
+severity: medium
+description: Evaluates fixed non-destructive boolean conditions and repeated controls; a match is an indicator requiring manual review, not confirmed injection.
+remediation: Parameterize database queries and validate input; review server-side database access paths.
+steps:
+  - use: http.get
+    path: "@candidate"
+    save_as: baseline
+  - use: verify.sql_boolean_get
+    input: baseline
+    parameter: "@parameter"
+    save_as: sql_observed
+result:
+  confirmed_when: sql_observed
+  status: observed

@@ -1,0 +1,86 @@
+id: approved-csrf-refresh-observation
+name: Approved rotated-CSRF POST recovery observation
+kind: observation
+severity: info
+description: Tests a harmless POST after rotating CSRF state, performs one explicit form GET on rejection and verifies a fresh-token POST. No vulnerability claim.
+remediation: No remediation indicated by successful controlled CSRF handling.
+steps:
+  - use: http.request
+    method: GET
+    path: ./
+    auth_context: workflow_session
+    save_as: form_page
+  - use: http.form_extract
+    input: form_page
+    value: ./process.php
+    save_as: form_fields
+  - use: http.form_action
+    input: form_page
+    value: ./process.php
+    save_as: action
+  - use: http.request
+    method: POST
+    input: action
+    auth_context: workflow_session
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body_input: form_fields
+    save_as: baseline
+  - use: http.form_field_replace
+    input: form_fields
+    parameter: message
+    value: VULNORA_POST_MARKER_2026
+    save_as: stale_fields
+  - use: http.request
+    method: POST
+    input: action
+    auth_context: workflow_session
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body_input: stale_fields
+    save_as: rejected_stale
+  - use: http.form_refresh
+    input: rejected_stale
+    path: ./
+    value: CSRF token rejected
+    auth_context: workflow_session
+    save_as: refreshed_page
+  - use: http.form_extract
+    input: refreshed_page
+    value: ./process.php
+    save_as: fresh_fields
+  - use: http.form_field_replace
+    input: fresh_fields
+    parameter: message
+    value: VULNORA_POST_MARKER_2026
+    save_as: probe_fields
+  - use: http.request
+    method: POST
+    input: action
+    auth_context: workflow_session
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body_input: probe_fields
+    save_as: probe
+  - use: http.form_field_replace
+    input: fresh_fields
+    parameter: csrf_token
+    value: VULNORA_INVALID_CSRF_2026
+    save_as: bad_token_fields
+  - use: http.request
+    method: POST
+    input: action
+    auth_context: workflow_session
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body_input: bad_token_fields
+    save_as: denied
+  - use: response.post_session_policy
+    input: probe
+    baseline: baseline
+    tested_proof: denied
+    value: VULNORA_POST_MARKER_2026
+    save_as: recovery_observed
+result:
+  confirmed_when: recovery_observed
+  status: observed

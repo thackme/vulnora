@@ -1,0 +1,106 @@
+﻿[
+    {
+        "category":  "SQL injection",
+        "endpoint":  "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+        "parameter":  "id",
+        "security_level":  "low",
+        "evidence_records":  1,
+        "sources":  [
+                        "dvwa-low-v085.json"
+                    ],
+        "classifications":  [
+                                "confirmed_in_approved_lab"
+                            ]
+    },
+    {
+        "category":  "Reflected HTML injection",
+        "endpoint":  "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+        "parameter":  "name",
+        "security_level":  "low",
+        "evidence_records":  1,
+        "sources":  [
+                        "dvwa-xss-low-v086.json"
+                    ],
+        "classifications":  [
+                                "confirmed_raw_markup_reflection_in_approved_lab"
+                            ]
+    },
+    {
+        "category":  "Controlled local file inclusion canary observed",
+        "endpoint":  "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+        "parameter":  "page",
+        "security_level":  null,
+        "evidence_records":  1,
+        "sources":  [
+                        "dvwa-fi-low-v086.json"
+                    ],
+        "classifications":  [
+                                "confirmed"
+                            ]
+    },
+    {
+        "category":  "Controlled PHP shell metacharacter interpretation in local lab",
+        "endpoint":  "http://127.0.0.1:8080/command-vulnerable.php?input=%5BREDACTED%5D",
+        "parameter":  null,
+        "security_level":  null,
+        "evidence_records":  1,
+        "sources":  [
+                        "command-vulnerable-v086.json"
+                    ],
+        "classifications":  [
+                                "confirmed"
+                            ]
+    },
+    {
+        "category":  "Controlled PHP numeric-string loose comparison allows mismatched token",
+        "endpoint":  "http://127.0.0.1:8080/type-juggle-vulnerable.php?token=%5BREDACTED%5D",
+        "parameter":  null,
+        "security_level":  null,
+        "evidence_records":  1,
+        "sources":  [
+                        "loose-vulnerable-v086.json"
+                    ],
+        "classifications":  [
+                                "confirmed"
+                            ]
+    },
+    {
+        "category":  "Controlled PHP object instantiation during deserialization",
+        "endpoint":  "http://127.0.0.1:8080/deser-vulnerable.php?data=%5BREDACTED%5D",
+        "parameter":  null,
+        "security_level":  null,
+        "evidence_records":  1,
+        "sources":  [
+                        "deser-vulnerable-v086.json"
+                    ],
+        "classifications":  [
+                                "confirmed"
+                            ]
+    },
+    {
+        "category":  "Command injection",
+        "endpoint":  "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+        "parameter":  "ip",
+        "security_level":  "low",
+        "evidence_records":  1,
+        "sources":  [
+                        "dvwa-command-low-v0881.json"
+                    ],
+        "classifications":  [
+                                "confirmed_in_approved_lab"
+                            ]
+    },
+    {
+        "category":  "Reflected XSS",
+        "endpoint":  "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+        "parameter":  "name",
+        "security_level":  "low",
+        "evidence_records":  1,
+        "sources":  [
+                        "dvwa-xss-browser-low-v089.json"
+                    ],
+        "classifications":  [
+                                "confirmed_in_approved_lab"
+                            ]
+    }
+]

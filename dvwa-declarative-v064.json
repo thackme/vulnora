@@ -1,0 +1,124 @@
+{
+  "workflow_id": "approved-dvwa-sql-semantic-observation",
+  "target": "http://192.168.189.128/dvwa/",
+  "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+  "parameter": "id",
+  "authentication": "authenticated_verified",
+  "security_assessment": {
+    "requested": "low",
+    "outcome": "verified",
+    "reason": "approved authenticated settings POST completed; fresh security page explicitly confirms Low",
+    "verified_url": "http://192.168.189.128/dvwa/security.php",
+    "http_status": 200
+  },
+  "sql_assessment": {
+    "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+    "parameter": "id",
+    "outcome": "semantic_differential_observed",
+    "reason": "stable extracted result records matched known/true and missing/false controls; consistent with boolean behavior, not standalone proof of SQL injection",
+    "requests": 8,
+    "http_statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "body_sha256": [
+      "98ad1d53914e63e69140abfe5a07ee54a8bf4191c75d5130aeab5e39915bc1cd",
+      "dc8ee17501e74a41beebf26003f8455838038d7e9363d225a48a8bf48efaa12b",
+      "64a002bfd1b39257d40bd9f4c1232c3ac132e13d09ae2a3b2891775f0ad44129",
+      "e1460194d99679fe29182f8c0374fcfe951211c08c78da687027709fc0b86193",
+      "98ad1d53914e63e69140abfe5a07ee54a8bf4191c75d5130aeab5e39915bc1cd",
+      "e6ae94e6970b50a1af901105b25afa64b389dbbccc32d5eb70a49e522b71882a",
+      "e1460194d99679fe29182f8c0374fcfe951211c08c78da687027709fc0b86193",
+      "e1460194d99679fe29182f8c0374fcfe951211c08c78da687027709fc0b86193"
+    ],
+    "evidence_operation": "verify.authenticated_sql_boolean",
+    "evidence_scope": "read_only_boolean_differential",
+    "form_submit_field": "Submit",
+    "response_paths": [
+      "/dvwa/vulnerabilities/sqli/",
+      "/dvwa/vulnerabilities/sqli/",
+      "/dvwa/vulnerabilities/sqli/",
+      "/dvwa/vulnerabilities/sqli/",
+      "/dvwa/vulnerabilities/sqli/",
+      "/dvwa/vulnerabilities/sqli/",
+      "/dvwa/vulnerabilities/sqli/",
+      "/dvwa/vulnerabilities/sqli/"
+    ],
+    "semantic_evidence": {
+      "rule": "captured_result_fields",
+      "record_counts": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "record_digests": [
+        "e42d0c8fe7ac847cda43f78fedcba10340076e00a39ab89f07a40f7e41ab4853",
+        "e42d0c8fe7ac847cda43f78fedcba10340076e00a39ab89f07a40f7e41ab4853",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "control_relationship_verified": true,
+      "explanation": "semantic controls require a nonempty known record; true must match known; false and missing must contain no captured records"
+    },
+    "strategy_results": [
+      {
+        "name": "numeric_and",
+        "outcome": "inconclusive",
+        "reason": "extracted result records did not establish the required known/true versus missing/false controls",
+        "requests": 4,
+        "semantic_evidence": {
+          "rule": "captured_result_fields",
+          "record_counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "record_digests": [
+            "e42d0c8fe7ac847cda43f78fedcba10340076e00a39ab89f07a40f7e41ab4853",
+            "e42d0c8fe7ac847cda43f78fedcba10340076e00a39ab89f07a40f7e41ab4853",
+            "e42d0c8fe7ac847cda43f78fedcba10340076e00a39ab89f07a40f7e41ab4853",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          "control_relationship_verified": false,
+          "explanation": "semantic controls require a nonempty known record; true must match known; false and missing must contain no captured records"
+        }
+      },
+      {
+        "name": "string_and",
+        "outcome": "semantic_differential_observed",
+        "reason": "stable extracted result records matched known/true and missing/false controls; consistent with boolean behavior, not standalone proof of SQL injection",
+        "requests": 4,
+        "semantic_evidence": {
+          "rule": "captured_result_fields",
+          "record_counts": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "record_digests": [
+            "e42d0c8fe7ac847cda43f78fedcba10340076e00a39ab89f07a40f7e41ab4853",
+            "e42d0c8fe7ac847cda43f78fedcba10340076e00a39ab89f07a40f7e41ab4853",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          "control_relationship_verified": true,
+          "explanation": "semantic controls require a nonempty known record; true must match known; false and missing must contain no captured records"
+        }
+      }
+    ],
+    "selected_strategy": "string_and"
+  },
+  "classification": "semantic_differential_observed",
+  "verification_operation": "verify.sql_semantic_controls",
+  "http_requests": 26,
+  "note": "Declarative bridge through prevalidated authenticated assessment engine; no independent claim of SQL injection exploitability."
+}

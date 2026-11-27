@@ -1,0 +1,100 @@
+{
+  "target": "http://127.0.0.1:8080/",
+  "timestamp": "2026-11-07T17:45:37Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8080/",
+    "http://127.0.0.1:8080/about.php"
+  ],
+  "rule_checked_urls": [
+    "http://127.0.0.1:8080/",
+    "http://127.0.0.1:8080/phpinfo.php",
+    "http://127.0.0.1:8080/session-rotation.php"
+  ],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8080/about.php",
+      "parameters": []
+    }
+  ],
+  "forms": [],
+  "technologies": [
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.x",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8",
+      "confidence": "high"
+    }
+  ],
+  "stats": {
+    "pages_crawled": 2,
+    "requests_total": 5,
+    "rule_requests": 1,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 1,
+    "file_inclusion_requests": 0,
+    "workflow_requests": 2,
+    "workflows_skipped": 0,
+    "workflows_executed": 1
+  },
+  "findings": [
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "detected_by": [
+        "php-version-header"
+      ],
+      "rule_id": "php-version-header",
+      "name": "PHP technology disclosure",
+      "severity": "info",
+      "status": "potential",
+      "url": "http://127.0.0.1:8080/",
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "description": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure."
+    },
+    {
+      "vulnerability_id": "php.configuration_exposure",
+      "detected_by": [
+        "phpinfo-exposed"
+      ],
+      "rule_id": "phpinfo-exposed",
+      "name": "Potentially exposed phpinfo page",
+      "severity": "medium",
+      "status": "potential",
+      "url": "http://127.0.0.1:8080/phpinfo.php",
+      "evidence": "response body contains \"PHP Version\"",
+      "description": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages."
+    }
+  ],
+  "observations": [
+    {
+      "kind": "observation",
+      "evidence_records": [
+        {
+          "operation": "response.session_id_rotated",
+          "observation": "condition satisfied"
+        }
+      ],
+      "rule_id": "server-session-id-rotation",
+      "name": "Session identifier rotation after lab login",
+      "severity": "info",
+      "status": "observed",
+      "url": "http://127.0.0.1:8080/session-rotation.php",
+      "evidence": "Workflow matched: observed",
+      "description": "Checks that a PHP session identifier emitted before login changes after the configured login POST. The fixture reissues the pre-login cookie only for test comparison.",
+      "remediation": "Not applicable to local test fixture."
+    }
+  ],
+  "scope": "path",
+  "auth_status": "named-contexts-supplied-unverified"
+}

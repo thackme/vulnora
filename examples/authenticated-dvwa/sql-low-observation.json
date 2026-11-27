@@ -1,0 +1,24 @@
+{
+  "id": "approved-dvwa-sql-semantic-observation",
+  "kind": "observation",
+  "target": "http://192.168.189.128/dvwa/",
+  "authentication": {
+    "login_url": "http://192.168.189.128/dvwa/login.php",
+    "verify_url": "http://192.168.189.128/dvwa/index.php",
+    "username_env": "VULNORA_USERNAME",
+    "password_env": "VULNORA_PASSWORD"
+  },
+  "security": {
+    "level": "low",
+    "verify_url": "http://192.168.189.128/dvwa/security.php"
+  },
+  "sql": {
+    "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+    "parameter": "id",
+    "reference_id": "1",
+    "missing_id": "99999",
+    "semantic_rules": "../../rules/dvwa-record-example.json",
+    "strategies": "../../rules/sql-context-strategies.json"
+  },
+  "verification_operation": "verify.sql_semantic_controls"
+}

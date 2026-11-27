@@ -1,0 +1,32 @@
+id: dynamic-get-reflection
+kind: observation
+for_each: get_parameter
+name: Controlled reflection in discovered GET parameter
+severity: info
+description: Newly reflected harmless marker; this is not evidence of XSS.
+remediation: Review output encoding in the appropriate rendering context.
+steps:
+  - use: http.get
+    path: "@candidate"
+    save_as: baseline
+  - use: http.parameter_replace
+    input: baseline
+    parameter: "@parameter"
+    value: "@probe_marker"
+    save_as: probe_url
+  - use: http.get
+    input: probe_url
+    save_as: probe
+  - use: response.reflection_new
+    input: probe
+    baseline: baseline
+    value: "@probe_marker"
+    save_as: reflected
+  - use: response.reflection_context_observed
+    input: probe
+    baseline: baseline
+    value: "@probe_marker"
+    save_as: reflection_context
+result:
+  confirmed_when: reflected
+  status: observed

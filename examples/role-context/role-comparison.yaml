@@ -1,0 +1,25 @@
+id: role-marker-observation
+name: Named context role marker comparison
+kind: observation
+severity: info
+description: Diagnostic role marker difference between two authorized test contexts, not proof of authorization.
+remediation: Not applicable; diagnostic only.
+steps:
+  - use: http.request
+    method: GET
+    path: ./role-context.php
+    auth_context: viewer
+    save_as: baseline
+  - use: http.request
+    method: GET
+    path: ./role-context.php
+    auth_context: analyst
+    save_as: candidate
+  - use: response.role_marker_exclusive
+    input: candidate
+    baseline: baseline
+    value: role_marker:analyst
+    save_as: observed
+result:
+  confirmed_when: observed
+  status: observed

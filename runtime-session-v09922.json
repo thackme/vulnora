@@ -1,0 +1,57 @@
+{
+    "target": "local PHP CLI (operator-owned)",
+    "status": "completed",
+    "assessment": "local_runtime_diagnostic",
+    "php_runtime_evidence": [
+        {
+            "endpoint": "local PHP CLI",
+            "sapi": "cli",
+            "evidence": "Isolated synthetic session and authorization policy diagnostic",
+            "reviews": [
+                {
+                    "area": "Session cookie configuration",
+                    "status": "observed",
+                    "evidence": "CLI Secure=false; HttpOnly=false; SameSite=unset",
+                    "limitations": "CLI configuration snapshot only; no HTTP Set-Cookie or deployment policy verified.",
+                    "remediation": "Review actual HTTPS responses and enforce appropriate cookie attributes."
+                },
+                {
+                    "area": "Session rotation control",
+                    "status": "observed",
+                    "evidence": "Identifier changed and old fixture storage removed=true",
+                    "limitations": "Isolated CLI file handler only; no identifiers exported and no application login tested.",
+                    "remediation": "Regenerate session identifiers after authentication and privilege changes."
+                },
+                {
+                    "area": "Session destruction control",
+                    "status": "observed",
+                    "evidence": "New fixture storage removed=true",
+                    "limitations": "Local storage only; no remote logout or cookie invalidation tested.",
+                    "remediation": "Invalidate server-side sessions at logout."
+                },
+                {
+                    "area": "Session fixture cleanup",
+                    "status": "observed",
+                    "evidence": "Isolated fixture directory removed=true",
+                    "limitations": "Only synthetic storage was used.",
+                    "remediation": "Isolate diagnostic session storage."
+                },
+                {
+                    "area": "Administrative authorization: fixed role policy",
+                    "status": "observed",
+                    "evidence": "Administrator allowed; member and anonymous denied=true",
+                    "limitations": "Pure synthetic policy decisions; no real administrative endpoint or authentication tested.",
+                    "remediation": "Enforce authorization server-side for each administrative action."
+                },
+                {
+                    "area": "Session timeout: fixed boundary policy",
+                    "status": "observed",
+                    "evidence": "Fresh accepted; idle and absolute boundary denied=true",
+                    "limitations": "Synthetic timestamps only; no elapsed-time or HTTP session tested.",
+                    "remediation": "Enforce idle and absolute expiration server-side."
+                }
+            ]
+        }
+    ],
+    "findings": []
+}

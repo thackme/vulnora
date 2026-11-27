@@ -1,0 +1,27 @@
+{
+    "schema_version":  1,
+    "deployment_id":  "php8512-local-r2-progress-p36",
+    "environment":  {
+                        "os":  "Windows",
+                        "web_server":  "PHP built-in HTTP server",
+                        "php_version":  "8.5.12",
+                        "sapi":  "built-in http server",
+                        "purpose":  "R2 bounded session-progress positive and negative configuration controls",
+                        "positive_target":  "http://127.0.0.1:8093/r2-session-progress.php",
+                        "negative_target":  "http://127.0.0.1:8094/r2-session-progress.php"
+                    },
+    "evidence":  [
+                     {
+                         "file":  "v09948-r2-progress-positive-p34.json",
+                         "sha256":  "68f6302507347818be37a4d3fab5958ce3c74c030ea871115157f130b47c6edc",
+                         "target":  "http://127.0.0.1:8093/r2-session-progress.php",
+                         "scan_status":  "completed"
+                     },
+                     {
+                         "file":  "v09948-r2-progress-negative-p34.json",
+                         "sha256":  "2ced692d728596e1e2d7b35851f720ac5b31d3233ab7a9792d99da58025a1601",
+                         "target":  "http://127.0.0.1:8094/r2-session-progress.php",
+                         "scan_status":  "completed"
+                     }
+                 ]
+}

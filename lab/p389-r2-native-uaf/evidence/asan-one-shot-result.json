@@ -1,0 +1,13 @@
+﻿{
+    "version":  "8.3.36",
+    "image":  "vulnora-p389-php-8.3.36-asan:latest",
+    "network":  "none",
+    "timeout_seconds":  20,
+    "exit_code":  "124",
+    "watchdog_killed":  false,
+    "native_uaf_evidence":  "not_established",
+    "broader_exploitability":  "not_established",
+    "sanitizer_file_count":  0,
+    "sanitizer_copy_succeeded":  false,
+    "log":  "asan-run-tail.txt"
+}

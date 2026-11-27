@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "decision": "review_required",
+  "target": "http://127.0.0.1:18102",
+  "source_kind": "controlled_local_php_application",
+  "authorized": true,
+  "checks": [
+    {
+      "id": "r1_positive_canary",
+      "area": "R1",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Local file inclusion canary appears for controlled page name"
+    },
+    {
+      "id": "r1_negative_allowlist",
+      "area": "R1",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Allowlisted page identifiers reject unapproved value"
+    },
+    {
+      "id": "r5_positive_shell",
+      "area": "R5",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Fixed harmless command marker on intentionally vulnerable lab"
+    },
+    {
+      "id": "r5_negative_literal",
+      "area": "R5",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Secure comparator returns command text without executing the second echo"
+    },
+    {
+      "id": "r6_boolean_positive",
+      "area": "R6",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Read-only, in-memory SQL truthy control"
+    },
+    {
+      "id": "r6_boolean_negative",
+      "area": "R6",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Read-only, in-memory SQL falsy control"
+    },
+    {
+      "id": "r7_negative_traversal",
+      "area": "R7",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Secure traversal comparator rejects parent-path alias"
+    },
+    {
+      "id": "r8_unauthenticated_denied",
+      "area": "R8",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Protected content redirects unauthenticated client"
+    },
+    {
+      "id": "r8_bad_login_rejected",
+      "area": "R8",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Invalid credentials rejected with HTTP 403"
+    },
+    {
+      "id": "r8_lab_login",
+      "area": "R8",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Controlled fixture login creates an authenticated session"
+    },
+    {
+      "id": "r8_authenticated_access",
+      "area": "R8",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Cookie-aware client accesses protected marker"
+    },
+    {
+      "id": "post_csrf_form",
+      "area": "R8",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Form supplies a dynamically generated session-bound CSRF token"
+    },
+    {
+      "id": "post_csrf_reject",
+      "area": "R8",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Invalid CSRF token rejected"
+    },
+    {
+      "id": "post_csrf_valid",
+      "area": "R8",
+      "status": "passed",
+      "requests": 1,
+      "detail": "Session-bound POST token accepted"
+    }
+  ],
+  "requests": 14,
+  "evidence_sha256": "959b3653c8a80bbfddd7c00a08785a13f93e0a83697e1f0dd8a22941a366f195",
+  "pending": [
+    "R1-R9 acceptance requires category-specific operator review, including R2 native and CGI applicability",
+    "This localhost PHP built-in-server fixture is not an independent real-world application or proof of production exploitability",
+    "FPM/CGI runtime compatibility is assessed separately by v09948verify; application auth/POST is assessed here",
+    "Mentor and v1scope signoff remain pending"
+  ]
+}

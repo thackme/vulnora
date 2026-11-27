@@ -1,0 +1,40 @@
+{
+  "id": "php-controlled-xss-browser-vulnerable",
+  "vulnerability_id": "php.browser_verified_xss",
+  "kind": "vulnerability",
+  "name": "Controlled browser-verified JavaScript execution in PHP lab",
+  "severity": "medium",
+  "description": "A fixed harmless lab script modified the HTML root attribute in a local headless browser. No credential access, external callback, or arbitrary production XSS claim.",
+  "remediation": "Contextually encode untrusted output and use defense-in-depth CSP.",
+  "steps": [
+    {
+      "use": "http.get",
+      "path": "./xss-vulnerable.php",
+      "save_as": "base"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "q",
+      "value": "<script>document.documentElement.setAttribute(\"data-vulnora-executed\",\"VULNORA_XSS_EXEC_2026\");</script>",
+      "save_as": "url"
+    },
+    {
+      "use": "http.request",
+      "input": "url",
+      "method": "GET",
+      "save_as": "probe"
+    },
+    {
+      "use": "verify.browser_xss_execution",
+      "input": "probe",
+      "parameter": "q",
+      "value": "VULNORA_XSS_EXEC_2026",
+      "save_as": "verified"
+    }
+  ],
+  "result": {
+    "confirmed_when": "verified",
+    "status": "confirmed"
+  }
+}

@@ -1,0 +1,11 @@
+{
+ "id":"r4-php-serialized-post-bounded",
+ "kind":"observation",
+ "for_each":"form_surface",
+ "name":"R4 approved local POST deserialization controls",
+ "severity":"info",
+ "description":"Three fixed inert controls establish whether a separately approved loopback PHP fixture processes a harmless lab object; no gadget chain or exploitability assertion.",
+ "remediation":"Do not deserialize untrusted PHP objects; review allowed classes and application-specific gadget chains separately.",
+ "steps":[{"use":"verify.php_serialized_post_controls","value":"r4_approved_lab","save_as":"r4_result"}],
+ "result":{"confirmed_when":"r4_result","status":"observed"}
+}

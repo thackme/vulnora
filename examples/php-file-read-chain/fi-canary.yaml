@@ -1,0 +1,32 @@
+id: fi-canary
+vulnerability_id: php.file_path_control
+name: Controlled local file inclusion canary observed
+severity: medium
+provides: controlled_file_read
+for_each: file_parameter
+description: A controlled test file was returned through a user-controlled file parameter; this does not prove unrestricted file access or execution.
+remediation: Use a fixed allowlist of page identifiers and resolve only approved files.
+steps:
+  - use: http.get
+    path: "@candidate"
+    save_as: baseline
+  - use: http.parameter_replace
+    input: baseline
+    parameter: "@parameter"
+    value: "@fi_canary"
+    save_as: candidate_url
+  - use: http.get
+    input: candidate_url
+    save_as: probe
+  - use: response.compare
+    input: probe
+    baseline: baseline
+    save_as: changed
+  - use: verify.canary
+    input: probe
+    baseline: baseline
+    value: "@fi_marker"
+    save_as: verified
+result:
+  confirmed_when: verified
+  status: confirmed

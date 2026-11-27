@@ -1,0 +1,1838 @@
+{
+  "generator_version": "0.99.11",
+  "generated_at": "2026-11-22T14:06:31Z",
+  "submission_summary": {
+    "executive_summary": "Offline review of 1 supplied completed reports: 0 source-confirmed findings, 2 potential findings, 38 observations, 0 scoped negative controls and 0 operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.",
+    "coverage": [
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:1"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:2"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP version reconciliation",
+        "evidence_references": [
+          "observation:3"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:4"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP configuration: memory_limit",
+        "evidence_references": [
+          "observation:5"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP configuration: file_uploads",
+        "evidence_references": [
+          "observation:6"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP configuration: post_max_size",
+        "evidence_references": [
+          "observation:7"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP configuration: upload_max_filesize",
+        "evidence_references": [
+          "observation:8"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP configuration: session.upload_progress.enabled",
+        "evidence_references": [
+          "observation:9"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP configuration: session.upload_progress.cleanup",
+        "evidence_references": [
+          "observation:10"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP configuration: cgi.force_redirect",
+        "evidence_references": [
+          "observation:11"
+        ],
+        "outcomes": [
+          "not_assessed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP configuration: display_errors",
+        "evidence_references": [
+          "observation:12"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP runtime review: Memory policy",
+        "evidence_references": [
+          "observation:13"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP runtime review: Multipart and upload policy",
+        "evidence_references": [
+          "observation:14"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP runtime review: Session upload policy",
+        "evidence_references": [
+          "observation:15"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP runtime review: CGI configuration policy",
+        "evidence_references": [
+          "observation:16"
+        ],
+        "outcomes": [
+          "not_assessed"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP runtime advisory CVE-2026-109618",
+        "evidence_references": [
+          "observation:17"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP runtime advisory CVE-2026-109619",
+        "evidence_references": [
+          "observation:18"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2000-0967",
+        "evidence_references": [
+          "observation:19"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2006-3011",
+        "evidence_references": [
+          "observation:20"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2022-37454",
+        "evidence_references": [
+          "observation:21"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2025-1218",
+        "evidence_references": [
+          "observation:22"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2025-14177",
+        "evidence_references": [
+          "observation:23"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2025-14178",
+        "evidence_references": [
+          "observation:24"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2025-14180",
+        "evidence_references": [
+          "observation:25"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2025-14181",
+        "evidence_references": [
+          "observation:26"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-17543",
+        "evidence_references": [
+          "observation:27"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-17544",
+        "evidence_references": [
+          "observation:28"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-17545",
+        "evidence_references": [
+          "observation:29"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-6103",
+        "evidence_references": [
+          "observation:30"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-7260",
+        "evidence_references": [
+          "observation:31"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-91765",
+        "evidence_references": [
+          "observation:32"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-91766",
+        "evidence_references": [
+          "observation:33"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-91767",
+        "evidence_references": [
+          "observation:34"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-91768",
+        "evidence_references": [
+          "observation:35"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-91769",
+        "evidence_references": [
+          "observation:36"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-92842",
+        "evidence_references": [
+          "observation:37"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP advisory CVE-2026-93682",
+        "evidence_references": [
+          "observation:38"
+        ],
+        "outcomes": [
+          "advisory_review"
+        ]
+      },
+      {
+        "source": "runtime-v09911.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "SQL injection",
+        "evidence_references": [
+          "observation:39",
+          "observation:40"
+        ],
+        "outcomes": [
+          "skipped",
+          "skipped"
+        ]
+      }
+    ],
+    "remediation_priorities": [
+      {
+        "reference": "potential:2",
+        "priority": "2 — Validate potential finding",
+        "category": "Potentially exposed phpinfo page",
+        "severity": "medium",
+        "risk_level": "provisional_medium",
+        "action": "Remove or restrict publicly accessible phpinfo pages.",
+        "source": "runtime-v09911.json"
+      },
+      {
+        "reference": "potential:1",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP technology disclosure",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+        "source": "runtime-v09911.json"
+      }
+    ]
+  },
+  "assessment_matrix": [
+    {
+      "reference": "potential:1",
+      "group": "potential",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "response header X-Powered-By contains \"PHP\"; additional evidence: Workflow matched: detected",
+      "sources": "runtime-v09911.json",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version."
+    },
+    {
+      "reference": "potential:2",
+      "group": "potential",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "severity": "medium",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_medium",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "response body contains \"PHP Version\"; additional evidence: Workflow matched: match",
+      "sources": "runtime-v09911.json",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify."
+    },
+    {
+      "reference": "observation:3",
+      "group": "observation",
+      "category": "PHP version reconciliation",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "8.5.12: Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified.",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "Version disclosure does not establish installed security backports or exploitation."
+    },
+    {
+      "reference": "observation:4",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server; CGI/FastCGI deployment not indicated by disclosed SAPI; other deployments and runtime conditions remain unverified.",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:5",
+      "group": "observation",
+      "category": "PHP configuration: memory_limit",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Disclosed local=128M; master=128M",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "Memory limit disclosure only; allocation failures and memory safety are not established."
+    },
+    {
+      "reference": "observation:6",
+      "group": "observation",
+      "category": "PHP configuration: file_uploads",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Disclosed local=on; master=on",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "File upload configuration disclosure; upload endpoint behavior is not established. Enabled configuration warrants review of authorized upload endpoints; no upload is performed by this check."
+    },
+    {
+      "reference": "observation:7",
+      "group": "observation",
+      "category": "PHP configuration: post_max_size",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Disclosed local=8M; master=8M",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "Request body size policy disclosure; multipart processing behavior is not established."
+    },
+    {
+      "reference": "observation:8",
+      "group": "observation",
+      "category": "PHP configuration: upload_max_filesize",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Disclosed local=2M; master=2M",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "Upload size policy disclosure; file type validation is not established."
+    },
+    {
+      "reference": "observation:9",
+      "group": "observation",
+      "category": "PHP configuration: session.upload_progress.enabled",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Disclosed local=on; master=on",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "Session upload progress configuration disclosure; unsafe state handling is not established."
+    },
+    {
+      "reference": "observation:10",
+      "group": "observation",
+      "category": "PHP configuration: session.upload_progress.cleanup",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Disclosed local=on; master=on",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "Upload progress cleanup configuration disclosure; cross-request state reuse is not established."
+    },
+    {
+      "reference": "observation:11",
+      "group": "observation",
+      "category": "PHP configuration: cgi.force_redirect",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "not_assessed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Configuration value not established",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "CGI redirect policy disclosure; reachable CGI argument handling is not established."
+    },
+    {
+      "reference": "observation:12",
+      "group": "observation",
+      "category": "PHP configuration: display_errors",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Disclosed local=on; master=on",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "Error display configuration disclosure; sensitive output is not established. Review production error-display policy and private logging."
+    },
+    {
+      "reference": "observation:13",
+      "group": "observation",
+      "category": "PHP runtime review: Memory policy",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review resource limits and vendor security updates with the administrator.",
+      "limitations": "Memory safety, allocation failures and process behavior not assessed."
+    },
+    {
+      "reference": "observation:14",
+      "group": "observation",
+      "category": "PHP runtime review: Multipart and upload policy",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review upload size and content policies; validate using approved benign fixtures.",
+      "limitations": "Request parsing and upload behavior not assessed."
+    },
+    {
+      "reference": "observation:15",
+      "group": "observation",
+      "category": "PHP runtime review: Session upload policy",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review session cleanup and isolation configuration with the administrator.",
+      "limitations": "Cross-request state and worker isolation not assessed."
+    },
+    {
+      "reference": "observation:16",
+      "group": "observation",
+      "category": "PHP runtime review: CGI configuration policy",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "not_assessed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "One or more required configuration disclosures are missing.",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review deployment configuration and vendor security guidance.",
+      "limitations": "Direct reachability and argument handling not assessed."
+    },
+    {
+      "reference": "observation:17",
+      "group": "observation",
+      "category": "PHP runtime advisory CVE-2026-109618",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "upstream_fixed_range / not_demonstrated: Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed",
+      "sources": "runtime-v09911.json",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:18",
+      "group": "observation",
+      "category": "PHP runtime advisory CVE-2026-109619",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "upstream_fixed_range / not_demonstrated: Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed",
+      "sources": "runtime-v09911.json",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:19",
+      "group": "observation",
+      "category": "PHP advisory CVE-2000-0967",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:20",
+      "group": "observation",
+      "category": "PHP advisory CVE-2006-3011",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:21",
+      "group": "observation",
+      "category": "PHP advisory CVE-2022-37454",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:22",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-1218",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:23",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14177",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:24",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14178",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:25",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14180",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:26",
+      "group": "observation",
+      "category": "PHP advisory CVE-2025-14181",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:27",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17543",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:28",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17544",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:29",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-17545",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:30",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-6103",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:31",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-7260",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:32",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91765",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:33",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91766",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:34",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91767",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:35",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91768",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:36",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-91769",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:37",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-92842",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:38",
+      "group": "observation",
+      "category": "PHP advisory CVE-2026-93682",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "sources": "runtime-v09911.json",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified."
+    },
+    {
+      "reference": "observation:39",
+      "group": "observation",
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/echo.php",
+      "parameter": "message",
+      "classification": "skipped",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "POST form requires a separately approved generic SQL POST workflow",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    },
+    {
+      "reference": "observation:40",
+      "group": "observation",
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php?search=1",
+      "parameter": "search",
+      "classification": "skipped",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "cwe": "CWE-89",
+      "owasp": "A05:2025 Injection",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "evidence": "requires -active",
+      "sources": "runtime-v09911.json",
+      "remediation": "",
+      "limitations": "Outcome is limited to the configured controls in this source report."
+    }
+  ],
+  "schema_version": 2,
+  "report_type": "php_vulnerability_evidence_summary",
+  "mode": "offline_aggregation_no_network",
+  "sources": [
+    {
+      "file": "runtime-v09911.json",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    }
+  ],
+  "confirmed_findings": [],
+  "potential_findings": [
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "response header X-Powered-By contains \"PHP\"; additional evidence: Workflow matched: detected",
+      "severity": "info",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "authentication": "not-configured"
+    },
+    {
+      "vulnerability_id": "php.configuration_exposure",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "response body contains \"PHP Version\"; additional evidence: Workflow matched: match",
+      "severity": "medium",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "authentication": "not-configured"
+    }
+  ],
+  "observations": [
+    {
+      "category": "PHP version reconciliation",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "8.5.12: Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified.",
+      "exploitability": "not_established",
+      "limitations": "Version disclosure does not establish installed security backports or exploitation.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server; CGI/FastCGI deployment not indicated by disclosed SAPI; other deployments and runtime conditions remain unverified.",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP configuration: memory_limit",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "Disclosed local=128M; master=128M",
+      "exploitability": "not_established",
+      "limitations": "Memory limit disclosure only; allocation failures and memory safety are not established.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP configuration: file_uploads",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "Disclosed local=on; master=on",
+      "exploitability": "not_established",
+      "limitations": "File upload configuration disclosure; upload endpoint behavior is not established. Enabled configuration warrants review of authorized upload endpoints; no upload is performed by this check.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP configuration: post_max_size",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "Disclosed local=8M; master=8M",
+      "exploitability": "not_established",
+      "limitations": "Request body size policy disclosure; multipart processing behavior is not established.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP configuration: upload_max_filesize",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "Disclosed local=2M; master=2M",
+      "exploitability": "not_established",
+      "limitations": "Upload size policy disclosure; file type validation is not established.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP configuration: session.upload_progress.enabled",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "Disclosed local=on; master=on",
+      "exploitability": "not_established",
+      "limitations": "Session upload progress configuration disclosure; unsafe state handling is not established.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP configuration: session.upload_progress.cleanup",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "Disclosed local=on; master=on",
+      "exploitability": "not_established",
+      "limitations": "Upload progress cleanup configuration disclosure; cross-request state reuse is not established.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP configuration: cgi.force_redirect",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "not_assessed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "Configuration value not established",
+      "exploitability": "not_established",
+      "limitations": "CGI redirect policy disclosure; reachable CGI argument handling is not established.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP configuration: display_errors",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "Disclosed local=on; master=on",
+      "exploitability": "not_established",
+      "limitations": "Error display configuration disclosure; sensitive output is not established. Review production error-display policy and private logging.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime review: Memory policy",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "exploitability": "not_established",
+      "limitations": "Memory safety, allocation failures and process behavior not assessed.",
+      "remediation": "Review resource limits and vendor security updates with the administrator.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime review: Multipart and upload policy",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "exploitability": "not_established",
+      "limitations": "Request parsing and upload behavior not assessed.",
+      "remediation": "Review upload size and content policies; validate using approved benign fixtures.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime review: Session upload policy",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+      "exploitability": "not_established",
+      "limitations": "Cross-request state and worker isolation not assessed.",
+      "remediation": "Review session cleanup and isolation configuration with the administrator.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime review: CGI configuration policy",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "not_assessed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "evidence": "One or more required configuration disclosures are missing.",
+      "exploitability": "not_established",
+      "limitations": "Direct reachability and argument handling not assessed.",
+      "remediation": "Review deployment configuration and vendor security guidance.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime advisory CVE-2026-109618",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "upstream_fixed_range / not_demonstrated: Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime advisory CVE-2026-109619",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "upstream_fixed_range / not_demonstrated: Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2000-0967",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2006-3011",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2022-37454",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2025-1218",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14177",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14178",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14180",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2025-14181",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17543",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17544",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-17545",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-6103",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-7260",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91765",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91766",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91767",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91768",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-91769",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-92842",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP advisory CVE-2026-93682",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "advisory_review",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review",
+      "exploitability": "not_established",
+      "limitations": "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.",
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/echo.php",
+      "parameter": "message",
+      "classification": "skipped",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "POST form requires a separately approved generic SQL POST workflow",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "SQL injection",
+      "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php?search=1",
+      "parameter": "search",
+      "classification": "skipped",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-v09911.json",
+      "source_files": [
+        "runtime-v09911.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "requires -active",
+      "limitations": "Outcome is limited to the configured controls in this source report.",
+      "authentication": "not-configured"
+    }
+  ],
+  "negative_controls": [],
+  "manual_evidence": [],
+  "summary": {
+    "confirmed_findings": 0,
+    "manual_evidence": 0,
+    "negative_controls": 0,
+    "observations": 38,
+    "potential_findings": 2,
+    "sources": 1
+  },
+  "limitations": [
+    "Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.",
+    "Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.",
+    "A negative control means the configured test did not demonstrate the issue; it does not prove absence of vulnerabilities.",
+    "Manually submitted browser evidence is operator-attested and is never counted as an automatically verified Vulnora finding.",
+    "Secure-fixture negative results are classified as scoped non-demonstrations from explicit secure-fixture naming and absence of the matching vulnerability finding; they do not prove absence of other vulnerabilities."
+  ]
+}

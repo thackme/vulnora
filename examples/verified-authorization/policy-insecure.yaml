@@ -1,0 +1,58 @@
+id: verified-policy-lab
+name: Lab policy violation with application-defined identity evidence
+kind: vulnerability
+vulnerability_id: auth.policy_violation
+severity: medium
+description: The controlled lab exposes a protected marker to a lower-privileged named context, with independent application-defined identity markers. The lab identities rely on self-declared cookies and are not production-grade identity assertions.
+remediation: Enforce role permissions on the server using authenticated, server-issued sessions.
+steps:
+  - use: http.request
+    method: GET
+    path: ./identity-proof.php
+    auth_context: anonymous
+    save_as: anon_identity
+  - use: http.request
+    method: GET
+    path: ./identity-proof.php
+    auth_context: viewer
+    save_as: viewer_identity
+  - use: http.request
+    method: GET
+    path: ./identity-proof.php
+    auth_context: analyst
+    save_as: analyst_identity
+  - use: verify.identity_marker
+    input: viewer_identity
+    baseline: anon_identity
+    value: identity_marker:viewer:LAB_ONLY
+    save_as: viewer_proof
+  - use: verify.identity_marker
+    input: analyst_identity
+    baseline: anon_identity
+    value: identity_marker:analyst:LAB_ONLY
+    save_as: analyst_proof
+  - use: http.request
+    method: GET
+    path: ./protected-report-insecure.php
+    auth_context: analyst
+    save_as: reference
+  - use: http.request
+    method: GET
+    path: ./protected-report-insecure.php
+    auth_context: viewer
+    save_as: tested
+  - use: response.authorization_decision
+    input: tested
+    baseline: reference
+    expected_access: deny
+    value: protected_record:LAB_2026_SAFE
+    deny_marker: ACCESS_DENIED
+    save_as: decision
+  - use: verify.authorization_policy
+    input: decision
+    tested_proof: viewer_proof
+    reference_proof: analyst_proof
+    save_as: verified
+result:
+  confirmed_when: verified
+  status: confirmed

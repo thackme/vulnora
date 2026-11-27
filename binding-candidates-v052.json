@@ -1,0 +1,91 @@
+{
+  "profile_id": "php-lab-portable-binding-example",
+  "target": "http://127.0.0.1:8080/verification/",
+  "options": [
+    {
+      "workflow_id": "mapped-approved-fi-canary",
+      "category": "file_path_input",
+      "existing_path": "/verification/fi/",
+      "existing_parameter": "page",
+      "status": "manual_selection_required",
+      "candidates": [
+        {
+          "endpoint": "http://127.0.0.1:8080/verification/fi/",
+          "method": "GET",
+          "parameter": "page",
+          "evidence": [
+            "get_form",
+            "query"
+          ],
+          "parameter_name_matches_profile": true,
+          "execution_supported": true
+        },
+        {
+          "endpoint": "http://127.0.0.1:8080/verification/reflection.php",
+          "method": "GET",
+          "parameter": "search",
+          "evidence": [
+            "get_form",
+            "query"
+          ],
+          "parameter_name_matches_profile": false,
+          "execution_supported": true
+        },
+        {
+          "endpoint": "http://127.0.0.1:8080/verification/sql.php",
+          "method": "GET",
+          "parameter": "item",
+          "evidence": [
+            "get_form",
+            "query"
+          ],
+          "parameter_name_matches_profile": false,
+          "execution_supported": true
+        }
+      ]
+    },
+    {
+      "workflow_id": "mapped-approved-sql-boolean",
+      "category": "identifier_input",
+      "existing_path": "/verification/sql.php",
+      "existing_parameter": "item",
+      "status": "manual_selection_required",
+      "candidates": [
+        {
+          "endpoint": "http://127.0.0.1:8080/verification/sql.php",
+          "method": "GET",
+          "parameter": "item",
+          "evidence": [
+            "get_form",
+            "query"
+          ],
+          "parameter_name_matches_profile": true,
+          "execution_supported": true
+        },
+        {
+          "endpoint": "http://127.0.0.1:8080/verification/fi/",
+          "method": "GET",
+          "parameter": "page",
+          "evidence": [
+            "get_form",
+            "query"
+          ],
+          "parameter_name_matches_profile": false,
+          "execution_supported": true
+        },
+        {
+          "endpoint": "http://127.0.0.1:8080/verification/reflection.php",
+          "method": "GET",
+          "parameter": "search",
+          "evidence": [
+            "get_form",
+            "query"
+          ],
+          "parameter_name_matches_profile": false,
+          "execution_supported": true
+        }
+      ]
+    }
+  ],
+  "note": "Discovery hints are not proof of parameter behavior or vulnerability. Explicit selection is required; GET bindings can be selected for existing GET-only workflows; POST forms are discovery-only and require separate method-aware executor support."
+}

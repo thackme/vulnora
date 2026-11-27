@@ -1,0 +1,37 @@
+id: approved-upload-public-retrieval-secure
+vulnerability_id: php.public_upload_retrieval
+name: Approved harmless upload is publicly retrievable
+severity: medium
+provides: controlled_public_upload_retrieval
+description: A non-executable lab text upload was accessible at a known public URL after an explicitly approved multipart POST. This does not demonstrate executable uploads or code execution.
+remediation: Store uploads outside the public web root; restrict retrieval through authorization and enforce server-side file policies.
+steps:
+  - use: http.request
+    method: GET
+    path: /upload-secure/received/vulnora-proof.txt
+    save_as: before
+  - use: http.multipart_encode
+    parameter: file
+    value: vulnora-proof.txt
+    body: VULNORA_UPLOAD_PROOF_SAFE_2026
+    save_as: payload
+  - use: http.request
+    method: POST
+    path: /upload-secure/upload.php
+    body_input: payload
+    header: Content-Type
+    value: multipart/form-data; boundary=VULNORA_BOUNDARY_SAFE_2026
+    save_as: submitted
+  - use: http.request
+    method: GET
+    path: /upload-secure/received/vulnora-proof.txt
+    save_as: after
+  - use: verify.upload_retrieval
+    input: after
+    baseline: before
+    tested_proof: submitted
+    value: VULNORA_UPLOAD_PROOF_SAFE_2026
+    save_as: verified
+result:
+  confirmed_when: verified
+  status: confirmed

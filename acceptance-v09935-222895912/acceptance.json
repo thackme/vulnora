@@ -1,0 +1,7 @@
+{
+  "architecture": "amd64",
+  "platform": "windows",
+  "scope": "native tests, vet, build, offline synthetic report smoke test",
+  "status": "passed",
+  "version": "0.99.35"
+}

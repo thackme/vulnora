@@ -1,0 +1,39 @@
+{
+  "target": "http://127.0.0.1:8080/",
+  "mode": "offline_non_executable_request_contracts",
+  "templates": [
+    {
+      "form_id": "form_cd82afed6f63934c",
+      "source_page": "http://127.0.0.1:8080/dynamic-parameters.php?search=hello",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php",
+      "parameter": "search",
+      "operation": "response.compare",
+      "enctype": "application/x-www-form-urlencoded",
+      "decision": "candidate_unverified",
+      "reason": "matching operation is an unverified hint, not an executable request",
+      "controls": [
+        {
+          "name": "search",
+          "role": "assessment_input",
+          "type": "text"
+        }
+      ],
+      "missing_prerequisites": [
+        "explicit_operator_approval",
+        "verified_complete_form_contract",
+        "approved_scope",
+        "approved_active_scope",
+        "full_form_contract",
+        "no_xss_confirmation_without_browser"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "candidate_unverified": 1,
+    "needs_review": 0,
+    "blocked": 0
+  },
+  "note": "Offline candidate for reviewed input. No execution authorized."
+}

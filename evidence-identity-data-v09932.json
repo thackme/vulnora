@@ -1,0 +1,1527 @@
+{
+  "evidence_integrity": {
+    "confirmed_missing_severity": [],
+    "negative_controls_by_source": [
+      {
+        "source": "authorization-decision-report.json",
+        "count": 0
+      },
+      {
+        "source": "deser-secure-v086.json",
+        "count": 0
+      },
+      {
+        "source": "deser-vulnerable-v086.json",
+        "count": 0
+      },
+      {
+        "source": "loose-secure-v086.json",
+        "count": 0
+      },
+      {
+        "source": "loose-vulnerable-v086.json",
+        "count": 0
+      },
+      {
+        "source": "runtime-data-v09921.json",
+        "count": 0
+      },
+      {
+        "source": "runtime-identity-data-v09932.json",
+        "count": 0
+      },
+      {
+        "source": "runtime-session-v09922.json",
+        "count": 0
+      }
+    ],
+    "note": "SHA-256 identifies the source bytes consumed, not their authenticity. Missing severity requires operator review. Negative counts describe supplied evidence only."
+  },
+  "generator_version": "0.99.32",
+  "generated_at": "2026-11-22T18:35:22Z",
+  "submission_summary": {
+    "executive_summary": "Offline review of 8 supplied completed reports: 2 source-confirmed findings, 2 potential findings, 24 observations, 0 scoped negative controls and 0 operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.",
+    "coverage": [
+      {
+        "source": "authorization-decision-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:3"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "authorization-decision-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:4"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "authorization-decision-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Explicit authorization policy decision for policy-insecure",
+        "evidence_references": [
+          "observation:20"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "authorization-decision-report.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Explicit authorization policy decision for policy-secure",
+        "evidence_references": [
+          "observation:21"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "deser-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:3"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "deser-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:4"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "deser-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP object deserialization",
+        "evidence_references": [
+          "observation:5"
+        ],
+        "outcomes": [
+          "inconclusive"
+        ]
+      },
+      {
+        "source": "deser-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Controlled PHP object instantiation during deserialization",
+        "evidence_references": [
+          "confirmed:1"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "deser-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:3"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "deser-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:4"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "loose-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:3"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "loose-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:4"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "loose-secure-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP loose comparison bypass",
+        "evidence_references": [
+          "observation:6"
+        ],
+        "outcomes": [
+          "inconclusive"
+        ]
+      },
+      {
+        "source": "loose-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Controlled PHP numeric-string loose comparison allows mismatched token",
+        "evidence_references": [
+          "confirmed:2"
+        ],
+        "outcomes": [
+          "confirmed"
+        ]
+      },
+      {
+        "source": "loose-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "PHP technology disclosure",
+        "evidence_references": [
+          "potential:3"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "loose-vulnerable-v086.json",
+        "target": "http://127.0.0.1:8080/",
+        "category": "Potentially exposed phpinfo page",
+        "evidence_references": [
+          "potential:4"
+        ],
+        "outcomes": [
+          "potential"
+        ]
+      },
+      {
+        "source": "runtime-data-v09921.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:7"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-data-v09921.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Loose comparison: fixed type controls",
+        "evidence_references": [
+          "observation:8"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-data-v09921.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Deserialization: fixed data roundtrip",
+        "evidence_references": [
+          "observation:9"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-data-v09921.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Deserialization: object class restriction",
+        "evidence_references": [
+          "observation:10"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-data-v09921.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "Assessment coverage",
+        "evidence_references": [
+          "observation:11"
+        ],
+        "outcomes": [
+          "no_reported_findings"
+        ]
+      },
+      {
+        "source": "runtime-identity-data-v09932.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:22"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-identity-data-v09932.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Data schema: typed positive and negative controls",
+        "evidence_references": [
+          "observation:23"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-identity-data-v09932.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Strict comparison: scalar type boundaries",
+        "evidence_references": [
+          "observation:24"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-identity-data-v09932.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Authorization: resource ownership and typed identity",
+        "evidence_references": [
+          "observation:25"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-identity-data-v09932.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Authorization: role and authentication boundary",
+        "evidence_references": [
+          "observation:26"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-identity-data-v09932.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Session policy: revoked context and unknown action",
+        "evidence_references": [
+          "observation:27"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-identity-data-v09932.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "Assessment coverage",
+        "evidence_references": [
+          "observation:28"
+        ],
+        "outcomes": [
+          "no_reported_findings"
+        ]
+      },
+      {
+        "source": "runtime-session-v09922.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime disclosure",
+        "evidence_references": [
+          "observation:12"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-session-v09922.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Session cookie configuration",
+        "evidence_references": [
+          "observation:13"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-session-v09922.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Session rotation control",
+        "evidence_references": [
+          "observation:14"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-session-v09922.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Session destruction control",
+        "evidence_references": [
+          "observation:15"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-session-v09922.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Session fixture cleanup",
+        "evidence_references": [
+          "observation:16"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-session-v09922.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Administrative authorization: fixed role policy",
+        "evidence_references": [
+          "observation:17"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-session-v09922.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "PHP runtime review: Session timeout: fixed boundary policy",
+        "evidence_references": [
+          "observation:18"
+        ],
+        "outcomes": [
+          "observed"
+        ]
+      },
+      {
+        "source": "runtime-session-v09922.json",
+        "target": "local PHP CLI (operator-owned)",
+        "category": "Assessment coverage",
+        "evidence_references": [
+          "observation:19"
+        ],
+        "outcomes": [
+          "no_reported_findings"
+        ]
+      }
+    ],
+    "remediation_priorities": [
+      {
+        "reference": "confirmed:1",
+        "priority": "1 — Address confirmed finding",
+        "category": "Controlled PHP object instantiation during deserialization",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Avoid unserialize on untrusted input; prefer JSON and typed validation, or reject objects.",
+        "source": "deser-vulnerable-v086.json"
+      },
+      {
+        "reference": "confirmed:2",
+        "priority": "1 — Address confirmed finding",
+        "category": "Controlled PHP numeric-string loose comparison allows mismatched token",
+        "severity": "medium",
+        "risk_level": "medium",
+        "action": "Use strict typed validation and hash_equals for appropriate string secrets. Avoid loose equality for authorization decisions.",
+        "source": "loose-vulnerable-v086.json"
+      },
+      {
+        "reference": "potential:4",
+        "priority": "2 — Validate potential finding",
+        "category": "Potentially exposed phpinfo page",
+        "severity": "medium",
+        "risk_level": "provisional_medium",
+        "action": "Remove or restrict publicly accessible phpinfo pages.",
+        "source": "deser-vulnerable-v086.json, deser-secure-v086.json, loose-vulnerable-v086.json, loose-secure-v086.json, authorization-decision-report.json"
+      },
+      {
+        "reference": "potential:3",
+        "priority": "2 — Validate potential finding",
+        "category": "PHP technology disclosure",
+        "severity": "info",
+        "risk_level": "provisional_informational",
+        "action": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+        "source": "deser-vulnerable-v086.json, deser-secure-v086.json, loose-vulnerable-v086.json, loose-secure-v086.json, authorization-decision-report.json"
+      }
+    ]
+  },
+  "assessment_matrix": [
+    {
+      "reference": "confirmed:1",
+      "group": "confirmed",
+      "category": "Controlled PHP object instantiation during deserialization",
+      "endpoint": "http://127.0.0.1:8080/deser-vulnerable.php?data=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "cwe": "CWE-502",
+      "owasp": "A08:2025 Software or Data Integrity Failures",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "Harmless PHP __wakeup marker invoked (source-described); no gadget chain demonstrated",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "Harmless PHP __wakeup marker invoked (source-described); no gadget chain demonstrated",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "Workflow matched: verified",
+      "sources": "deser-vulnerable-v086.json",
+      "remediation": "Avoid unserialize on untrusted input; prefer JSON and typed validation, or reject objects.",
+      "limitations": "Fixed property-free lab object triggered a harmless __wakeup marker. Does not prove a gadget chain or arbitrary code execution."
+    },
+    {
+      "reference": "confirmed:2",
+      "group": "confirmed",
+      "category": "Controlled PHP numeric-string loose comparison allows mismatched token",
+      "endpoint": "http://127.0.0.1:8080/type-juggle-vulnerable.php?token=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "severity": "medium",
+      "risk_review": "source_severity_review_required",
+      "risk_level": "medium",
+      "risk_basis": "Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "source_confirmed",
+      "mapping_basis": "unmapped",
+      "exploitability": "Mismatched numeric-string token accepted by fixture (source-described); no real account bypass",
+      "exploitability_status": "source_described_effect",
+      "source_exploitability": "Mismatched numeric-string token accepted by fixture (source-described); no real account bypass",
+      "confidence_basis": "Source classified the finding as confirmed; effect is source-described and limited to its documented scope.",
+      "evidence": "Workflow matched: verified",
+      "sources": "loose-vulnerable-v086.json",
+      "remediation": "Use strict typed validation and hash_equals for appropriate string secrets. Avoid loose equality for authorization decisions.",
+      "limitations": "Lab-only policy proof that a different numeric-looking string is accepted like an exact reference. No real authentication or production credential claim."
+    },
+    {
+      "reference": "potential:3",
+      "group": "potential",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "severity": "info",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_informational",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "sources": "deser-vulnerable-v086.json, deser-secure-v086.json, loose-vulnerable-v086.json, loose-secure-v086.json, authorization-decision-report.json",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version."
+    },
+    {
+      "reference": "potential:4",
+      "group": "potential",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "severity": "medium",
+      "risk_review": "validate_before_rating",
+      "risk_level": "provisional_medium",
+      "risk_basis": "Potential evidence and source severity; validate prerequisites and impact before accepting risk.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "heuristic_review_required",
+      "owasp": "A02:2025 Security Misconfiguration",
+      "mapping_basis": "indicative_taxonomy_not_additional_proof",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Potential evidence requires independent validation of the finding and its impact.",
+      "evidence": "response body contains \"PHP Version\"",
+      "sources": "deser-vulnerable-v086.json, deser-secure-v086.json, loose-vulnerable-v086.json, loose-secure-v086.json, authorization-decision-report.json",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify."
+    },
+    {
+      "reference": "observation:5",
+      "group": "observation",
+      "category": "PHP object deserialization",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Legacy fixture report lacks an explicit category-specific control outcome.",
+      "sources": "deser-secure-v086.json",
+      "remediation": "",
+      "limitations": "Absence of a finding does not establish secure behavior."
+    },
+    {
+      "reference": "observation:6",
+      "group": "observation",
+      "category": "PHP loose comparison bypass",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Legacy fixture report lacks an explicit category-specific control outcome.",
+      "sources": "loose-secure-v086.json",
+      "remediation": "",
+      "limitations": "Absence of a finding does not establish secure behavior."
+    },
+    {
+      "reference": "observation:7",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Fixed synthetic PHP data policy diagnostic",
+      "sources": "runtime-data-v09921.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:8",
+      "group": "observation",
+      "category": "PHP runtime review: Loose comparison: fixed type controls",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Same-type strict equality=true; different-type strict rejection=true; loose equality=true",
+      "sources": "runtime-data-v09921.json",
+      "remediation": "Use explicit validation and strict comparisons for security-sensitive decisions.",
+      "limitations": "Synthetic integer and string values only; no credential or authorization decision tested."
+    },
+    {
+      "reference": "observation:9",
+      "group": "observation",
+      "category": "PHP runtime review: Deserialization: fixed data roundtrip",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Fixed array roundtrip=true",
+      "sources": "runtime-data-v09921.json",
+      "remediation": "Prefer JSON with explicit schema validation for untrusted data.",
+      "limitations": "Only locally generated trusted serialized data; no external input tested."
+    },
+    {
+      "reference": "observation:10",
+      "group": "observation",
+      "category": "PHP runtime review: Deserialization: object class restriction",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Fixed object reconstructed only as incomplete class=true",
+      "sources": "runtime-data-v09921.json",
+      "remediation": "Avoid unserialize on untrusted input; migrate to validated data formats.",
+      "limitations": "Built-in inert object only; no application classes, magic methods, gadget chains or code execution tested. Class restriction alone is not a guarantee of safe untrusted deserialization."
+    },
+    {
+      "reference": "observation:11",
+      "group": "observation",
+      "category": "Assessment coverage",
+      "endpoint": "",
+      "classification": "no_reported_findings",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "No findings in completed report; no assertion of secure configuration.",
+      "sources": "runtime-data-v09921.json",
+      "remediation": "",
+      "limitations": ""
+    },
+    {
+      "reference": "observation:12",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Isolated synthetic session and authorization policy diagnostic",
+      "sources": "runtime-session-v09922.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:13",
+      "group": "observation",
+      "category": "PHP runtime review: Session cookie configuration",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "CLI Secure=false; HttpOnly=false; SameSite=unset",
+      "sources": "runtime-session-v09922.json",
+      "remediation": "Review actual HTTPS responses and enforce appropriate cookie attributes.",
+      "limitations": "CLI configuration snapshot only; no HTTP Set-Cookie or deployment policy verified."
+    },
+    {
+      "reference": "observation:14",
+      "group": "observation",
+      "category": "PHP runtime review: Session rotation control",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Identifier changed and old fixture storage removed=true",
+      "sources": "runtime-session-v09922.json",
+      "remediation": "Regenerate session identifiers after authentication and privilege changes.",
+      "limitations": "Isolated CLI file handler only; no identifiers exported and no application login tested."
+    },
+    {
+      "reference": "observation:15",
+      "group": "observation",
+      "category": "PHP runtime review: Session destruction control",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "New fixture storage removed=true",
+      "sources": "runtime-session-v09922.json",
+      "remediation": "Invalidate server-side sessions at logout.",
+      "limitations": "Local storage only; no remote logout or cookie invalidation tested."
+    },
+    {
+      "reference": "observation:16",
+      "group": "observation",
+      "category": "PHP runtime review: Session fixture cleanup",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Isolated fixture directory removed=true",
+      "sources": "runtime-session-v09922.json",
+      "remediation": "Isolate diagnostic session storage.",
+      "limitations": "Only synthetic storage was used."
+    },
+    {
+      "reference": "observation:17",
+      "group": "observation",
+      "category": "PHP runtime review: Administrative authorization: fixed role policy",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Administrator allowed; member and anonymous denied=true",
+      "sources": "runtime-session-v09922.json",
+      "remediation": "Enforce authorization server-side for each administrative action.",
+      "limitations": "Pure synthetic policy decisions; no real administrative endpoint or authentication tested."
+    },
+    {
+      "reference": "observation:18",
+      "group": "observation",
+      "category": "PHP runtime review: Session timeout: fixed boundary policy",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Fresh accepted; idle and absolute boundary denied=true",
+      "sources": "runtime-session-v09922.json",
+      "remediation": "Enforce idle and absolute expiration server-side.",
+      "limitations": "Synthetic timestamps only; no elapsed-time or HTTP session tested."
+    },
+    {
+      "reference": "observation:19",
+      "group": "observation",
+      "category": "Assessment coverage",
+      "endpoint": "",
+      "classification": "no_reported_findings",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "No findings in completed report; no assertion of secure configuration.",
+      "sources": "runtime-session-v09922.json",
+      "remediation": "",
+      "limitations": ""
+    },
+    {
+      "reference": "observation:20",
+      "group": "observation",
+      "category": "Explicit authorization policy decision for policy-insecure",
+      "endpoint": "http://127.0.0.1:8080/protected-report-insecure.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: matched; source policy outcome: violation_candidate; expected access: deny",
+      "sources": "authorization-decision-report.json",
+      "remediation": "Review protected-resource policy if an unexpected access outcome occurs.",
+      "limitations": "Application-specific policy assessment; named cookies are not independently identity-verified."
+    },
+    {
+      "reference": "observation:21",
+      "group": "observation",
+      "category": "Explicit authorization policy decision for policy-secure",
+      "endpoint": "http://127.0.0.1:8080/protected-report.php",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Workflow matched: matched; source policy outcome: denied; expected access: deny",
+      "sources": "authorization-decision-report.json",
+      "remediation": "Review protected-resource policy if an unexpected access outcome occurs.",
+      "limitations": "Application-specific policy assessment; named cookies are not independently identity-verified."
+    },
+    {
+      "reference": "observation:22",
+      "group": "observation",
+      "category": "PHP runtime disclosure",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Fixed typed data and identity decision controls",
+      "sources": "runtime-identity-data-v09932.json",
+      "remediation": "",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "reference": "observation:23",
+      "group": "observation",
+      "category": "PHP runtime review: Data schema: typed positive and negative controls",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Valid object accepted; wrong type, extra field, range and malformed data rejected=true",
+      "sources": "runtime-identity-data-v09932.json",
+      "remediation": "Use explicit validated data schemas with bounded decoding.",
+      "limitations": "Fixed JSON fixture; no application endpoint or untrusted serialized object assessed."
+    },
+    {
+      "reference": "observation:24",
+      "group": "observation",
+      "category": "PHP runtime review: Strict comparison: scalar type boundaries",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Same-type identity accepted and mismatched scalar types rejected=true",
+      "sources": "runtime-identity-data-v09932.json",
+      "remediation": "Validate types and use strict comparisons.",
+      "limitations": "Fixed local values; no credential comparison or authentication tested."
+    },
+    {
+      "reference": "observation:25",
+      "group": "observation",
+      "category": "PHP runtime review: Authorization: resource ownership and typed identity",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Owner accepted; other identity and wrong owner type denied=true",
+      "sources": "runtime-identity-data-v09932.json",
+      "remediation": "Enforce ownership and explicit typed identity checks on each protected resource.",
+      "limitations": "Synthetic policy decisions; no real identity or remote resource assessed."
+    },
+    {
+      "reference": "observation:26",
+      "group": "observation",
+      "category": "PHP runtime review: Authorization: role and authentication boundary",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Admin accepted; member and anonymous denied=true",
+      "sources": "runtime-identity-data-v09932.json",
+      "remediation": "Apply server-side role and authentication checks to administrative actions.",
+      "limitations": "Synthetic authorization policy only; no live administrator endpoint assessed."
+    },
+    {
+      "reference": "observation:27",
+      "group": "observation",
+      "category": "PHP runtime review: Session policy: revoked context and unknown action",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "source_exploitability": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "Revoked context and unknown action denied=true",
+      "sources": "runtime-identity-data-v09932.json",
+      "remediation": "Enforce revocation server-side and deny unknown actions by default.",
+      "limitations": "Synthetic context state; no actual session token replay or HTTP logout tested."
+    },
+    {
+      "reference": "observation:28",
+      "group": "observation",
+      "category": "Assessment coverage",
+      "endpoint": "",
+      "classification": "no_reported_findings",
+      "severity": "not_rated",
+      "risk_review": "not_rated",
+      "risk_level": "not_rated",
+      "risk_basis": "Evidence does not establish a finding; review source limitations.",
+      "impact_scope": "Not established beyond source evidence",
+      "confidence": "inconclusive_or_observed",
+      "mapping_basis": "unmapped",
+      "exploitability": "not_established",
+      "exploitability_status": "not_established",
+      "confidence_basis": "Observation or incomplete evidence does not establish a vulnerability or its effect.",
+      "evidence": "No findings in completed report; no assertion of secure configuration.",
+      "sources": "runtime-identity-data-v09932.json",
+      "remediation": "",
+      "limitations": ""
+    }
+  ],
+  "schema_version": 2,
+  "report_type": "php_vulnerability_evidence_summary",
+  "mode": "offline_aggregation_no_network",
+  "sources": [
+    {
+      "file": "authorization-decision-report.json",
+      "sha256": "230d76c4577e79e7b02c4b2c9381ddf926f326853bb8b220e1985637b3f54c50",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "named-contexts-supplied-unverified",
+      "findings": 2
+    },
+    {
+      "file": "deser-secure-v086.json",
+      "sha256": "b9010cbcb405da2aa3ca7dc4d0ae785a23a6b3fe12b94bf404d38118ffdb1c9d",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "deser-vulnerable-v086.json",
+      "sha256": "d78afeb1021bf13b5307907c5fe6dc0355bb38cc4c77647e604225594de00f70",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 3
+    },
+    {
+      "file": "loose-secure-v086.json",
+      "sha256": "6482cca7f10d161c9c5d59c7fe246f9fd710487f044289011bb7b0cfddecb284",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 2
+    },
+    {
+      "file": "loose-vulnerable-v086.json",
+      "sha256": "a586ca53d930f59a14fa484ee21613cb7ae357ecad895f20e7668a287eabc444",
+      "target": "http://127.0.0.1:8080/",
+      "status": "completed",
+      "authentication": "not-configured",
+      "findings": 3
+    },
+    {
+      "file": "runtime-data-v09921.json",
+      "sha256": "9ecedbe00211a53e1fe32b9cca3192e62b80dd25c8c6f67fcf4a9389313d6555",
+      "target": "local PHP CLI (operator-owned)",
+      "assessment": "local_runtime_diagnostic",
+      "status": "completed",
+      "findings": 0
+    },
+    {
+      "file": "runtime-identity-data-v09932.json",
+      "sha256": "709abaee166b260976be42a686e7d62f2e123f714843aa7e96bbfac460e4def5",
+      "target": "local PHP CLI (operator-owned)",
+      "assessment": "local_runtime_diagnostic",
+      "status": "completed",
+      "findings": 0
+    },
+    {
+      "file": "runtime-session-v09922.json",
+      "sha256": "1283ec73221e1e9a73dd0a4a6377055c258b185fd33c214a5d99dd6b9c62f210",
+      "target": "local PHP CLI (operator-owned)",
+      "assessment": "local_runtime_diagnostic",
+      "status": "completed",
+      "findings": 0
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "vulnerability_id": "php.unsafe_object_deserialization",
+      "category": "Controlled PHP object instantiation during deserialization",
+      "endpoint": "http://127.0.0.1:8080/deser-vulnerable.php?data=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "deser-vulnerable-v086.json",
+      "source_files": [
+        "deser-vulnerable-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "exploitability": "Harmless PHP __wakeup marker invoked (source-described); no gadget chain demonstrated",
+      "severity": "medium",
+      "limitations": "Fixed property-free lab object triggered a harmless __wakeup marker. Does not prove a gadget chain or arbitrary code execution.",
+      "remediation": "Avoid unserialize on untrusted input; prefer JSON and typed validation, or reject objects.",
+      "authentication": "not-configured"
+    },
+    {
+      "vulnerability_id": "php.loose_comparison_bypass",
+      "category": "Controlled PHP numeric-string loose comparison allows mismatched token",
+      "endpoint": "http://127.0.0.1:8080/type-juggle-vulnerable.php?token=%5BREDACTED%5D",
+      "classification": "confirmed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "loose-vulnerable-v086.json",
+      "source_files": [
+        "loose-vulnerable-v086.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: verified",
+      "exploitability": "Mismatched numeric-string token accepted by fixture (source-described); no real account bypass",
+      "severity": "medium",
+      "limitations": "Lab-only policy proof that a different numeric-looking string is accepted like an exact reference. No real authentication or production credential claim.",
+      "remediation": "Use strict typed validation and hash_equals for appropriate string secrets. Avoid loose equality for authorization decisions.",
+      "authentication": "not-configured"
+    }
+  ],
+  "potential_findings": [
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "category": "PHP technology disclosure",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "deser-vulnerable-v086.json",
+      "source_files": [
+        "deser-vulnerable-v086.json",
+        "deser-secure-v086.json",
+        "loose-vulnerable-v086.json",
+        "loose-secure-v086.json",
+        "authorization-decision-report.json"
+      ],
+      "evidence_count": 5,
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "severity": "info",
+      "limitations": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+      "authentication": "not-configured"
+    },
+    {
+      "vulnerability_id": "php.configuration_exposure",
+      "category": "Potentially exposed phpinfo page",
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "classification": "potential",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "deser-vulnerable-v086.json",
+      "source_files": [
+        "deser-vulnerable-v086.json",
+        "deser-secure-v086.json",
+        "loose-vulnerable-v086.json",
+        "loose-secure-v086.json",
+        "authorization-decision-report.json"
+      ],
+      "evidence_count": 5,
+      "evidence": "response body contains \"PHP Version\"",
+      "severity": "medium",
+      "limitations": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages.",
+      "authentication": "not-configured"
+    }
+  ],
+  "observations": [
+    {
+      "category": "PHP object deserialization",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "deser-secure-v086.json",
+      "evidence": "Legacy fixture report lacks an explicit category-specific control outcome.",
+      "exploitability": "not_established",
+      "limitations": "Absence of a finding does not establish secure behavior.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP loose comparison bypass",
+      "endpoint": "http://127.0.0.1:8080/",
+      "classification": "inconclusive",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "loose-secure-v086.json",
+      "evidence": "Legacy fixture report lacks an explicit category-specific control outcome.",
+      "exploitability": "not_established",
+      "limitations": "Absence of a finding does not establish secure behavior.",
+      "authentication": "not-configured"
+    },
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-data-v09921.json",
+      "evidence": "Fixed synthetic PHP data policy diagnostic",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "category": "PHP runtime review: Loose comparison: fixed type controls",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-data-v09921.json",
+      "evidence": "Same-type strict equality=true; different-type strict rejection=true; loose equality=true",
+      "exploitability": "not_established",
+      "limitations": "Synthetic integer and string values only; no credential or authorization decision tested.",
+      "remediation": "Use explicit validation and strict comparisons for security-sensitive decisions."
+    },
+    {
+      "category": "PHP runtime review: Deserialization: fixed data roundtrip",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-data-v09921.json",
+      "evidence": "Fixed array roundtrip=true",
+      "exploitability": "not_established",
+      "limitations": "Only locally generated trusted serialized data; no external input tested.",
+      "remediation": "Prefer JSON with explicit schema validation for untrusted data."
+    },
+    {
+      "category": "PHP runtime review: Deserialization: object class restriction",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-data-v09921.json",
+      "evidence": "Fixed object reconstructed only as incomplete class=true",
+      "exploitability": "not_established",
+      "limitations": "Built-in inert object only; no application classes, magic methods, gadget chains or code execution tested. Class restriction alone is not a guarantee of safe untrusted deserialization.",
+      "remediation": "Avoid unserialize on untrusted input; migrate to validated data formats."
+    },
+    {
+      "category": "Assessment coverage",
+      "classification": "no_reported_findings",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-data-v09921.json",
+      "evidence": "No findings in completed report; no assertion of secure configuration."
+    },
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-session-v09922.json",
+      "evidence": "Isolated synthetic session and authorization policy diagnostic",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "category": "PHP runtime review: Session cookie configuration",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-session-v09922.json",
+      "evidence": "CLI Secure=false; HttpOnly=false; SameSite=unset",
+      "exploitability": "not_established",
+      "limitations": "CLI configuration snapshot only; no HTTP Set-Cookie or deployment policy verified.",
+      "remediation": "Review actual HTTPS responses and enforce appropriate cookie attributes."
+    },
+    {
+      "category": "PHP runtime review: Session rotation control",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-session-v09922.json",
+      "evidence": "Identifier changed and old fixture storage removed=true",
+      "exploitability": "not_established",
+      "limitations": "Isolated CLI file handler only; no identifiers exported and no application login tested.",
+      "remediation": "Regenerate session identifiers after authentication and privilege changes."
+    },
+    {
+      "category": "PHP runtime review: Session destruction control",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-session-v09922.json",
+      "evidence": "New fixture storage removed=true",
+      "exploitability": "not_established",
+      "limitations": "Local storage only; no remote logout or cookie invalidation tested.",
+      "remediation": "Invalidate server-side sessions at logout."
+    },
+    {
+      "category": "PHP runtime review: Session fixture cleanup",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-session-v09922.json",
+      "evidence": "Isolated fixture directory removed=true",
+      "exploitability": "not_established",
+      "limitations": "Only synthetic storage was used.",
+      "remediation": "Isolate diagnostic session storage."
+    },
+    {
+      "category": "PHP runtime review: Administrative authorization: fixed role policy",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-session-v09922.json",
+      "evidence": "Administrator allowed; member and anonymous denied=true",
+      "exploitability": "not_established",
+      "limitations": "Pure synthetic policy decisions; no real administrative endpoint or authentication tested.",
+      "remediation": "Enforce authorization server-side for each administrative action."
+    },
+    {
+      "category": "PHP runtime review: Session timeout: fixed boundary policy",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-session-v09922.json",
+      "evidence": "Fresh accepted; idle and absolute boundary denied=true",
+      "exploitability": "not_established",
+      "limitations": "Synthetic timestamps only; no elapsed-time or HTTP session tested.",
+      "remediation": "Enforce idle and absolute expiration server-side."
+    },
+    {
+      "category": "Assessment coverage",
+      "classification": "no_reported_findings",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-session-v09922.json",
+      "evidence": "No findings in completed report; no assertion of secure configuration."
+    },
+    {
+      "category": "Explicit authorization policy decision for policy-insecure",
+      "endpoint": "http://127.0.0.1:8080/protected-report-insecure.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "authorization-decision-report.json",
+      "source_files": [
+        "authorization-decision-report.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: matched; source policy outcome: violation_candidate; expected access: deny",
+      "exploitability": "not_established",
+      "limitations": "Application-specific policy assessment; named cookies are not independently identity-verified.",
+      "remediation": "Review protected-resource policy if an unexpected access outcome occurs.",
+      "authentication": "named-contexts-supplied-unverified"
+    },
+    {
+      "category": "Explicit authorization policy decision for policy-secure",
+      "endpoint": "http://127.0.0.1:8080/protected-report.php",
+      "classification": "observed",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "authorization-decision-report.json",
+      "source_files": [
+        "authorization-decision-report.json"
+      ],
+      "evidence_count": 1,
+      "evidence": "Workflow matched: matched; source policy outcome: denied; expected access: deny",
+      "exploitability": "not_established",
+      "limitations": "Application-specific policy assessment; named cookies are not independently identity-verified.",
+      "remediation": "Review protected-resource policy if an unexpected access outcome occurs.",
+      "authentication": "named-contexts-supplied-unverified"
+    },
+    {
+      "category": "PHP runtime disclosure",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-identity-data-v09932.json",
+      "evidence": "Fixed typed data and identity decision controls",
+      "exploitability": "not_established",
+      "limitations": "Self-reported SAPI; direct FastCGI reachability, patch status and vulnerable request conditions not verified."
+    },
+    {
+      "category": "PHP runtime review: Data schema: typed positive and negative controls",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-identity-data-v09932.json",
+      "evidence": "Valid object accepted; wrong type, extra field, range and malformed data rejected=true",
+      "exploitability": "not_established",
+      "limitations": "Fixed JSON fixture; no application endpoint or untrusted serialized object assessed.",
+      "remediation": "Use explicit validated data schemas with bounded decoding."
+    },
+    {
+      "category": "PHP runtime review: Strict comparison: scalar type boundaries",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-identity-data-v09932.json",
+      "evidence": "Same-type identity accepted and mismatched scalar types rejected=true",
+      "exploitability": "not_established",
+      "limitations": "Fixed local values; no credential comparison or authentication tested.",
+      "remediation": "Validate types and use strict comparisons."
+    },
+    {
+      "category": "PHP runtime review: Authorization: resource ownership and typed identity",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-identity-data-v09932.json",
+      "evidence": "Owner accepted; other identity and wrong owner type denied=true",
+      "exploitability": "not_established",
+      "limitations": "Synthetic policy decisions; no real identity or remote resource assessed.",
+      "remediation": "Enforce ownership and explicit typed identity checks on each protected resource."
+    },
+    {
+      "category": "PHP runtime review: Authorization: role and authentication boundary",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-identity-data-v09932.json",
+      "evidence": "Admin accepted; member and anonymous denied=true",
+      "exploitability": "not_established",
+      "limitations": "Synthetic authorization policy only; no live administrator endpoint assessed.",
+      "remediation": "Apply server-side role and authentication checks to administrative actions."
+    },
+    {
+      "category": "PHP runtime review: Session policy: revoked context and unknown action",
+      "endpoint": "local PHP CLI",
+      "classification": "observed",
+      "evidence_origin": "source_reported_local_cli_diagnostic",
+      "source_file": "runtime-identity-data-v09932.json",
+      "evidence": "Revoked context and unknown action denied=true",
+      "exploitability": "not_established",
+      "limitations": "Synthetic context state; no actual session token replay or HTTP logout tested.",
+      "remediation": "Enforce revocation server-side and deny unknown actions by default."
+    },
+    {
+      "category": "Assessment coverage",
+      "classification": "no_reported_findings",
+      "evidence_origin": "automated_vulnora_report",
+      "source_file": "runtime-identity-data-v09932.json",
+      "evidence": "No findings in completed report; no assertion of secure configuration."
+    }
+  ],
+  "negative_controls": [],
+  "manual_evidence": [],
+  "summary": {
+    "confirmed_findings": 2,
+    "manual_evidence": 0,
+    "negative_controls": 0,
+    "observations": 24,
+    "potential_findings": 2,
+    "sources": 8
+  },
+  "limitations": [
+    "Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.",
+    "Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.",
+    "A negative control means the configured test did not demonstrate the issue; it does not prove absence of vulnerabilities.",
+    "Manually submitted browser evidence is operator-attested and is never counted as an automatically verified Vulnora finding.",
+    "Legacy command, deserialization and loose-comparison reports without explicit controls remain inconclusive. Neither a filename nor absence of a finding establishes security."
+  ]
+}

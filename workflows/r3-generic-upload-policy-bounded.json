@@ -1,0 +1,11 @@
+{
+  "id": "r3-generic-upload-policy-bounded",
+  "kind": "observation",
+  "for_each": "form_surface",
+  "name": "R3 approved generic inert upload policy controls",
+  "severity": "info",
+  "description": "Fixed inert multipart uploads to an approved loopback form; optional retrieval and plain-text PHP-extension rejection controls. Does not execute uploaded content or prove exploitability.",
+  "remediation": "Validate server-side extensions and content, isolate upload storage and prevent execution; verify retrieval separately under authorization.",
+  "steps": [{"use":"verify.generic_upload_policy_controls", "value":"r3_approved_lab", "save_as":"r3_result"}],
+  "result": {"confirmed_when":"r3_result", "status":"observed"}
+}

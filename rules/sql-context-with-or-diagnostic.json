@@ -1,0 +1,8 @@
+{
+  "strategies": [
+    {"name": "numeric_and"},
+    {"name": "string_and"},
+    {"name": "string_and_comment"},
+    {"name": "string_or_comment_diagnostic"}
+  ]
+}

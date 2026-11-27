@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "decision": "review_required",
+  "scope_entries": 31,
+  "pending_scope": 31,
+  "source_sha256": {
+    ".\\p366-dvwa-batch8.json": "e01cde1f36c7924517551924aec46081bbb04a9c0988d20e3fa558f5278f01fa",
+    ".\\p366-r3-positive.json": "acdf775234eea73f85d44bacb1f01f1a24a18b93592d92c32f0293dc231f71e5",
+    ".\\p366-r4-positive.json": "62e2180886b7bafbb143803674ef87f12adc6b9f6039d8dcabf4f1a6bb2e688e",
+    ".\\release\\p350-consolidated\\deployment-summary.json": "16445972605e70ef2983958c00ed3a782f7c310bf46e160a7ddc7e3b3a1b6ebe",
+    ".\\release\\p350-consolidated\\php-cgi\\scan.json": "a993c004b34e06430db3aa2ddf0646267742984bf5fbadef344c7e1887614859",
+    ".\\release\\v1-scope.json": "fb114c802536809cabf0e8623e410619ac473906b131b2db1e90023e1b9d9751"
+  },
+  "evidence": [
+    {
+      "area": "R3",
+      "source": ".\\p366-r3-positive.json",
+      "sha256": "acdf775234eea73f85d44bacb1f01f1a24a18b93592d92c32f0293dc231f71e5",
+      "target": "http://127.0.0.1:8080/r3lab/upload.php",
+      "workflow": "r3-generic-upload-policy-bounded",
+      "outcome": "policy_controls_observed",
+      "category": "policy_control",
+      "notes": "behavioral control only; not an exploitability finding"
+    },
+    {
+      "area": "R4",
+      "source": ".\\p366-r4-positive.json",
+      "sha256": "62e2180886b7bafbb143803674ef87f12adc6b9f6039d8dcabf4f1a6bb2e688e",
+      "target": "http://127.0.0.1:8080/r4lab/reader.php",
+      "workflow": "r4-php-serialized-post-bounded",
+      "outcome": "observed",
+      "category": "deserialization_control",
+      "notes": "behavioral control only; not an exploitability finding"
+    },
+    {
+      "area": "R5",
+      "source": ".\\p366-dvwa-batch8.json",
+      "sha256": "e01cde1f36c7924517551924aec46081bbb04a9c0988d20e3fa558f5278f01fa",
+      "target": "http://192.168.28.130/dvwa/",
+      "workflow": "r5-dvwa-command-bounded",
+      "outcome": "confirmed",
+      "category": "lab_command_control",
+      "notes": "explicitly authorized lab control only"
+    },
+    {
+      "area": "R6",
+      "source": ".\\p366-dvwa-batch8.json",
+      "sha256": "e01cde1f36c7924517551924aec46081bbb04a9c0988d20e3fa558f5278f01fa",
+      "target": "http://192.168.28.130/dvwa/",
+      "workflow": "dvwa-sql-blind-status",
+      "outcome": "observed",
+      "category": "boolean_comparison",
+      "notes": "comparison result only; SQL exploitability not established"
+    },
+    {
+      "area": "R6",
+      "source": ".\\p366-dvwa-batch8.json",
+      "sha256": "e01cde1f36c7924517551924aec46081bbb04a9c0988d20e3fa558f5278f01fa",
+      "target": "http://192.168.28.130/dvwa/",
+      "workflow": "dvwa-sql-region",
+      "outcome": "observed",
+      "category": "boolean_comparison",
+      "notes": "comparison result only; SQL exploitability not established"
+    },
+    {
+      "area": "R6",
+      "source": ".\\p366-dvwa-batch8.json",
+      "sha256": "e01cde1f36c7924517551924aec46081bbb04a9c0988d20e3fa558f5278f01fa",
+      "target": "http://192.168.28.130/dvwa/",
+      "workflow": "generic-sql-get",
+      "outcome": "not_observed",
+      "category": "boolean_comparison",
+      "notes": "comparison result only; SQL exploitability not established"
+    },
+    {
+      "area": "R6",
+      "source": ".\\release\\p350-consolidated\\php-cgi\\scan.json",
+      "sha256": "a993c004b34e06430db3aa2ddf0646267742984bf5fbadef344c7e1887614859",
+      "target": "http://127.0.0.1:18292/p290/",
+      "workflow": "generic-sql-post",
+      "outcome": "not_observed",
+      "category": "boolean_comparison",
+      "notes": "comparison result only; SQL exploitability not established"
+    },
+    {
+      "area": "R8",
+      "source": ".\\p366-dvwa-batch8.json",
+      "sha256": "e01cde1f36c7924517551924aec46081bbb04a9c0988d20e3fa558f5278f01fa",
+      "target": "http://192.168.28.130/dvwa/",
+      "workflow": "r8-session-access-evidence",
+      "outcome": "applicability_observed",
+      "category": "session_access",
+      "notes": "cookie-dependent resource access only; session vulnerability not established"
+    },
+    {
+      "area": "R8",
+      "source": ".\\release\\p350-consolidated\\php-cgi\\scan.json",
+      "sha256": "a993c004b34e06430db3aa2ddf0646267742984bf5fbadef344c7e1887614859",
+      "target": "http://127.0.0.1:18292/p290/",
+      "workflow": "r8-session-access-evidence",
+      "outcome": "applicability_observed",
+      "category": "session_access",
+      "notes": "cookie-dependent resource access only; session vulnerability not established"
+    }
+  ],
+  "deployment_discrepancies": [
+    {
+      "deployment": "php-cgi",
+      "summary_status": "blocked",
+      "scan_status": "completed",
+      "resolution": "later scan demonstrates functional completion; earlier connection failure remains unresolved until independently explained"
+    }
+  ],
+  "per_area_gaps": {
+    "R1": [
+      "Full positive/negative, configuration and exploitation evidence requires independent acceptance"
+    ],
+    "R2": [
+      "Full positive/negative, configuration and exploitation evidence requires independent acceptance",
+      "Native PHP memory/CGI and vendor-specific prerequisites cannot be inferred from version headers or scanned forms"
+    ],
+    "R3": [
+      "Full positive/negative, configuration and exploitation evidence requires independent acceptance",
+      "Upload storage, retrieval and execution controls not established by policy-only observations"
+    ],
+    "R4": [
+      "Full positive/negative, configuration and exploitation evidence requires independent acceptance",
+      "Object-wakeup control does not demonstrate exploitable gadget chains"
+    ],
+    "R5": [
+      "Full positive/negative, configuration and exploitation evidence requires independent acceptance"
+    ],
+    "R6": [
+      "Full positive/negative, configuration and exploitation evidence requires independent acceptance"
+    ],
+    "R7": [
+      "Full positive/negative, configuration and exploitation evidence requires independent acceptance"
+    ],
+    "R8": [
+      "Full positive/negative, configuration and exploitation evidence requires independent acceptance",
+      "Session lifecycle and authorization negatives require separate verification"
+    ],
+    "R9": [
+      "Full positive/negative, configuration and exploitation evidence requires independent acceptance"
+    ]
+  },
+  "outstanding": [
+    "31/31 requirements remain outside automated sign-off",
+    "R1-R9 positive, negative and exploitability acceptance remains review-required",
+    "Track B deployment provenance and runtime prerequisites require independent approval",
+    "Mentor review and later v0.99.49/v0.99.50 release gates are not bypassed"
+  ]
+}

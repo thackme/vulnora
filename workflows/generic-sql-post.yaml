@@ -1,0 +1,18 @@
+id: generic-sql-post
+kind: observation
+for_each: post_form
+name: Repeatable SQL boolean differential on POST parameter
+severity: medium
+description: Bounded boolean controls on explicitly approved, read-only POST forms; not confirmation of SQL injection.
+remediation: Use parameterized database queries and validate server-side input.
+steps:
+  - use: http.get
+    path: "@candidate"
+    save_as: form_page
+  - use: verify.sql_boolean_post
+    input: form_page
+    parameter: "@parameter"
+    save_as: post_observed
+result:
+  confirmed_when: post_observed
+  status: observed

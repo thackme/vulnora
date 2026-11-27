@@ -1,0 +1,90 @@
+{
+  "target": "http://127.0.0.1/demo/",
+  "mode": "offline_discovery_only",
+  "inputs": [
+    {
+      "method": "POST",
+      "endpoint": "http://127.0.0.1/demo/account.php",
+      "parameter": "csrf_token",
+      "sources": [
+        "form"
+      ],
+      "category": "sensitive_or_state_changing",
+      "decision": "manual_review",
+      "reason": "credential, token, file or state-changing input requires explicit manual review"
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://127.0.0.1/demo/account.php",
+      "parameter": "password_new",
+      "sources": [
+        "form"
+      ],
+      "category": "sensitive_or_state_changing",
+      "decision": "manual_review",
+      "reason": "credential, token, file or state-changing input requires explicit manual review"
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://127.0.0.1/demo/feedback.php",
+      "parameter": "message",
+      "sources": [
+        "form"
+      ],
+      "category": "form_input",
+      "decision": "needs_approval",
+      "reason": "non-GET form may change application state; require explicit approval and request template"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://127.0.0.1/demo/products.php",
+      "parameter": "id",
+      "sources": [
+        "form",
+        "query"
+      ],
+      "category": "record_identifier",
+      "decision": "candidate_only",
+      "reason": "identifier name is only an applicability hint; verification requires safe controls",
+      "candidate_operations": [
+        "verify.sql_semantic_controls"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://127.0.0.1/demo/products.php",
+      "parameter": "search",
+      "sources": [
+        "form",
+        "query"
+      ],
+      "category": "text_input",
+      "decision": "candidate_only",
+      "reason": "text input is only a reflection hint; browser execution is not established",
+      "candidate_operations": [
+        "response.compare"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://127.0.0.1/demo/read.php",
+      "parameter": "page",
+      "sources": [
+        "query"
+      ],
+      "category": "file_or_path_selector",
+      "decision": "candidate_only",
+      "reason": "file/path name is only an applicability hint; file-read proof requires an approved canary",
+      "candidate_operations": [
+        "verify.canary"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "manual_review": 2,
+    "needs_approval": 1,
+    "candidate_only": 3
+  },
+  "note": "Input names and forms are applicability hints, never vulnerability findings or approval to test. No network requests or payloads executed."
+}

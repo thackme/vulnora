@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "decision": "review_required",
+  "input_sha256": {
+    "apps": "4ba40018ab9be81d7de88f7c9e36b3825c72cea971446e4438c58b547ffa7440",
+    "audit": "31073e54bb9e1022acf8b970c7a3eea1b7f6f59bb3ab09ed022d31f75c205a8b",
+    "extended": "8bf37cc60f52b2d44789c6648bc61eca0865de234f65bb6f90f96638eeba35d3"
+  },
+  "areas": [
+    {
+      "id": "R1",
+      "name": "File inclusion",
+      "confirmed": 2,
+      "negative_controls": 3,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "verified_controls": [
+        "r1_positive_canary",
+        "r1_negative_allowlist"
+      ],
+      "missing": null
+    },
+    {
+      "id": "R2",
+      "name": "Memory/stale-state/CGI",
+      "confirmed": 0,
+      "negative_controls": 0,
+      "historical_status": "no_mapped_historical_evidence",
+      "acceptance": "review_required",
+      "verified_controls": null,
+      "missing": [
+        "No confirmed historical finding; determine whether a positive control is needed",
+        "No mapped historical negative control",
+        "No mapped passing application control in this report",
+        "Native and CGI prerequisites require independent evidence"
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "File upload",
+      "confirmed": 1,
+      "negative_controls": 0,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "verified_controls": null,
+      "missing": [
+        "No mapped historical negative control",
+        "No mapped passing application control in this report"
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "Deserialization",
+      "confirmed": 1,
+      "negative_controls": 0,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "verified_controls": null,
+      "missing": [
+        "No mapped historical negative control",
+        "No mapped passing application control in this report"
+      ]
+    },
+    {
+      "id": "R5",
+      "name": "Command injection",
+      "confirmed": 2,
+      "negative_controls": 2,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "verified_controls": [
+        "r5_positive_shell",
+        "r5_negative_literal"
+      ],
+      "missing": null
+    },
+    {
+      "id": "R6",
+      "name": "SQL injection",
+      "confirmed": 1,
+      "negative_controls": 1,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "verified_controls": [
+        "r6_boolean_positive",
+        "r6_boolean_negative"
+      ],
+      "missing": null
+    },
+    {
+      "id": "R7",
+      "name": "Path traversal",
+      "confirmed": 0,
+      "negative_controls": 1,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "verified_controls": [
+        "r7_negative_traversal"
+      ],
+      "missing": [
+        "No confirmed historical finding; determine whether a positive control is needed"
+      ]
+    },
+    {
+      "id": "R8",
+      "name": "Authentication/session",
+      "confirmed": 1,
+      "negative_controls": 0,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "verified_controls": [
+        "r8_unauthenticated_denied",
+        "r8_bad_login_rejected",
+        "r8_lab_login",
+        "r8_authenticated_access",
+        "post_csrf_form",
+        "post_csrf_reject",
+        "post_csrf_valid"
+      ],
+      "missing": [
+        "No mapped historical negative control",
+        "Authentication and POST need independent application evidence"
+      ]
+    },
+    {
+      "id": "R9",
+      "name": "Configuration exposure",
+      "confirmed": 0,
+      "negative_controls": 0,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "verified_controls": null,
+      "missing": [
+        "No confirmed historical finding; determine whether a positive control is needed",
+        "No mapped historical negative control",
+        "No mapped passing application control in this report"
+      ]
+    }
+  ],
+  "pending": [
+    "Operator-reviewed R1-R9 positive/negative/configuration acceptance remains required.",
+    "R2 native memory, CGI platform-specific applicability and vendor patch prerequisites remain unresolved.",
+    "Real application compatibility requires explicit independent application execution, authentication and deployment provenance.",
+    "Mentor and 31/31 v1 scope acceptance remain pending."
+  ]
+}

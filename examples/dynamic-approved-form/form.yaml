@@ -1,0 +1,59 @@
+id: dynamic-approved-form-token-refresh
+kind: observation
+name: Approved dynamic form with refreshed server-side CSRF state
+severity: info
+description: Fetches one explicitly approved form before each authorized POST, preserving its current one-time CSRF value and other input fields while mutating only note.
+remediation: Not applicable, local diagnostic only.
+steps:
+  - use: http.request
+    method: GET
+    path: ./dynamic-token-form.php
+    auth_context: workflow_session
+    save_as: first_page
+  - use: http.form_extract
+    input: first_page
+    value: /dynamic-token-form.php
+    save_as: first_form
+  - use: http.request
+    method: POST
+    path: ./dynamic-token-form.php
+    auth_context: workflow_session
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body_input: first_form
+    save_as: baseline
+  - use: http.request
+    method: GET
+    path: ./dynamic-token-form.php
+    auth_context: workflow_session
+    save_as: second_page
+  - use: http.form_extract
+    input: second_page
+    value: /dynamic-token-form.php
+    save_as: second_form
+  - use: http.form_field_replace
+    input: second_form
+    parameter: note
+    value: VULNORA_PROBE_DYNAMIC_SAFE_2026
+    save_as: mutated_form
+  - use: http.request
+    method: POST
+    path: ./dynamic-token-form.php
+    auth_context: workflow_session
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body_input: mutated_form
+    save_as: probe
+  - use: response.post_reflection_new
+    input: probe
+    baseline: baseline
+    value: VULNORA_PROBE_DYNAMIC_SAFE_2026
+    save_as: matched
+  - use: response.reflection_context_observed
+    input: probe
+    baseline: baseline
+    value: VULNORA_PROBE_DYNAMIC_SAFE_2026
+    save_as: context
+result:
+  confirmed_when: matched
+  status: observed

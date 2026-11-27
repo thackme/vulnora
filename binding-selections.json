@@ -1,0 +1,12 @@
+[
+  {
+    "workflow_id": "mapped-approved-fi-canary",
+    "endpoint": "http://127.0.0.1:8080/verification/fi/",
+    "parameter": "page"
+  },
+  {
+    "workflow_id": "mapped-approved-sql-boolean",
+    "endpoint": "http://127.0.0.1:8080/verification/sql.php",
+    "parameter": "item"
+  }
+]

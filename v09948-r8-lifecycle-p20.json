@@ -1,0 +1,245 @@
+{
+  "target": "http://127.0.0.1:8080/r8-session-fixture.php",
+  "timestamp": "2026-11-24T17:13:26Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8080/r8-session-fixture.php"
+  ],
+  "rule_checked_urls": [
+    "http://127.0.0.1:8080/",
+    "http://127.0.0.1:8080/phpinfo.php"
+  ],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/r8-session-fixture.php",
+      "parameters": []
+    }
+  ],
+  "forms": [],
+  "technologies": [
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.5.12",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.5.12",
+      "confidence": "high"
+    }
+  ],
+  "php_runtime_evidence": [
+    {
+      "endpoint": "http://127.0.0.1:8080/phpinfo.php",
+      "sapi": "built-in http server",
+      "evidence": "phpinfo-style response disclosed Server API: built-in http server",
+      "prerequisite_review": "CGI/FastCGI deployment not indicated by disclosed SAPI; other deployments and runtime conditions remain unverified.",
+      "configuration": [
+        {
+          "name": "memory_limit",
+          "local_value": "128M",
+          "master_value": "128M",
+          "status": "observed",
+          "interpretation": "Memory limit disclosure only; allocation failures and memory safety are not established."
+        },
+        {
+          "name": "file_uploads",
+          "local_value": "on",
+          "master_value": "on",
+          "status": "observed",
+          "interpretation": "File upload configuration disclosure; upload endpoint behavior is not established. Enabled configuration warrants review of authorized upload endpoints; no upload is performed by this check."
+        },
+        {
+          "name": "post_max_size",
+          "local_value": "8M",
+          "master_value": "8M",
+          "status": "observed",
+          "interpretation": "Request body size policy disclosure; multipart processing behavior is not established."
+        },
+        {
+          "name": "upload_max_filesize",
+          "local_value": "2M",
+          "master_value": "2M",
+          "status": "observed",
+          "interpretation": "Upload size policy disclosure; file type validation is not established."
+        },
+        {
+          "name": "session.upload_progress.enabled",
+          "local_value": "on",
+          "master_value": "on",
+          "status": "observed",
+          "interpretation": "Session upload progress configuration disclosure; unsafe state handling is not established."
+        },
+        {
+          "name": "session.upload_progress.cleanup",
+          "local_value": "on",
+          "master_value": "on",
+          "status": "observed",
+          "interpretation": "Upload progress cleanup configuration disclosure; cross-request state reuse is not established."
+        },
+        {
+          "name": "cgi.force_redirect",
+          "status": "not_assessed",
+          "interpretation": "CGI redirect policy disclosure; reachable CGI argument handling is not established."
+        },
+        {
+          "name": "display_errors",
+          "local_value": "on",
+          "master_value": "on",
+          "status": "observed",
+          "interpretation": "Error display configuration disclosure; sensitive output is not established. Review production error-display policy and private logging."
+        }
+      ],
+      "reviews": [
+        {
+          "area": "Memory policy",
+          "status": "observed",
+          "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+          "limitations": "Memory safety, allocation failures and process behavior not assessed.",
+          "remediation": "Review resource limits and vendor security updates with the administrator."
+        },
+        {
+          "area": "Multipart and upload policy",
+          "status": "observed",
+          "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+          "limitations": "Request parsing and upload behavior not assessed.",
+          "remediation": "Review upload size and content policies; validate using approved benign fixtures."
+        },
+        {
+          "area": "Session upload policy",
+          "status": "observed",
+          "evidence": "Required configuration disclosures were observed; operational review remains pending.",
+          "limitations": "Cross-request state and worker isolation not assessed.",
+          "remediation": "Review session cleanup and isolation configuration with the administrator."
+        },
+        {
+          "area": "CGI configuration policy",
+          "status": "not_assessed",
+          "evidence": "One or more required configuration disclosures are missing.",
+          "limitations": "Direct reachability and argument handling not assessed.",
+          "remediation": "Review deployment configuration and vendor security guidance."
+        }
+      ]
+    }
+  ],
+  "php_version_evidence": {
+    "status": "observed",
+    "version": "8.5.12",
+    "reason": "Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified."
+  },
+  "stats": {
+    "pages_crawled": 1,
+    "requests_total": 9,
+    "rule_requests": 2,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 6,
+    "authentication_posts": 0,
+    "prerequisite_posts": 0,
+    "sql_control_gets": 0,
+    "sql_control_posts": 0,
+    "file_inclusion_requests": 0,
+    "workflow_requests": 6,
+    "workflow_http_gets": 0,
+    "workflows_skipped": 0,
+    "workflows_executed": 1
+  },
+  "parameter_assessments": [
+    {
+      "workflow": "r8-controlled-session-lifecycle",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/r8-session-fixture.php",
+      "parameter": "session_lifecycle",
+      "outcome": "controls_observed",
+      "reason": "isolated loopback PHP lifecycle controls verified; no session vulnerability demonstrated"
+    }
+  ],
+  "workflow_outcomes": [
+    {
+      "id": "r8-controlled-session-lifecycle",
+      "outcome": "result_observed",
+      "reason": "see finding or observation verification status; no automatic exploitability claim",
+      "findings": 1,
+      "parameter_assessments": 1
+    }
+  ],
+  "findings": [
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "detected_by": [
+        "php-version-header"
+      ],
+      "rule_id": "php-version-header",
+      "name": "PHP technology disclosure",
+      "severity": "info",
+      "status": "potential",
+      "url": "http://127.0.0.1:8080/",
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "description": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure."
+    },
+    {
+      "vulnerability_id": "php.configuration_exposure",
+      "detected_by": [
+        "phpinfo-exposed"
+      ],
+      "rule_id": "phpinfo-exposed",
+      "name": "Potentially exposed phpinfo page",
+      "severity": "medium",
+      "status": "potential",
+      "url": "http://127.0.0.1:8080/phpinfo.php",
+      "evidence": "response body contains \"PHP Version\"",
+      "description": "A common phpinfo page may expose server configuration. This is a heuristic; manually verify.",
+      "remediation": "Remove or restrict publicly accessible phpinfo pages."
+    }
+  ],
+  "observations": [
+    {
+      "kind": "observation",
+      "rule_id": "r8-controlled-session-lifecycle",
+      "name": "R8 isolated loopback PHP session lifecycle controls",
+      "severity": "info",
+      "status": "observed",
+      "url": "http://127.0.0.1:8080/r8-session-fixture.php",
+      "evidence": "Disposable PHP session rotation, logout and old-session replay-denial controls observed; no vulnerability demonstrated",
+      "description": "",
+      "remediation": ""
+    }
+  ],
+  "assessment_results": [
+    {
+      "source_kind": "vulnerability",
+      "source_id": "php-version-header",
+      "resource_url": "http://127.0.0.1:8080/",
+      "outcome": "potential",
+      "verification_sources": [
+        "php-version-header"
+      ]
+    },
+    {
+      "source_kind": "vulnerability",
+      "source_id": "phpinfo-exposed",
+      "resource_url": "http://127.0.0.1:8080/phpinfo.php",
+      "outcome": "potential",
+      "verification_sources": [
+        "phpinfo-exposed"
+      ]
+    },
+    {
+      "source_kind": "observation",
+      "source_id": "r8-controlled-session-lifecycle",
+      "resource_url": "http://127.0.0.1:8080/r8-session-fixture.php",
+      "outcome": "observed"
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "r8-controlled-session-lifecycle",
+      "resource_url": "http://127.0.0.1:8080/r8-session-fixture.php",
+      "outcome": "controls_observed",
+      "reason": "isolated loopback PHP lifecycle controls verified; no session vulnerability demonstrated",
+      "verification_scope": "configured_parameter_controls"
+    }
+  ],
+  "scope": "path",
+  "auth_status": "not-configured"
+}

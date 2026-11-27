@@ -1,0 +1,26 @@
+id: controlled-reflection-observation
+kind: observation
+name: Controlled GET reflection in PHP lab
+severity: info
+description: A benign marker is newly reflected in HTML. This does not imply XSS, because the fixture HTML-encodes input.
+remediation: Not applicable to a diagnostic observation.
+steps:
+  - use: http.get
+    path: ./reflection.php
+    save_as: baseline
+  - use: http.parameter_replace
+    input: baseline
+    parameter: q
+    value: VULNORA_REFLECTION_PROBE_2026_ABC
+    save_as: probe_url
+  - use: http.get
+    input: probe_url
+    save_as: probe
+  - use: response.reflection_new
+    input: probe
+    baseline: baseline
+    value: VULNORA_REFLECTION_PROBE_2026_ABC
+    save_as: observed
+result:
+  confirmed_when: observed
+  status: observed

@@ -1,0 +1,19 @@
+{
+    "id":  "r2-session-upload-progress",
+    "kind":  "observation",
+    "name":  "R2 isolated multipart / session upload-progress configuration observation",
+    "severity":  "info",
+    "description":  "One authorized loopback test POST observes multipart receipt and the PHP session.upload_progress.enabled configuration. Does not exercise races, corruption, or exploitability.",
+    "remediation":  "Review session upload progress configuration and current upstream PHP security advisories.",
+    "steps":  [
+                  {
+                      "use":  "verify.r2_session_progress",
+                      "value":  "config_probe",
+                      "save_as":  "r2_progress_observed"
+                  }
+              ],
+    "result":  {
+                   "confirmed_when":  "r2_progress_observed",
+                   "status":  "observed"
+               }
+}

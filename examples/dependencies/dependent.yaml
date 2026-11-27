@@ -1,0 +1,17 @@
+id: dependent-observation
+name: Lab page accessible after verified FI assessment
+severity: info
+requires: controlled_file_read
+description: Illustrates prerequisite-aware scheduling; does not exploit or imply a new vulnerability.
+remediation: None; this is a dependency demonstration workflow.
+steps:
+  - use: http.get
+    path: ./
+    save_as: homepage
+  - use: response.body_contains
+    input: homepage
+    value: page
+    save_as: observed
+result:
+  confirmed_when: observed
+  status: potential

@@ -1,0 +1,1 @@
+{"id":"r8-controlled-authorization","kind":"observation","name":"R8 isolated loopback authorization validation","severity":"medium","description":"Verify only the disposable Alice/Bob dummy-document ownership violation and patched control.","steps":[{"use":"verify.r8_authorization_fixture","save_as":"authz"}],"result":{"confirmed_when":"authz","status":"observed"}}

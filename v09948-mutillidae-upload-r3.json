@@ -1,0 +1,77 @@
+{
+  "version": "v0.99.48",
+  "decision": "review_required",
+  "target": "http://192.168.28.130",
+  "requests": 7,
+  "checks": [
+    {
+      "name": "phpinfo_guest",
+      "area": "R9",
+      "status": "exposure_candidate",
+      "http_status": 200,
+      "duration_ms": 16185,
+      "body_sha256": "7cd804e9c9facc279bd045bff1258a0bbf2f833f05a9d5f4b02edd2cb2e5e1e7",
+      "detail": "unauthenticated HTTP 200; 5/5 PHP-info structural markers; values withheld"
+    },
+    {
+      "name": "upload_guest",
+      "area": "R3",
+      "status": "passed_scoped",
+      "http_status": 302,
+      "duration_ms": 16129,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "detail": "unauthenticated upload redirected to approved in-app login"
+    },
+    {
+      "name": "mutillidae_login_form",
+      "area": "R8",
+      "status": "passed_scoped",
+      "http_status": 200,
+      "duration_ms": 16078,
+      "body_sha256": "536426d5b7f6c3e1e3dd9fdde0711054e67b741b432d27976a3322315557c50c",
+      "detail": "POST form discovered and login target in scope; input values withheld"
+    },
+    {
+      "name": "mutillidae_login_post",
+      "area": "R8",
+      "status": "observed",
+      "http_status": 302,
+      "duration_ms": 16152,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "detail": "HTTP 302; credentials and cookies withheld"
+    },
+    {
+      "name": "upload_authenticated",
+      "area": "R3",
+      "status": "passed_scoped",
+      "http_status": 200,
+      "duration_ms": 16098,
+      "body_sha256": "03fa68fcda3d464b5231ea34876e99c7ec9bc58867630a0677228d8dbb7932d4",
+      "detail": "authenticated multipart form observed; no upload performed yet"
+    },
+    {
+      "name": "benign_png_upload",
+      "area": "R3",
+      "status": "rejected_observed",
+      "http_status": 200,
+      "duration_ms": 16089,
+      "body_sha256": "d8f5a4fdab53f3b5f9add227d7c2958d0241b7642adf05db408466f972407c72",
+      "detail": "application reported an upload validation rejection; no storage claim"
+    },
+    {
+      "name": "inert_extension_control",
+      "area": "R3",
+      "status": "rejected_observed",
+      "http_status": 200,
+      "duration_ms": 16138,
+      "body_sha256": "c502297e26ca471f91c51112a6642cc0fac449fd2019e9e8286dd4729b100535",
+      "detail": "application reported an upload validation rejection; no storage claim"
+    }
+  ],
+  "pending": [
+    "R3: successful form execution does not independently prove safe upload policy or vulnerability exploitability.",
+    "R9: phpinfo marker exposure requires review of effective access policy and severity.",
+    "R1, R2, R4, R5, R6, R7, R8 and all mentor/v1scope acceptance remain subject to separate evidence.",
+    "Inspect and remove any vulnora-evidence-v09948.png or .invalidext artifacts from the configured PHP temporary destination after testing; no executable content was submitted or fetched."
+  ]
+}

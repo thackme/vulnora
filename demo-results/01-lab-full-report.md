@@ -1,0 +1,434 @@
+# Vulnora: Unified PHP Assessment Evidence Summary
+
+**Generator:** Vulnora v0.99.50 | **Generated (UTC):** 2026-11-27T10:30:02Z
+
+**Mode:** Offline aggregation of existing assessment reports. **No new scans or exploitation performed.**
+
+Source reports: 1 | Confirmed findings: 2 | Potential findings: 3 | Observations: 39 | Negative controls: 1 | Manual evidence: 0
+
+## Executive summary
+
+Offline review of 1 supplied completed reports: 2 source-confirmed findings, 3 potential findings, 39 observations, 1 scoped negative controls and 0 operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.
+
+## Security findings
+
+Only confirmed and potential findings appear in this section. Severity is source-reported, a confirmed vulnerability does not automatically imply demonstrated exploitation.
+
+### Findings summary
+
+| ID | Finding | Status | Severity | Exploitability | CVSS |
+|---|---|---|---|---|---|
+| confirmed:1 | Public PHP configuration information disclosure | confirmed | medium | Not established | Not scored |
+| confirmed:2 | Controlled PHP object instantiation during deserialization | confirmed | medium | Source-described bounded effect | Not scored |
+| potential:3 | PHP runtime advisory CVE-2026-129481 | potential | critical | Not established | 9.2 (v4.0) |
+| potential:4 | PHP technology disclosure | potential | info | Not established | Not scored |
+| potential:5 | Reflected input (XSS requires further verification) | potential | info | Not established | Not scored |
+
+Published CVE scores are advisory references. † marks a hypothetical CVSS scenario based on explicit assumptions, NOT confirmed impact or exploitability.
+
+### confirmed:1 — Public PHP configuration information disclosure
+
+**Classification:** confirmed | **Severity:** medium | **Risk:** medium | **Confidence:** source_confirmed | **Exploitability:** Not established
+
+**CVSS:** Not scored — no complete, source-attributed scoring vector supplied
+
+**Endpoint:** http://127.0.0.1:8080/phpinfo.php
+
+**Evidence:** response body contains "PHP Version"; additional evidence: Anonymous GET returned HTTP 200 HTML with PHPinfo-specific structural markers; public information disclosure verified, not code execution
+
+**Exploitability detail:** not_established
+
+**Risk explanation:** Source-confirmed finding and reported severity; exploitability is not established. Scope, business impact and risk require review.
+
+**Impact scope:** Not established beyond source evidence
+
+**Remediation:** Remove phpinfo pages from deployed environments or restrict access.
+
+**Limitations:** A PHP configuration page can disclose runtime configuration to an unauthenticated HTTP client.
+
+### confirmed:2 — Controlled PHP object instantiation during deserialization
+
+**Classification:** confirmed | **Severity:** medium | **Risk:** medium | **Confidence:** source_confirmed | **Exploitability:** Source-described bounded effect
+
+**CVSS:** Not scored — no complete, source-attributed scoring vector supplied
+
+**Verified bounded effect:** Owned localhost fixture demonstrated bounded PHP object __wakeup execution; gadget-chain execution and system compromise were not assessed
+
+**Broader exploitability:** not established beyond the source-described bounded effect; no broader exploitability is demonstrated
+
+**Description and assessment:** Source classified the finding as confirmed; effect is source-described and limited to its documented scope.
+
+**Endpoint:** http://127.0.0.1:8080/deser-vulnerable.php?data=%5BREDACTED%5D
+
+**Evidence:** Workflow matched: verified
+
+**Exploitability detail:** Harmless PHP __wakeup marker invoked (source-described); no gadget chain demonstrated
+
+**Risk explanation:** Source-confirmed evidence and reported severity; risk applies only to demonstrated scope. Business impact and environment require operator review.
+
+**Impact scope:** Not established beyond source evidence
+
+**Remediation:** Avoid unserialize on untrusted input; prefer JSON and typed validation, or reject objects.
+
+**Limitations:** Fixed property-free lab object triggered a harmless __wakeup marker. Does not prove a gadget chain or arbitrary code execution.
+
+### potential:3 — PHP runtime advisory CVE-2026-129481
+
+**Classification:** potential | **Severity:** critical | **Risk:** provisional_critical | **Confidence:** heuristic_review_required | **Exploitability:** Not established
+
+**CVSS:** 9.2 (v4.0); CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N; source: https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7; observed: ; assumed metrics: 
+
+**Endpoint:** http://127.0.0.1:8080/
+
+**Evidence:** upstream_affected_range / potential: Observed version predates upstream fixed release 8.5.13; vendor backports and exploitation prerequisites are unverified; source confidence=medium; source references: https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7
+
+**Exploitability detail:** not_established
+
+**Risk explanation:** Potential evidence and source severity; validate prerequisites and impact before accepting risk.
+
+**Impact scope:** Not established beyond source evidence
+
+**Remediation:** Upgrade to PHP 8.3.37, 8.4.28, 8.5.13 or a vendor-confirmed fixed backport as appropriate. For an isolated unpatched PHP-FPM deployment, single-request workers can prevent this demonstrated cross-request sequence; this is not a substitute for a patched runtime.
+
+**Limitations:** Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified. Unverified conditions: Whether the deployment includes a vendor-backported patch; Confirm the actual PHP interpreter build and any vendor backport; HTTP version strings alone are not authenticated binary evidence; Verify session handling plus an application- or extension-reachable callback that fatally interrupts session shutdown; Verify a subsequent request reaches the same PHP worker and encounters affected request-owned state; Verify memory ownership or use-after-free through authorized native instrumentation; version applicability does not prove exploitation; OPcache and worker-lifecycle settings affect reachability and must be evaluated in the deployment
+
+### potential:4 — PHP technology disclosure
+
+**Classification:** potential | **Severity:** info | **Risk:** provisional_informational | **Confidence:** heuristic_review_required | **Exploitability:** Not established
+
+**CVSS:** Not scored — no complete, source-attributed scoring vector supplied
+
+**Endpoint:** http://127.0.0.1:8080/
+
+**Evidence:** response header X-Powered-By contains "PHP"; additional evidence: Workflow matched: detected
+
+**Exploitability detail:** not_established
+
+**Risk explanation:** Potential evidence and source severity; validate prerequisites and impact before accepting risk.
+
+**Impact scope:** Not established beyond source evidence
+
+**Remediation:** Consider disabling expose_php and avoid unnecessary technology disclosure.
+
+**Limitations:** The HTTP header reveals PHP technology; it may also reveal a version.
+
+### potential:5 — Reflected input (XSS requires further verification)
+
+**Classification:** potential | **Severity:** info | **Risk:** provisional_informational | **Confidence:** heuristic_review_required | **Exploitability:** Not established
+
+**CVSS:** Not scored — no complete, source-attributed scoring vector supplied
+
+**Endpoint:** http://127.0.0.1:8080/dynamic-parameters.php
+
+**Evidence:** Benign marker reflected in HTML response for GET parameter "search"; HTML metacharacters appear escaped; XSS execution not established
+
+**Exploitability detail:** not_established
+
+**Risk explanation:** Potential evidence and source severity; validate prerequisites and impact before accepting risk.
+
+**Impact scope:** Not established beyond source evidence
+
+**Remediation:** Apply context-appropriate output encoding and review the reflection context.
+
+**Limitations:** Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS.
+
+## Technical appendix — supporting observations, controls and tests
+
+The sections below are supporting assessment details, not additional vulnerabilities.
+
+## Vulnerability coverage by source
+
+Only recorded evidence is represented; missing categories are not assessed by this summary.
+
+| Source | Security level | Category | Outcomes | References |
+|---|---|---|---|---|
+| 01-lab-full-scan.json | Not specified | Public PHP configuration information disclosure | confirmed | confirmed:1 |
+| 01-lab-full-scan.json | Not specified | Controlled PHP object instantiation during deserialization | confirmed | confirmed:2 |
+| 01-lab-full-scan.json | Not specified | PHP runtime advisory CVE-2026-129481 | potential | potential:3 |
+| 01-lab-full-scan.json | Not specified | PHP technology disclosure | potential | potential:4 |
+| 01-lab-full-scan.json | Not specified | Reflected input (XSS requires further verification) | potential | potential:5 |
+| 01-lab-full-scan.json | Not specified | PHP version reconciliation | observed | observation:6 |
+| 01-lab-full-scan.json | Not specified | PHP runtime disclosure | observed | observation:7 |
+| 01-lab-full-scan.json | Not specified | PHP configuration: memory_limit | observed | observation:8 |
+| 01-lab-full-scan.json | Not specified | PHP configuration: file_uploads | observed | observation:9 |
+| 01-lab-full-scan.json | Not specified | PHP configuration: post_max_size | observed | observation:10 |
+| 01-lab-full-scan.json | Not specified | PHP configuration: upload_max_filesize | observed | observation:11 |
+| 01-lab-full-scan.json | Not specified | PHP configuration: session.upload_progress.enabled | observed | observation:12 |
+| 01-lab-full-scan.json | Not specified | PHP configuration: session.upload_progress.cleanup | observed | observation:13 |
+| 01-lab-full-scan.json | Not specified | PHP configuration: cgi.force_redirect | not_assessed | observation:14 |
+| 01-lab-full-scan.json | Not specified | PHP configuration: display_errors | observed | observation:15 |
+| 01-lab-full-scan.json | Not specified | PHP runtime review: Memory policy | observed | observation:16 |
+| 01-lab-full-scan.json | Not specified | PHP runtime review: Multipart and upload policy | observed | observation:17 |
+| 01-lab-full-scan.json | Not specified | PHP runtime review: Session upload policy | observed | observation:18 |
+| 01-lab-full-scan.json | Not specified | PHP runtime review: CGI configuration policy | not_assessed | observation:19 |
+| 01-lab-full-scan.json | Not specified | PHP advisory catalog freshness | observed | observation:20 |
+| 01-lab-full-scan.json | Not specified | PHP runtime advisory CVE-2026-109618 | advisory_review | observation:21 |
+| 01-lab-full-scan.json | Not specified | PHP runtime advisory CVE-2026-109619 | advisory_review | observation:22 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2000-0967 | advisory_review | observation:23 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2006-3011 | advisory_review | observation:24 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2022-37454 | advisory_review | observation:25 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2025-1218 | advisory_review | observation:26 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2025-14177 | advisory_review | observation:27 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2025-14178 | advisory_review | observation:28 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2025-14180 | advisory_review | observation:29 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2025-14181 | advisory_review | observation:30 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-17543 | advisory_review | observation:31 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-17544 | advisory_review | observation:32 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-17545 | advisory_review | observation:33 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-6103 | advisory_review | observation:34 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-7260 | advisory_review | observation:35 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-91765 | advisory_review | observation:36 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-91766 | advisory_review | observation:37 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-91767 | advisory_review | observation:38 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-91768 | advisory_review | observation:39 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-91769 | advisory_review | observation:40 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-92842 | advisory_review | observation:41 |
+| 01-lab-full-scan.json | Not specified | PHP advisory CVE-2026-93682 | advisory_review | observation:42 |
+| 01-lab-full-scan.json | Not specified | PHP session-shutdown stale filename upstream version exposure | observed | observation:43 |
+| 01-lab-full-scan.json | Not specified | Parameter assessment | observed | observation:44 |
+| 01-lab-full-scan.json | Not specified | SQL injection | not_observed | negative_control:45 |
+
+## Remediation priorities
+
+Confirmed findings first, then validate potential findings; source severity orders each group.
+
+| Reference | Priority | Category | Severity | Action |
+|---|---|---|---|---|
+| confirmed:1 | 1 — Address confirmed finding | Public PHP configuration information disclosure | medium | Remove phpinfo pages from deployed environments or restrict access. |
+| confirmed:2 | 1 — Address confirmed finding | Controlled PHP object instantiation during deserialization | medium | Avoid unserialize on untrusted input; prefer JSON and typed validation, or reject objects. |
+| potential:3 | 2 — Validate potential finding | PHP runtime advisory CVE-2026-129481 | critical | Upgrade to PHP 8.3.37, 8.4.28, 8.5.13 or a vendor-confirmed fixed backport as appropriate. For an isolated unpatched PHP-FPM deployment, single-request workers can prevent this demonstrated cross-request sequence; this is not a substitute for a patched runtime. |
+| potential:4 | 2 — Validate potential finding | PHP technology disclosure | info | Consider disabling expose_php and avoid unnecessary technology disclosure. |
+| potential:5 | 2 — Validate potential finding | Reflected input (XSS requires further verification) | info | Apply context-appropriate output encoding and review the reflection context. |
+
+## Workflow execution outcomes
+
+Each row is retained from its source report. Skipped and inconclusive outcomes do not establish vulnerability absence.
+
+| Source | Workflow ID | Outcome | Reason | Findings | Parameter assessments |
+|---|---|---|---|---:|---:|
+| 01-lab-full-scan.json | dvwa-sql-blind-status | not_assessed | no eligible in-scope GET parameters after workflow candidate selection and safety filtering | 0 | 0 |
+| 01-lab-full-scan.json | dvwa-sql-region | not_assessed | no eligible in-scope GET parameters after workflow candidate selection and safety filtering | 0 | 0 |
+| 01-lab-full-scan.json | fi-canary | not_assessed | no eligible in-scope file parameter or request budget exhausted | 0 | 0 |
+| 01-lab-full-scan.json | generic-path-traversal | not_assessed | no eligible in-scope file parameter or request budget exhausted | 0 | 0 |
+| 01-lab-full-scan.json | generic-sql-get | assessed_no_finding | workflow-specific parameter assessments recorded without a positive finding; independent scanner findings may differ | 0 | 1 |
+| 01-lab-full-scan.json | generic-sql-post | not_assessed | no eligible read-only POST form with explicit local configuration on target page | 0 | 0 |
+| 01-lab-full-scan.json | php-controlled-command-secure | not_assessed | not_applicable: R5 control requires explicit authorization and an exact loopback endpoint | 0 | 0 |
+| 01-lab-full-scan.json | php-controlled-command-vulnerable | not_assessed | not_applicable: R5 control requires explicit authorization and an exact loopback endpoint | 0 | 0 |
+| 01-lab-full-scan.json | php-controlled-deserialization-vulnerable | result_observed | workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim | 1 | 1 |
+| 01-lab-full-scan.json | php-header-workflow | not_assessed | no verified workflow assessment executed | 0 | 0 |
+| 01-lab-full-scan.json | php-runtime-error | not_assessed | no verified workflow assessment executed | 0 | 0 |
+| 01-lab-full-scan.json | php-session-shutdown-uaf-advisory | result_observed | workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim | 0 | 0 |
+| 01-lab-full-scan.json | php2shell-memory-advisory | not_assessed | no verified workflow assessment executed | 0 | 0 |
+| 01-lab-full-scan.json | php2shell-stale-state-advisory | not_assessed | no verified workflow assessment executed | 0 | 0 |
+| 01-lab-full-scan.json | phpinfo-workflow | result_observed | workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim | 1 | 1 |
+| 01-lab-full-scan.json | r2-cgi-prerequisite | not_assessed | no separately authorized in-scope -cgi-check-url configured | 0 | 0 |
+| 01-lab-full-scan.json | r2-session-upload-progress | not_assessed | no explicitly approved loopback -r2-progress-url endpoint configured | 0 | 0 |
+| 01-lab-full-scan.json | r3-generic-upload-policy-bounded | not_assessed | R3 generic upload requires exact loopback path, -active -authorize-lab, finite -max-requests and -r3-control-file | 0 | 0 |
+| 01-lab-full-scan.json | r3-mutillidae-upload-bounded | not_assessed | requires -authorize-lab -active -scope path and private HTTP /mutillidae/ root | 0 | 0 |
+| 01-lab-full-scan.json | r3-upload-form-surface | not_assessed | no matching discovered in-scope form surface; source/reachability not verified | 0 | 0 |
+| 01-lab-full-scan.json | r4-php-serialized-post-bounded | not_assessed | R4 bounded POST requires exact loopback lab, -active -authorize-lab and -r4-control-file | 0 | 0 |
+| 01-lab-full-scan.json | r4-serialization-input-surface | not_assessed | no matching discovered in-scope form surface; source/reachability not verified | 0 | 0 |
+| 01-lab-full-scan.json | r5-dvwa-command-bounded | not_assessed | requires -authorize-lab -active -scope path and a private HTTP /dvwa/ root | 0 | 0 |
+| 01-lab-full-scan.json | r8-authentication-form-surface | not_assessed | no matching discovered in-scope form surface; source/reachability not verified | 0 | 0 |
+| 01-lab-full-scan.json | r8-controlled-authorization | not_assessed | requires explicit R8 authorization fixture approval | 0 | 0 |
+| 01-lab-full-scan.json | r8-controlled-session-lifecycle | not_assessed | requires -active -authorize-lab and VULNORA_R8_LIFECYCLE_APPROVED=YES | 0 | 0 |
+| 01-lab-full-scan.json | r8-session-access-evidence | not_assessed | no verified cookie-dependent protected-resource access; configure -session-verify-url and -session-verify-marker with authorized session | 0 | 0 |
+
+## Assessment sources
+
+| Report | Target | Security | Assessment | Authentication |
+|---|---|---|---|---|
+| 01-lab-full-scan.json | http://127.0.0.1:8080/ | Not specified | Not specified | not-configured |
+
+## Evidence integrity review
+
+Confirmed rows needing severity review: 0. SHA-256 identifies the source bytes consumed, not their authenticity. Missing severity requires operator review. Negative counts describe supplied evidence only.
+
+| Source | SHA-256 |
+|---|---|
+| 01-lab-full-scan.json | da4434b5ba9bbda36e4c9af67f3d564a5235808f237c3b2cf7ceecc86721179f |
+
+| Source | Negative control rows |
+|---|---|
+| 01-lab-full-scan.json | 1 |
+
+## Application compatibility metadata
+
+These counts summarize recorded discovery and parameter-assessment metadata, not executed compatibility tests.
+
+| Source | Target | GET forms | POST forms | GET assessments | POST assessments | Scope |
+|---|---|---:|---:|---:|---:|---|
+| 01-lab-full-scan.json | http://127.0.0.1:8080/ | 1 | 1 | 4 | 0 | metadata_only |
+
+## Advisory applicability review
+
+Source-only advisory triage; no new applicability or exploitability claim.
+
+| CVE | Source | Target | Version / exposure | Severity / confidence | Review decision | Reason / conditions | References / remediation |
+|---|---|---|---|---|---|---|---|---|
+| CVE-2000-0967 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2000-0967; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2006-3011 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2006-3011; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2022-37454 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2022-37454; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2025-1218 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2025-1218; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2025-14177 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2025-14177; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2025-14178 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2025-14178; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2025-14180 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2025-14180; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2025-14181 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2025-14181; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-109618 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | upstream_fixed_range / not_demonstrated | critical / medium | upstream_range_only_vendor_review_required | Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed;  | https://github.com/advisories/GHSA-w8hw-w9fx-j79w; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619; https://www.php.net/archive/2026.php; Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations. |
+| CVE-2026-109619 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | upstream_fixed_range / not_demonstrated | critical / medium | upstream_range_only_vendor_review_required | Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed;  | https://github.com/advisories/GHSA-6wmf-4rv5-p3rp; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619; https://www.php.net/archive/2026.php; Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations. |
+| CVE-2026-129481 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | upstream_affected_range / potential | critical / medium | runtime_prerequisite_review_required | Observed version predates upstream fixed release 8.5.13; vendor backports and exploitation prerequisites are unverified; Whether the deployment includes a vendor-backported patch; Confirm the actual PHP interpreter build and any vendor backport; HTTP version strings alone are not authenticated binary evidence; Verify session handling plus an application- or extension-reachable callback that fatally interrupts session shutdown; Verify a subsequent request reaches the same PHP worker and encounters affected request-owned state; Verify memory ownership or use-after-free through authorized native instrumentation; version applicability does not prove exploitation; OPcache and worker-lifecycle settings affect reachability and must be evaluated in the deployment | https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7; Upgrade to PHP 8.3.37, 8.4.28, 8.5.13 or a vendor-confirmed fixed backport as appropriate. For an isolated unpatched PHP-FPM deployment, single-request workers can prevent this demonstrated cross-request sequence; this is not a substitute for a patched runtime. |
+| CVE-2026-17543 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-17543; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-17544 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-17544; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-17545 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-17545; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-6103 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-6103; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-7260 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-7260; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-91765 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-91765; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-91766 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-91766; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-91767 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-91767; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-91768 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-91768; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-91769 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-91769; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-92842 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-92842; Review vendor advisory and affected releases; apply verified applicable fixes. |
+| CVE-2026-93682 | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed | unrated / low | applicability_review_required | NVD discovery only; affected versions and runtime conditions require review;  | https://nvd.nist.gov/vuln/detail/CVE-2026-93682; Review vendor advisory and affected releases; apply verified applicable fixes. |
+
+## Risk review queue
+
+No missing evidence is replaced with an assumed rating.
+
+| Reference | Category | Endpoint | Source | Risk | Required reviews |
+|---|---|---|---|---|---|---|
+| confirmed:1 | Public PHP configuration information disclosure | http://127.0.0.1:8080/phpinfo.php | 01-lab-full-scan.json | medium | deployment_and_business_impact, effect_evidence, impact_scope |
+| confirmed:2 | Controlled PHP object instantiation during deserialization | http://127.0.0.1:8080/deser-vulnerable.php?data=%5BREDACTED%5D | 01-lab-full-scan.json | medium | deployment_and_business_impact, impact_scope |
+| potential:3 | PHP runtime advisory CVE-2026-129481 | http://127.0.0.1:8080/ | 01-lab-full-scan.json | provisional_critical | deployment_and_business_impact, validate_finding, effect_evidence, impact_scope |
+| potential:4 | PHP technology disclosure | http://127.0.0.1:8080/ | 01-lab-full-scan.json | provisional_informational | deployment_and_business_impact, validate_finding, effect_evidence, impact_scope |
+| potential:5 | Reflected input (XSS requires further verification) | http://127.0.0.1:8080/dynamic-parameters.php | 01-lab-full-scan.json | provisional_informational | deployment_and_business_impact, validate_finding, effect_evidence, impact_scope |
+
+## Confirmed findings (source-classified)
+
+| Category | Classification | Source | Endpoint | Evidence or reason | Exploitability |
+|---|---|---|---|---|---|
+| Public PHP configuration information disclosure | confirmed | 01-lab-full-scan.json | http://127.0.0.1:8080/phpinfo.php | response body contains "PHP Version"; additional evidence: Anonymous GET returned HTTP 200 HTML with PHPinfo-specific structural markers; public information disclosure verified, not code execution | Not specified |
+| Controlled PHP object instantiation during deserialization | confirmed | 01-lab-full-scan.json | http://127.0.0.1:8080/deser-vulnerable.php?data=%5BREDACTED%5D | Workflow matched: verified | Harmless PHP __wakeup marker invoked (source-described); no gadget chain demonstrated |
+
+## Potential findings
+
+| Category | Classification | Source | Endpoint | Evidence or reason | Exploitability |
+|---|---|---|---|---|---|
+| PHP runtime advisory CVE-2026-129481 | potential | 01-lab-full-scan.json | http://127.0.0.1:8080/ | upstream_affected_range / potential: Observed version predates upstream fixed release 8.5.13; vendor backports and exploitation prerequisites are unverified; source confidence=medium; source references: https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7 | not_established |
+| PHP technology disclosure | potential | 01-lab-full-scan.json | http://127.0.0.1:8080/ | response header X-Powered-By contains "PHP"; additional evidence: Workflow matched: detected | Not specified |
+| Reflected input (XSS requires further verification) | potential | 01-lab-full-scan.json | http://127.0.0.1:8080/dynamic-parameters.php | Benign marker reflected in HTML response for GET parameter "search"; HTML metacharacters appear escaped; XSS execution not established | Not specified |
+
+## Observations and unconfirmed results
+
+| Category | Classification | Source | Endpoint | Evidence or reason | Exploitability |
+|---|---|---|---|---|---|
+| PHP version reconciliation | observed | Not specified | http://127.0.0.1:8080/ | 8.5.12: Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified. | not_established |
+| PHP runtime disclosure | observed | Not specified | http://127.0.0.1:8080/phpinfo.php | phpinfo-style response disclosed Server API: built-in http server; CGI/FastCGI deployment not indicated by disclosed SAPI; other deployments and runtime conditions remain unverified. | not_established |
+| PHP configuration: memory_limit | observed | Not specified | http://127.0.0.1:8080/phpinfo.php | Disclosed local=128M; master=128M | not_established |
+| PHP configuration: file_uploads | observed | Not specified | http://127.0.0.1:8080/phpinfo.php | Disclosed local=on; master=on | not_established |
+| PHP configuration: post_max_size | observed | Not specified | http://127.0.0.1:8080/phpinfo.php | Disclosed local=8M; master=8M | not_established |
+| PHP configuration: upload_max_filesize | observed | Not specified | http://127.0.0.1:8080/phpinfo.php | Disclosed local=2M; master=2M | not_established |
+| PHP configuration: session.upload_progress.enabled | observed | Not specified | http://127.0.0.1:8080/phpinfo.php | Disclosed local=on; master=on | not_established |
+| PHP configuration: session.upload_progress.cleanup | observed | Not specified | http://127.0.0.1:8080/phpinfo.php | Disclosed local=on; master=on | not_established |
+| PHP configuration: cgi.force_redirect | not_assessed | Not specified | http://127.0.0.1:8080/phpinfo.php | Configuration value not established | not_established |
+| PHP configuration: display_errors | observed | Not specified | http://127.0.0.1:8080/phpinfo.php | Disclosed local=on; master=on | not_established |
+| PHP runtime review: Memory policy | observed | Not specified | http://127.0.0.1:8080/phpinfo.php | Required configuration disclosures were observed; operational review remains pending. | not_established |
+| PHP runtime review: Multipart and upload policy | observed | Not specified | http://127.0.0.1:8080/phpinfo.php | Required configuration disclosures were observed; operational review remains pending. | not_established |
+| PHP runtime review: Session upload policy | observed | Not specified | http://127.0.0.1:8080/phpinfo.php | Required configuration disclosures were observed; operational review remains pending. | not_established |
+| PHP runtime review: CGI configuration policy | not_assessed | Not specified | http://127.0.0.1:8080/phpinfo.php | One or more required configuration disclosures are missing. | not_established |
+| PHP advisory catalog freshness | observed | Not specified | http://127.0.0.1:8080/ | Source snapshot: curated=3; discovered=20; freshness=recent; last successful refresh=2026-11-26T14:43:00Z; evaluated=2026-11-27T10:28:48Z | not_established |
+| PHP runtime advisory CVE-2026-109618 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | upstream_fixed_range / not_demonstrated: Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed; source confidence=medium; source references: https://github.com/advisories/GHSA-w8hw-w9fx-j79w; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619 | not_established |
+| PHP runtime advisory CVE-2026-109619 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | upstream_fixed_range / not_demonstrated: Observed version is at or above upstream fix 8.5.12; deployment integrity and other weaknesses are not assessed; source confidence=medium; source references: https://github.com/advisories/GHSA-6wmf-4rv5-p3rp; https://www.php.net/archive/2026.php; https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619 | not_established |
+| PHP advisory CVE-2000-0967 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2000-0967 | not_established |
+| PHP advisory CVE-2006-3011 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2006-3011 | not_established |
+| PHP advisory CVE-2022-37454 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2022-37454 | not_established |
+| PHP advisory CVE-2025-1218 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-1218 | not_established |
+| PHP advisory CVE-2025-14177 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14177 | not_established |
+| PHP advisory CVE-2025-14178 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14178 | not_established |
+| PHP advisory CVE-2025-14180 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14180 | not_established |
+| PHP advisory CVE-2025-14181 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2025-14181 | not_established |
+| PHP advisory CVE-2026-17543 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17543 | not_established |
+| PHP advisory CVE-2026-17544 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17544 | not_established |
+| PHP advisory CVE-2026-17545 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-17545 | not_established |
+| PHP advisory CVE-2026-6103 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-6103 | not_established |
+| PHP advisory CVE-2026-7260 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-7260 | not_established |
+| PHP advisory CVE-2026-91765 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91765 | not_established |
+| PHP advisory CVE-2026-91766 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91766 | not_established |
+| PHP advisory CVE-2026-91767 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91767 | not_established |
+| PHP advisory CVE-2026-91768 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91768 | not_established |
+| PHP advisory CVE-2026-91769 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-91769 | not_established |
+| PHP advisory CVE-2026-92842 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-92842 | not_established |
+| PHP advisory CVE-2026-93682 | advisory_review | 01-lab-full-scan.json | http://127.0.0.1:8080/ | unknown / not_assessed: NVD discovery only; affected versions and runtime conditions require review; source confidence=low; source references: https://nvd.nist.gov/vuln/detail/CVE-2026-93682 | not_established |
+| PHP session-shutdown stale filename upstream version exposure | observed | 01-lab-full-scan.json | http://127.0.0.1:8080/ | Advisory CVE-2026-129481: version in upstream affected range; exposure potential, exploitation not verified | not_established |
+| Parameter assessment | observed | 01-lab-full-scan.json | http://127.0.0.1:8080/dynamic-parameters.php | HTML metacharacters appear escaped; XSS execution not established | not_established |
+
+## Negative controls and non-demonstrations
+
+| Category | Classification | Source | Endpoint | Evidence or reason | Exploitability |
+|---|---|---|---|---|---|
+| SQL injection | not_observed | 01-lab-full-scan.json | http://127.0.0.1:8080/dynamic-parameters.php?search=1 | true control did not preserve baseline behavior | Not specified |
+
+## Operator-attested manual evidence (not automated)
+
+No entries in the supplied reports.
+
+## Vulnerability and exploitability matrix
+
+Severity is source-reported; risk is a qualitative evidence-scoped review level, not CVSS. Potential levels are provisional. Confidence is an evidence label. OWASP Top 10:2025 mappings are indicative.
+
+| Reference | Category | Severity | Risk level | Confidence | CWE | OWASP | Exploitability / impact scope | Remediation |
+|---|---|---|---|---|---|---|---|---|
+| confirmed:1 | Public PHP configuration information disclosure | medium | medium | source_confirmed; Source classified the finding as confirmed, but no explicit effect was supplied. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Remove phpinfo pages from deployed environments or restrict access. |
+| confirmed:2 | Controlled PHP object instantiation during deserialization | medium | medium | source_confirmed; Source classified the finding as confirmed; effect is source-described and limited to its documented scope. | CWE-502 | A08:2025 Software or Data Integrity Failures | source_described_effect; Harmless PHP __wakeup marker invoked (source-described); no gadget chain demonstrated; Not established beyond source evidence | Avoid unserialize on untrusted input; prefer JSON and typed validation, or reject objects. |
+| potential:3 | PHP runtime advisory CVE-2026-129481 | critical | provisional_critical | heuristic_review_required; Potential evidence requires independent validation of the finding and its impact. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Upgrade to PHP 8.3.37, 8.4.28, 8.5.13 or a vendor-confirmed fixed backport as appropriate. For an isolated unpatched PHP-FPM deployment, single-request workers can prevent this demonstrated cross-request sequence; this is not a substitute for a patched runtime. |
+| potential:4 | PHP technology disclosure | info | provisional_informational | heuristic_review_required; Potential evidence requires independent validation of the finding and its impact. | Not specified | A02:2025 Security Misconfiguration | not_established; not_established; Not established beyond source evidence | Consider disabling expose_php and avoid unnecessary technology disclosure. |
+| potential:5 | Reflected input (XSS requires further verification) | info | provisional_informational | heuristic_review_required; Potential evidence requires independent validation of the finding and its impact. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Apply context-appropriate output encoding and review the reflection context. |
+| observation:6 | PHP version reconciliation | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Not specified |
+| observation:7 | PHP runtime disclosure | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Not specified |
+| observation:8 | PHP configuration: memory_limit | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Not specified |
+| observation:9 | PHP configuration: file_uploads | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Not specified |
+| observation:10 | PHP configuration: post_max_size | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Not specified |
+| observation:11 | PHP configuration: upload_max_filesize | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Not specified |
+| observation:12 | PHP configuration: session.upload_progress.enabled | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Not specified |
+| observation:13 | PHP configuration: session.upload_progress.cleanup | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Not specified |
+| observation:14 | PHP configuration: cgi.force_redirect | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Not specified |
+| observation:15 | PHP configuration: display_errors | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Not specified |
+| observation:16 | PHP runtime review: Memory policy | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review resource limits and vendor security updates with the administrator. |
+| observation:17 | PHP runtime review: Multipart and upload policy | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review upload size and content policies; validate using approved benign fixtures. |
+| observation:18 | PHP runtime review: Session upload policy | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review session cleanup and isolation configuration with the administrator. |
+| observation:19 | PHP runtime review: CGI configuration policy | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review deployment configuration and vendor security guidance. |
+| observation:20 | PHP advisory catalog freshness | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor notices and refresh advisory metadata regularly. |
+| observation:21 | PHP runtime advisory CVE-2026-109618 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations. |
+| observation:22 | PHP runtime advisory CVE-2026-109619 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations. |
+| observation:23 | PHP advisory CVE-2000-0967 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:24 | PHP advisory CVE-2006-3011 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:25 | PHP advisory CVE-2022-37454 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:26 | PHP advisory CVE-2025-1218 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:27 | PHP advisory CVE-2025-14177 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:28 | PHP advisory CVE-2025-14178 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:29 | PHP advisory CVE-2025-14180 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:30 | PHP advisory CVE-2025-14181 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:31 | PHP advisory CVE-2026-17543 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:32 | PHP advisory CVE-2026-17544 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:33 | PHP advisory CVE-2026-17545 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:34 | PHP advisory CVE-2026-6103 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:35 | PHP advisory CVE-2026-7260 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:36 | PHP advisory CVE-2026-91765 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:37 | PHP advisory CVE-2026-91766 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:38 | PHP advisory CVE-2026-91767 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:39 | PHP advisory CVE-2026-91768 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:40 | PHP advisory CVE-2026-91769 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:41 | PHP advisory CVE-2026-92842 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:42 | PHP advisory CVE-2026-93682 | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Review vendor advisory and affected releases; apply verified applicable fixes. |
+| observation:43 | PHP session-shutdown stale filename upstream version exposure | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Upgrade to a verified PHP 8.3.37 / 8.4.28 / 8.5.13 fix or documented vendor backport. |
+| observation:44 | Parameter assessment | not_rated | not_rated | inconclusive_or_observed; Observation or incomplete evidence does not establish a vulnerability or its effect. | Not specified | Not specified | not_established; not_established; Not established beyond source evidence | Not specified |
+| negative_control:45 | SQL injection | not_rated | not_rated | scoped_non_demonstration; Only the configured control outcome is established, not absence of vulnerability. | CWE-89 | A05:2025 Injection | not_established; not_established; Not established beyond source evidence | Not specified |
+
+## Scope and interpretation
+
+- Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.
+- Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.
+- A negative control means the configured test did not demonstrate the issue; it does not prove absence of vulnerabilities.
+- Manually submitted browser evidence is operator-attested and is never counted as an automatically verified Vulnora finding.
+- Legacy command, deserialization and loose-comparison reports without explicit controls remain inconclusive. Neither a filename nor absence of a finding establishes security.
+
+**Review requirement:** Verify authorization, target boundaries, evidence artifacts, severity and remediation before presenting this summary as a formal penetration testing report.

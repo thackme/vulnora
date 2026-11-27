@@ -1,0 +1,31 @@
+id: policy-insecure-decision
+name: Explicit authorization policy decision for policy-insecure
+kind: observation
+severity: info
+description: Application-specific policy assessment; named cookies are not independently identity-verified.
+remediation: Review protected-resource policy if an unexpected access outcome occurs.
+steps:
+  - use: http.request
+    method: GET
+    path: ./protected-report-insecure.php
+    auth_context: analyst
+    save_as: reference
+  - use: http.request
+    method: GET
+    path: ./protected-report-insecure.php
+    auth_context: viewer
+    save_as: tested
+  - use: response.authorization_decision
+    input: tested
+    baseline: reference
+    expected_access: deny
+    value: protected_record:LAB_2026_SAFE
+    deny_marker: ACCESS_DENIED
+    save_as: decision
+  - use: response.policy_outcome_is
+    input: decision
+    value: violation_candidate
+    save_as: matched
+result:
+  confirmed_when: matched
+  status: observed

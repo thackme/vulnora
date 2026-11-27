@@ -1,0 +1,188 @@
+{
+  "target": "http://127.0.0.1:8080/upload-secure/",
+  "timestamp": "2026-11-22T14:25:05Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8080/upload-secure/"
+  ],
+  "rule_checked_urls": [
+    "http://127.0.0.1:8080/upload-secure/",
+    "http://127.0.0.1:8080/upload-secure/phpinfo.php"
+  ],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/upload-secure/",
+      "parameters": []
+    }
+  ],
+  "forms": [
+    {
+      "form_id": "form_5badc1894253d998",
+      "page": "http://127.0.0.1:8080/upload-secure/",
+      "action": "http://127.0.0.1:8080/upload-secure/upload.php",
+      "method": "POST",
+      "fields": [
+        "file"
+      ],
+      "enctype": "multipart/form-data",
+      "controls": [
+        {
+          "name": "file",
+          "type": "file",
+          "role": "sensitive_input"
+        }
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.5.12",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.5.12",
+      "confidence": "high"
+    }
+  ],
+  "php_version_evidence": {
+    "status": "observed",
+    "version": "8.5.12",
+    "reason": "Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified."
+  },
+  "stats": {
+    "pages_crawled": 1,
+    "requests_total": 2,
+    "rule_requests": 0,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 0,
+    "authentication_posts": 0,
+    "prerequisite_posts": 0,
+    "sql_control_gets": 0,
+    "sql_control_posts": 0,
+    "file_inclusion_requests": 0,
+    "workflow_requests": 1,
+    "workflow_http_gets": 1,
+    "workflows_skipped": 6,
+    "workflows_executed": 3
+  },
+  "parameter_assessments": [
+    {
+      "workflow": "generic-sql-get",
+      "method": "POST",
+      "url": "http://127.0.0.1:8080/upload-secure/upload.php",
+      "parameter": "file",
+      "outcome": "skipped",
+      "reason": "POST form requires a separately approved generic SQL POST workflow"
+    }
+  ],
+  "skipped_workflows": [
+    {
+      "id": "fi-canary",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "id": "generic-path-traversal",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "id": "generic-sql-get",
+      "reason": "requires -active for controlled GET probes"
+    },
+    {
+      "id": "generic-sql-post",
+      "reason": "requires -active and a POST form explicitly approved as read-only"
+    },
+    {
+      "id": "php2shell-memory-advisory",
+      "reason": "advisory database not configured"
+    },
+    {
+      "id": "php2shell-stale-state-advisory",
+      "reason": "advisory database not configured"
+    }
+  ],
+  "findings": [
+    {
+      "detected_by": [
+        "php-header-workflow"
+      ],
+      "evidence_records": [
+        {
+          "operation": "response.header_contains",
+          "observation": "condition satisfied"
+        }
+      ],
+      "rule_id": "php-header-workflow",
+      "name": "PHP technology disclosure via workflow",
+      "severity": "info",
+      "status": "potential",
+      "url": "http://127.0.0.1:8080/upload-secure/",
+      "evidence": "Workflow matched: detected",
+      "description": "PHP technology revealed through HTTP header",
+      "remediation": "Disable unnecessary expose_php headers in production"
+    }
+  ],
+  "assessment_results": [
+    {
+      "source_kind": "vulnerability",
+      "source_id": "php-header-workflow",
+      "resource_url": "http://127.0.0.1:8080/upload-secure/",
+      "outcome": "potential",
+      "evidence_operations": [
+        "response.header_contains"
+      ],
+      "verification_sources": [
+        "php-header-workflow"
+      ]
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "generic-sql-get",
+      "resource_url": "http://127.0.0.1:8080/upload-secure/upload.php",
+      "outcome": "skipped",
+      "reason": "POST form requires a separately approved generic SQL POST workflow",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "fi-canary",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "generic-path-traversal",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "generic-sql-get",
+      "outcome": "not_assessed",
+      "reason": "requires -active for controlled GET probes"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "generic-sql-post",
+      "outcome": "not_assessed",
+      "reason": "requires -active and a POST form explicitly approved as read-only"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "php2shell-memory-advisory",
+      "outcome": "not_assessed",
+      "reason": "advisory database not configured"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "php2shell-stale-state-advisory",
+      "outcome": "not_assessed",
+      "reason": "advisory database not configured"
+    }
+  ],
+  "scope": "path",
+  "auth_status": "not-configured"
+}

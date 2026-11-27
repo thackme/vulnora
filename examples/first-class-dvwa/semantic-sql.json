@@ -1,0 +1,115 @@
+{
+  "id": "approved-dvwa-first-class-sql-observation",
+  "name": "Approved DVWA authenticated SQL semantic observation",
+  "kind": "observation",
+  "severity": "info",
+  "description": "One authorized isolated lab login, DVWA Low-security verification and four bounded GET controls; does not establish broader exploitability.",
+  "remediation": "No vulnerability remediation automatically inferred from an observation.",
+  "steps": [
+    {
+      "use": "auth.form_login",
+      "path": "./login.php",
+      "auth_context": "workflow_session",
+      "save_as": "login"
+    },
+    {
+      "use": "auth.verify_session",
+      "input": "login",
+      "path": "./index.php",
+      "auth_context": "workflow_session",
+      "value": "DVWA",
+      "save_as": "authenticated"
+    },
+    {
+      "use": "auth.dvwa_security_low",
+      "input": "login",
+      "baseline": "authenticated",
+      "auth_context": "workflow_session",
+      "value": "low",
+      "save_as": "low_verified"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "path": "./vulnerabilities/sqli/",
+      "auth_context": "workflow_session",
+      "save_as": "form_page"
+    },
+    {
+      "use": "http.form_get_url",
+      "input": "form_page",
+      "parameter": "id",
+      "save_as": "form_url"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "form_url",
+      "parameter": "id",
+      "value": "1",
+      "save_as": "known_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "known_url",
+      "auth_context": "workflow_session",
+      "save_as": "known"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "form_url",
+      "parameter": "id",
+      "value": "1' AND '1'='1",
+      "save_as": "truth_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "truth_url",
+      "auth_context": "workflow_session",
+      "save_as": "truth"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "form_url",
+      "parameter": "id",
+      "value": "1' AND '1'='2",
+      "save_as": "falsity_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "falsity_url",
+      "auth_context": "workflow_session",
+      "save_as": "falsity"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "form_url",
+      "parameter": "id",
+      "value": "99999",
+      "save_as": "absent_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "absent_url",
+      "auth_context": "workflow_session",
+      "save_as": "absent"
+    },
+    {
+      "use": "verify.sql_semantic_controls",
+      "reference_proof": "known",
+      "input": "truth",
+      "baseline": "falsity",
+      "tested_proof": "absent",
+      "parameter": "id",
+      "value": "(?is)First\\s*name\\s*:\\s*([^<\\r\\n]+)\\s*<br\\s*/?>\\s*Surname\\s*:\\s*([^<\\r\\n]+)",
+      "save_as": "semantic_proof"
+    }
+  ],
+  "result": {
+    "confirmed_when": "semantic_proof",
+    "status": "observed"
+  }
+}

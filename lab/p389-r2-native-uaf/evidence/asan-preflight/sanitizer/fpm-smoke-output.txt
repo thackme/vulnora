@@ -1,0 +1,6 @@
+[26-Nov-2026 21:42:14] NOTICE: configuration file /opt/php/r2-fpm-smoke.conf test is successful
+[26-Nov-2026 21:42:14] NOTICE: fpm is running, pid 25
+[26-Nov-2026 21:42:14] NOTICE: ready to handle connections
+FPM_REQUEST_PASS
+[26-Nov-2026 21:42:14] NOTICE: Terminating ...
+[26-Nov-2026 21:42:14] NOTICE: exiting, bye-bye!

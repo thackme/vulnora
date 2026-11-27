@@ -1,0 +1,15 @@
+{
+ "id":"auth-transition-observation",
+ "kind":"observation",
+ "name":"Demo HTTP denial-to-success transition",
+ "severity":"info",
+ "description":"Compares GET 401 and explicitly enabled POST 200 on a controlled PHP fixture. Not evidence of authentication bypass.",
+ "remediation":"None, local functionality demonstration.",
+ "steps":[
+  {"use":"http.request","method":"GET","path":"./auth-check.php","save_as":"baseline"},
+  {"use":"http.form_encode","body":"action=demo","save_as":"form"},
+  {"use":"http.request","method":"POST","path":"./auth-check.php","header":"Content-Type","value":"application/x-www-form-urlencoded","body_input":"form","save_as":"probe"},
+  {"use":"response.auth_transition","input":"probe","baseline":"baseline","save_as":"observed"}
+ ],
+ "result":{"confirmed_when":"observed","status":"potential"}
+}

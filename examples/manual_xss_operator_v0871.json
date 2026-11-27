@@ -1,0 +1,9 @@
+{
+  "category": "Reflected XSS",
+  "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+  "security_level": "low",
+  "browser_marker": "XSS_EXECUTED_2026",
+  "observed_value": "XSS_EXECUTED_2026",
+  "evidence_reference": "REPLACE_WITH_YOUR_LOCAL_SCREENSHOT_PATH",
+  "operator_verified": true
+}

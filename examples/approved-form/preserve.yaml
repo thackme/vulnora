@@ -1,0 +1,42 @@
+id: approved-form-preservation
+kind: observation
+name: Approved POST form with preserved fields
+severity: info
+description: An explicitly approved local form preserves mode and a fixed lab CSRF marker while changing only the note field.
+remediation: Not applicable, diagnostic only.
+steps:
+  - use: http.form_encode
+    body: csrf=LAB_TOKEN_ONLY_2026&mode=preview&note=VULNORA_BASELINE_SAFE_2026
+    save_as: original_form
+  - use: http.request
+    method: POST
+    path: ./approved-form.php
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body_input: original_form
+    save_as: baseline
+  - use: http.form_field_replace
+    input: original_form
+    parameter: note
+    value: VULNORA_PROBE_APPROVED_SAFE_2026
+    save_as: modified_form
+  - use: http.request
+    method: POST
+    path: ./approved-form.php
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body_input: modified_form
+    save_as: probe
+  - use: response.post_reflection_new
+    input: probe
+    baseline: baseline
+    value: VULNORA_PROBE_APPROVED_SAFE_2026
+    save_as: matched
+  - use: response.reflection_context_observed
+    input: probe
+    baseline: baseline
+    value: VULNORA_PROBE_APPROVED_SAFE_2026
+    save_as: reflection_context
+result:
+  confirmed_when: matched
+  status: observed

@@ -1,0 +1,69 @@
+{
+  "id": "php-controlled-command-secure",
+  "vulnerability_id": "php.controlled_command_injection",
+  "kind": "vulnerability",
+  "name": "Controlled PHP shell metacharacter interpretation in local lab",
+  "severity": "medium",
+  "description": "Fixed harmless echo marker demonstrates command separator interpretation only within a deliberately vulnerable localhost PHP fixture; no arbitrary command execution or system access claim.",
+  "remediation": "Avoid shell execution on untrusted input; use direct APIs and strict server-side allowlists.",
+  "steps": [
+    {
+      "use": "http.get",
+      "path": "./command-secure.php",
+      "save_as": "base"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "input",
+      "value": "VULNORA_CMD_BASE",
+      "save_as": "baseline_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "baseline_url",
+      "save_as": "baseline"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "input",
+      "value": "VULNORA_CMD_UNRELATED",
+      "save_as": "control_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "control_url",
+      "save_as": "control"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "input",
+      "value": "VULNORA_CMD_BASE && echo VULNORA_CMD_EXEC_2026",
+      "save_as": "probe_url"
+    },
+    {
+      "use": "http.request",
+      "method": "GET",
+      "input": "probe_url",
+      "save_as": "probe"
+    },
+    {
+      "use": "verify.command_injection_lab",
+      "input": "probe",
+      "baseline": "baseline",
+      "reference_proof": "control",
+      "parameter": "input",
+      "value": "VULNORA_CMD_EXEC_2026",
+      "deny_marker": "VULNORA_CMD_BASE",
+      "save_as": "verified"
+    }
+  ],
+  "result": {
+    "confirmed_when": "verified",
+    "status": "confirmed"
+  }
+}

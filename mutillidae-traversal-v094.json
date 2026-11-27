@@ -1,0 +1,911 @@
+{
+  "target": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+  "timestamp": "2026-11-11T18:21:15Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt"
+  ],
+  "rule_checked_urls": [],
+  "endpoints": [
+    {
+      "url": "http://192.168.28.130/mutillidae/framer.html",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/hints-page-wrapper.php?level1HintIncludeFile=11",
+      "parameters": [
+        "level1HintIncludeFile"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/hints-page-wrapper.php?level1HintIncludeFile=12",
+      "parameters": [
+        "level1HintIncludeFile"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/hints-page-wrapper.php?level1HintIncludeFile=21",
+      "parameters": [
+        "level1HintIncludeFile"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/hints-page-wrapper.php?level1HintIncludeFile=30",
+      "parameters": [
+        "level1HintIncludeFile"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/hints-page-wrapper.php?level1HintIncludeFile=41",
+      "parameters": [
+        "level1HintIncludeFile"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/hints-page-wrapper.php?level1HintIncludeFile=48",
+      "parameters": [
+        "level1HintIncludeFile"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/hints-page-wrapper.php?level1HintIncludeFile=55",
+      "parameters": [
+        "level1HintIncludeFile"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/hints-page-wrapper.php?level1HintIncludeFile=56",
+      "parameters": [
+        "level1HintIncludeFile"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/hints-page-wrapper.php?level1HintIncludeFile=59",
+      "parameters": [
+        "level1HintIncludeFile"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/includes/pop-up-help-context-generator.php?pagename=document-viewer.php",
+      "parameters": [
+        "pagename"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=add-to-your-blog.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=arbitrary-file-inclusion.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=back-button-discussion.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=browser-info.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=cache-control.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=capture-data.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=captured-data.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=client-side-comments.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=client-side-control-challenge.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=conference-room-lookup.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=content-security-policy.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=cors.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=credits.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=directory-browsing.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=dns-lookup.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+      "parameters": [
+        "PathToDocument",
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=documentation/installation.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=documentation/usage-instructions.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=documentation/vulnerabilities.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=echo.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=edit-account-profile.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=framing.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=home.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=home.php\u0026popUpNotificationCode=HPH0",
+      "parameters": [
+        "page",
+        "popUpNotificationCode"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=html5-storage.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=jwt.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-1.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-10.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-11.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-12.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-13.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-14.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-15.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-16.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-17.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-18.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-19.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-2.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-20.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-21.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-22.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-23.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-24.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-25.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-26.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-27.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-28.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-29.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-3.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-30.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-31.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-32.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-33.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-34.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-35.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-36.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-37.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-38.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-39.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-4.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-40.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-41.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-42.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-43.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-44.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-45.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-46.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-47.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-48.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-49.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-5.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-50.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-51.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-52.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-53.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-54.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-55.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-56.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-57.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-58.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-59.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-6.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-60.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-61.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-62.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-63.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-7.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-8.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=labs/lab-9.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=login.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=nice-tabby-cat.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=password-generator.php\u0026username=anonymous",
+      "parameters": [
+        "page",
+        "username"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=pen-test-tool-lookup-ajax.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=pen-test-tool-lookup.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=phpinfo.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=privilege-escalation.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=register.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=repeater.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=robots-txt.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=secret-administrative-pages.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=set-background-color.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=show-log.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=site-footer-xss-discussion.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=source-viewer.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=sqlmap-targets.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=ssl-misconfiguration.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=styling-frame.php\u0026page-to-frame=styling.php%3Fpage-title%3DStyling+with+Mutillidae",
+      "parameters": [
+        "page",
+        "page-to-frame"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=test-connectivity.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=text-file-viewer.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=upload-file.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=user-agent-impersonation.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=user-info-xpath.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=user-info.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=user-poll.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=view-someones-blog.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=view-user-privilege-level.php\u0026iv=6bc24fc1ab650b25b4114e93a98f1eba",
+      "parameters": [
+        "iv",
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/index.php?page=xml-validator.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/set-up-database.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/webservices/rest/docs/rest-services.html",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/webservices/rest/ws-dns-lookup.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/webservices/rest/ws-login.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/webservices/rest/ws-test-connectivity.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/webservices/rest/ws-user-account.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/webservices/soap/docs/soap-services.html",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/webservices/soap/ws-dns-lookup.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/webservices/soap/ws-echo.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/webservices/soap/ws-login.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/webservices/soap/ws-test-connectivity.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/mutillidae/webservices/soap/ws-user-account.php",
+      "parameters": []
+    }
+  ],
+  "forms": [
+    {
+      "form_id": "form_1470456a994edfd6",
+      "page": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+      "action": "http://192.168.28.130/mutillidae/index.php",
+      "method": "GET",
+      "fields": [
+        "PathToDocument",
+        "document-viewer-php-submit-button",
+        "page"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "PathToDocument",
+          "type": "radio",
+          "role": "choice_input"
+        },
+        {
+          "name": "document-viewer-php-submit-button",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "page",
+          "type": "hidden",
+          "role": "support_field"
+        }
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "HTTP Server",
+      "evidence": "Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12",
+      "confidence": "medium"
+    },
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.2.12",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.2.12",
+      "confidence": "high"
+    }
+  ],
+  "stats": {
+    "pages_crawled": 1,
+    "requests_total": 4,
+    "rule_requests": 0,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 3,
+    "authentication_posts": 0,
+    "prerequisite_posts": 0,
+    "sql_control_gets": 0,
+    "sql_control_posts": 0,
+    "file_inclusion_requests": 3,
+    "workflow_requests": 3,
+    "workflow_http_gets": 0,
+    "workflows_skipped": 0,
+    "workflows_executed": 1
+  },
+  "parameter_assessments": [
+    {
+      "workflow": "generic-path-traversal",
+      "method": "GET",
+      "url": "http://192.168.28.130/mutillidae/index.php?page=document-viewer.php\u0026PathToDocument=robots.txt",
+      "parameter": "page",
+      "outcome": "not_observed"
+    }
+  ],
+  "findings": [],
+  "scope": "path",
+  "auth_status": "not-configured"
+}

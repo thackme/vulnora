@@ -1,0 +1,83 @@
+{
+  "target": "http://127.0.0.1:8080/",
+  "form_id": "form_cd82afed6f63934c",
+  "endpoint": "http://127.0.0.1:8080/dynamic-parameters.php",
+  "parameter": "search",
+  "operation": "response.compare",
+  "decision": "comparison_observed",
+  "reason": "repeatable input-dependent response difference observed; this is not a vulnerability confirmation",
+  "assessment_requests": 3,
+  "evidence": [
+    {
+      "label": "baseline",
+      "status_code": 200,
+      "body_bytes": 253,
+      "body_sha256": "78a311c97e18f485f392f54bd4ef40e6864f9284e0807b64e584855734638522",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "label": "changed",
+      "status_code": 200,
+      "body_bytes": 253,
+      "body_sha256": "2a11eba1c0f15254ac35a5cc1a49319ffa75cdc521d1f47590cfb34fdeb140fc",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "label": "baseline_repeat",
+      "status_code": 200,
+      "body_bytes": 253,
+      "body_sha256": "78a311c97e18f485f392f54bd4ef40e6864f9284e0807b64e584855734638522",
+      "content_type": "text/html; charset=UTF-8"
+    }
+  ],
+  "baseline_stable": true,
+  "normalized_content_changed": true,
+  "baseline_input_reflected": true,
+  "changed_input_reflected": true,
+  "content_changed": true,
+  "note": "No vulnerability is confirmed by a changed response. No payloads, cookies, headers, or response bodies are exported.",
+  "verification": {
+    "kind": "response_difference",
+    "outcome": "behavior_observed",
+    "requirements": [
+      {
+        "name": "three_complete_responses",
+        "met": true,
+        "detail": "baseline, changed and repeated baseline captured"
+      },
+      {
+        "name": "successful_http_responses",
+        "met": true,
+        "detail": "all responses must be HTTP 2xx"
+      },
+      {
+        "name": "textual_response_types",
+        "met": true,
+        "detail": "text, JSON or XML content types required; absent type is treated as unspecified"
+      },
+      {
+        "name": "repeatable_baseline",
+        "met": true,
+        "detail": "baseline HTTP status and raw body SHA-256 must match"
+      },
+      {
+        "name": "input_dependent_difference",
+        "met": true,
+        "detail": "changed input affects status or raw response fingerprint"
+      }
+    ],
+    "note": "A response difference is not proof of any vulnerability."
+  },
+  "reflection": {
+    "outcome": "reflection_observed",
+    "literal_matches": 1,
+    "html_encoded_matches": 0,
+    "contexts": [
+      {
+        "context": "html_text",
+        "count": 1
+      }
+    ],
+    "note": "Lexical HTML location only. Reflection, output encoding and context do not establish XSS; no JavaScript executes."
+  }
+}

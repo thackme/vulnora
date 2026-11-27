@@ -1,0 +1,80 @@
+{
+  "id": "mapped-approved-sql-boolean",
+  "kind": "vulnerability",
+  "vulnerability_id": "php.sql_boolean_injection",
+  "for_each": "get_parameter",
+  "name": "Approved discovered record parameter with controlled SQL boolean proof",
+  "severity": "medium",
+  "description": "Fixed read-only boolean verification on explicitly approved localhost PHP SQL fixture only.",
+  "remediation": "Use parameterized SQL and validate input types.",
+  "steps": [
+    {
+      "use": "http.get",
+      "path": "@candidate",
+      "save_as": "base"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "item",
+      "value": "1",
+      "save_as": "reference_url"
+    },
+    {
+      "use": "http.get",
+      "input": "reference_url",
+      "save_as": "reference"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "item",
+      "value": "99999",
+      "save_as": "absent_url"
+    },
+    {
+      "use": "http.get",
+      "input": "absent_url",
+      "save_as": "absent"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "item",
+      "value": "1 AND 1=2",
+      "save_as": "falsity_url"
+    },
+    {
+      "use": "http.get",
+      "input": "falsity_url",
+      "save_as": "falsity"
+    },
+    {
+      "use": "http.parameter_replace",
+      "input": "base",
+      "parameter": "item",
+      "value": "1 AND 1=1",
+      "save_as": "truth_url"
+    },
+    {
+      "use": "http.get",
+      "input": "truth_url",
+      "save_as": "truth"
+    },
+    {
+      "use": "verify.php_sql_boolean",
+      "input": "truth",
+      "baseline": "falsity",
+      "reference_proof": "reference",
+      "tested_proof": "absent",
+      "parameter": "item",
+      "value": "VULNORA_SQL_ROW_LAB",
+      "deny_marker": "VULNORA_SQL_NO_ROW",
+      "save_as": "verified"
+    }
+  ],
+  "result": {
+    "confirmed_when": "verified",
+    "status": "confirmed"
+  }
+}

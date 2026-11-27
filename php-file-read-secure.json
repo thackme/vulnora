@@ -1,0 +1,67 @@
+{
+  "target": "http://127.0.0.1:8080/fi-secure/",
+  "timestamp": "2026-11-08T03:00:49Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8080/fi-secure/",
+    "http://127.0.0.1:8080/fi-secure/?page=default"
+  ],
+  "rule_checked_urls": [],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/fi-secure/",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8080/fi-secure/?page=default",
+      "parameters": [
+        "page"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "page": "http://127.0.0.1:8080/fi-secure/",
+      "action": "http://127.0.0.1:8080/fi-secure/",
+      "method": "GET",
+      "fields": [
+        "page"
+      ]
+    },
+    {
+      "page": "http://127.0.0.1:8080/fi-secure/?page=default",
+      "action": "http://127.0.0.1:8080/fi-secure/",
+      "method": "GET",
+      "fields": [
+        "page"
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.5.12",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.5.12",
+      "confidence": "high"
+    }
+  ],
+  "stats": {
+    "pages_crawled": 2,
+    "requests_total": 4,
+    "rule_requests": 0,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 4,
+    "file_inclusion_requests": 4,
+    "workflow_requests": 2,
+    "workflows_skipped": 0,
+    "workflows_executed": 2
+  },
+  "findings": [],
+  "scope": "path",
+  "auth_status": "not-configured"
+}

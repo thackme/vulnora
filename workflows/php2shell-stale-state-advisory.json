@@ -1,0 +1,10 @@
+{
+  "id":"php2shell-stale-state-advisory",
+  "kind":"observation",
+  "name":"PHP2Shell stale request state upstream version exposure",
+  "severity":"info",
+  "description":"Report an observed PHP version within the upstream affected range for CVE-2026-109619. Runtime reachability and backported fixes are not confirmed.",
+  "remediation":"Update PHP to an upstream fixed version or verify a vendor security backport.",
+  "steps":[{"use":"advisory.upstream_affected","value":"CVE-2026-109619","save_as":"version_in_range"}],
+  "result":{"confirmed_when":"version_in_range","status":"observed"}
+}

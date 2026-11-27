@@ -1,0 +1,38 @@
+id: session-idle-timeout-assessment
+name: Server-side idle session timeout policy assessment
+kind: observation
+severity: info
+description: Compares protected-resource accessibility around an explicitly measured interval; inconclusive is not a vulnerability.
+remediation: Apply documented server-side session policy where needed.
+steps:
+  - use: http.request
+    method: POST
+    path: ./session-idle.php
+    auth_context: workflow_session
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body: action=login
+    save_as: login
+  - use: http.request
+    method: GET
+    path: ./session-idle.php
+    auth_context: workflow_session
+    save_as: before
+  - use: time.wait
+    seconds: 2
+    save_as: wait_final
+  - use: http.request
+    method: GET
+    path: ./session-idle.php
+    auth_context: workflow_session
+    save_as: after
+  - use: response.session_timeout_outcome
+    mode: idle
+    seconds: 2
+    input: after
+    baseline: before
+    value: timeout_protected:LAB_ONLY
+    save_as: assessment
+result:
+  confirmed_when: assessment
+  status: observed

@@ -1,0 +1,34 @@
+id: server-session-reuse-denied
+name: Session reuse denied after logout
+kind: observation
+severity: info
+description: Checks that an explicitly logged-out PHP session cannot access its former protected resource.
+remediation: Not applicable to local test fixture.
+steps:
+  - use: http.request
+    method: GET
+    path: ./session-lifecycle.php
+    auth_context: authenticated
+    save_as: before
+  - use: http.request
+    method: POST
+    path: ./session-lifecycle.php
+    auth_context: authenticated
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body: action=logout
+    save_as: logout
+  - use: http.request
+    method: GET
+    path: ./session-lifecycle.php
+    auth_context: authenticated
+    save_as: after
+  - use: response.session_reuse_denied
+    input: after
+    baseline: before
+    tested_proof: logout
+    value: server_session_authenticated:LAB_ONLY
+    save_as: observed
+result:
+  confirmed_when: observed
+  status: observed

@@ -1,0 +1,10 @@
+{
+ "id":"r2-cgi-prerequisite",
+ "kind":"observation",
+ "name":"R2 bounded CGI prerequisite observation",
+ "severity":"info",
+ "description":"One explicitly authorized, scope-bounded plain GET to exact CGI executable. Never tests argument injection or vulnerability exploitability.",
+ "remediation":"Review CGI executable exposure, server policy and PHP vendor updates.",
+ "steps":[{"use":"verify.cgi_prerequisite","value":"plain_get","save_as":"cgi_response"}],
+ "result":{"confirmed_when":"cgi_response","status":"observed"}
+}

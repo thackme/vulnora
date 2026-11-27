@@ -1,0 +1,24 @@
+{
+    "schema_version":  1,
+    "deployment_id":  "wordpress-linux-php8337",
+    "environment":  {
+                        "web_server":  "Apache/2.4.71",
+                        "sapi":  "apache2handler",
+                        "php_version":  "8.3.37",
+                        "os":  "Linux (Debian)"
+                    },
+    "evidence":  [
+                     {
+                         "file":  "v09948-linux-wordpress-auth.json",
+                         "sha256":  "19bd8070dd0d8d5135f23022a73f803768cc7c37366cc0aded6754a9405c7698",
+                         "target":  "http://127.0.0.1:8091/",
+                         "scan_status":  "completed"
+                     },
+                     {
+                         "file":  "v09948-linux-wordpress-post.json",
+                         "sha256":  "fdc67832207f961335addbc9caa1af900f0a719ef00aab08c421122b0b7e49e9",
+                         "target":  "http://127.0.0.1:8091/",
+                         "scan_status":  "completed"
+                     }
+                 ]
+}

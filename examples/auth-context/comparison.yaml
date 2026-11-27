@@ -1,0 +1,24 @@
+id: auth-context-comparison
+name: Configured versus anonymous HTTP response comparison
+kind: observation
+severity: info
+description: Demonstrates independent cookie contexts against a safe local PHP endpoint; differing responses are not proof of access control failure.
+remediation: Not applicable, diagnostic observation only.
+steps:
+  - use: http.request
+    method: GET
+    path: ./session-context.php
+    auth_context: anonymous
+    save_as: anonymous_response
+  - use: http.request
+    method: GET
+    path: ./session-context.php
+    auth_context: configured
+    save_as: configured_response
+  - use: response.auth_context_difference
+    input: configured_response
+    baseline: anonymous_response
+    save_as: different
+result:
+  confirmed_when: different
+  status: observed

@@ -1,0 +1,314 @@
+{
+  "target": "http://192.168.189.128/dvwa/",
+  "mode": "offline_discovery_only",
+  "inputs": [
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/instructions.php",
+      "parameter": "doc",
+      "sources": [
+        "query"
+      ],
+      "category": "file_or_path_selector",
+      "decision": "candidate_only",
+      "reason": "file/path name is only an applicability hint; file-read proof requires an approved canary",
+      "candidate_operations": [
+        "verify.canary"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/security.php",
+      "parameter": "phpids",
+      "sources": [
+        "query"
+      ],
+      "category": "administrative_or_state_changing",
+      "decision": "manual_review",
+      "reason": "application action may alter state; do not propose automated testing"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/security.php",
+      "parameter": "test",
+      "sources": [
+        "query"
+      ],
+      "category": "administrative_or_state_changing",
+      "decision": "manual_review",
+      "reason": "application action may alter state; do not propose automated testing"
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://192.168.189.128/dvwa/security.php",
+      "parameter": "seclev_submit",
+      "sources": [
+        "form"
+      ],
+      "category": "sensitive_or_state_changing",
+      "decision": "manual_review",
+      "reason": "credential, token, file or state-changing input requires explicit manual review"
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://192.168.189.128/dvwa/security.php",
+      "parameter": "security",
+      "sources": [
+        "form"
+      ],
+      "category": "administrative_or_state_changing",
+      "decision": "manual_review",
+      "reason": "application action may alter state; do not propose automated testing"
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://192.168.189.128/dvwa/setup.php",
+      "parameter": "create_db",
+      "sources": [
+        "form"
+      ],
+      "category": "sensitive_or_state_changing",
+      "decision": "manual_review",
+      "reason": "credential, token, file or state-changing input requires explicit manual review"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+      "parameter": "Login",
+      "sources": [
+        "form"
+      ],
+      "category": "unclassified",
+      "decision": "manual_review",
+      "reason": "no supported automatic category mapping for this input"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+      "parameter": "password",
+      "sources": [
+        "form"
+      ],
+      "category": "sensitive_or_state_changing",
+      "decision": "manual_review",
+      "reason": "credential, token, file or state-changing input requires explicit manual review"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+      "parameter": "username",
+      "sources": [
+        "form"
+      ],
+      "category": "unclassified",
+      "decision": "manual_review",
+      "reason": "no supported automatic category mapping for this input"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+      "parameter": "Change",
+      "sources": [
+        "form"
+      ],
+      "category": "unclassified",
+      "decision": "manual_review",
+      "reason": "no supported automatic category mapping for this input"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+      "parameter": "password_conf",
+      "sources": [
+        "form"
+      ],
+      "category": "sensitive_or_state_changing",
+      "decision": "manual_review",
+      "reason": "credential, token, file or state-changing input requires explicit manual review"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+      "parameter": "password_new",
+      "sources": [
+        "form"
+      ],
+      "category": "sensitive_or_state_changing",
+      "decision": "manual_review",
+      "reason": "credential, token, file or state-changing input requires explicit manual review"
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "sources": [
+        "form"
+      ],
+      "category": "form_input",
+      "decision": "needs_approval",
+      "reason": "non-GET form may change application state; require explicit approval and request template"
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameter": "submit",
+      "sources": [
+        "form"
+      ],
+      "category": "form_input",
+      "decision": "needs_approval",
+      "reason": "non-GET form may change application state; require explicit approval and request template"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/fi/",
+      "parameter": "page",
+      "sources": [
+        "query"
+      ],
+      "category": "file_or_path_selector",
+      "decision": "candidate_only",
+      "reason": "file/path name is only an applicability hint; file-read proof requires an approved canary",
+      "candidate_operations": [
+        "verify.canary"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "Submit",
+      "sources": [
+        "form"
+      ],
+      "category": "unclassified",
+      "decision": "manual_review",
+      "reason": "no supported automatic category mapping for this input"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "sources": [
+        "form"
+      ],
+      "category": "record_identifier",
+      "decision": "candidate_only",
+      "reason": "identifier name is only an applicability hint; verification requires safe controls",
+      "candidate_operations": [
+        "verify.sql_semantic_controls"
+      ]
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli_blind/",
+      "parameter": "Submit",
+      "sources": [
+        "form"
+      ],
+      "category": "unclassified",
+      "decision": "manual_review",
+      "reason": "no supported automatic category mapping for this input"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/sqli_blind/",
+      "parameter": "id",
+      "sources": [
+        "form"
+      ],
+      "category": "record_identifier",
+      "decision": "candidate_only",
+      "reason": "identifier name is only an applicability hint; verification requires safe controls",
+      "candidate_operations": [
+        "verify.sql_semantic_controls"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+      "parameter": "MAX_FILE_SIZE",
+      "sources": [
+        "form"
+      ],
+      "category": "administrative_or_state_changing",
+      "decision": "manual_review",
+      "reason": "application action may alter state; do not propose automated testing"
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+      "parameter": "Upload",
+      "sources": [
+        "form"
+      ],
+      "category": "sensitive_or_state_changing",
+      "decision": "manual_review",
+      "reason": "credential, token, file or state-changing input requires explicit manual review"
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+      "parameter": "uploaded",
+      "sources": [
+        "form"
+      ],
+      "category": "sensitive_or_state_changing",
+      "decision": "manual_review",
+      "reason": "credential, token, file or state-changing input requires explicit manual review"
+    },
+    {
+      "method": "GET",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "sources": [
+        "form"
+      ],
+      "category": "text_input",
+      "decision": "candidate_only",
+      "reason": "text input is only a reflection hint; browser execution is not established",
+      "candidate_operations": [
+        "response.compare"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_s/",
+      "parameter": "btnSign",
+      "sources": [
+        "form"
+      ],
+      "category": "form_input",
+      "decision": "needs_approval",
+      "reason": "non-GET form may change application state; require explicit approval and request template"
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_s/",
+      "parameter": "mtxMessage",
+      "sources": [
+        "form"
+      ],
+      "category": "form_input",
+      "decision": "needs_approval",
+      "reason": "non-GET form may change application state; require explicit approval and request template"
+    },
+    {
+      "method": "POST",
+      "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/xss_s/",
+      "parameter": "txtName",
+      "sources": [
+        "form"
+      ],
+      "category": "form_input",
+      "decision": "needs_approval",
+      "reason": "non-GET form may change application state; require explicit approval and request template"
+    }
+  ],
+  "summary": {
+    "total": 26,
+    "manual_review": 16,
+    "needs_approval": 5,
+    "candidate_only": 5
+  },
+  "note": "Input names and forms are applicability hints, never vulnerability findings or approval to test. No network requests or payloads executed."
+}

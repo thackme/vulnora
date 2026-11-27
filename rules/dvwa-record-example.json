@@ -1,0 +1,3 @@
+{
+  "record_pattern": "(?is)First\\s*name\\s*:\\s*([^<\\r\\n]+)\\s*<br\\s*/?>\\s*Surname\\s*:\\s*([^<\\r\\n]+)"
+}

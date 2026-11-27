@@ -1,0 +1,42 @@
+{
+  "id": "php-lab-portable-binding-example-rebound",
+  "name": "Portable binding demonstration: explicitly approved PHP lab (manually rebound)",
+  "description": "Manually selected GET bindings from a prior authorized discovery report. Runtime semantics, SQL controls and exploitability must be verified separately.",
+  "allowed_hosts": [
+    "127.0.0.1",
+    "localhost",
+    "[::1]"
+  ],
+  "checks": [
+    {
+      "directory": "../examples/approved-mapped-verification",
+      "workflow_id": "mapped-approved-fi-canary",
+      "mode": "active",
+      "discovery": {
+        "path_suffix": "/verification/fi/",
+        "parameter": "page",
+        "category": "file_path_input",
+        "confidence": "low",
+        "reason": "Manually selected from recorded GET discovery; applicability and vulnerability are not established"
+      }
+    },
+    {
+      "portable_sql": {
+        "reference": "1",
+        "absent": "99999",
+        "row_marker": "VULNORA_SQL_ROW_LAB",
+        "no_row_marker": "VULNORA_SQL_NO_ROW"
+      },
+      "directory": "../examples/approved-mapped-verification",
+      "workflow_id": "mapped-approved-sql-boolean",
+      "mode": "active",
+      "discovery": {
+        "path_suffix": "/verification/sql.php",
+        "parameter": "item",
+        "category": "identifier_input",
+        "confidence": "low",
+        "reason": "Manually selected from recorded GET discovery; applicability and vulnerability are not established"
+      }
+    }
+  ]
+}

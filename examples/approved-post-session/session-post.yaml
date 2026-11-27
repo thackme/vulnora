@@ -1,0 +1,64 @@
+id: approved-session-post-observation
+name: Approved session-bound non-mutating POST response verification
+kind: observation
+severity: info
+description: Demonstrates isolated PHP session cookie reuse, hidden CSRF token preservation and harmless POST reflection. This is not a vulnerability or exploitability claim.
+remediation: No remediation indicated by a successful controlled POST demonstration.
+steps:
+  - use: http.request
+    method: GET
+    path: ./post/
+    auth_context: workflow_session
+    save_as: form_page
+  - use: http.form_extract
+    input: form_page
+    value: ./
+    save_as: form_fields
+  - use: http.request
+    method: POST
+    path: ./post/
+    auth_context: workflow_session
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body_input: form_fields
+    save_as: baseline
+  - use: http.form_field_replace
+    input: form_fields
+    parameter: message
+    value: VULNORA_POST_MARKER_2026
+    save_as: mutated_fields
+  - use: http.request
+    method: POST
+    path: ./post/
+    auth_context: workflow_session
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body_input: mutated_fields
+    save_as: probe
+  - use: http.form_field_replace
+    input: form_fields
+    parameter: csrf_token
+    value: VULNORA_INVALID_CSRF_2026
+    save_as: invalid_token_fields
+  - use: http.request
+    method: POST
+    path: ./post/
+    auth_context: workflow_session
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body_input: invalid_token_fields
+    save_as: denied
+  - use: response.post_reflection_new
+    input: probe
+    baseline: baseline
+    value: VULNORA_POST_MARKER_2026
+    save_as: reflected
+  - use: response.post_session_policy
+    input: probe
+    baseline: baseline
+    tested_proof: denied
+    value: VULNORA_POST_MARKER_2026
+    save_as: token_policy_observed
+result:
+  confirmed_when: token_policy_observed
+  status: observed

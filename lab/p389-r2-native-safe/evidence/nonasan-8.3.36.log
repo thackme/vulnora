@@ -1,0 +1,32 @@
+﻿
+=====================================================================
+PHP         : /opt/php/sapi/cli/php 
+PHP_SAPI    : cli
+PHP_VERSION : 8.3.36
+ZEND_VERSION: 4.3.36
+PHP_OS      : Linux - Linux 4ca50eeb2888 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64
+INI actual  : /opt/php
+More .INIs  : /usr/local/etc/php/conf.d/docker-fpm.ini,/usr/local/etc/php/conf.d/docker-php-ext-opcache.ini,/usr/local/etc/php/conf.d/docker-php-ext-sodium.ini  
+CWD         : /opt/php
+Extra dirs  : 
+VALGRIND    : Not used
+=====================================================================
+Running selected tests.
+TEST 1/1 [sapi/fpm/tests/ghsa-g3vh-838c-65v7.phpt]
+[1;31mFAIL[0m FPM: GHSA-g3vh-838c-65v7 terminates a worker after interrupted session shutdown [sapi/fpm/tests/ghsa-g3vh-838c-65v7.phpt] 
+=====================================================================
+Number of tests :     1                 1
+Tests skipped   :     0 (  0.0%) --------
+Tests warned    :     0 (  0.0%) (  0.0%)
+Tests failed    :     1 (100.0%) (100.0%)
+Tests passed    :     0 (  0.0%) (  0.0%)
+---------------------------------------------------------------------
+Time taken      :     8 seconds
+=====================================================================
+
+=====================================================================
+FAILED TEST SUMMARY
+---------------------------------------------------------------------
+FPM: GHSA-g3vh-838c-65v7 terminates a worker after interrupted session shutdown [sapi/fpm/tests/ghsa-g3vh-838c-65v7.phpt]
+=====================================================================
+

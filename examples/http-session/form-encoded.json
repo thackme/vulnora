@@ -1,0 +1,14 @@
+{
+  "id": "form-encoded-observation",
+  "kind": "observation",
+  "name": "Form encoding response observation",
+  "severity": "info",
+  "description": "Demonstrates a reusable form encoder and scoped explicit POST.",
+  "remediation": "Not applicable; diagnostic observation only.",
+  "steps": [
+    {"use":"http.form_encode", "body":"message=VULNORA_SAFE_TEST&category=demo", "save_as":"form"},
+    {"use":"http.request", "method":"POST", "path":"./echo.php", "header":"Content-Type", "value":"application/x-www-form-urlencoded", "body_input":"form", "save_as":"response"},
+    {"use":"response.body_contains", "input":"response", "value":"VULNORA_SAFE_TEST", "save_as":"observed"}
+  ],
+  "result":{"confirmed_when":"observed", "status":"potential"}
+}

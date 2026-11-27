@@ -1,0 +1,33 @@
+id: server-session-invalidation
+name: Server session invalidation observation
+kind: observation
+severity: info
+description: Checks protected marker before logout and HTTP 401 denial afterward under the same server session context.
+remediation: Not applicable to the local session fixture.
+steps:
+  - use: http.request
+    method: GET
+    path: ./session-lifecycle.php
+    auth_context: authenticated
+    save_as: before
+  - use: http.request
+    method: POST
+    path: ./session-lifecycle.php
+    auth_context: authenticated
+    header: Content-Type
+    value: application/x-www-form-urlencoded
+    body: action=logout
+    save_as: logout_response
+  - use: http.request
+    method: GET
+    path: ./session-lifecycle.php
+    auth_context: authenticated
+    save_as: after
+  - use: response.session_invalidation_observed
+    input: after
+    baseline: before
+    value: server_session_authenticated:LAB_ONLY
+    save_as: observed
+result:
+  confirmed_when: observed
+  status: observed

@@ -1,0 +1,150 @@
+{
+  "target": "http://127.0.0.1:8091/",
+  "timestamp": "2026-11-24T19:25:35Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8091/"
+  ],
+  "rule_checked_urls": [
+    "http://127.0.0.1:8091/",
+    "http://127.0.0.1:8091/phpinfo.php"
+  ],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8091/",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8091/?feed=comments-rss2",
+      "parameters": [
+        "feed"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/?feed=rss2",
+      "parameters": [
+        "feed"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/?p=1",
+      "parameters": [
+        "p"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/?page_id=2",
+      "parameters": [
+        "page_id"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/index.php?rest_route=/",
+      "parameters": [
+        "rest_route"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8091/xmlrpc.php?rsd",
+      "parameters": [
+        "rsd"
+      ]
+    }
+  ],
+  "forms": [],
+  "technologies": [
+    {
+      "name": "HTTP Server",
+      "evidence": "Server: Apache/2.4.71 (Debian)",
+      "confidence": "medium"
+    },
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.3.37",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.3.37",
+      "confidence": "high"
+    }
+  ],
+  "php_version_evidence": {
+    "status": "observed",
+    "version": "8.3.37",
+    "reason": "Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified."
+  },
+  "stats": {
+    "pages_crawled": 1,
+    "requests_total": 3,
+    "rule_requests": 1,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 0,
+    "authentication_posts": 0,
+    "prerequisite_posts": 0,
+    "sql_control_gets": 0,
+    "sql_control_posts": 0,
+    "file_inclusion_requests": 0,
+    "workflow_requests": 1,
+    "workflow_http_gets": 1,
+    "workflows_skipped": 0,
+    "workflows_executed": 1
+  },
+  "parameter_assessments": [
+    {
+      "workflow": "phpinfo-workflow",
+      "method": "GET",
+      "url": "http://127.0.0.1:8091/phpinfo.php",
+      "parameter": "",
+      "outcome": "not_observed",
+      "reason": "anonymous access denied or PHPinfo resource absent"
+    }
+  ],
+  "workflow_outcomes": [
+    {
+      "id": "phpinfo-workflow",
+      "outcome": "assessed_no_finding",
+      "reason": "parameter assessments recorded without a positive finding",
+      "findings": 0,
+      "parameter_assessments": 1
+    }
+  ],
+  "findings": [
+    {
+      "vulnerability_id": "php.technology_disclosure",
+      "detected_by": [
+        "php-version-header"
+      ],
+      "rule_id": "php-version-header",
+      "name": "PHP technology disclosure",
+      "severity": "info",
+      "status": "potential",
+      "url": "http://127.0.0.1:8091/",
+      "evidence": "response header X-Powered-By contains \"PHP\"",
+      "description": "The HTTP header reveals PHP technology; it may also reveal a version.",
+      "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure."
+    }
+  ],
+  "assessment_results": [
+    {
+      "source_kind": "vulnerability",
+      "source_id": "php-version-header",
+      "resource_url": "http://127.0.0.1:8091/",
+      "outcome": "potential",
+      "verification_sources": [
+        "php-version-header"
+      ]
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "phpinfo-workflow",
+      "resource_url": "http://127.0.0.1:8091/phpinfo.php",
+      "outcome": "not_observed",
+      "reason": "anonymous access denied or PHPinfo resource absent",
+      "verification_scope": "configured_parameter_controls"
+    }
+  ],
+  "scope": "path",
+  "auth_status": "not-configured"
+}

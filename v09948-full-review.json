@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "decision": "review_required",
+  "input_sha256": {
+    "consolidated_report": "302793944a4f1f692e1920dce0b7c84130dcfe967fd9d21ada09ed30f6914f6d",
+    "scope_contract": "fb114c802536809cabf0e8623e410619ac473906b131b2db1e90023e1b9d9751"
+  },
+  "areas": [
+    {
+      "id": "R1",
+      "name": "File inclusion",
+      "historical_sources": [
+        "dvwa-fi-high-v086.json",
+        "dvwa-fi-low-v086.json",
+        "fi-secure-v095.json",
+        "fi-vulnerable-v095.json",
+        "runtime-path-v09920.json"
+      ],
+      "confirmed": 2,
+      "potential": 0,
+      "negative_controls": 3,
+      "observations": 1,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "gaps": [
+        "v1 scope requirement not independently accepted"
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "Memory/stale-state/CGI",
+      "historical_sources": null,
+      "confirmed": 0,
+      "potential": 0,
+      "negative_controls": 0,
+      "observations": 0,
+      "historical_status": "no_mapped_historical_evidence",
+      "acceptance": "review_required",
+      "gaps": [
+        "No matching consolidated evidence; review other category-specific reports",
+        "No mapped confirmed finding in historical consolidation (may be appropriate for non-confirmable remotely)",
+        "No mapped negative control in historical consolidation",
+        "v1 scope requirement not independently accepted",
+        "Native memory and advisory-specific CGI applicability not established by historical reports"
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "File upload",
+      "historical_sources": [
+        "php-upload-secure.json",
+        "php-upload.json",
+        "runtime-v09917.json",
+        "upload-form-secure-v09912.json",
+        "upload-form-vulnerable-v09912.json"
+      ],
+      "confirmed": 1,
+      "potential": 0,
+      "negative_controls": 0,
+      "observations": 7,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "gaps": [
+        "No mapped negative control in historical consolidation",
+        "v1 scope requirement not independently accepted"
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "Deserialization",
+      "historical_sources": [
+        "deser-secure-v086.json",
+        "deser-vulnerable-v086.json",
+        "runtime-data-v09921.json"
+      ],
+      "confirmed": 1,
+      "potential": 0,
+      "negative_controls": 0,
+      "observations": 3,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "gaps": [
+        "No mapped negative control in historical consolidation",
+        "v1 scope requirement not independently accepted"
+      ]
+    },
+    {
+      "id": "R5",
+      "name": "Command injection",
+      "historical_sources": [
+        "command-secure-v0961.json",
+        "command-vulnerable-v0961.json",
+        "dvwa-command-high-v0881.json",
+        "dvwa-command-low-v0881.json"
+      ],
+      "confirmed": 2,
+      "potential": 0,
+      "negative_controls": 2,
+      "observations": 0,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "gaps": [
+        "v1 scope requirement not independently accepted"
+      ]
+    },
+    {
+      "id": "R6",
+      "name": "SQL injection",
+      "historical_sources": [
+        "dvwa-high-v085.json",
+        "dvwa-low-v085.json",
+        "runtime-v09917.json",
+        "upload-form-secure-v09912.json",
+        "upload-form-vulnerable-v09912.json"
+      ],
+      "confirmed": 1,
+      "potential": 0,
+      "negative_controls": 1,
+      "observations": 4,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "gaps": [
+        "v1 scope requirement not independently accepted"
+      ]
+    },
+    {
+      "id": "R7",
+      "name": "Path traversal",
+      "historical_sources": [
+        "mutillidae-traversal-v094.json",
+        "runtime-path-v09920.json",
+        "traversal-positive-v0993.json",
+        "traversal-secure-v0993.json"
+      ],
+      "confirmed": 0,
+      "potential": 0,
+      "negative_controls": 1,
+      "observations": 3,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "gaps": [
+        "No mapped confirmed finding in historical consolidation (may be appropriate for non-confirmable remotely)",
+        "v1 scope requirement not independently accepted"
+      ]
+    },
+    {
+      "id": "R8",
+      "name": "Authentication/session",
+      "historical_sources": [
+        "absolute-timeout.json",
+        "auth-session-v065.json",
+        "idle-timeout.json",
+        "loose-vulnerable-v086.json",
+        "runtime-multipart-v09918.json",
+        "runtime-session-v09922.json",
+        "runtime-v09917.json",
+        "session-expiry.json",
+        "session-issue.json",
+        "session-report.json",
+        "session-reuse.json",
+        "session-rotation.json"
+      ],
+      "confirmed": 1,
+      "potential": 0,
+      "negative_controls": 0,
+      "observations": 16,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "gaps": [
+        "No mapped negative control in historical consolidation",
+        "v1 scope requirement not independently accepted"
+      ]
+    },
+    {
+      "id": "R9",
+      "name": "Configuration exposure",
+      "historical_sources": [
+        "absolute-timeout.json",
+        "auth-session-v065.json",
+        "authorization-decision-report.json",
+        "command-secure-v0961.json",
+        "command-vulnerable-v0961.json",
+        "deser-secure-v086.json",
+        "deser-vulnerable-v086.json",
+        "idle-timeout.json",
+        "loose-secure-v086.json",
+        "loose-vulnerable-v086.json",
+        "mutillidae-sql-auth-v090.json",
+        "php-upload-secure.json",
+        "php-upload.json",
+        "runtime-data-v09921.json",
+        "runtime-local-v09917.json",
+        "runtime-multipart-v09918.json",
+        "runtime-path-v09920.json",
+        "runtime-session-v09922.json",
+        "runtime-upload-v09919-retest.json",
+        "runtime-v09917.json",
+        "session-expiry.json",
+        "session-issue.json",
+        "session-report.json",
+        "session-reuse.json",
+        "session-rotation.json",
+        "traversal-positive-v0993.json",
+        "traversal-secure-v0993.json",
+        "upload-form-secure-v09912.json",
+        "upload-form-vulnerable-v09912.json"
+      ],
+      "confirmed": 0,
+      "potential": 5,
+      "negative_controls": 0,
+      "observations": 9,
+      "historical_status": "historical_evidence_identified",
+      "acceptance": "review_required",
+      "gaps": [
+        "No mapped confirmed finding in historical consolidation (may be appropriate for non-confirmable remotely)",
+        "No mapped negative control in historical consolidation",
+        "v1 scope requirement not independently accepted"
+      ]
+    }
+  ],
+  "deployments": null,
+  "historical_sources_verified": 42,
+  "compatibility_metadata_entries": 42,
+  "pending": [
+    "Complete and independently approve R1–R9 positive/negative and configuration-specific acceptance criteria",
+    "Perform authorized compatibility assessment on distinct real PHP deployments, including authentication and POST behavior where appropriate",
+    "Resolve R2 native memory and CGI advisory prerequisites, severity reviews, and mentor approval"
+  ],
+  "limitations": [
+    "Offline historical reconciliation only; source targets are not one common deployment.",
+    "A reported negative control is not proof of general absence of vulnerability.",
+    "Historical compatibility entries are metadata only; they do not demonstrate general real-world PHP compatibility."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+    "target": "local PHP CLI (operator-owned)",
+    "status": "completed",
+    "assessment": "local_runtime_diagnostic",
+    "php_runtime_evidence": [
+        {
+            "endpoint": "local PHP CLI",
+            "sapi": "cli",
+            "evidence": "Fixed typed data and identity decision controls",
+            "reviews": [
+                {
+                    "area": "Data schema: typed positive and negative controls",
+                    "status": "observed",
+                    "evidence": "Valid object accepted; wrong type, extra field, range and malformed data rejected=true",
+                    "limitations": "Fixed JSON fixture; no application endpoint or untrusted serialized object assessed.",
+                    "remediation": "Use explicit validated data schemas with bounded decoding."
+                },
+                {
+                    "area": "Strict comparison: scalar type boundaries",
+                    "status": "observed",
+                    "evidence": "Same-type identity accepted and mismatched scalar types rejected=true",
+                    "limitations": "Fixed local values; no credential comparison or authentication tested.",
+                    "remediation": "Validate types and use strict comparisons."
+                },
+                {
+                    "area": "Authorization: resource ownership and typed identity",
+                    "status": "observed",
+                    "evidence": "Owner accepted; other identity and wrong owner type denied=true",
+                    "limitations": "Synthetic policy decisions; no real identity or remote resource assessed.",
+                    "remediation": "Enforce ownership and explicit typed identity checks on each protected resource."
+                },
+                {
+                    "area": "Authorization: role and authentication boundary",
+                    "status": "observed",
+                    "evidence": "Admin accepted; member and anonymous denied=true",
+                    "limitations": "Synthetic authorization policy only; no live administrator endpoint assessed.",
+                    "remediation": "Apply server-side role and authentication checks to administrative actions."
+                },
+                {
+                    "area": "Session policy: revoked context and unknown action",
+                    "status": "observed",
+                    "evidence": "Revoked context and unknown action denied=true",
+                    "limitations": "Synthetic context state; no actual session token replay or HTTP logout tested.",
+                    "remediation": "Enforce revocation server-side and deny unknown actions by default."
+                }
+            ]
+        }
+    ],
+    "findings": []
+}

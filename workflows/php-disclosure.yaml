@@ -1,0 +1,17 @@
+id: php-header-workflow
+name: PHP technology disclosure via workflow
+severity: info
+description: PHP technology revealed through HTTP header
+remediation: Disable unnecessary expose_php headers in production
+steps:
+  - use: http.get
+    path: ./
+    save_as: homepage
+  - use: response.header_contains
+    input: homepage
+    header: X-Powered-By
+    value: PHP
+    save_as: detected
+result:
+  confirmed_when: detected
+  status: potential

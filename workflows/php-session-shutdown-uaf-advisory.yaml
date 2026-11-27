@@ -1,0 +1,14 @@
+# Read-only applicability of an upstream PHP version. Does NOT demonstrate CVE exploitation.
+id: php-session-shutdown-uaf-advisory
+kind: observation
+name: PHP session-shutdown stale filename upstream version exposure
+severity: info
+description: PHP 8.3-8.5 releases before the CVE-2026-129481 fix may retain stale session shutdown state. Application reachability, vendor backports and native exploitability require review.
+remediation: Upgrade to a verified PHP 8.3.37 / 8.4.28 / 8.5.13 fix or documented vendor backport.
+steps:
+  - use: advisory.upstream_affected
+    value: CVE-2026-129481
+    save_as: version_in_range
+result:
+  confirmed_when: version_in_range
+  status: observed

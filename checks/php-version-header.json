@@ -1,0 +1,11 @@
+{
+  "id": "php-version-header",
+  "name": "PHP technology disclosure",
+  "severity": "info",
+  "path": "/",
+  "header": "X-Powered-By",
+  "contains": "PHP",
+  "description": "The HTTP header reveals PHP technology; it may also reveal a version.",
+  "remediation": "Consider disabling expose_php and avoid unnecessary technology disclosure.",
+  "vulnerability_id": "php.technology_disclosure"
+}

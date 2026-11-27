@@ -1,0 +1,27 @@
+# Generated binaries
+/phpcheck
+/vulnora
+/vulnora.exe
+*.test
+*.exe
+*.out
+
+# Scan results, which may contain sensitive target information
+/reports/
+/report.json
+/results.json
+
+# Local settings
+.env
+.env.*
+!.env.example
+.vscode/settings.json
+
+# OS files
+.DS_Store
+Thumbs.db
+/release/
+
+# Named auth-context config used locally
+auth-contexts.json
+*-auth-contexts.private.json

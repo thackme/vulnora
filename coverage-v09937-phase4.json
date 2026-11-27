@@ -1,0 +1,80 @@
+{
+  "version": "0.99.37-coverage",
+  "scope": "purpose_built_local_php_fixture_only",
+  "target": "http://127.0.0.1:18098",
+  "decision": "passed_scoped",
+  "requests": 22,
+  "max_requests": 22,
+  "checks": [
+    {
+      "id": "R2_runtime_prerequisite",
+      "requirement": "R2",
+      "status": "passed",
+      "detail": "Actual PHP SAPI is cli-server; no memory/CGI exploit attempted",
+      "http_requests": 1
+    },
+    {
+      "id": "R3_public_upload_control",
+      "requirement": "R3",
+      "status": "passed",
+      "detail": "Only fixed benign .txt marker public and removed; no executable file tested",
+      "http_requests": 4
+    },
+    {
+      "id": "R3_private_upload_control",
+      "requirement": "R3",
+      "status": "passed",
+      "detail": "Secure fixture does not store upload in public directory",
+      "http_requests": 2
+    },
+    {
+      "id": "R3_php_execution_control",
+      "requirement": "R3",
+      "status": "passed",
+      "detail": "Fixed benign PHP script executed in intentionally vulnerable upload storage and was removed",
+      "http_requests": 4
+    },
+    {
+      "id": "R3_php_rejection_control",
+      "requirement": "R3",
+      "status": "passed",
+      "detail": "Secure fixture rejected fixed PHP upload and no PHP script was accessible",
+      "http_requests": 2
+    },
+    {
+      "id": "R4_positive_negative",
+      "requirement": "R4",
+      "status": "passed",
+      "detail": "Object wakeup marker only on fixture vulnerable endpoint",
+      "http_requests": 2
+    },
+    {
+      "id": "R7_outside_root_marker",
+      "requirement": "R7",
+      "status": "passed",
+      "detail": "Fixed outside-document-root file read; secure fixture denies",
+      "http_requests": 2
+    },
+    {
+      "id": "R8_anonymous_controls",
+      "requirement": "R8",
+      "status": "passed",
+      "detail": "Unauthenticated admin and viewer requests denied",
+      "http_requests": 2
+    },
+    {
+      "id": "R8_authenticated_controls",
+      "requirement": "R8",
+      "status": "passed",
+      "detail": "Session cookie is HttpOnly/SameSite=Lax; viewer allowed, admin denied",
+      "http_requests": 3
+    }
+  ],
+  "limitations": [
+    "R2: SAPI and configuration observed; memory corruption, stale worker state, CGI arg injection and PHP2Shell are NOT assessed",
+    "R3: benign script execution and secure rejection tested only in disposable lab; real deployment policy is NOT assessed",
+    "R4: fixture object wakeup observed; real application gadget chains and arbitrary object side effects are NOT assessed",
+    "R7: fixed file read outside the fixture document root demonstrated; arbitrary traversal is NOT assessed",
+    "R8: anonymous/admin restrictions and session cookie properties observed for the fixture only; real application RBAC is NOT assessed"
+  ]
+}

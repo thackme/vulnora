@@ -1,0 +1,4 @@
+"Workflow","Outcome","Reason","Report"
+"generic-sql-post","result_observed","workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",".\p368-automatic-results\p368-sql-post.json"
+"php-runtime-error","result_observed","workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",".\p368-automatic-results\p368-php-error.json"
+"r8-authentication-form-surface","applicability_observed","read-only form surface identified; no vulnerability or exploitability assessment performed",".\p368-automatic-results\p368-auth-form.json"

@@ -1,0 +1,11 @@
+{
+  "id": "r8-session-access-evidence",
+  "kind": "observation",
+  "for_each": "session_evidence",
+  "name": "R8 verified session access evidence",
+  "severity": "info",
+  "description": "Read-only correlation of existing authenticated-versus-anonymous protected-resource evidence. Does not establish a session vulnerability.",
+  "remediation": "Review session design and use separately authorized security tests for potential weaknesses.",
+  "steps": [{"use":"verify.session_evidence","value":"cookie_dependent_access","save_as":"session_access"}],
+  "result": {"confirmed_when":"session_access","status":"observed"}
+}

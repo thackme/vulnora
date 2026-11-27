@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "requirement": "R2",
+  "decision": "passed_scoped",
+  "runtime": "php-fpm behind nginx (local Docker fixture)",
+  "fixture_sha256": {
+    "app/multipart.php": "c4b41bc3467d04d95b21ba2ee5c49daf24919bfbb291652ae0435b1d67e4fe45",
+    "app/runtime.php": "599a80eec2fc91c96cdfb4d3faadd8ad2e0f626e055af55368ee28278f277ea3",
+    "app/worker.php": "d412f82147e53a2f61a73c753e612136250143b9b6c68380a6a8f5461156bd18",
+    "compose.yaml": "8d51449e2211b07a4a6efd08f9dd9df992fac8e30a7987038b4b173852778ce8",
+    "fpm/observable.ini": "9122e1800c7b60f2011646dbda9295618b050025dfafd1a99d25a5b64a414ea3",
+    "fpm/pool.conf": "156f28488ab6ef2d3a5d99e0abefd68d0f03070fa66969af39abdf062712d2e8",
+    "fpm/restricted.ini": "2c0f0e41431878b97967968eac5716b2ded030d2161275efcb6e41aa030a6669",
+    "nginx/default.conf": "73e9352fbfc0f6a16ff50079380b7a4d610e7d9fb8784df27a581894e8dec9f0"
+  },
+  "requests": 12,
+  "modes": [
+    {
+      "mode": "restricted",
+      "sapi": "fpm-fcgi",
+      "distinct_workers_observed": 3,
+      "worker_pids": [
+        9,
+        8,
+        7
+      ],
+      "checks": [
+        {
+          "id": "restricted_fpm_sapi",
+          "status": "passed",
+          "detail": "actual FPM SAPI, not CGI argument processing"
+        },
+        {
+          "id": "restricted_uploads",
+          "status": "passed",
+          "detail": "file_uploads matches expected fixture mode"
+        },
+        {
+          "id": "restricted_progress",
+          "status": "passed",
+          "detail": "session.upload_progress.enabled matches fixture mode"
+        },
+        {
+          "id": "restricted_cleanup",
+          "status": "passed",
+          "detail": "session.upload_progress.cleanup matches opposite control mode"
+        },
+        {
+          "id": "restricted_multipart",
+          "status": "passed",
+          "detail": "benign upload behavior matches mode; uploaded file is not retained"
+        },
+        {
+          "id": "restricted_worker_observation",
+          "status": "passed",
+          "detail": "bounded concurrent request observations; distinct PIDs do not prove state isolation"
+        }
+      ]
+    },
+    {
+      "mode": "observable",
+      "sapi": "fpm-fcgi",
+      "distinct_workers_observed": 3,
+      "worker_pids": [
+        9,
+        7,
+        8
+      ],
+      "checks": [
+        {
+          "id": "observable_fpm_sapi",
+          "status": "passed",
+          "detail": "actual FPM SAPI, not CGI argument processing"
+        },
+        {
+          "id": "observable_uploads",
+          "status": "passed",
+          "detail": "file_uploads matches expected fixture mode"
+        },
+        {
+          "id": "observable_progress",
+          "status": "passed",
+          "detail": "session.upload_progress.enabled matches fixture mode"
+        },
+        {
+          "id": "observable_cleanup",
+          "status": "passed",
+          "detail": "session.upload_progress.cleanup matches opposite control mode"
+        },
+        {
+          "id": "observable_multipart",
+          "status": "passed",
+          "detail": "benign upload behavior matches mode; uploaded file is not retained"
+        },
+        {
+          "id": "observable_worker_observation",
+          "status": "passed",
+          "detail": "bounded concurrent request observations; distinct PIDs do not prove state isolation"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "The Docker PHP-FPM fixture does not execute php-cgi and cannot establish CGI argument-injection exposure.",
+    "Observing multiple FPM worker PIDs does not prove stale state, absence of memory corruption, or worker isolation.",
+    "Multipart setting and acceptance controls do not validate memory corruption or advisory-specific exploitability.",
+    "Only loopback Docker fixture endpoints are allowed. No authorization to test a real deployment is implied.",
+    "R2 and v1.0.0 acceptance remain review_required pending separate evidence and human review."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+    "forms":  [
+                  {
+                      "action":  "http://192.168.28.130/mutillidae/index.php?page=user-info.php",
+                      "test_parameter":  "username",
+                      "baseline_value":  "admin",
+                      "baseline_contains":  "1 records found.",
+                      "fields":  {
+                                     "password":  {
+                                                      "env":  "VULNORA_FORM_PASSWORD"
+                                                  },
+                                     "user-info-php-submit-button":  {
+                                                                         "literal":  "View Account Details"
+                                                                     }
+                                 }
+                  }
+              ]
+}

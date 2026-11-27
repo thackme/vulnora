@@ -1,0 +1,106 @@
+{
+  "target": "http://127.0.0.1:8080/fi-secure/",
+  "timestamp": "2026-11-21T23:06:52Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://127.0.0.1:8080/fi-secure/",
+    "http://127.0.0.1:8080/fi-secure/?page=default"
+  ],
+  "rule_checked_urls": [],
+  "endpoints": [
+    {
+      "url": "http://127.0.0.1:8080/fi-secure/",
+      "parameters": []
+    },
+    {
+      "url": "http://127.0.0.1:8080/fi-secure/?page=default",
+      "parameters": [
+        "page"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "form_id": "form_d2b2f0bf6d597880",
+      "page": "http://127.0.0.1:8080/fi-secure/",
+      "action": "http://127.0.0.1:8080/fi-secure/",
+      "method": "GET",
+      "fields": [
+        "page"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "page",
+          "type": "text",
+          "role": "testable_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_5cd5794d864ec8b0",
+      "page": "http://127.0.0.1:8080/fi-secure/?page=default",
+      "action": "http://127.0.0.1:8080/fi-secure/",
+      "method": "GET",
+      "fields": [
+        "page"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "page",
+          "type": "text",
+          "role": "testable_input"
+        }
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.5.12",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.5.12",
+      "confidence": "high"
+    }
+  ],
+  "stats": {
+    "pages_crawled": 2,
+    "requests_total": 3,
+    "rule_requests": 0,
+    "errors": 0,
+    "auth_redirects": 0,
+    "active_requests": 2,
+    "authentication_posts": 0,
+    "prerequisite_posts": 0,
+    "sql_control_gets": 0,
+    "sql_control_posts": 0,
+    "file_inclusion_requests": 2,
+    "workflow_requests": 1,
+    "workflow_http_gets": 0,
+    "workflows_skipped": 0,
+    "workflows_executed": 1
+  },
+  "parameter_assessments": [
+    {
+      "workflow": "fi-canary",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/fi-secure/",
+      "parameter": "page",
+      "outcome": "not_observed"
+    },
+    {
+      "workflow": "fi-canary",
+      "method": "GET",
+      "url": "http://127.0.0.1:8080/fi-secure/?page=default",
+      "parameter": "page",
+      "outcome": "not_observed"
+    }
+  ],
+  "findings": [],
+  "scope": "path",
+  "auth_status": "not-configured"
+}

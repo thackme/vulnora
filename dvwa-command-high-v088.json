@@ -1,0 +1,43 @@
+{
+  "target": "http://192.168.189.128/dvwa/",
+  "status": "completed",
+  "authentication": "authenticated_verified",
+  "security_level": "high",
+  "security_verified_before": true,
+  "security_verified_after": true,
+  "endpoint": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+  "parameter": "ip",
+  "probes": [
+    {
+      "name": "baseline",
+      "http_status": 200,
+      "body_sha256": "f0867872af3f946c686c4b888c195ca8e2570d67108d954fd859a465e0daeec9",
+      "output_marker_seen": false
+    },
+    {
+      "name": "semicolon",
+      "http_status": 200,
+      "body_sha256": "f0867872af3f946c686c4b888c195ca8e2570d67108d954fd859a465e0daeec9",
+      "output_marker_seen": false
+    },
+    {
+      "name": "and_chain",
+      "http_status": 200,
+      "body_sha256": "f0867872af3f946c686c4b888c195ca8e2570d67108d954fd859a465e0daeec9",
+      "output_marker_seen": false
+    },
+    {
+      "name": "baseline_repeat",
+      "http_status": 200,
+      "body_sha256": "f0867872af3f946c686c4b888c195ca8e2570d67108d954fd859a465e0daeec9",
+      "output_marker_seen": false
+    }
+  ],
+  "assessment": "not_demonstrated",
+  "exploitability_assessment": "not_demonstrated",
+  "reason": "two approved command-output markers were not both observed; no vulnerability claim",
+  "requests": 7,
+  "max_requests": 7,
+  "findings": [],
+  "note": "Private DVWA laboratory only. Fixed harmless echo markers, no destructive commands, network callbacks, payload bodies or cookies exported. Negative results are test-specific."
+}

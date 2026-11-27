@@ -1,0 +1,348 @@
+{
+  "target": "http://192.168.189.128/dvwa/",
+  "timestamp": "2026-11-08T11:14:54Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://192.168.189.128/dvwa/",
+    "http://192.168.189.128/dvwa/about.php",
+    "http://192.168.189.128/dvwa/instructions.php",
+    "http://192.168.189.128/dvwa/phpinfo.php",
+    "http://192.168.189.128/dvwa/security.php",
+    "http://192.168.189.128/dvwa/setup.php",
+    "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+    "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+    "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+    "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+    "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+    "http://192.168.189.128/dvwa/vulnerabilities/sqli_blind/",
+    "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+    "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+    "http://192.168.189.128/dvwa/vulnerabilities/xss_s/"
+  ],
+  "rule_checked_urls": [
+    "http://192.168.189.128/dvwa/",
+    "http://192.168.189.128/dvwa/phpinfo.php"
+  ],
+  "endpoints": [
+    {
+      "url": "http://192.168.189.128/dvwa/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/about.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/ids_log.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/instructions.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/instructions.php?doc=PHPIDS-license",
+      "parameters": [
+        "doc"
+      ]
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/instructions.php?doc=changelog",
+      "parameters": [
+        "doc"
+      ]
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/instructions.php?doc=copying",
+      "parameters": [
+        "doc"
+      ]
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/instructions.php?doc=readme",
+      "parameters": [
+        "doc"
+      ]
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/logout.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/phpinfo.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/phpinfo.php?=PHPB8B5F2A0-3C92-11d3-A3A9-4C7B08C10000",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/security.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/security.php?phpids=on",
+      "parameters": [
+        "phpids"
+      ]
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/security.php?test=%22\u003e\u003cscript\u003eeval(window.name)\u003c/script\u003e",
+      "parameters": [
+        "test"
+      ]
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/setup.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/fi/?page=include.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/sqli_blind/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.189.128/dvwa/vulnerabilities/xss_s/",
+      "parameters": []
+    }
+  ],
+  "forms": [
+    {
+      "page": "http://192.168.189.128/dvwa/security.php",
+      "action": "http://192.168.189.128/dvwa/security.php",
+      "method": "POST",
+      "fields": [
+        "seclev_submit",
+        "security"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/setup.php",
+      "action": "http://192.168.189.128/dvwa/setup.php",
+      "method": "POST",
+      "fields": [
+        "create_db"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/brute/",
+      "method": "GET",
+      "fields": [
+        "Login",
+        "password",
+        "username"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/csrf/",
+      "method": "GET",
+      "fields": [
+        "Change",
+        "password_conf",
+        "password_new"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/exec/",
+      "method": "POST",
+      "fields": [
+        "ip",
+        "submit"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/sqli/",
+      "method": "GET",
+      "fields": [
+        "Submit",
+        "id"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/sqli_blind/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/sqli_blind/",
+      "method": "GET",
+      "fields": [
+        "Submit",
+        "id"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/upload/",
+      "method": "POST",
+      "fields": [
+        "MAX_FILE_SIZE",
+        "Upload",
+        "uploaded"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/xss_r/",
+      "method": "GET",
+      "fields": [
+        "name"
+      ]
+    },
+    {
+      "page": "http://192.168.189.128/dvwa/vulnerabilities/xss_s/",
+      "action": "http://192.168.189.128/dvwa/vulnerabilities/xss_s/",
+      "method": "POST",
+      "fields": [
+        "btnSign",
+        "mtxMessage",
+        "txtName"
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "HTTP Server",
+      "evidence": "Server: Apache/2.2.8 (Ubuntu) DAV/2",
+      "confidence": "medium"
+    },
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/5.2.4-2ubuntu5.10",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/5.2.4",
+      "confidence": "high"
+    }
+  ],
+  "stats": {
+    "pages_crawled": 15,
+    "requests_total": 18,
+    "rule_requests": 0,
+    "errors": 0,
+    "auth_redirects": 2,
+    "active_requests": 0,
+    "authentication_posts": 0,
+    "prerequisite_posts": 0,
+    "sql_control_gets": 0,
+    "file_inclusion_requests": 0,
+    "workflow_requests": 0,
+    "workflow_http_gets": 0,
+    "workflows_skipped": 1,
+    "workflows_executed": 3
+  },
+  "skipped_workflows": [
+    {
+      "id": "fi-canary",
+      "reason": "requires -active and an explicitly configured FI canary"
+    }
+  ],
+  "findings": [
+    {
+      "detected_by": [
+        "phpinfo-verified",
+        "phpinfo-workflow"
+      ],
+      "evidence_records": [
+        {
+          "operation": "response.body_contains",
+          "observation": "condition satisfied"
+        }
+      ],
+      "rule_id": "phpinfo-verified",
+      "name": "Exposed PHP configuration page",
+      "severity": "medium",
+      "status": "confirmed",
+      "url": "http://192.168.189.128/dvwa/phpinfo.php",
+      "evidence": "HTTP 200 HTML response includes PHP Version and phpinfo-specific markers; additional evidence: Workflow matched: match",
+      "description": "A phpinfo-style page is accessible within the authorized crawl scope; this verifies exposure, not code execution.",
+      "remediation": "Remove or restrict access to phpinfo pages in deployed environments."
+    },
+    {
+      "detected_by": [
+        "php-header-workflow"
+      ],
+      "evidence_records": [
+        {
+          "operation": "response.header_contains",
+          "observation": "condition satisfied"
+        }
+      ],
+      "rule_id": "php-header-workflow",
+      "name": "PHP technology disclosure via workflow",
+      "severity": "info",
+      "status": "potential",
+      "url": "http://192.168.189.128/dvwa/",
+      "evidence": "Workflow matched: detected",
+      "description": "PHP technology revealed through HTTP header",
+      "remediation": "Disable unnecessary expose_php headers in production"
+    }
+  ],
+  "assessment_results": [
+    {
+      "source_kind": "vulnerability",
+      "source_id": "phpinfo-verified",
+      "resource_url": "http://192.168.189.128/dvwa/phpinfo.php",
+      "outcome": "confirmed",
+      "verification_scope": "workflow_evidence",
+      "evidence_operations": [
+        "response.body_contains"
+      ],
+      "verification_sources": [
+        "phpinfo-verified",
+        "phpinfo-workflow"
+      ]
+    },
+    {
+      "source_kind": "vulnerability",
+      "source_id": "php-header-workflow",
+      "resource_url": "http://192.168.189.128/dvwa/",
+      "outcome": "potential",
+      "evidence_operations": [
+        "response.header_contains"
+      ],
+      "verification_sources": [
+        "php-header-workflow"
+      ]
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "fi-canary",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary"
+    }
+  ],
+  "scope": "path",
+  "auth_status": "authenticated_verified_with_cookie"
+}

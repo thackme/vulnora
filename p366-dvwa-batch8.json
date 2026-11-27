@@ -1,0 +1,1922 @@
+{
+  "target": "http://192.168.28.130/dvwa/",
+  "timestamp": "2026-11-26T08:35:32Z",
+  "status": "completed",
+  "checked_urls": [
+    "http://192.168.28.130/dvwa/",
+    "http://192.168.28.130/dvwa/instructions.php",
+    "http://192.168.28.130/dvwa/setup.php",
+    "http://192.168.28.130/dvwa/vulnerabilities/authbypass/",
+    "http://192.168.28.130/dvwa/vulnerabilities/brute/",
+    "http://192.168.28.130/dvwa/vulnerabilities/captcha/",
+    "http://192.168.28.130/dvwa/vulnerabilities/cryptography/",
+    "http://192.168.28.130/dvwa/vulnerabilities/csp/",
+    "http://192.168.28.130/dvwa/vulnerabilities/csrf/",
+    "http://192.168.28.130/dvwa/vulnerabilities/exec/",
+    "http://192.168.28.130/dvwa/vulnerabilities/fi/?page=include.php",
+    "http://192.168.28.130/dvwa/vulnerabilities/javascript/",
+    "http://192.168.28.130/dvwa/vulnerabilities/open_redirect/",
+    "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+    "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+    "http://192.168.28.130/dvwa/vulnerabilities/upload/",
+    "http://192.168.28.130/dvwa/vulnerabilities/weak_id/",
+    "http://192.168.28.130/dvwa/vulnerabilities/xss_d/",
+    "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+    "http://192.168.28.130/dvwa/vulnerabilities/xss_s/"
+  ],
+  "rule_checked_urls": [
+    "http://192.168.28.130/dvwa/",
+    "http://192.168.28.130/dvwa/phpinfo.php",
+    "http://192.168.28.130/dvwa/vulnerabilities/sqli/?id=1",
+    "http://192.168.28.130/dvwa/vulnerabilities/sqli/?id=1%27+AND+%271%27%3D%271",
+    "http://192.168.28.130/dvwa/vulnerabilities/sqli/?id=1%27+AND+%271%27%3D%272",
+    "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/?id=1",
+    "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/?id=1%27+AND+%271%27%3D%271",
+    "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/?id=1%27+AND+%271%27%3D%272",
+    "http://192.168.28.130/dvwa/vulnerabilities/xss_r/?name=1",
+    "http://192.168.28.130/dvwa/vulnerabilities/xss_r/?name=1%27+AND+%271%27%3D%271",
+    "http://192.168.28.130/dvwa/vulnerabilities/xss_r/?name=1%27+AND+%271%27%3D%272"
+  ],
+  "endpoints": [
+    {
+      "url": "http://192.168.28.130/dvwa/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.ar.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.es.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.fa.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.fr.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.id.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.it.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.ko.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.pl.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.pt.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.ru.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.tr.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.uk.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.vi.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/README.zh.md",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/about.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/compose.yml",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/config/config.inc.php.dist",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/instructions.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/instructions.php?doc=PDF",
+      "parameters": [
+        "doc"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/instructions.php?doc=changelog",
+      "parameters": [
+        "doc"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/instructions.php?doc=copying",
+      "parameters": [
+        "doc"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/instructions.php?doc=readme",
+      "parameters": [
+        "doc"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/phpinfo.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/security.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/setup.php",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/api/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/authbypass/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/brute/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/captcha/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/cryptography/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/csp/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/csrf/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/exec/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/fi/?page=file1.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/fi/?page=file2.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/fi/?page=file3.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/fi/?page=include.php",
+      "parameters": [
+        "page"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/javascript/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/open_redirect/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/open_redirect/source/low.php?redirect=info.php?id=1",
+      "parameters": [
+        "redirect"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/open_redirect/source/low.php?redirect=info.php?id=2",
+      "parameters": [
+        "redirect"
+      ]
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/upload/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/weak_id/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/xss_d/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "parameters": []
+    },
+    {
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/xss_s/",
+      "parameters": []
+    }
+  ],
+  "forms": [
+    {
+      "form_id": "form_7d6bf074d3633a06",
+      "page": "http://192.168.28.130/dvwa/setup.php",
+      "action": "http://192.168.28.130/dvwa/setup.php",
+      "method": "POST",
+      "fields": [
+        "create_db",
+        "user_token"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "create_db",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "user_token",
+          "type": "hidden",
+          "role": "support_field"
+        }
+      ]
+    },
+    {
+      "form_id": "form_a5514312edef7866",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/brute/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/brute/",
+      "method": "GET",
+      "fields": [
+        "Login",
+        "password",
+        "username"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "Login",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "password",
+          "type": "password",
+          "role": "sensitive_input"
+        },
+        {
+          "name": "username",
+          "type": "text",
+          "role": "testable_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_d02f051098fe1737",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/captcha/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/captcha/",
+      "method": "POST",
+      "fields": [
+        "Change",
+        "password_conf",
+        "password_new",
+        "step"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "Change",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "password_conf",
+          "type": "password",
+          "role": "sensitive_input"
+        },
+        {
+          "name": "password_new",
+          "type": "password",
+          "role": "sensitive_input"
+        },
+        {
+          "name": "step",
+          "type": "hidden",
+          "role": "support_field"
+        }
+      ]
+    },
+    {
+      "form_id": "form_0a9a2887f0138720",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/cryptography/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/cryptography/index.php",
+      "method": "POST",
+      "fields": [
+        "password"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "password",
+          "type": "password",
+          "role": "sensitive_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_2bb972ac2388d9ce",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/cryptography/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/cryptography/index.php",
+      "method": "POST",
+      "fields": [
+        "direction",
+        "message"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "direction",
+          "type": "radio",
+          "role": "choice_input"
+        },
+        {
+          "name": "message",
+          "type": "textarea",
+          "role": "testable_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_ee7889ad1954b60c",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/csp/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/csp/",
+      "method": "POST",
+      "fields": [
+        "include"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "include",
+          "type": "text",
+          "role": "testable_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_74b5d8ed1faada0a",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/csrf/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/csrf/",
+      "method": "GET",
+      "fields": [
+        "Change",
+        "password_conf",
+        "password_new"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "Change",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "password_conf",
+          "type": "password",
+          "role": "sensitive_input"
+        },
+        {
+          "name": "password_new",
+          "type": "password",
+          "role": "sensitive_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_f491688284e655c7",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/exec/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/exec/",
+      "method": "POST",
+      "fields": [
+        "Submit",
+        "ip"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "Submit",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "ip",
+          "type": "text",
+          "role": "testable_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_5d1ee20cbf5f429e",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/javascript/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/javascript/",
+      "method": "POST",
+      "fields": [
+        "phrase",
+        "send",
+        "token"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "phrase",
+          "type": "text",
+          "role": "testable_input"
+        },
+        {
+          "name": "send",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "token",
+          "type": "hidden",
+          "role": "support_field"
+        }
+      ]
+    },
+    {
+      "form_id": "form_be58ae90281835e7",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+      "method": "GET",
+      "fields": [
+        "Submit",
+        "id"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "Submit",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "role": "testable_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_3b57e6e1d18ffd01",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+      "method": "GET",
+      "fields": [
+        "Submit",
+        "id"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "Submit",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "role": "testable_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_1e0053c14416f157",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/upload/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/upload/",
+      "method": "POST",
+      "fields": [
+        "MAX_FILE_SIZE",
+        "Upload",
+        "uploaded"
+      ],
+      "enctype": "multipart/form-data",
+      "controls": [
+        {
+          "name": "MAX_FILE_SIZE",
+          "type": "hidden",
+          "role": "support_field"
+        },
+        {
+          "name": "Upload",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "uploaded",
+          "type": "file",
+          "role": "sensitive_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_692aaabf91e4f350",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/weak_id/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/weak_id/",
+      "method": "POST",
+      "fields": [],
+      "enctype": "application/x-www-form-urlencoded"
+    },
+    {
+      "form_id": "form_c13c6f7790c6111e",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/xss_d/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/xss_d/",
+      "method": "GET",
+      "fields": [
+        "default"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "default",
+          "type": "select",
+          "role": "choice_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_8894f824e1c85a43",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "method": "GET",
+      "fields": [
+        "name"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "name",
+          "type": "text",
+          "role": "testable_input"
+        }
+      ]
+    },
+    {
+      "form_id": "form_657299da4ecab637",
+      "page": "http://192.168.28.130/dvwa/vulnerabilities/xss_s/",
+      "action": "http://192.168.28.130/dvwa/vulnerabilities/xss_s/",
+      "method": "POST",
+      "fields": [
+        "btnClear",
+        "btnSign",
+        "mtxMessage",
+        "txtName"
+      ],
+      "enctype": "application/x-www-form-urlencoded",
+      "controls": [
+        {
+          "name": "btnClear",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "btnSign",
+          "type": "submit",
+          "role": "submit_control"
+        },
+        {
+          "name": "mtxMessage",
+          "type": "textarea",
+          "role": "testable_input"
+        },
+        {
+          "name": "txtName",
+          "type": "text",
+          "role": "testable_input"
+        }
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "HTTP Server",
+      "evidence": "Server: Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12",
+      "confidence": "medium"
+    },
+    {
+      "name": "PHP",
+      "evidence": "X-Powered-By: PHP/8.2.12",
+      "confidence": "high"
+    },
+    {
+      "name": "PHP version disclosed",
+      "evidence": "PHP/8.2.12",
+      "confidence": "high"
+    }
+  ],
+  "advisory_assessments": [
+    {
+      "id": "CVE-2026-109618",
+      "title": "PHP2Shell: Out-of-memory cleanup corruption",
+      "category": "php_runtime_memory_state",
+      "severity": "critical",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "upstream_affected_range",
+      "exposure_status": "potential",
+      "confidence": "medium",
+      "reason": "Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified",
+      "conditions_unverified": [
+        "Whether the deployment includes a vendor-backported patch",
+        "Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint",
+        "Whether the vendor has applied a patched build or backported security fix",
+        "Whether the relevant vulnerable request-processing condition is reachable"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-w8hw-w9fx-j79w",
+        "https://www.php.net/archive/2026.php",
+        "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619"
+      ],
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations."
+    },
+    {
+      "id": "CVE-2026-109619",
+      "title": "PHP2Shell: Stale global request state",
+      "category": "php_runtime_memory_state",
+      "severity": "critical",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "upstream_affected_range",
+      "exposure_status": "potential",
+      "confidence": "medium",
+      "reason": "Observed version predates upstream fixed release 8.2.35; vendor backports and exploitation prerequisites are unverified",
+      "conditions_unverified": [
+        "Whether the deployment includes a vendor-backported patch",
+        "Whether an affected PHP interpreter is deployed and reachable via the assessed endpoint",
+        "Whether the vendor has applied a patched build or backported security fix",
+        "Whether the relevant vulnerable request-processing condition is reachable"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-6wmf-4rv5-p3rp",
+        "https://www.php.net/archive/2026.php",
+        "https://www.cyber.gc.ca/en/alerts-advisories/al26-026-critical-vulnerabilities-impacting-php-cve-2026-109618-cve-2026-109619"
+      ],
+      "remediation": "Upgrade to a fixed PHP release or apply a verified vendor security backport; assess runtime exposure and deployment-specific mitigations."
+    },
+    {
+      "id": "CVE-2000-0967",
+      "title": "PHP 3 and 4 do not properly cleanse user-injected format strings, which allows remote attackers to execute arbitrary commands by triggering error messages that are improperly written to the error logs.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2000-0967"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2006-3011",
+      "title": "The error_log function in basic_functions.c in PHP before 4.4.4 and 5.x before 5.1.5 allows local users to bypass safe mode and open_basedir restrictions via a \"php://\" or other scheme in the third argument, which disables safe mode.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2006-3011"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2022-37454",
+      "title": "The Keccak XKCP SHA-3 reference implementation before fdc6fef has an integer overflow and resultant buffer overflow that allows attackers to execute arbitrary code or eliminate expected cryptographic properties. This occurs in the sponge function interface.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2022-37454"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2025-1218",
+      "title": "The mysqlnd wire protocol parser reads fields out of server packets before checking that the packet still holds enough bytes for them. A malicious or compromised MySQL server can send a truncated packet and make the client read past the end of the packet buffer, which is undefined behaviour and can crash the process.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-1218"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2025-14177",
+      "title": "In PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, the getimagesize() function may leak uninitialized heap memory into the APPn segments (e.g., APP1) when reading images in multi-chunk mode (such as via php://filter). This occurs due to a bug in php_read_stream_all_chunks() that overwrites the buffer without advancing the pointer, leaving tail bytes uninitialized. This may lead to information disclosure of sensitive heap data and affect the confidentiality of the target server.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14177"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2025-14178",
+      "title": "In PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, a heap buffer overflow occurs in array_merge() when the total element count of packed arrays exceeds 32-bit limits or HT_MAX_SIZE, due to an integer overflow in the precomputation of element counts using zend_hash_num_elements(). This may lead to memory corruption or crashes and affect the integrity and availability of the target server.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14178"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2025-14180",
+      "title": "In PHP versions 8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1 when using the PDO PostgreSQL driver with PDO::ATTR_EMULATE_PREPARES enabled, an invalid character sequence (such as \\x99) in a prepared statement parameter may cause the quoting function PQescapeStringConn to return NULL, leading to a null pointer dereference in pdo_parse_params() function. This may lead to crashes (segmentation fault) and affect the availability of the target server.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14180"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2025-14181",
+      "title": "The SOAP HTTP client guards its response buffer growth with a check that relies on signed integer overflow, which is undefined behaviour and is not guaranteed to trigger. When the check is optimised away, a malicious SOAP server can make the client allocate a buffer far smaller than the data it then writes into it, producing a heap buffer overflow.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14181"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-17543",
+      "title": "Improper escaping of backslashes in attacker-provided parameters would allow for trivial SQL injection in PHP versions from 8.2.* before 8.2.33, from 8.3.* before 8.3.33, from 8.4.* before 8.4.24, and from 8.5.* before 8.5.9.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-17543"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-17544",
+      "title": "Attacker-provided inputs to bccomp() could lead to an out-of-bounds write with stack and heap corruption in PHP versions from 8.4.* before 8.4.24 and from 8.5.* before 8.5.9.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-17544"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-17545",
+      "title": "On Windows, PHP's filesystem and stream APIs do not reject reserved device names such as CON, PRN, AUX, NUL, COM1 to COM9, LPT1 to LPT9, CONIN$ and CONOUT$ when they appear as a component of a path. An attacker-controlled filename therefore reaches CreateFileW() and opens a device instead of the regular file the application expected, which can block or hang the request and exhaust worker processes.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-17545"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-6103",
+      "title": "phar_tar_number() parses the octal size field of a TAR header into a uint32_t with no overflow check. The field is 11 octal digits wide and holds values up to 0x1FFFFFFFF, so a size above 0xFFFFFFFF silently wraps. The parser then skips the wrong number of data blocks and interprets attacker-controlled file content as the next TAR header, which lets a crafted archive inject entries that PharData reports and extracts as if they were genuine.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-6103"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-7260",
+      "title": "Circular symbolic links in phar archives could lead to unbounded recursion, exhausting the C stack and crashing the PHP process, in PHP versions from 8.2.* before 8.2.33, from 8.3.* before 8.3.33, from 8.4.* before 8.4.24, and from 8.5.* before 8.5.9.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-7260"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-91765",
+      "title": "cleanup_xml_node() in the SOAP XML parser recurses once per XML nesting level with no depth limit. An unauthenticated attacker can post a SOAP request containing tens of thousands of nested elements to any SoapServer endpoint, exhaust the stack and crash the process. The same unbounded recursion exists in the SOAP value decoder and in the WSDL node search helper.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91765"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-91766",
+      "title": "When the http:// stream wrapper follows a redirect it forwards the user-supplied Authorization, Cookie and Proxy-Authorization headers unchanged, even when the redirect target is a different host, a different port, or a downgrade from HTTPS to HTTP. A server that can steer a redirect therefore receives credentials that were only meant for the original origin. This is the same class of issue that libcurl fixed in 7.58.0 ( CVE-2018-1000007 https://github.com/advisories/GHSA-g7x2-hrfp-pv5f ).",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91766"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-91767",
+      "title": "php_openssl_matches_wildcard_name() in ext/openssl/xp_ssl.c underflows the length argument passed to memchr() when a TLS server certificate presents a wildcard name whose literal characters are together longer than the hostname being verified. A malicious server presenting such a certificate makes the PHP client read up to SIZE_MAX bytes past the end of a heap allocation. The path is reachable from any default client stream, because verify_peer_name is enabled by default.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91767"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-91768",
+      "title": "The IPv6 branch of the FastCGI client access check compares only the first 12 bytes of a 16-byte IPv6 address, so listen.allowed_clients matches on a /96 prefix instead of the exact address. An attacker who can source an address sharing the first 96 bits with an allowed one passes the check and reaches the FastCGI endpoint.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91768"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-91769",
+      "title": "PHP's OpenSSL stream peer verification checks the certificate's subjectAltName entries first and, whenever no entry matches, falls back to the Common Name. RFC 6125 requires the CN to be ignored once the certificate presents any service identity, so a certificate carrying a non-matching DNS SAN was still accepted when its CN matched the requested peer_name. A certificate trusted by the client for one name can therefore be used to impersonate another.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-91769"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-92842",
+      "title": "The convert.base64-encode, convert.quoted-printable-encode and convert.quoted-printable-decode stream filters accept a line-break-chars option whose length is tracked separately from the string itself. The filter constructors duplicate the value with pestrdup(), which stops at the first NUL byte, while keeping the original length. When the filter later emits a line break it copies the recorded length out of the truncated allocation, reading past its end and placing adjacent heap bytes into the filter output.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-92842"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    },
+    {
+      "id": "CVE-2026-93682",
+      "title": "When the HTTP stream wrapper follows a redirect and the response carries a Location header with an empty value, the redirect code reads one byte past the end of the heap buffer holding the location. The value of that out-of-bounds byte decides which redirect target is built, so a malicious server controls whether the client is sent to the host root or to the current directory.",
+      "category": "php_advisory_review",
+      "severity": "unrated",
+      "observed_version": "8.2.12",
+      "version_source": "reconciled PHP version disclosures",
+      "version_status": "unknown",
+      "exposure_status": "not_assessed",
+      "confidence": "low",
+      "reason": "NVD discovery only; affected versions and runtime conditions require review",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-93682"
+      ],
+      "remediation": "Review vendor advisory and affected releases; apply verified applicable fixes."
+    }
+  ],
+  "advisory_catalog": {
+    "curated_count": 2,
+    "discovered_count": 20,
+    "rejected_count": 0,
+    "curated_updated_at": "2026-11-11",
+    "last_successful_refresh": "2026-11-25T11:18:55Z",
+    "freshness": "recent",
+    "evaluated_at": "2026-11-26T08:35:46Z"
+  },
+  "php_version_evidence": {
+    "status": "observed",
+    "version": "8.2.12",
+    "reason": "Consistent exact self-reported PHP version; vendor patch status and runtime prerequisites remain unverified."
+  },
+  "stats": {
+    "pages_crawled": 20,
+    "requests_total": 51,
+    "rule_requests": 0,
+    "errors": 0,
+    "auth_redirects": 4,
+    "active_requests": 24,
+    "authentication_posts": 0,
+    "prerequisite_posts": 0,
+    "sql_control_gets": 15,
+    "sql_control_posts": 0,
+    "file_inclusion_requests": 0,
+    "workflow_requests": 26,
+    "workflow_http_gets": 19,
+    "workflows_skipped": 10,
+    "workflows_executed": 11
+  },
+  "parameter_assessments": [
+    {
+      "workflow": "dvwa-sql-blind-status",
+      "method": "GET",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/?id=1",
+      "parameter": "id",
+      "outcome": "observed",
+      "reason": "repeatable configured HTTP 404 false-branch difference; cause and SQL exploitability unverified",
+      "evidence": {
+        "outcome": "observed",
+        "reason": "repeatable configured HTTP 404 false-branch difference; cause and SQL exploitability unverified",
+        "baseline_stable": true,
+        "true_controls_repeatable": true,
+        "false_controls_repeatable": true,
+        "differential_observed": true,
+        "true_preserves_baseline": true,
+        "false_differs_from_baseline": true,
+        "repeatable_true_false_difference": true,
+        "baseline_http_status": 200,
+        "control_http_statuses": [
+          200,
+          200,
+          404,
+          200,
+          404
+        ],
+        "baseline_sha256": "4ae843088c3be7d7d61e5de9e094c2a04a6779b373c87e13a93a1945c9d78624",
+        "control_sha256": [
+          "4ae843088c3be7d7d61e5de9e094c2a04a6779b373c87e13a93a1945c9d78624",
+          "4ae843088c3be7d7d61e5de9e094c2a04a6779b373c87e13a93a1945c9d78624",
+          "9104b5323ce6c00ded4b457a455e4b36f7c7d0fde826c393785be218f0f6057d",
+          "4ae843088c3be7d7d61e5de9e094c2a04a6779b373c87e13a93a1945c9d78624",
+          "9104b5323ce6c00ded4b457a455e4b36f7c7d0fde826c393785be218f0f6057d"
+        ],
+        "requests_attempted": 5
+      }
+    },
+    {
+      "workflow": "dvwa-sql-region",
+      "method": "GET",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/sqli/?id=1",
+      "parameter": "id",
+      "outcome": "observed",
+      "reason": "repeatable application-result differential; exploitability not confirmed",
+      "evidence": {
+        "outcome": "observed",
+        "reason": "repeatable application-result differential; exploitability not confirmed",
+        "baseline_stable": true,
+        "true_controls_repeatable": true,
+        "false_controls_repeatable": true,
+        "differential_observed": true,
+        "true_preserves_baseline": true,
+        "false_differs_from_baseline": true,
+        "repeatable_true_false_difference": true,
+        "baseline_http_status": 200,
+        "control_http_statuses": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "baseline_sha256": "ab48103cbf9296de8a066c96c30e9852cc3fac971f1ba65e96bd373670497c5a",
+        "control_sha256": [
+          "ab48103cbf9296de8a066c96c30e9852cc3fac971f1ba65e96bd373670497c5a",
+          "e29fa82f2d310c8e459881c696a402ad1746485e42760502a2136b8b7123bb0b",
+          "81cd8d3f7374b62a36d6ee31592c7ff47c2300ae478d7de782bba28708801b06",
+          "e29fa82f2d310c8e459881c696a402ad1746485e42760502a2136b8b7123bb0b",
+          "81cd8d3f7374b62a36d6ee31592c7ff47c2300ae478d7de782bba28708801b06"
+        ],
+        "requests_attempted": 5
+      }
+    },
+    {
+      "workflow": "generic-sql-get",
+      "method": "GET",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/brute/?username=1",
+      "parameter": "username",
+      "outcome": "skipped",
+      "reason": "safety filter",
+      "form_context_limitations": [
+        "sensitive form field password not provided by discovery"
+      ]
+    },
+    {
+      "workflow": "generic-sql-get",
+      "method": "GET",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/?name=1",
+      "parameter": "name",
+      "outcome": "not_observed",
+      "reason": "true and false controls produced equivalent responses",
+      "evidence": {
+        "outcome": "not_observed",
+        "reason": "true and false controls produced equivalent responses",
+        "baseline_stable": true,
+        "true_controls_repeatable": true,
+        "false_controls_repeatable": true,
+        "differential_observed": false,
+        "true_preserves_baseline": false,
+        "false_differs_from_baseline": true,
+        "repeatable_true_false_difference": false,
+        "baseline_http_status": 200,
+        "control_http_statuses": [
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "baseline_sha256": "77ca348cab1ec67f684c288e7d7c960e9abf5ac74c266f9fa1eaa488bcf4afcf",
+        "control_sha256": [
+          "77ca348cab1ec67f684c288e7d7c960e9abf5ac74c266f9fa1eaa488bcf4afcf",
+          "7a65d42d12a58ec64200b6c8eb106b570a5705e303338e7fef6cf5ae1a751dc9",
+          "7a65d42d12a58ec64200b6c8eb106b570a5705e303338e7fef6cf5ae1a751dc9",
+          "7a65d42d12a58ec64200b6c8eb106b570a5705e303338e7fef6cf5ae1a751dc9",
+          "7a65d42d12a58ec64200b6c8eb106b570a5705e303338e7fef6cf5ae1a751dc9"
+        ],
+        "requests_attempted": 5
+      }
+    },
+    {
+      "workflow": "phpinfo-workflow",
+      "method": "GET",
+      "url": "http://192.168.28.130/dvwa/phpinfo.php",
+      "parameter": "",
+      "outcome": "not_observed",
+      "reason": "anonymous request redirected; public PHPinfo exposure not demonstrated"
+    },
+    {
+      "workflow": "r3-upload-form-surface",
+      "method": "POST",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/upload/",
+      "parameter": "",
+      "outcome": "applicability_observed",
+      "reason": "read-only form surface observed; vulnerability existence and exploitability not tested"
+    },
+    {
+      "workflow": "r5-dvwa-command-bounded",
+      "method": "POST",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/exec/",
+      "parameter": "ip",
+      "outcome": "confirmed",
+      "reason": "two controlled shell-output markers, repeated baseline and security pre/post checks verified; lab-only"
+    },
+    {
+      "workflow": "r8-session-access-evidence",
+      "method": "GET",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "parameter": "",
+      "outcome": "applicability_observed",
+      "reason": "cookie-dependent access demonstrated against configured protected resource; no session vulnerability or exploitability established"
+    },
+    {
+      "workflow": "automatic-reflection-triage",
+      "method": "GET",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "parameter": "name",
+      "outcome": "observed",
+      "reason": "inert HTML metacharacters returned without escaping; context and XSS execution unverified"
+    },
+    {
+      "workflow": "automatic-reflection-triage",
+      "method": "GET",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+      "parameter": "id",
+      "outcome": "not_observed",
+      "reason": "benign marker not reflected in an eligible HTML response"
+    },
+    {
+      "workflow": "automatic-reflection-triage",
+      "method": "GET",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+      "parameter": "id",
+      "outcome": "skipped",
+      "reason": "active probe budget exhausted"
+    }
+  ],
+  "skipped_workflows": [
+    {
+      "id": "fi-canary",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "id": "generic-path-traversal",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "id": "generic-sql-post",
+      "reason": "no eligible read-only POST form with explicit local configuration on target page"
+    },
+    {
+      "id": "php-controlled-command-secure",
+      "reason": "not_applicable: R5 control requires explicit authorization and an exact loopback endpoint"
+    },
+    {
+      "id": "r2-cgi-prerequisite",
+      "reason": "no separately authorized in-scope -cgi-check-url configured"
+    },
+    {
+      "id": "r2-session-upload-progress",
+      "reason": "no explicitly approved loopback -r2-progress-url endpoint configured"
+    },
+    {
+      "id": "r3-mutillidae-upload-bounded",
+      "reason": "requires -authorize-lab -active -scope path and private HTTP /mutillidae/ root"
+    },
+    {
+      "id": "r4-serialization-input-surface",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "id": "r8-authentication-form-surface",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "id": "r8-controlled-session-lifecycle",
+      "reason": "requires -active -authorize-lab and VULNORA_R8_LIFECYCLE_APPROVED=YES"
+    }
+  ],
+  "workflow_outcomes": [
+    {
+      "id": "dvwa-sql-blind-status",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 1,
+      "chain_assessments": 0,
+      "parameter_assessments": 1,
+      "parameter_outcomes": {
+        "observed": 1
+      }
+    },
+    {
+      "id": "dvwa-sql-region",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 1,
+      "chain_assessments": 0,
+      "parameter_assessments": 1,
+      "parameter_outcomes": {
+        "observed": 1
+      }
+    },
+    {
+      "id": "fi-canary",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "generic-path-traversal",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "generic-sql-get",
+      "outcome": "inconclusive",
+      "reason": "some inputs assessed without a finding, but other inputs skipped; no complete negative conclusion",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 2,
+      "parameter_outcomes": {
+        "not_observed": 1,
+        "skipped": 1
+      }
+    },
+    {
+      "id": "generic-sql-post",
+      "outcome": "not_assessed",
+      "reason": "no eligible read-only POST form with explicit local configuration on target page",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php-controlled-command-secure",
+      "outcome": "not_assessed",
+      "reason": "not_applicable: R5 control requires explicit authorization and an exact loopback endpoint",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php-header-workflow",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 1,
+      "confirmed_findings": 0,
+      "potential_findings": 1,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php-runtime-error",
+      "outcome": "not_assessed",
+      "reason": "no verified workflow assessment executed",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php2shell-memory-advisory",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 1,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "php2shell-stale-state-advisory",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 1,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "phpinfo-workflow",
+      "outcome": "assessed_no_finding",
+      "reason": "workflow-specific parameter assessments recorded without a positive finding; independent scanner findings may differ",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 1,
+      "parameter_outcomes": {
+        "not_observed": 1
+      }
+    },
+    {
+      "id": "r2-cgi-prerequisite",
+      "outcome": "not_assessed",
+      "reason": "no separately authorized in-scope -cgi-check-url configured",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r2-session-upload-progress",
+      "outcome": "not_assessed",
+      "reason": "no explicitly approved loopback -r2-progress-url endpoint configured",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r3-mutillidae-upload-bounded",
+      "outcome": "not_assessed",
+      "reason": "requires -authorize-lab -active -scope path and private HTTP /mutillidae/ root",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r3-upload-form-surface",
+      "outcome": "applicability_observed",
+      "reason": "read-only form surface identified; no vulnerability or exploitability assessment performed",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 1,
+      "parameter_outcomes": {
+        "applicability_observed": 1
+      }
+    },
+    {
+      "id": "r4-serialization-input-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r5-dvwa-command-bounded",
+      "outcome": "result_observed",
+      "reason": "workflow evidence recorded; confirmed, potential, observation and chain counts are separate; no automatic exploitability claim",
+      "findings": 1,
+      "confirmed_findings": 1,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 1,
+      "parameter_outcomes": {
+        "confirmed": 1
+      }
+    },
+    {
+      "id": "r8-authentication-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r8-controlled-session-lifecycle",
+      "outcome": "not_assessed",
+      "reason": "requires -active -authorize-lab and VULNORA_R8_LIFECYCLE_APPROVED=YES",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 0
+    },
+    {
+      "id": "r8-session-access-evidence",
+      "outcome": "applicability_observed",
+      "reason": "verified cookie-dependent protected-resource access; no authentication vulnerability demonstrated",
+      "findings": 0,
+      "confirmed_findings": 0,
+      "potential_findings": 0,
+      "other_findings": 0,
+      "observations": 0,
+      "chain_assessments": 0,
+      "parameter_assessments": 1,
+      "parameter_outcomes": {
+        "applicability_observed": 1
+      }
+    }
+  ],
+  "findings": [
+    {
+      "detected_by": [
+        "php-error-disclosure"
+      ],
+      "rule_id": "php-error-disclosure",
+      "name": "Possible PHP error disclosure",
+      "severity": "low",
+      "status": "potential",
+      "url": "http://192.168.28.130/dvwa/instructions.php",
+      "evidence": "Response resembles a PHP runtime error and references PHP",
+      "description": "A publicly visible error may disclose implementation details or paths.",
+      "remediation": "Disable detailed error display in production and log diagnostics privately."
+    },
+    {
+      "detected_by": [
+        "php-header-workflow"
+      ],
+      "evidence_records": [
+        {
+          "operation": "response.header_contains",
+          "observation": "condition satisfied"
+        }
+      ],
+      "rule_id": "php-header-workflow",
+      "name": "PHP technology disclosure via workflow",
+      "severity": "info",
+      "status": "potential",
+      "url": "http://192.168.28.130/dvwa/",
+      "evidence": "Workflow matched: detected",
+      "description": "PHP technology revealed through HTTP header",
+      "remediation": "Disable unnecessary expose_php headers in production"
+    },
+    {
+      "vulnerability_id": "php.command_injection",
+      "kind": "vulnerability",
+      "detected_by": [
+        "r5-dvwa-command-bounded"
+      ],
+      "evidence_records": [
+        {
+          "operation": "verify.dvwa_command_bounded",
+          "observation": "condition satisfied"
+        }
+      ],
+      "rule_id": "r5-dvwa-command-bounded",
+      "name": "Bounded command interpretation in explicitly authorized DVWA Low lab",
+      "severity": "medium",
+      "status": "confirmed",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/exec/",
+      "evidence": "Workflow matched: verified",
+      "description": "Automatic catalog entry for an opt-in, private DVWA Low fixture. Fixed ping and echo controls only; a positive result demonstrates lab shell separator interpretation, not arbitrary access.",
+      "remediation": "Do not concatenate untrusted input into shell commands; use safe APIs and strict input validation."
+    },
+    {
+      "detected_by": [
+        "input-reflection"
+      ],
+      "rule_id": "input-reflection",
+      "parameter": "name",
+      "name": "Reflected input (XSS requires further verification)",
+      "severity": "info",
+      "status": "potential",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "evidence": "Benign marker reflected in HTML response for GET parameter \"name\"; inert HTML metacharacters returned without escaping; context and XSS execution unverified",
+      "description": "Untrusted input is returned in a response. Markup escaping observations alone do not establish executable XSS.",
+      "remediation": "Apply context-appropriate output encoding and review the reflection context."
+    }
+  ],
+  "observations": [
+    {
+      "kind": "observation",
+      "evidence_records": [
+        {
+          "operation": "verify.sql_boolean_get",
+          "observation": "condition satisfied"
+        }
+      ],
+      "rule_id": "dvwa-sql-blind-status",
+      "parameter": "id",
+      "name": "Bounded SQL boolean compatibility observation",
+      "severity": "medium",
+      "status": "observed",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+      "evidence": "Repeatable GET boolean differential observed on parameter \"id\" with independent baseline/true/false controls; SQL injection not independently confirmed",
+      "description": "Repeatable boolean control observation on an explicitly configured application endpoint; not verified SQL exploitability.",
+      "remediation": "Review database query parameterization and verify independently."
+    },
+    {
+      "kind": "observation",
+      "evidence_records": [
+        {
+          "operation": "verify.sql_boolean_get",
+          "observation": "condition satisfied"
+        }
+      ],
+      "rule_id": "dvwa-sql-region",
+      "parameter": "id",
+      "name": "Bounded SQL boolean compatibility observation",
+      "severity": "medium",
+      "status": "observed",
+      "url": "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+      "evidence": "Repeatable GET boolean differential observed on parameter \"id\" with independent baseline/true/false controls; SQL injection not independently confirmed",
+      "description": "Repeatable boolean control observation on an explicitly configured application endpoint; not verified SQL exploitability.",
+      "remediation": "Review database query parameterization and verify independently."
+    },
+    {
+      "kind": "observation",
+      "evidence_records": [
+        {
+          "operation": "advisory.upstream_affected",
+          "observation": "upstream affected PHP version range matched; runtime prerequisites and vendor backports unverified"
+        }
+      ],
+      "rule_id": "php2shell-memory-advisory",
+      "name": "PHP2Shell memory cleanup upstream version exposure",
+      "severity": "info",
+      "status": "observed",
+      "url": "http://192.168.28.130/dvwa/",
+      "evidence": "Advisory CVE-2026-109618: version in upstream affected range; exposure potential, exploitation not verified",
+      "description": "Report an observed PHP version within the upstream affected range for CVE-2026-109618. Runtime reachability and backported fixes are not confirmed.",
+      "remediation": "Update PHP to an upstream fixed version or verify a vendor security backport."
+    },
+    {
+      "kind": "observation",
+      "evidence_records": [
+        {
+          "operation": "advisory.upstream_affected",
+          "observation": "upstream affected PHP version range matched; runtime prerequisites and vendor backports unverified"
+        }
+      ],
+      "rule_id": "php2shell-stale-state-advisory",
+      "name": "PHP2Shell stale request state upstream version exposure",
+      "severity": "info",
+      "status": "observed",
+      "url": "http://192.168.28.130/dvwa/",
+      "evidence": "Advisory CVE-2026-109619: version in upstream affected range; exposure potential, exploitation not verified",
+      "description": "Report an observed PHP version within the upstream affected range for CVE-2026-109619. Runtime reachability and backported fixes are not confirmed.",
+      "remediation": "Update PHP to an upstream fixed version or verify a vendor security backport."
+    }
+  ],
+  "assessment_results": [
+    {
+      "source_kind": "vulnerability",
+      "source_id": "php-error-disclosure",
+      "resource_url": "http://192.168.28.130/dvwa/instructions.php",
+      "outcome": "potential",
+      "verification_sources": [
+        "php-error-disclosure"
+      ]
+    },
+    {
+      "source_kind": "vulnerability",
+      "source_id": "php-header-workflow",
+      "resource_url": "http://192.168.28.130/dvwa/",
+      "outcome": "potential",
+      "evidence_operations": [
+        "response.header_contains"
+      ],
+      "verification_sources": [
+        "php-header-workflow"
+      ]
+    },
+    {
+      "source_kind": "vulnerability",
+      "source_id": "r5-dvwa-command-bounded",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/exec/",
+      "outcome": "confirmed",
+      "verification_scope": "workflow_evidence",
+      "evidence_operations": [
+        "verify.dvwa_command_bounded"
+      ],
+      "verification_sources": [
+        "r5-dvwa-command-bounded"
+      ]
+    },
+    {
+      "source_kind": "vulnerability",
+      "source_id": "input-reflection",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "outcome": "potential",
+      "verification_sources": [
+        "input-reflection"
+      ]
+    },
+    {
+      "source_kind": "observation",
+      "source_id": "dvwa-sql-blind-status",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+      "outcome": "observed",
+      "evidence_operations": [
+        "verify.sql_boolean_get"
+      ]
+    },
+    {
+      "source_kind": "observation",
+      "source_id": "dvwa-sql-region",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+      "outcome": "observed",
+      "evidence_operations": [
+        "verify.sql_boolean_get"
+      ]
+    },
+    {
+      "source_kind": "observation",
+      "source_id": "php2shell-memory-advisory",
+      "resource_url": "http://192.168.28.130/dvwa/",
+      "outcome": "observed",
+      "evidence_operations": [
+        "advisory.upstream_affected"
+      ]
+    },
+    {
+      "source_kind": "observation",
+      "source_id": "php2shell-stale-state-advisory",
+      "resource_url": "http://192.168.28.130/dvwa/",
+      "outcome": "observed",
+      "evidence_operations": [
+        "advisory.upstream_affected"
+      ]
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "dvwa-sql-blind-status",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/?id=1",
+      "outcome": "observed",
+      "reason": "repeatable configured HTTP 404 false-branch difference; cause and SQL exploitability unverified",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "dvwa-sql-region",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/sqli/?id=1",
+      "outcome": "observed",
+      "reason": "repeatable application-result differential; exploitability not confirmed",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "generic-sql-get",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/brute/?username=1",
+      "outcome": "skipped",
+      "reason": "safety filter",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "generic-sql-get",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/?name=1",
+      "outcome": "not_observed",
+      "reason": "true and false controls produced equivalent responses",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "phpinfo-workflow",
+      "resource_url": "http://192.168.28.130/dvwa/phpinfo.php",
+      "outcome": "not_observed",
+      "reason": "anonymous request redirected; public PHPinfo exposure not demonstrated",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "r3-upload-form-surface",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/upload/",
+      "outcome": "applicability_observed",
+      "reason": "read-only form surface observed; vulnerability existence and exploitability not tested",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "r5-dvwa-command-bounded",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/exec/",
+      "outcome": "confirmed",
+      "reason": "two controlled shell-output markers, repeated baseline and security pre/post checks verified; lab-only",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "r8-session-access-evidence",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "outcome": "applicability_observed",
+      "reason": "cookie-dependent access demonstrated against configured protected resource; no session vulnerability or exploitability established",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "automatic-reflection-triage",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+      "outcome": "observed",
+      "reason": "inert HTML metacharacters returned without escaping; context and XSS execution unverified",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "automatic-reflection-triage",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/sqli/",
+      "outcome": "not_observed",
+      "reason": "benign marker not reflected in an eligible HTML response",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "parameter_assessment",
+      "source_id": "automatic-reflection-triage",
+      "resource_url": "http://192.168.28.130/dvwa/vulnerabilities/sqli_blind/",
+      "outcome": "skipped",
+      "reason": "active probe budget exhausted",
+      "verification_scope": "configured_parameter_controls"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "fi-canary",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "generic-path-traversal",
+      "outcome": "not_assessed",
+      "reason": "requires -active and an explicitly configured FI canary"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "generic-sql-post",
+      "outcome": "not_assessed",
+      "reason": "no eligible read-only POST form with explicit local configuration on target page"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "php-controlled-command-secure",
+      "outcome": "not_assessed",
+      "reason": "not_applicable: R5 control requires explicit authorization and an exact loopback endpoint"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r2-cgi-prerequisite",
+      "outcome": "not_assessed",
+      "reason": "no separately authorized in-scope -cgi-check-url configured"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r2-session-upload-progress",
+      "outcome": "not_assessed",
+      "reason": "no explicitly approved loopback -r2-progress-url endpoint configured"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r3-mutillidae-upload-bounded",
+      "outcome": "not_assessed",
+      "reason": "requires -authorize-lab -active -scope path and private HTTP /mutillidae/ root"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r4-serialization-input-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r8-authentication-form-surface",
+      "outcome": "not_assessed",
+      "reason": "no matching discovered in-scope form surface; source/reachability not verified"
+    },
+    {
+      "source_kind": "workflow",
+      "source_id": "r8-controlled-session-lifecycle",
+      "outcome": "not_assessed",
+      "reason": "requires -active -authorize-lab and VULNORA_R8_LIFECYCLE_APPROVED=YES"
+    }
+  ],
+  "scope": "path",
+  "auth_status": "authenticated_verified_with_cookie"
+}

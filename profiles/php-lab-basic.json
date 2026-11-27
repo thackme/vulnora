@@ -1,0 +1,11 @@
+{
+  "id": "php-lab-basic",
+  "name": "Controlled PHP Lab: Basic Assessment",
+  "description": "Explicitly approved bounded checks for bundled PHP fixtures; not general website vulnerability detection.",
+  "allowed_hosts": ["127.0.0.1", "localhost", "[::1]"],
+  "checks": [
+    {"directory": "../examples/php-input", "workflow_id": "controlled-reflection-observation", "mode": "active"},
+    {"directory": "../examples/php-input", "workflow_id": "php-error-disclosure-lab", "mode": "active"},
+    {"directory": "../examples/analysis", "workflow_id": "phpinfo-signature-v010", "mode": "active"}
+  ]
+}

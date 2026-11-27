@@ -1,0 +1,15 @@
+id: php-runtime-error
+name: PHP runtime error disclosed
+severity: low
+description: PHP error detail may reveal paths, source locations or other internal details.
+remediation: Disable display_errors in production and log errors to a protected location.
+steps:
+  - use: http.get
+    path: ./
+    save_as: homepage
+  - use: php.error_detect
+    input: homepage
+    save_as: php_error
+result:
+  confirmed_when: php_error
+  status: potential

@@ -1,0 +1,9 @@
+{
+    "php_version":  "8.2.12",
+    "php_sapi":  "apache2handler",
+    "file_uploads":  "1",
+    "session_upload_progress_enabled":  "1",
+    "session_upload_progress_cleanup":  "1",
+    "memory_limit":  "512M",
+    "cgi_force_redirect":  false
+}
