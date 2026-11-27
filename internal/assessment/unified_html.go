@@ -36,7 +36,7 @@ table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border-bottom
  .scope-table td,.scope-table th,.finding-index td,.finding-index th{font-size:8.1pt;padding:3.2pt 4pt;line-height:1.22}
  .scope-table th:first-child{width:25%}.scope-table th:nth-child(2){width:55%}.scope-table th:nth-child(3){width:20%}
  .finding-index th:nth-child(1){width:7%}.finding-index th:nth-child(2){width:36%}.finding-index th:nth-child(3){width:13%}.finding-index th:nth-child(4){width:12%}.finding-index th:nth-child(5){width:19%}.finding-index th:nth-child(6){width:13%}
- .finding{margin:6pt 0 8pt;padding:0;border-top:1.5pt solid #244762;break-inside:auto;page-break-inside:auto}.advisory-review{margin:6pt 0;padding-top:5pt;break-inside:auto}.advisory-review p,.advisory-meta{font-size:8.2pt;line-height:1.26}
+ .finding{margin:6pt 0 8pt;padding:0;border-top:1.5pt solid #244762;break-inside:avoid;page-break-inside:avoid}.advisory-review{margin:6pt 0;padding-top:5pt;break-inside:auto}.advisory-review p,.advisory-meta{font-size:8.2pt;line-height:1.26}
  .finding-head{display:block;margin-top:4pt}.finding h3{font-size:10pt}
  .finding-number{font-size:8pt}.ratings{margin:4pt 0 5pt;gap:5pt;font-size:8pt}.rating{padding:1pt 4pt}
  .field-label{font-size:8.2pt;margin:4pt 0 2pt;break-after:avoid;page-break-after:avoid}
