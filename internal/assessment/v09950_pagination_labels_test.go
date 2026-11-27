@@ -32,7 +32,7 @@ func TestV09950ReadableLabelsAndContinuousPrint(t *testing.T) {
 		"Evidence and exploitability boundary",
 		".finding .field-label{display:inline",
 		"#findings{break-before:auto",
-		".finding{margin:6pt 0 8pt;padding:0;border-top:1.5pt solid #244762;break-inside:avoid",
+		".finding{margin:6pt 0 8pt;padding:0;border-top:1.5pt solid #244762;break-inside:auto",
 	} {
 		if !strings.Contains(html, term) {
 			t.Errorf("missing %q", term)
