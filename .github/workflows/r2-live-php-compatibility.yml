@@ -1,0 +1,97 @@
+name: R2 live PHP-CGI and PHP-FPM compatibility gate
+
+on:
+  push:
+    branches:
+      - validation/r2-real-cgi-fpm-20261128
+    paths:
+      - '.github/workflows/r2-live-php-compatibility.yml'
+      - 'lab/r2cgi/**'
+      - 'lab/r2fpm/**'
+      - 'tools/r2cgi/**'
+      - 'tools/r2fpm/**'
+      - 'tools/r2dual/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-r2-scoped:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Report Docker environment
+        run: docker version && docker compose version
+      - name: Bring up real local CGI and FPM services
+        run: |
+          set -euo pipefail
+          docker compose -f lab/r2cgi/compose.yaml up -d --build
+          docker compose -f lab/r2fpm/compose.yaml up -d
+      - name: Wait for genuine PHP SAPI responses
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request
+          checks=[
+              ('cgi','http://127.0.0.1:18101/runtime.php','cgi-fcgi'),
+              ('fpm-restricted','http://127.0.0.1:18099/runtime.php','fpm-fcgi'),
+              ('fpm-observable','http://127.0.0.1:18100/runtime.php','fpm-fcgi'),
+          ]
+          for name,url,expected in checks:
+              last=''
+              for attempt in range(75):
+                  try:
+                      with urllib.request.urlopen(url, timeout=3) as res:
+                          body=json.load(res)
+                      if body.get('sapi')!=expected:
+                          raise ValueError(f'{name} expected {expected}, received {body.get("sapi")}')
+                      print(f'{name}: {expected} verified; PHP endpoint ready')
+                      break
+                  except Exception as exc:
+                      last=str(exc)
+                      time.sleep(2)
+              else:
+                  raise SystemExit(f'{name} failed to become ready: {last}')
+          PY
+      - name: Execute existing bounded R2 CGI/FPM and dual-track gates
+        run: |
+          set -euo pipefail
+          mkdir -p r2-live-evidence
+          go run ./tools/r2cgi -fixture lab/r2cgi -output r2-live-evidence/cgi.json
+          go run ./tools/r2fpm -fixture lab/r2fpm -output r2-live-evidence/fpm.json
+          go run ./tools/r2dual -root . -output r2-live-evidence/dual.json
+      - name: Check honest outcomes and check counts
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('r2-live-evidence')
+          cgi=json.loads((root/'cgi.json').read_text())
+          fpm=json.loads((root/'fpm.json').read_text())
+          dual=json.loads((root/'dual.json').read_text())
+          assert cgi['requirement']=='R2' and cgi['decision']=='passed_scoped'
+          assert fpm['requirement']=='R2' and fpm['decision']=='passed_scoped'
+          assert dual['requirement']=='R2' and dual['decision']=='review_required'
+          assert len(cgi['checks'])>=8 and all(c['status']=='passed' for c in cgi['checks'])
+          all_fpm=[c for mode in fpm['modes'] for c in mode['checks']]
+          assert len(all_fpm)>=10 and all(c['status']=='passed' for c in all_fpm)
+          print('R2 scoped compatibility PASS. Native memory safety, CVE exploitability and release approval remain unverified.')
+          PY
+      - name: Upload bounded R2 runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vulnora-r2-real-cgi-fpm-evidence
+          path: r2-live-evidence/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Tear down isolated services
+        if: always()
+        run: |
+          docker compose -f lab/r2cgi/compose.yaml down --remove-orphans || true
+          docker compose -f lab/r2fpm/compose.yaml down --remove-orphans || true
