@@ -54,6 +54,9 @@ func (r UnifiedReport) Markdown() string {
 		fmt.Fprintf(&b, "**Location:** %s\n\n", cleanCell(reportFindingLocation(m.Endpoint, m.Parameter)))
 		fmt.Fprintf(&b, "**Classification:** %s | **Severity:** %s | **Risk:** %s | **Confidence:** %s | **Exploitability:** %s\n\n", cleanCell(m.Classification), cleanCell(m.Severity), cleanCell(m.RiskLevel), cleanCell(m.Confidence), cleanCell(m.ExploitabilityAssessment))
 		cvssText := "Not scored"
+		if m.CVSS == nil && m.CVSSNotScoredReason != "" {
+			cvssText += " — " + m.CVSSNotScoredReason
+		}
 		if m.CVSS != nil {
 			cvssText = fmt.Sprintf("%.1f (v%s); %s; source: %s; observed: %s; assumed metrics: %s", m.CVSS.Score, m.CVSS.Version, m.CVSS.Vector, m.CVSS.Source, m.CVSS.ObservedEvidence, m.CVSS.Assumptions)
 		}
