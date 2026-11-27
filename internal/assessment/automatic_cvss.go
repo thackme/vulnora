@@ -160,7 +160,7 @@ func automaticFindingCVSS(c CVSSFindingContext) *CVSSRating {
 			"; I:L is a HYPOTHETICAL unauthorized state change requiring a reachable gadget; C:N and A:N assumed"
 	case n == "controlled cross-account authorization violation in owned php fixture" &&
 		c.RuleID == "r8-controlled-authorization" &&
-		strings.Contains(e, "cross") &&
+		strings.Contains(e, "isolated alice session read bob dummy marker") &&
 		strings.Contains(strings.ToLower(c.VerifiedEffect), "alice lab session read bob synthetic document") &&
 		isLoopbackCVSSFixture(c.Endpoint, "/r8-authorization-vulnerable.php"):
 		vector = "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
