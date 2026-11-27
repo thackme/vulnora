@@ -73,7 +73,7 @@ func TestCVSSPrintSummaryPreservesFullProvenanceInHTMLAppendix(t *testing.T) {
 			t.Errorf("concise finding missing %q", needle)
 		}
 	}
-	for _, needle := range []string{"Full CVSS scoring provenance (findings)", "All assumptions:", "Observed basis:",
+	for _, needle := range []string{"Full CVSS scoring provenance (findings)", "Assumed metrics:", "Observed basis:",
 		"Original exact HTTP 200 phpinfo confirmation", "Inert __wakeup lab effect",
 		"scanner:conditional-evidence-profile", "no secret confirmed", "usable gadget",
 		"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"} {
