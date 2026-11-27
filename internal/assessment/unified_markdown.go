@@ -32,12 +32,12 @@ func (r UnifiedReport) Markdown() string {
 	fmt.Fprintf(&b, "Source reports: %d | Confirmed findings: %d | Potential findings: %d | Observations: %d | Negative controls: %d | Manual evidence: %d\n\n", len(r.Sources), len(r.Confirmed), len(r.Potential), len(r.Observations), len(r.NegativeControls), len(r.ManualEvidence))
 	summary := r.SubmissionSummary()
 	b.WriteString("## Executive summary\n\n" + summary.ExecutiveSummary + "\n\n")
-	b.WriteString("## Security findings\n\nOnly confirmed and potential findings appear in this section. Severity is source-reported, a confirmed vulnerability does not automatically imply demonstrated exploitation.\n\n")
-	b.WriteString("### Findings summary\n\n| ID | Finding | Status | Severity | Exploitability | CVSS |\n|---|---|---|---|---|---|\n")
-	for _, m := range r.Matrix() {
-		if m.Group != "confirmed" && m.Group != "potential" {
-			continue
-		}
+	rows := r.Matrix()
+	findings, advisories, _, applicationPotential := reportPresentationRows(rows)
+	fmt.Fprintf(&b, "## Security findings\n\nConfirmed findings: %d | Potential application findings: %d | Version-only advisory reviews: %d\n\n", len(r.Confirmed), applicationPotential, len(advisories))
+	fmt.Fprintf(&b, "The source contains %d potential entries in total; %d are shown in the separate advisory section. Source JSON classifications and scores have not changed. A confirmed bounded effect does not establish unrestricted exploitation.\n\n", len(r.Potential), len(advisories))
+	b.WriteString("### Findings summary\n\n| ID | Finding and location | Status | Severity | Exploitability | CVSS |\n|---|---|---|---|---|---|\n")
+	for i, m := range findings {
 		cvssSummary := "Not scored"
 		if m.CVSS != nil {
 			cvssSummary = fmt.Sprintf("%.1f (v%s)", m.CVSS.Score, m.CVSS.Version)
@@ -45,18 +45,15 @@ func (r UnifiedReport) Markdown() string {
 				cvssSummary += "†"
 			}
 		}
-		fmt.Fprintf(&b, "| %s | %s | %s | %s | %s | %s |\n", cleanCell(m.Reference), cleanCell(m.Category), cleanCell(m.Classification), cleanCell(m.Severity), cleanCell(m.ExploitabilityAssessment), cleanCell(cvssSummary))
+		location := reportFindingLocation(m.Endpoint, m.Parameter)
+		fmt.Fprintf(&b, "| F-%02d | %s (%s) | %s | %s | %s | %s |\n", i+1, cleanCell(m.Category), cleanCell(location), cleanCell(m.Classification), cleanCell(m.Severity), cleanCell(m.ExploitabilityAssessment), cleanCell(cvssSummary))
 	}
-	b.WriteString("\nPublished CVE scores are advisory references. † marks a hypothetical CVSS scenario based on explicit assumptions, NOT confirmed impact or exploitability.\n\n")
-	findings := 0
-	for _, m := range r.Matrix() {
-		if m.Group != "confirmed" && m.Group != "potential" {
-			continue
-		}
-		findings++
-		fmt.Fprintf(&b, "### %s — %s\n\n", cleanCell(m.Reference), cleanCell(m.Category))
+	b.WriteString("\n† denotes a conditional CVSS scenario with unverified assumptions; advisory scores are shown separately and do not confirm target exploitability.\n\n")
+	for i, m := range findings {
+		fmt.Fprintf(&b, "### F-%02d — %s\n\n", i+1, cleanCell(m.Category))
+		fmt.Fprintf(&b, "**Location:** %s\n\n", cleanCell(reportFindingLocation(m.Endpoint, m.Parameter)))
 		fmt.Fprintf(&b, "**Classification:** %s | **Severity:** %s | **Risk:** %s | **Confidence:** %s | **Exploitability:** %s\n\n", cleanCell(m.Classification), cleanCell(m.Severity), cleanCell(m.RiskLevel), cleanCell(m.Confidence), cleanCell(m.ExploitabilityAssessment))
-		cvssText := "Not scored — no complete, source-attributed scoring vector supplied"
+		cvssText := "Not scored"
 		if m.CVSS != nil {
 			cvssText = fmt.Sprintf("%.1f (v%s); %s; source: %s; observed: %s; assumed metrics: %s", m.CVSS.Score, m.CVSS.Version, m.CVSS.Vector, m.CVSS.Source, m.CVSS.ObservedEvidence, m.CVSS.Assumptions)
 		}
@@ -68,15 +65,27 @@ func (r UnifiedReport) Markdown() string {
 			}
 			fmt.Fprintf(&b, "**Verified bounded effect:** %s\n\n**Broader exploitability:** %s\n\n", cleanCell(m.VerifiedEffect), broader)
 		}
-		if m.VerifiedEffect != "" {
-			fmt.Fprintf(&b, "**Description and assessment:** %s\n\n", cleanCell(m.ConfidenceBasis))
+		fmt.Fprintf(&b, "**Endpoint:** %s\n\n**Evidence:** %s\n\n**Impact and exploitability:** %s\n\n**Remediation:** %s\n\n**Verification limitations:** %s\n\n**Source reference:** %s (%s)\n\n", cleanCell(m.Endpoint), cleanCell(m.Evidence), cleanCell(conciseFindingImpact(m)), cleanCell(m.Remediation), cleanCell(m.Limitations), cleanCell(m.Reference), cleanCell(m.Sources))
+	}
+	if len(findings) == 0 {
+		b.WriteString("No confirmed or potential application findings in the supplied reports.\n\n")
+	}
+
+	if len(advisories) > 0 {
+		b.WriteString("## PHP runtime advisory applicability — not a verified target vulnerability\n\n")
+		b.WriteString("These source-potential entries reflect upstream version ranges, not proven vulnerable runtime conditions. Published severity and CVSS are advisory metadata. Confirm interpreter build, vendor backports, SAPI and prerequisites before assessing target risk.\n\n")
+		for i, m := range advisories {
+			fmt.Fprintf(&b, "### Advisory A-%02d — %s\n\n", i+1, cleanCell(m.Category))
+			fmt.Fprintf(&b, "**Source classification:** %s | **Published severity:** %s | **Target exploitability:** Not established\n\n", cleanCell(m.Classification), cleanCell(m.Severity))
+			if m.CVSS != nil {
+				fmt.Fprintf(&b, "**Published CVSS:** %.1f (v%s) | **Vector:** %s | **Source:** %s\n\n", m.CVSS.Score, cleanCell(m.CVSS.Version), cleanCell(m.CVSS.Vector), cleanCell(m.CVSS.Source))
+			} else {
+				b.WriteString("**Published CVSS:** Not scored\n\n")
+			}
+			fmt.Fprintf(&b, "**Version-range evidence:** %s\n\n**Assessed target:** %s\n\n**Unverified prerequisites:** %s\n\n**Remediation guidance:** %s\n\n**Source reference:** %s (%s)\n\n", cleanCell(m.Evidence), cleanCell(m.Endpoint), cleanCell(m.Limitations), cleanCell(m.Remediation), cleanCell(m.Reference), cleanCell(m.Sources))
 		}
-		fmt.Fprintf(&b, "**Endpoint:** %s\n\n**Evidence:** %s\n\n**Exploitability detail:** %s\n\n**Risk explanation:** %s\n\n**Impact scope:** %s\n\n**Remediation:** %s\n\n**Limitations:** %s\n\n", cleanCell(m.Endpoint), cleanCell(m.Evidence), cleanCell(m.Exploitability), cleanCell(m.RiskBasis), cleanCell(m.ImpactScope), cleanCell(m.Remediation), cleanCell(m.Limitations))
 	}
-	if findings == 0 {
-		b.WriteString("No confirmed or potential findings in the supplied reports.\n\n")
-	}
-	b.WriteString("## Technical appendix — supporting observations, controls and tests\n\nThe sections below are supporting assessment details, not additional vulnerabilities.\n\n")
+		b.WriteString("## Technical appendix — supporting observations, controls and tests\n\nThe sections below are supporting assessment details, not additional vulnerabilities.\n\n")
 	b.WriteString("## Vulnerability coverage by source\n\nOnly recorded evidence is represented; missing categories are not assessed by this summary.\n\n| Source | Security level | Category | Outcomes | References |\n|---|---|---|---|---|\n")
 	for _, c := range summary.Coverage {
 		fmt.Fprintf(&b, "| %s | %s | %s | %s | %s |\n", cleanCell(c.Source), cleanCell(c.SecurityLevel), cleanCell(c.Category), cleanCell(strings.Join(c.Outcomes, ", ")), cleanCell(strings.Join(c.EvidenceReferences, ", ")))
