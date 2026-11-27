@@ -28,6 +28,7 @@ type EvidenceEntry struct {
 	EvidenceCount        int         `json:"evidence_count,omitempty"`
 	ImpactScope          string      `json:"impact_scope,omitempty"`
 	CVSS                 *CVSSRating `json:"cvss,omitempty"`
+	CVSSNotScoredReason string     `json:"cvss_not_scored_reason,omitempty"`
 	Evidence             string      `json:"evidence,omitempty"`
 	Exploitability       string      `json:"exploitability,omitempty"`
 	VerifiedEffect       string      `json:"verified_effect,omitempty"`
@@ -111,6 +112,7 @@ type finding struct {
 	ExploitabilityStatus string      `json:"exploitability_status,omitempty"`
 	ImpactScope          string      `json:"impact_scope"`
 	CVSS                 *CVSSRating `json:"cvss"`
+	CVSSNotScoredReason string `json:"cvss_not_scored_reason,omitempty"`
 	Limitations          string      `json:"limitations"`
 	Description          string      `json:"description"`
 	Remediation          string      `json:"remediation"`
@@ -551,12 +553,15 @@ func BuildUnifiedReport(paths []string, manualPath string) (UnifiedReport, error
 			if endpoint == "" {
 				endpoint = f.URL
 			}
-			f.CVSS = UsableFindingCVSS(f.Name, f.Status, f.Evidence, endpoint, f.CVSS)
+			f.CVSS, f.CVSSNotScoredReason = FindingCVSSDecision(CVSSFindingContext{
+				Name: f.Name, Status: f.Status, Evidence: f.Evidence, Endpoint: endpoint,
+				RuleID: f.RuleID, VerifiedEffect: f.VerifiedEffect, AuthStatus: auth,
+			}, f.CVSS)
 			if f.Status == "confirmed" && f.VerifiedEffect == "" && f.Name == "Exposed PHP configuration page" && strings.Contains(strings.ToLower(f.Evidence), "http 200") && strings.Contains(strings.ToLower(f.Evidence), "php version") && strings.Contains(strings.ToLower(f.Evidence), "phpinfo") {
 				f.VerifiedEffect = "PHP configuration information was retrieved from an HTTP 200 phpinfo page; no further exploitation demonstrated"
 				f.ExploitabilityStatus = "bounded_effect_verified"
 			}
-			e := EvidenceEntry{VerifiedEffect: f.VerifiedEffect, ExploitabilityStatus: f.ExploitabilityStatus, VulnerabilityID: f.VulnerabilityID, Category: canonicalCategory(f), Endpoint: endpoint, Parameter: f.Parameter, Classification: f.Status, EvidenceOrigin: origin, SourceFile: fn, Evidence: f.Evidence, Exploitability: f.Exploitability, ImpactScope: f.ImpactScope, CVSS: validatedCVSS(f.CVSS, false), Severity: f.Severity, Limitations: f.Limitations, Remediation: f.Remediation, SecurityLevel: s.SecurityLevel, Authentication: auth}
+			e := EvidenceEntry{VerifiedEffect: f.VerifiedEffect, ExploitabilityStatus: f.ExploitabilityStatus, VulnerabilityID: f.VulnerabilityID, Category: canonicalCategory(f), Endpoint: endpoint, Parameter: f.Parameter, Classification: f.Status, EvidenceOrigin: origin, SourceFile: fn, Evidence: f.Evidence, Exploitability: f.Exploitability, ImpactScope: f.ImpactScope, CVSS: validatedCVSS(f.CVSS, false), CVSSNotScoredReason: f.CVSSNotScoredReason, Severity: f.Severity, Limitations: f.Limitations, Remediation: f.Remediation, SecurityLevel: s.SecurityLevel, Authentication: auth}
 			if e.Limitations == "" {
 				e.Limitations = f.Description
 			}
