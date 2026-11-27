@@ -162,7 +162,7 @@ func automaticFindingCVSS(c CVSSFindingContext) *CVSSRating {
 		c.RuleID == "r8-controlled-authorization" &&
 		strings.Contains(e, "cross") &&
 		strings.Contains(strings.ToLower(c.VerifiedEffect), "alice lab session read bob synthetic document") &&
-		isLoopbackCVSSFixture(c.Endpoint, "/r8-authorization-fixture.php"):
+		isLoopbackCVSSFixture(c.Endpoint, "/r8-authorization-vulnerable.php"):
 		vector = "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
 		observed = "Alice synthetic session read a Bob-owned synthetic document while matched secure fixture denied access"
 		assumed = "AV:N, AC:L, UI:N and S:U assumed; PR:L (owned session required); C:L assumes private real-world object sensitivity, not measured by synthetic data; I:N/A:N assumed"
