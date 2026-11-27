@@ -39,7 +39,7 @@ func TestReportSeparatesVersionOnlyAdvisoriesWithoutReclassifyingEvidence(t *tes
 	mainFindings := html[beg:end]
 	if strings.Contains(mainFindings, "CVE-2026-129481") || !strings.Contains(mainFindings, "Reflected input") ||
 		!strings.Contains(html[end:], "CVE-2026-129481") ||
-		!strings.Contains(html[end:], "9.2 (v4.0; published advisory)") ||
+		!strings.Contains(html[end:], "9.2 (v4.0) — published advisory") ||
 		!strings.Contains(html[end:], "SAPI and vendor patch not verified") {
 		t.Fatal("advisory or application finding lost/misclassified in HTML presentation")
 	}
