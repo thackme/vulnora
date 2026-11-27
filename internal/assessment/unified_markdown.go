@@ -48,7 +48,7 @@ func (r UnifiedReport) Markdown() string {
 		location := reportFindingLocation(m.Endpoint, m.Parameter)
 		fmt.Fprintf(&b, "| F-%02d | %s (%s) | %s | %s | %s | %s |\n", i+1, cleanCell(m.Category), cleanCell(location), cleanCell(m.Classification), cleanCell(m.Severity), cleanCell(m.ExploitabilityAssessment), cleanCell(cvssSummary))
 	}
-	b.WriteString("\n† denotes a conditional CVSS scenario with unverified assumptions; advisory scores are shown separately and do not confirm target exploitability.\n\n")
+	b.WriteString("\n† marks a hypothetical CVSS scenario with unverified impact assumptions. Published CVE scores are advisory references, not proof of target exploitability; version-only advisories are shown separately.\n\n")
 	for i, m := range findings {
 		fmt.Fprintf(&b, "### F-%02d — %s\n\n", i+1, cleanCell(m.Category))
 		fmt.Fprintf(&b, "**Location:** %s\n\n", cleanCell(reportFindingLocation(m.Endpoint, m.Parameter)))
