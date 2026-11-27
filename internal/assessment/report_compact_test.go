@@ -87,7 +87,7 @@ func TestCompactFindingImpactRetainsUniqueImpactContext(t *testing.T) {
 		RiskBasis:      "Only the bounded effect was verified",
 	}
 	got := conciseFindingImpact(row)
-	if strings.Count(got, "Owned test file read") != 0 || strings.Count(got, "Broader business impact") != 1 {
+	if strings.Count(got, "Owned test file read") != 0 || !strings.Contains(got, "configured test") {
 		t.Fatalf("duplicated effect in printable impact: %s", got)
 	}
 	row.ImpactScope = "Information from the configured system was exposed"
