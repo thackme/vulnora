@@ -19,6 +19,7 @@ type MatrixRow struct {
 	RiskBasis                string         `json:"risk_basis"`
 	ImpactScope              string         `json:"impact_scope"`
 	CVSS                     *CVSSRating    `json:"cvss,omitempty"`
+	CVSSNotScoredReason      string         `json:"cvss_not_scored_reason,omitempty"`
 	PriorityScore            *PriorityScore `json:"priority_score,omitempty"`
 	VerifiedEffect           string         `json:"verified_effect,omitempty"`
 	Confidence               string         `json:"confidence"`
@@ -148,7 +149,7 @@ func (r UnifiedReport) Matrix() []MatrixRow {
 				riskBasis = "Only the bounded behavior described by the evidence was verified. Business impact, additional prerequisites and unrestricted exploitation require separate validation."
 			}
 			priority := calculatePriorityScore(g.label, severity, verifiedEffect)
-			out = append(out, MatrixRow{CVSS: e.CVSS, PriorityScore: priority, VerifiedEffect: verifiedEffect, ExploitabilityAssessment: assessmentLabel, Reference: g.label + ":" + strconv.Itoa(len(out)+1), Group: g.label, Category: e.Category, Endpoint: e.Endpoint, Parameter: e.Parameter, Classification: e.Classification, Severity: severity, RiskReview: risk, RiskLevel: level, RiskBasis: riskBasis, ImpactScope: impact, Confidence: g.confidence, CWE: cwe, OWASP: ow, MappingBasis: basis, Exploitability: effect, ExploitabilityStatus: status, SourceExploitability: e.Exploitability, ConfidenceBasis: confidenceBasis, Evidence: e.Evidence, Sources: sources, Remediation: e.Remediation, Limitations: e.Limitations})
+			out = append(out, MatrixRow{CVSS: e.CVSS, CVSSNotScoredReason: e.CVSSNotScoredReason, PriorityScore: priority, VerifiedEffect: verifiedEffect, ExploitabilityAssessment: assessmentLabel, Reference: g.label + ":" + strconv.Itoa(len(out)+1), Group: g.label, Category: e.Category, Endpoint: e.Endpoint, Parameter: e.Parameter, Classification: e.Classification, Severity: severity, RiskReview: risk, RiskLevel: level, RiskBasis: riskBasis, ImpactScope: impact, Confidence: g.confidence, CWE: cwe, OWASP: ow, MappingBasis: basis, Exploitability: effect, ExploitabilityStatus: status, SourceExploitability: e.Exploitability, ConfidenceBasis: confidenceBasis, Evidence: e.Evidence, Sources: sources, Remediation: e.Remediation, Limitations: e.Limitations})
 		}
 	}
 	return out

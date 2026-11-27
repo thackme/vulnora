@@ -61,6 +61,7 @@ type Finding struct {
 	VerifiedEffect       string                      `json:"verified_effect,omitempty"`
 	ExploitabilityStatus string                      `json:"exploitability_status,omitempty"`
 	CVSS                 *assessment.CVSSRating      `json:"cvss,omitempty"`
+	CVSSNotScoredReason string                      `json:"cvss_not_scored_reason,omitempty"`
 	Description          string                      `json:"description"`
 	Remediation          string                      `json:"remediation"`
 }
@@ -2993,7 +2994,6 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 func populateFindingAssessmentMetadata(report *Report) {
 	for i := range report.Findings {
 		f := &report.Findings[i]
-		f.CVSS = assessment.UsableFindingCVSS(f.Name, f.Status, f.Evidence, f.URL, f.CVSS)
 		if f.Status != "confirmed" {
 			continue
 		}
@@ -3037,6 +3037,15 @@ func populateFindingAssessmentMetadata(report *Report) {
 			f.VerifiedEffect = "Approved DVWA Low workflow verified bounded shell separator interpretation; broader command execution and system access remain unverified"
 			f.ExploitabilityStatus = "bounded_effect_verified"
 		}
+	}
+	// Score after controlled verification has populated VerifiedEffect.
+	// Do not infer broader effects from a 'confirmed' label alone.
+	for i := range report.Findings {
+		f := &report.Findings[i]
+		f.CVSS, f.CVSSNotScoredReason = assessment.FindingCVSSDecision(assessment.CVSSFindingContext{
+			Name: f.Name, Status: f.Status, Evidence: f.Evidence, Endpoint: f.URL,
+			RuleID: f.RuleID, VerifiedEffect: f.VerifiedEffect, AuthStatus: report.AuthStatus,
+		}, f.CVSS)
 	}
 }
 
