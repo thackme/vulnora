@@ -68,7 +68,7 @@ func TestCVSSPrintSummaryPreservesFullProvenanceInHTMLAppendix(t *testing.T) {
 	main := html[found:appendix]
 	audit := html[appendix:]
 	for _, needle := range []string{"CVSS vector:", "Scoring basis:", "PR:N supported by anonymous HTTP GET", "C:L impact hypothetical", "I:L impact hypothetical",
-		"Verified bounded effect", "Only escaped reflection was observed", "Risk:", "Remediation"} {
+		"Evidence / proof of observation", "Only escaped reflection was observed", "Risk:", "Remediation"} {
 		if !strings.Contains(main, needle) {
 			t.Errorf("concise finding missing %q", needle)
 		}
