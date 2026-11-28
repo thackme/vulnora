@@ -91,4 +91,7 @@ func TestRecentFindingTaxonomyInUnifiedJSONMarkdownHTML(t *testing.T) {
 		if !strings.Contains(string(h),want) { t.Fatalf("HTML missing %q",want) }
 	}
 	if strings.Count(string(h), `<article class="finding">`) != 2 { t.Fatal("rendering changed findings count") }
+	for _, unwanted := range []string{"Reporting date", "scan.json", "<th>Evidence source</th>"} {
+		if strings.Contains(string(h), unwanted) { t.Fatalf("HTML exposes unwanted presentation detail %q", unwanted) }
+	}
 }
