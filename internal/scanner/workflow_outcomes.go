@@ -53,7 +53,31 @@ func reconcileWorkflowOutcomes(defs []workflow.Definition, report Report) []Work
 			}
 		}
 		for _, f := range report.Findings {
-			if f.RuleID == def.ID {
+			// PHPinfo findings may merge into a crawler-owned primary finding.
+			// Count this detector only if its own anonymous check verified
+			// the same endpoint and consolidation retained detector provenance.
+			attributed := f.RuleID == def.ID
+			if def.ID == "phpinfo-workflow" {
+				verifiedURL := false
+				for _, a := range report.ParameterAssessments {
+					if a.Workflow == def.ID && a.Outcome == "public_exposure_confirmed" && a.URL == f.URL {
+						verifiedURL = true
+						break
+					}
+				}
+				if !verifiedURL {
+					continue
+				}
+				if !attributed {
+					for _, detector := range f.DetectedBy {
+						if detector == def.ID {
+							attributed = true
+							break
+						}
+					}
+				}
+			}
+			if attributed {
 				row.Findings++
 				switch f.Status {
 				case "confirmed":
