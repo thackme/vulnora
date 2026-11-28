@@ -144,6 +144,10 @@ func runR2NativeLab(parent context.Context, scanOutput string) (*scanner.R2Nativ
 	if err != nil {
 		return result, err
 	}
+	stageRoot, err = filepath.Abs(stageRoot)
+	if err != nil {
+		return result, err
+	}
 	result.EvidenceDirectory = stageRoot
 	stage := filepath.Join(stageRoot, "lab", "p389-r2-native-uaf")
 	if err := os.MkdirAll(stage, 0700); err != nil {
