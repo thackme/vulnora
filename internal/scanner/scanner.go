@@ -419,6 +419,10 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			return Report{}, fmt.Errorf("advisory database: %w", advisoryErr)
 		}
 	}
+	// In the exact, explicitly authorized owned loopback fixture, supply the
+	// bundled benign canary automatically to installed file workflows.
+	// Other targets still require explicit canary configuration.
+	cfg = withOwnedLabFileCanary(cfg, "lab")
 	if cfg.FIMarker != "" && cfg.FICanary == "" {
 		return Report{}, errors.New("-fi-marker requires -fi-canary")
 	}
