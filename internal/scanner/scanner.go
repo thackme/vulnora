@@ -61,7 +61,7 @@ type Finding struct {
 	VerifiedEffect       string                      `json:"verified_effect,omitempty"`
 	ExploitabilityStatus string                      `json:"exploitability_status,omitempty"`
 	CVSS                 *assessment.CVSSRating      `json:"cvss,omitempty"`
-	CVSSNotScoredReason string                      `json:"cvss_not_scored_reason,omitempty"`
+	CVSSNotScoredReason  string                      `json:"cvss_not_scored_reason,omitempty"`
 	Description          string                      `json:"description"`
 	Remediation          string                      `json:"remediation"`
 }
@@ -256,7 +256,8 @@ type Report struct {
 	MutillidaeSecurity    *MutillidaeSecurityDiagnostic   `json:"mutillidae_security,omitempty"`
 	CGIPrerequisite       *CGIPrerequisiteEvidence        `json:"cgi_prerequisite,omitempty"`
 	R2NativeLab           *R2NativeLabEvidence            `json:"r2_native_lab,omitempty"`
-	R6SQLLab              *R6SQLLabEvidence             `json:"r6_sql_lab,omitempty"`
+	R6SQLLab              *R6SQLLabEvidence               `json:"r6_sql_lab,omitempty"`
+	R7TraversalLab        *R7TraversalLabEvidence         `json:"r7_traversal_lab,omitempty"`
 }
 
 // DiscoveryFilter is an opt-in applicability rule for discovered GET parameters.

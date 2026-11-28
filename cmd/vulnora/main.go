@@ -76,7 +76,12 @@ func validateEvidenceReportPaths(inputs []string, manual string, outputs ...stri
 	return nil
 }
 
-func boolToInt(b bool) int { if b { return 1 }; return 0 }
+func boolToInt(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
+}
 
 func writeJSON(path string, value any) error {
 	data, err := json.MarshalIndent(value, "", "  ")
@@ -1127,6 +1132,7 @@ func main() {
 		r2ProgressURL := fs.String("r2-progress-url", "", "opt-in exact loopback /r2-session-progress.php fixture; requires -active -authorize-lab and bounded requests")
 		r2NativeLab := fs.Bool("r2-native-lab", false, "opt-in isolated PHP 8.3.36/8.3.37 ASan diagnostic; local loopback Docker only, requires -active -authorize-lab and -output")
 		r6SQLLab := fs.Bool("r6-sql-lab", false, "opt-in source-attested bounded SQLite positive/secure proof on exact 127.0.0.1:18138 lab; requires -active -authorize-lab and -output")
+		r7TraversalLab := fs.Bool("r7-traversal-lab", false, "opt-in source-attested 15-GET outside-document-root lab proof on exact 127.0.0.1:18141; requires -active -authorize-lab -output")
 		sessionVerifyURL := fs.String("session-verify-url", "", "in-scope protected URL for cookie-dependent authentication verification")
 		sessionVerifyMarker := fs.String("session-verify-marker", "", "non-secret response marker present only for authenticated users")
 		authContexts := fs.String("auth-contexts", "", "optional JSON mapping named contexts to cookie environment variable names")
@@ -1230,6 +1236,18 @@ func main() {
 				fail(fmt.Errorf("-r6-sql-lab cannot use scan cookies, authentication contexts, or profiles"))
 			}
 		}
+		if *r7TraversalLab {
+			if *r6SQLLab || *r2NativeLab {
+				fail(fmt.Errorf("-r7-traversal-lab is exclusive of other native laboratory proof modes"))
+			}
+			if err := validateR7TraversalLabMode(*target, *scope, *output, *active, *authorizeLab, *maxRequests, *maxActive); err != nil {
+				fail(err)
+			}
+			if *cookie != "" || *sessionCookieEnv != "" || *authContexts != "" || *profilePath != "" {
+				fail(fmt.Errorf("-r7-traversal-lab cannot use scan cookies, authentication contexts, or profiles"))
+			}
+		}
+
 		report, err := scanner.Run(context.Background(), cfg)
 		if err != nil {
 			fail(err)
@@ -1244,7 +1262,7 @@ func main() {
 				report.R2NativeLab = &scanner.R2NativeLabEvidence{
 					Status: "inconclusive", AffectedPHP: "8.3.36", FixedPHP: "8.3.37",
 					TargetExploitability: "not_established",
-					Reason: "scanned loopback runtime is not an independently observed PHP 8.3.36 deployment; native lab not run",
+					Reason:               "scanned loopback runtime is not an independently observed PHP 8.3.36 deployment; native lab not run",
 				}
 			} else {
 				var nativeErr error
@@ -1280,16 +1298,16 @@ func main() {
 					} else if ev.Status == "confirmed_bounded_sql_query_effect" {
 						report.Findings = append(report.Findings, scanner.Finding{
 							Kind: "finding", RuleID: "r6-bounded-sqlite-lab", VulnerabilityID: "php.sql_injection_bounded_sqlite_lab",
-							Name: "Controlled SQLite query manipulation verified in owned loopback PHP fixture",
+							Name:     "Controlled SQLite query manipulation verified in owned loopback PHP fixture",
 							Severity: "medium", Status: "confirmed",
-							URL: "http://127.0.0.1:18138/sql-vulnerable.php",
-							Parameter: "item",
-							Evidence: "Server-side source SHA-256 matched both local PHP query fixtures; 12 repeated read-only baseline/true/false controls plus 2 invalid-input rejections passed across vulnerable/secure endpoints; fixed SQL data only",
-							VerifiedEffect: "Read-only in-memory SQLite SELECT returned a row under a fixed true condition and no row under a fixed false condition in the source-attested vulnerable fixture; the prepared-statement fixture rejected both as IDs",
+							URL:                  "http://127.0.0.1:18138/sql-vulnerable.php",
+							Parameter:            "item",
+							Evidence:             "Server-side source SHA-256 matched both local PHP query fixtures; 12 repeated read-only baseline/true/false controls plus 2 invalid-input rejections passed across vulnerable/secure endpoints; fixed SQL data only",
+							VerifiedEffect:       "Read-only in-memory SQLite SELECT returned a row under a fixed true condition and no row under a fixed false condition in the source-attested vulnerable fixture; the prepared-statement fixture rejected both as IDs",
 							ExploitabilityStatus: "bounded_effect_verified",
-							CVSSNotScoredReason: "Only a fixed lab query effect is verified; wider SQL access, data impact and exploitability are not established",
-							Description: "Owned loopback SQL injection training fixture concatenates the approved item parameter into an in-memory SQLite SELECT while the secure fixture binds the same input as a parameter; no sensitive data is queried",
-							Remediation: "Use bound parameters for SQL, enforce server-side input validation and minimize database privileges",
+							CVSSNotScoredReason:  "Only a fixed lab query effect is verified; wider SQL access, data impact and exploitability are not established",
+							Description:          "Owned loopback SQL injection training fixture concatenates the approved item parameter into an in-memory SQLite SELECT while the secure fixture binds the same input as a parameter; no sensitive data is queried",
+							Remediation:          "Use bound parameters for SQL, enforce server-side input validation and minimize database privileges",
 						})
 						report.ParameterAssessments = append(report.ParameterAssessments,
 							scanner.ParameterAssessment{Workflow: "r6-bounded-sqlite-lab", Method: "GET", URL: "http://127.0.0.1:18138/sql-vulnerable.php?item=1", Parameter: "item", Outcome: "confirmed", Reason: "source-attested, repeated SQLite true/false database row controls passed"},
@@ -1300,6 +1318,58 @@ func main() {
 			}
 			report.R6SQLLab = &ev
 		}
+		if *r7TraversalLab {
+			ev := scanner.R7TraversalLabEvidence{
+				Status: "inconclusive", Reason: "R7 bounded PHP path traversal proof not attempted",
+				Scope: "owned_loopback_php_directory_escape_fixture", Exploitability: "not_established",
+			}
+			switch {
+			case report.Status != "completed":
+				ev.Reason = "web scan did not complete; R7 proof not attempted"
+			case report.AuthStatus != "not-configured":
+				ev.Reason = "R7 proof requires an unauthenticated owned loopback lab"
+			case report.Stats.RequestsTotal+r7LabRequestBudget > *maxRequests || report.Stats.ActiveRequests+r7LabRequestBudget > *maxActive:
+				ev.Reason = "R7 proof requires 15 remaining HTTP and active-request budget slots"
+			default:
+				workingDir, dirErr := os.Getwd()
+				if dirErr != nil {
+					ev.Reason = "R7 working directory unavailable"
+				} else {
+					var proofErr error
+					ev, proofErr = runR7TraversalLab(context.Background(), *target, filepath.Join(workingDir, "lab"), *timeout)
+					report.Stats.RequestsTotal += ev.Requests
+					report.Stats.ActiveRequests += ev.Requests
+					report.Stats.WorkflowRequests += ev.Requests
+					report.Stats.WorkflowHTTPGets += ev.Requests
+					if proofErr != nil {
+						fmt.Fprintf(os.Stderr, "R7 bounded PHP lab inconclusive: %s\n", proofErr)
+					} else if ev.Status == "confirmed_bounded_directory_escape" {
+						report.Findings = append(report.Findings, scanner.Finding{
+							Kind: "finding", RuleID: "r7-bounded-traversal-lab",
+							VulnerabilityID: "php.path_traversal_bounded_document_root_escape",
+							Name:            "Controlled path traversal", Severity: "medium", Status: "confirmed",
+							URL: "http://127.0.0.1:18141/traversal-vulnerable.php", Parameter: "file",
+							Evidence:             "Server source and canary SHA-256 values matched the local PHP fixture; 2 repetitions of 7 fixed read-only controls verified the distinct inside/outside-root responses, missing-file rejection and secure allowlist rejection",
+							VerifiedEffect:       "The source-attested PHP fixture read a unique non-sensitive file outside its document root through the approved parent-directory path; the secure implementation rejected the same identifier",
+							ExploitabilityStatus: "bounded_effect_verified",
+							CVSSNotScoredReason:  "Only a fixed outside-document-root canary read on an owned loopback lab is established; arbitrary files, impact on other targets and production exploitability are not verified",
+							Description:          "Confirmed only within the source-attested loopback PHP directory-traversal fixture. No sensitive files accessed or arbitrary filename exploration performed.",
+							Remediation:          "Use server-side file allowlists and verify canonicalized paths remain within the intended document root",
+						})
+						report.ParameterAssessments = append(report.ParameterAssessments,
+							scanner.ParameterAssessment{Workflow: "r7-bounded-traversal-lab", Method: "GET", URL: "http://127.0.0.1:18141/traversal-vulnerable.php", Parameter: "file", Outcome: "confirmed", Reason: "attested outside-root canary with repeated positive and negative controls"},
+							scanner.ParameterAssessment{Workflow: "r7-bounded-traversal-lab", Method: "GET", URL: "http://127.0.0.1:18141/traversal-secure.php", Parameter: "file", Outcome: "not_observed", Reason: "secure allowlist rejected the repeated controlled traversal value"},
+						)
+					}
+				}
+			}
+			if ev.Status != "confirmed_bounded_directory_escape" {
+				report.ParameterAssessments = append(report.ParameterAssessments,
+					scanner.ParameterAssessment{Workflow: "r7-bounded-traversal-lab", Method: "GET", URL: "http://127.0.0.1:18141/traversal-vulnerable.php", Parameter: "file", Outcome: "inconclusive", Reason: ev.Reason})
+			}
+			report.R7TraversalLab = &ev
+		}
+
 		fmt.Printf("Target: %s\nScope: %s | Auth: %s\nScan status: %s\nPages crawled: %d\nHTTP requests: %d (rule requests: %d)\nEndpoints: %d | Forms: %d\nActive probe attempts: %d (FI canary: %d)\nWorkflows: executed %d, skipped %d\nFindings: %d | Observations: %d\n", report.Target, report.Scope, report.AuthStatus, report.Status, report.Stats.PagesCrawled, report.Stats.RequestsTotal, report.Stats.RuleRequests, len(report.Endpoints), len(report.Forms), report.Stats.ActiveRequests, report.Stats.FIRequests, report.Stats.WorkflowsExecuted, report.Stats.WorkflowsSkipped, len(report.Findings), len(report.Observations))
 		if report.Profile != nil {
 			fmt.Printf("Profile: %s | checks=%d\n", report.Profile.ID, len(report.Profile.Coverage))
@@ -1332,6 +1402,15 @@ func main() {
 				fmt.Fprintf(os.Stderr, "R6 proof reason: %s\n", ev.Reason)
 			}
 		}
+		if report.R7TraversalLab != nil {
+			ev := report.R7TraversalLab
+			fmt.Printf("R7 bounded document-root escape lab: %s | source-attested=%t | HTTP requests=%d | repeated controls=%d | secure blocked=%t\n", ev.Status, ev.SourceAttested, ev.Requests, ev.RepeatCount, ev.SecureControlBlocked)
+			fmt.Printf("R7 limitation: unique non-sensitive canary in exact owned loopback fixture only; no arbitrary file access or production exploitability claim\n")
+			if ev.Status == "inconclusive" {
+				fmt.Fprintf(os.Stderr, "R7 proof reason: %s\n", ev.Reason)
+			}
+		}
+
 		if report.R2NativeLab != nil {
 			r2 := report.R2NativeLab
 			fmt.Printf("R2 native isolated laboratory: %s | affected=%s | fixed=%s | verified checks=%d/%d | artifacts=%d/%d\n", r2.Status, r2.AffectedPHP, r2.FixedPHP, r2.ChecksPassed, r2.ChecksTotal, r2.ArtifactsVerified, r2.ArtifactsTotal)
