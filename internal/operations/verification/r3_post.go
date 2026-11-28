@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
 	"mime/multipart"
 	"strings"
@@ -30,8 +31,16 @@ func R3GenericUploadControls(_ contract.Step, _ map[string]any, _ contract.Fetch
 	if settings.RetrievalURL != "" {
 		// Establish absence before upload; stale fixture content is not proof.
 		baseline, err := fetch(ctx, contract.Request{Method: "GET", URL: settings.RetrievalURL, Purpose: "r3_lab_upload_baseline_control"})
-		if err != nil || (baseline.Status == 200 && strings.Contains(baseline.Body, settings.RetrievalMarker)) {
-			contract.PublishValidationDiagnostic(ctx, "inconclusive", "pre-upload retrieval baseline unavailable or already contains marker; no new upload retrieval conclusion")
+		if err != nil {
+			contract.PublishValidationDiagnostic(ctx, "inconclusive", "pre-upload retrieval baseline GET failed; verify the approved loopback PHP server is running")
+			return false, nil
+		}
+		if baseline.Status != 404 || strings.Contains(baseline.Body, settings.RetrievalMarker) {
+			if baseline.Status == 200 && strings.Contains(baseline.Body, settings.RetrievalMarker) {
+				contract.PublishValidationDiagnostic(ctx, "inconclusive", "pre-upload retrieval marker already exists (HTTP 200); reset the actual served disposable lab before scanning")
+			} else {
+				contract.PublishValidationDiagnostic(ctx, "inconclusive", fmt.Sprintf("pre-upload retrieval baseline returned HTTP %d, expected HTTP 404; verify the port 8080 server and document root", baseline.Status))
+			}
 			return false, nil
 		}
 	}
