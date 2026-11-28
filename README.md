@@ -1,33 +1,85 @@
-# Vulnora clean source extraction
+# Vulnora — PHP vulnerability assessment CLI
 
-This script constructs a **new sibling project** from the **current local Vulnora checkout**. It does not use the earlier uploaded snapshot and does not alter your frozen release. It copies the main Go code, declarative definitions, supporting resources, lab files, and selected scripts while intentionally excluding `release`, historical evidence, caches, databases, binary artifacts, and known secret-like filenames.
+Vulnora is a Go-based command-line PHP security assessment utility. It discovers applicable installed YAML and JSON workflows, uses registered Go operators for bounded checks, and reports confirmed findings, potential findings, observations, and skipped or inconclusive checks.
 
-From PowerShell, extract this kit anywhere and run:
+> **Authorized use only.** `lab/` includes intentionally vulnerable PHP teaching fixtures. Bind labs to loopback and never deploy them publicly. Active uploads, cross-account checks and other state-changing verifications require their separate approvals.
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Create-CleanVulnora.ps1 `
-  -Source "D:\EST_Test\EST_3\vulnora" `
-  -Destination "D:\EST_Test\EST_3\vulnora-clean"
-```
+## Prerequisites
 
-It creates `D:\EST_Test\EST_3\vulnora-clean`, runs `go test ./... -count=1`, and builds `dist\vulnora.exe` from the copied source. Destination must not exist; script refuses to overwrite. If a test/build fails, **do not use this clean copy as the release source**. Inspect missing dependency files and keep your original untouched.
+- Go toolchain compatible with `go.mod`
+- PHP CLI for the local PHP lab
+- Python 3 for optional automated lab verification
+- Docker Engine/Desktop for optional CGI and FPM fixture deployments
+- Node.js/Playwright only for optional browser verification
 
-The `.gitignore` excludes generated files. You must **manually inspect the entire clean copy for credentials, tokens, private data, and sensitive test fixtures before publishing**. Name-based filtering cannot guarantee that secrets embedded in source or JSON are absent. Any intentionally vulnerable PHP fixture should be labeled as lab-only, not presented as production-safe.
-
-Do not upload the `dist/` binary or the historical evidence folder to the public source repo. The frozen release archive is separate and should not be replaced by the newly compiled build without its own gate.
-
-## Git after review
+## Build on Windows
 
 ```powershell
-cd D:\EST_Test\EST_3\vulnora-clean
-git init
-git status --short
-git add .
-git diff --cached --stat
-git diff --cached --check
-# Inspect staged files and scan for secrets before committing.
-git commit -m "Prepare clean Vulnora source and PHP lab"
-# Add a remote and push only after confirming public/private visibility and reviewing the staged content.
+git clone https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
+cd YOUR-REPOSITORY
+go test ./... -count=1
+go build -o vulnora.exe ./cmd/vulnora
+.\vulnora.exe list
 ```
 
-**Note:** Some R2 Docker files or command-line runtime assets may be located outside the standard source directories. If the clean-copy build succeeds, verify the R2 lab separately before deciding which safe Docker configurations to include in Git. Keep vulnerable PHP binary/runtime distributions out of source control unless licensing and policy explicitly allow them.
+## Build on Linux
+
+```bash
+go test ./... -count=1
+CGO_ENABLED=0 go build -o vulnora ./cmd/vulnora
+./vulnora list
+```
+
+## Start the intentionally vulnerable local PHP lab
+
+From the repository root, use a separate terminal:
+
+```bash
+php -S 127.0.0.1:8080 -t lab
+```
+
+In a second terminal, run the automatic assessment. Windows:
+
+```powershell
+.\vulnora.exe scan `
+  -u http://127.0.0.1:8080/ -scope path `
+  -active -authorize-lab `
+  -max-pages 60 -max-requests 160 -max-active-requests 60 `
+  -timeout 10s -output demo-results/local.json
+```
+
+Vulnora loads installed workflows by default. Providing `-workflow-ids` is optional and restricts execution; do not mistake skipped stateful checks for tested/safe checks. For this lab, R1's canary requires explicit configuration; R3 file-upload verification requires `-r3-control-file`. Dedicated R2, R6 and R7 demonstrations use additional exact lab fixtures.
+
+A scan with `-output` produces raw JSON and offline summary JSON/Markdown/HTML beside it.
+
+## Python lab verification
+
+The project includes `lab/vulnora-validation/scan_lab.py`, `verify_lab.py` and `compare_reports.py`.
+
+```powershell
+py -3 lab\vulnora-validation\scan_lab.py --php "C:\php\php.exe" --vulnora .\vulnora.exe --output-dir .\demo-results\harness
+```
+
+The harness targets the temporary owned loopback fixture; see the script's `--help` for other parameters.
+
+## Add vulnerability workflows
+
+Add a valid `.json`, `.yaml` or `.yml` file below `workflows/`. The scanner recursively loads installed definitions and validates operator names and preconditions. Reuse registered operations from `internal/operations/`, or implement and register a new Go operation in the appropriate `register.go`. Add positive, negative, inapplicable and budget-limit tests. A workflow definition cannot bypass the scanner's authorization gates.
+
+## Repository layout
+
+- `cmd/vulnora/` — command-line interface, feature orchestration
+- `internal/` — discovery, scanning, assessment, workflows and Go operators
+- `workflows/` — declarative vulnerability checks
+- `rules/`, `profiles/`, `intelligence/` — rules, assessment profiles, CVE data
+- `lab/` — controlled vulnerable/secure PHP fixtures and Python automation
+- `examples/`, `fixtures/` — safe examples and fixtures
+- `tools/` — supporting Go, Python and browser tooling
+
+## Limitations
+
+The software does not guarantee discovery or exploitation of every vulnerability; evidence scope and skipped reasons are part of the outcome. Native R2 diagnostic artifacts and vulnerable PHP runtime binaries are not included. Never publish private credentials, cookies or target scan results.
+
+The Go module still uses its existing internal import path; changing the GitHub repository name does not require changing the module path for executable builds, but publishing as a Go library requires coordinated import-path migration.
+
+**License:** No license file was present in the source snapshot. The repository owner should explicitly choose and add a license before offering reuse permissions.

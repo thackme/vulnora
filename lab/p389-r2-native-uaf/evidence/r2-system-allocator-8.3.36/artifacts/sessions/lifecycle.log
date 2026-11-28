@@ -1,9 +1,0 @@
-allocator_identity pid=17 value=0
-producer_enter
-producer_session_started
-stream_open
-producer_unset_session
-producer_after_fastcgi_finish
-producer_shutdown_callback
-stream_close_enter
-allocator_consumer pid=17 value=0
