@@ -70,6 +70,14 @@ func taxonomy(e EvidenceEntry) (string, string) {
 		return "CWE-98", injection
 	case "php.browser_verified_xss":
 		return "CWE-79", injection
+	case "php.reflected_xss_browser_bounded":
+		// Only the validated Chromium/Playwright DOM execution finding merits
+		// a specific XSS weakness; HTTP reflection-only signals do not.
+		if isConfirmed(e.Classification) &&
+			strings.EqualFold(strings.TrimSpace(e.Category), "Browser-executed reflected XSS in authorized DVWA lab") {
+			return "CWE-79", injection
+		}
+		return "", ""
 	case "php.unsafe_object_deserialization":
 		return "CWE-502", "A08:2025 Software or Data Integrity Failures"
 	case "php.executable_upload":
@@ -127,6 +135,11 @@ func taxonomy(e EvidenceEntry) (string, string) {
 		return "", ""
 	case "reflected xss":
 		return "CWE-79", injection
+	case "browser-executed reflected xss in authorized dvwa lab":
+		if isConfirmed(e.Classification) {
+			return "CWE-79", injection
+		}
+		return "", ""
 	case "php technology disclosure", "potentially exposed phpinfo page":
 		return "", misconfiguration
 	default:
