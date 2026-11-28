@@ -61,6 +61,11 @@ type Finding struct {
 	Evidence             string                      `json:"evidence"`
 	VerifiedEffect       string                      `json:"verified_effect,omitempty"`
 	ExploitabilityStatus string                      `json:"exploitability_status,omitempty"`
+	CWE                  string                      `json:"cwe,omitempty"`
+	CWEName              string                      `json:"cwe_name,omitempty"`
+	OWASP                string                      `json:"owasp,omitempty"`
+	MappingBasis         string                      `json:"mapping_basis,omitempty"`
+	TaxonomyNotAssignedReason string                 `json:"taxonomy_not_assigned_reason,omitempty"`
 	CVSS                 *assessment.CVSSRating      `json:"cvss,omitempty"`
 	CVSSNotScoredReason  string                      `json:"cvss_not_scored_reason,omitempty"`
 	Description          string                      `json:"description"`
@@ -3165,6 +3170,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		report.Status = "partial"
 	}
 	populateFindingAssessmentMetadata(&report)
+	annotateScanFindingTaxonomy(&report)
 	report.WorkflowOutcomes = reconcileWorkflowOutcomes(defs, report)
 	report.AssessmentResults = normalizeAssessmentResults(report)
 	report.CapabilityLinks = CorrelateCapabilities(defs, report.VerifiedCapabilities, report.Findings)
@@ -3230,6 +3236,23 @@ func populateFindingAssessmentMetadata(report *Report) {
 			Name: f.Name, Status: f.Status, Evidence: f.Evidence, Endpoint: f.URL,
 			RuleID: f.RuleID, VerifiedEffect: f.VerifiedEffect, AuthStatus: report.AuthStatus,
 		}, f.CVSS)
+	}
+}
+
+// annotateScanFindingTaxonomy places the same evidence-scoped CWE/OWASP
+// classifications in raw scan JSON that offline reporting adds to summaries.
+// It never changes finding severity, status, or verified effects.
+func annotateScanFindingTaxonomy(report *Report) {
+	for i := range report.Findings {
+		f := &report.Findings[i]
+		mapping := assessment.AssessFindingTaxonomy(
+			f.VulnerabilityID, f.Name, f.Status, f.URL, f.Parameter, f.Evidence,
+		)
+		f.CWE = mapping.CWE
+		f.CWEName = mapping.CWEName
+		f.OWASP = mapping.OWASP
+		f.MappingBasis = mapping.MappingBasis
+		f.TaxonomyNotAssignedReason = mapping.NotAssignedReason
 	}
 }
 
