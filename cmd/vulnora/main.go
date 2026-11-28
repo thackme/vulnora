@@ -1223,12 +1223,25 @@ func main() {
 				fail(err)
 			}
 		}
+		// Automatic native proofs require the existing, exact source-attested
+		// localhost fixtures. Real-world targets use generic YAML/JSON workflows.
+		enableR6SQLLab, enableR7TraversalLab := selectAutomaticLabProofs(automaticLabProofOptions{
+			Target: *target, Scope: *scope, Output: *output,
+			Active: *active, Authorized: *authorizeLab,
+			MaxRequests: *maxRequests, MaxActive: *maxActive,
+			Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv,
+			AuthContexts: *authContexts, SessionVerifyURL: *sessionVerifyURL,
+			MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv,
+			Profile: *profilePath, WorkflowIDs: *workflowIDs,
+			R2Native:    *r2NativeLab,
+			RequestedR6: *r6SQLLab, RequestedR7: *r7TraversalLab,
+		})
 		if *r2NativeLab {
 			if err := validateR2NativeLabMode(*target, *output, *active, *authorizeLab); err != nil {
 				fail(err)
 			}
 		}
-		if *r6SQLLab {
+		if enableR6SQLLab {
 			if err := validateR6SQLLabMode(*target, *scope, *output, *active, *authorizeLab, *maxRequests, *maxActive); err != nil {
 				fail(err)
 			}
@@ -1236,8 +1249,8 @@ func main() {
 				fail(fmt.Errorf("-r6-sql-lab cannot use scan cookies, authentication contexts, or profiles"))
 			}
 		}
-		if *r7TraversalLab {
-			if *r6SQLLab || *r2NativeLab {
+		if enableR7TraversalLab {
+			if enableR6SQLLab || *r2NativeLab {
 				fail(fmt.Errorf("-r7-traversal-lab is exclusive of other native laboratory proof modes"))
 			}
 			if err := validateR7TraversalLabMode(*target, *scope, *output, *active, *authorizeLab, *maxRequests, *maxActive); err != nil {
@@ -1248,6 +1261,24 @@ func main() {
 			}
 		}
 
+		// Keep the 15-request source-attested R6 laboratory proof within the
+		// caller's active-request ceiling, while allowing ordinary R6/R7
+		// workflows to run first under the remaining shared budget.
+		// Reserve fixed laboratory proof slots from the caller's active budget.
+		// Scanner and proof together must still fit the original hard ceiling.
+		proofReservation := 0
+		if enableR6SQLLab {
+			proofReservation = r6LabRequestBudget
+		}
+		if enableR7TraversalLab {
+			proofReservation = r7LabRequestBudget
+		}
+		if proofReservation > 0 {
+			cfg.MaxActiveRequests -= proofReservation
+			if cfg.MaxActiveRequests < 1 {
+				cfg.MaxActiveRequests = 1
+			}
+		}
 		report, err := scanner.Run(context.Background(), cfg)
 		if err != nil {
 			fail(err)
@@ -1272,7 +1303,7 @@ func main() {
 				}
 			}
 		}
-		if *r6SQLLab {
+		if enableR6SQLLab {
 			ev := scanner.R6SQLLabEvidence{Status: "inconclusive", Reason: "R6 native SQL lab proof not attempted", Scope: "owned_loopback_sqlite_fixture", Exploitability: "not_established"}
 			switch {
 			case report.Status != "completed":
@@ -1318,7 +1349,7 @@ func main() {
 			}
 			report.R6SQLLab = &ev
 		}
-		if *r7TraversalLab {
+		if enableR7TraversalLab {
 			ev := scanner.R7TraversalLabEvidence{
 				Status: "inconclusive", Reason: "R7 bounded PHP path traversal proof not attempted",
 				Scope: "owned_loopback_php_directory_escape_fixture", Exploitability: "not_established",
