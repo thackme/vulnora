@@ -207,7 +207,7 @@ func run(scopePath string, scans []string, summary, cgi string) (report, error) 
 		return r, fmt.Errorf("scope contract must contain 31 requirements, got %d", r.ScopeEntries)
 	}
 	for _, entry := range s.Entries {
-		if entry.Status != "passed" {
+		if entry.Status != "accepted" {
 			r.PendingScope++
 		}
 	}
