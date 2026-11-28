@@ -12,6 +12,7 @@ import (
 	"github.com/YOUR_USERNAME/php-assessment/internal/assessment"
 	"github.com/YOUR_USERNAME/php-assessment/internal/operations/advisoryops"
 	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/YOUR_USERNAME/php-assessment/internal/r3application"
 	"github.com/YOUR_USERNAME/php-assessment/internal/r8authorization"
 	"github.com/YOUR_USERNAME/php-assessment/internal/r8lifecycle"
 	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
@@ -305,7 +306,7 @@ type Config struct {
 	SessionCookieEnv        string // environment variable containing complete HTTP Cookie header
 	MutillidaeUserEnv       string // explicit credential env name, never recorded
 	MutillidaePasswordEnv   string // explicit credential env name, never recorded
-	MutillidaeSecurityLevel string // optional explicitly approved lab setting: 5
+	MutillidaeSecurityLevel string // optional explicitly approved lab setting: 0 or 5
 	SessionVerifyURL        string // protected in-scope URL, optional with SessionVerifyMarker
 	SessionVerifyMarker     string // non-secret exact marker required at protected URL
 	AuthContextsFile        string // JSON map of named contexts to environment-variable references
@@ -576,8 +577,8 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	}
 	credentialLogin := cfg.MutillidaeUserEnv != ""
 	if cfg.MutillidaeSecurityLevel != "" {
-		if cfg.MutillidaeSecurityLevel != "5" || !credentialLogin {
-			return Report{}, errors.New("-mutillidae-security-level requires credential login and supports only level 5")
+		if (cfg.MutillidaeSecurityLevel != "0" && cfg.MutillidaeSecurityLevel != "5") || !credentialLogin {
+			return Report{}, errors.New("-mutillidae-security-level requires credential login and supports only private lab level 0 or 5")
 		}
 		if cfg.MaxRequests == 0 || cfg.MaxRequests < 8 {
 			return Report{}, errors.New("Mutillidae security initialization requires an explicit HTTP request budget of at least eight")
@@ -1048,7 +1049,13 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	workflowActiveLimit := cfg.MaxActiveRequests - reflectionReservation
 	activeLimitBeforeR5 := func() int { reserved, _ := reservedBudget(); return workflowActiveLimit - reserved }
 	remainingTotalReservation := func() int { _, reserved := reservedBudget(); return reserved }
-	for _, def := range defs {
+	// Run the existing seven-request DVWA R5 verifier ahead of other bounded
+	// workflows only when the exact approved private-lab session is supplied.
+	// The verifier still independently validates effective DVWA Low mode.
+	executionDefs := prioritizeDVWABoundedCommand(defs,
+		privateDVWA && cfg.SessionCookieEnv == "VULNORA_SESSION_COOKIE" &&
+			cfg.MaxRequests >= 7 && os.Getenv("VULNORA_SESSION_COOKIE") != "")
+	for _, def := range executionDefs {
 		// P47.7: enforce R5 eligibility before workflow requests.
 		commandLabDefinition := false
 		for _, commandStep := range def.Steps {
@@ -1106,7 +1113,10 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			// Preserve explicit legacy fixture workflows that the caller opted
 			// into with RequireWorkflows, while the installed automatic catalog
 			// uses the stricter discovered-and-authorized root gate.
-			if !cfg.RequireWorkflows && (!cfg.Active || !cfg.AuthorizeLab || target.Scheme != "http" ||
+			// An explicitly supplied workflow directory is not permission to run
+			// the source-attested localhost R4 object fixture on a remote app.
+			// Retain the old explicit-fixture behavior on exact loopback only.
+			if (!cfg.RequireWorkflows || (target.Hostname() != "127.0.0.1" && target.Hostname() != "::1")) && (!cfg.Active || !cfg.AuthorizeLab || target.Scheme != "http" ||
 				(target.Hostname() != "127.0.0.1" && target.Hostname() != "::1") ||
 				target.Path != "/" || target.RawQuery != "" || !fixtureFound) {
 				report.Stats.WorkflowsSkipped++
@@ -1294,13 +1304,20 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 				item.Outcome = "not_assessed"
 				item.Reason = diagnostic.Reason
 			case result != nil:
-				item.Outcome = "policy_controls_observed"
-				item.Reason = "benign PNG accepted and inert invalid-extension control rejected at validated server-reported security level; no upload vulnerability or execution demonstrated; lab cleanup required"
+				item.Outcome, item.Reason = mutillidaeR3PolicyOutcome(diagnostic)
 			default:
-				item.Outcome = "inconclusive"
-				item.Reason = "bounded upload controls did not establish both expected policy outcomes; manual review required"
+				// A complete bounded test can still produce an unrecognized
+				// response. Preserve only classification signals, not bodies.
+				item.Outcome, item.Reason = mutillidaeR3PolicyOutcome(diagnostic)
 			}
 			report.ParameterAssessments = append(report.ParameterAssessments, item)
+			// Only validated level-0 extension acceptance is a policy finding.
+			// File execution, retrievability and broader impact remain unverified.
+			if runErr == nil {
+				if finding, established := mutillidaeR3ExtensionFinding(diagnostic, item); established {
+					report.Findings = append(report.Findings, finding)
+				}
+			}
 			if item.Outcome == "not_assessed" {
 				report.Stats.WorkflowsSkipped++
 				report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: item.Reason})
@@ -1415,6 +1432,153 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			report.Stats.WorkflowsExecuted++
 			continue
 		}
+		// Real-application R3: discover upload forms automatically, but require
+		// exact form-level write approval. Never assume fixture paths, delete
+		// target-side files, or promote an upload response into PHP execution.
+		if def.ForEach == "form_surface" && len(def.Steps) == 1 && def.Steps[0].Use == "verify.r3_application_upload" {
+			r3Skip := func(reason string) {
+				report.Stats.WorkflowsSkipped++
+				report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: reason})
+			}
+			if !cfg.Active || !cfg.AuthorizeLab || cfg.R3ControlFile == "" || cfg.MaxRequests == 0 {
+				r3Skip("R3 application upload requires -active -authorize-lab, finite budget and exact -r3-control-file approval")
+				continue
+			}
+			if cfg.AuthContextsFile != "" {
+				r3Skip("R3 application upload needs a single explicitly supplied session, not multiple authentication contexts")
+				continue
+			}
+			r3Raw, r3ReadErr := os.ReadFile(cfg.R3ControlFile)
+			if r3ReadErr != nil {
+				r3Skip("R3 application approval file unavailable")
+				continue
+			}
+			r3Approval, r3Err := r3application.Parse(r3Raw)
+			if r3Err != nil || r3Approval.Mode != r3application.Mode {
+				r3Skip("R3 application workflow requires a separate mode=application approval file")
+				continue
+			}
+			if r3Err = r3Approval.Validate(target.String()); r3Err != nil {
+				r3Skip("R3 application approval invalid, unapproved, or outside target origin/path scope")
+				continue
+			}
+			r3Action, _ := url.Parse(r3Approval.ActionURL)
+			if !inScope(r3Action) {
+				r3Skip("R3 application upload action outside scanner scope")
+				continue
+			}
+			if r3Approval.RetrievalURLTemplate != "" {
+				r3Retrieval, _ := url.Parse(strings.Replace(r3Approval.RetrievalURLTemplate, "{filename}", "vulnora-example.txt", 1))
+				if !inScope(r3Retrieval) || riskyAction(r3Retrieval.String()) {
+					r3Skip("R3 application retrieval URL must be an approved read-only endpoint in scanner scope")
+					continue
+				}
+			}
+			r3FormFound := false
+			for _, r3Form := range report.Forms {
+				if r3Form.Action != r3Approval.ActionURL || !strings.EqualFold(r3Form.Method, "POST") || !strings.EqualFold(r3Form.Enctype, "multipart/form-data") {
+					continue
+				}
+				for _, r3Field := range r3Form.Controls {
+					if r3Field.Name == r3Approval.Parameter && r3Field.Type == "file" && !r3Field.Disabled {
+						r3FormFound = true
+						break
+					}
+				}
+				if r3FormFound {
+					break
+				}
+			}
+			if !r3FormFound {
+				r3Skip("approved multipart action and file input not found in automatically discovered forms")
+				continue
+			}
+			r3Needed := r3Approval.PlannedRequests()
+			if report.Stats.RequestsTotal+r3Needed > cfg.MaxRequests || report.Stats.ActiveRequests+r3Needed > workflowActiveLimit {
+				r3Skip("R3 application upload exceeds remaining global or active request budget")
+				continue
+			}
+			r3Cookie := cfg.Cookie
+			if r3Cookie == "" && cfg.SessionCookieEnv != "" {
+				r3Cookie = os.Getenv(cfg.SessionCookieEnv)
+				if r3Cookie == "" {
+					r3Skip("named authentication cookie environment variable unavailable")
+					continue
+				}
+			}
+			r3Evidence := r3application.Execute(ctx, client, r3Approval, r3Cookie, func(method string) {
+				report.Stats.RequestsTotal++
+				report.Stats.ActiveRequests++
+				report.Stats.WorkflowRequests++
+				if method == "GET" {
+					report.Stats.WorkflowHTTPGets++
+				}
+			})
+			report.ParameterAssessments = append(report.ParameterAssessments, ParameterAssessment{
+				Workflow: def.ID, Method: "POST", URL: r3Approval.ActionURL,
+				Parameter: r3Approval.Parameter, Outcome: r3Evidence.Outcome, Reason: r3Evidence.Reason,
+			})
+			if r3Evidence.RetrievalObserved {
+				report.Observations = append(report.Observations, Finding{
+					Kind: "observation", RuleID: def.ID,
+					Name:     "Authorized inert upload retrieved at approved application URL",
+					Severity: "info", Status: "observed", URL: r3Approval.ActionURL,
+					Evidence:       "Fresh per-scan marker was returned by the exact approved retrieval endpoint; no server-side execution attempted",
+					VerifiedEffect: "Harmless uploaded marker retrievable under the approved test context; not evidence of executable upload",
+				})
+			} else if r3Evidence.Outcome == "upload_acceptance_observed" || r3Evidence.Outcome == "upload_response_observed" {
+				report.Observations = append(report.Observations, Finding{
+					Kind: "observation", RuleID: def.ID,
+					Name:     "Authorized multipart upload response observed",
+					Severity: "info", Status: "observed", URL: r3Approval.ActionURL,
+					Evidence: "Bounded inert multipart HTTP response; storage, retrieval and PHP execution not established",
+				})
+			}
+			if r3Approval.PHPExtensionControl {
+				r3ExtensionOutcome := "inconclusive"
+				if r3Evidence.PHPExtensionAccepted {
+					r3ExtensionOutcome = "php_extension_response_accepted"
+				}
+				if r3Evidence.PHPExtensionRejected {
+					r3ExtensionOutcome = "php_extension_response_rejected"
+				}
+				report.ParameterAssessments = append(report.ParameterAssessments, ParameterAssessment{
+					Workflow: def.ID, Method: "POST", URL: r3Approval.ActionURL,
+					Parameter: "php_extension_control", Outcome: r3ExtensionOutcome,
+					Reason: "Plain-text .php extension control only; never assumes script execution or unrestricted upload",
+				})
+				if r3Evidence.PHPExtensionAccepted {
+					report.Observations = append(report.Observations, Finding{
+						Kind: "observation", RuleID: def.ID,
+						Name:     "Plain-text PHP-extension upload response accepted",
+						Severity: "info", Status: "observed", URL: r3Approval.ActionURL,
+						Evidence: "The application returned an approved acceptance marker for inert plain-text .php test input; script execution not tested",
+					})
+				}
+			}
+			for _, extResult := range r3Evidence.ExtensionResults {
+				report.ParameterAssessments = append(report.ParameterAssessments, ParameterAssessment{
+					Workflow: def.ID, Method: "POST", URL: r3Approval.ActionURL,
+					Parameter: r3Approval.Parameter + " (" + extResult.Extension + ")",
+					Outcome:   extResult.Outcome,
+					Reason:    fmt.Sprintf("HTTP %d; profile: %s; declared policy: %s; comparison: %s; %s", extResult.HTTPStatus, extResult.Profile, extResult.Expected, extResult.Comparison, extResult.Reason),
+				})
+				if extResult.Comparison == "unexpected_acceptance_review" {
+					report.Findings = append(report.Findings, Finding{
+						Kind: "potential", RuleID: def.ID,
+						Name:     "Potential upload extension-policy mismatch (" + extResult.Extension + ")",
+						Severity: "info", Status: "potential", URL: r3Approval.ActionURL,
+						Parameter:           r3Approval.Parameter,
+						Evidence:            "Inert " + extResult.Profile + " file with extension " + extResult.Extension + " received an approved acceptance marker and its unique filename echo, despite an operator-declared rejection expectation. The application's stated extension policy and stored-file behavior remain unverified.",
+						CVSSNotScoredReason: "No independently verified file retrieval, code execution, or security impact; operator expectation alone is not proof of a vulnerability.",
+						Remediation:         "Verify intended extension allowlist; reject disallowed types by server-side checks and store uploads outside executable paths.",
+					})
+				}
+			}
+			report.Stats.WorkflowsExecuted++
+			continue
+		}
+
 		if def.ForEach == "form_surface" && len(def.Steps) == 1 && def.Steps[0].Use == "verify.generic_upload_policy_controls" {
 			skip := func(reason string) {
 				report.Stats.WorkflowsSkipped++
@@ -2481,6 +2645,19 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		if skipped {
 			report.Stats.WorkflowsSkipped++
 			report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: "outside selected scope"})
+			continue
+		}
+		// Preflight a complete ordinary HTTP workflow before sending its first
+		// network request. Previously a later http.request could exhaust the
+		// remaining active slots, mark the scan partial, and suppress already
+		// reserved DVWA SQL and HTML checks in the outer scan command.
+		requiredActive, requiredTotal := workflowMinimumRequestBudget(def)
+		if !workflowHasEnoughBudget(report.Stats.ActiveRequests, report.Stats.RequestsTotal,
+			workflowActiveLimit, cfg.MaxRequests, requiredActive, requiredTotal) {
+			report.Stats.WorkflowsSkipped++
+			report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{
+				ID: def.ID, Reason: "not_assessed: insufficient remaining request budget for complete ordinary HTTP workflow",
+			})
 			continue
 		}
 		report.Stats.WorkflowsExecuted++

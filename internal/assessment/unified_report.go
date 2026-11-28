@@ -28,7 +28,7 @@ type EvidenceEntry struct {
 	EvidenceCount        int         `json:"evidence_count,omitempty"`
 	ImpactScope          string      `json:"impact_scope,omitempty"`
 	CVSS                 *CVSSRating `json:"cvss,omitempty"`
-	CVSSNotScoredReason string     `json:"cvss_not_scored_reason,omitempty"`
+	CVSSNotScoredReason  string      `json:"cvss_not_scored_reason,omitempty"`
 	Evidence             string      `json:"evidence,omitempty"`
 	Exploitability       string      `json:"exploitability,omitempty"`
 	VerifiedEffect       string      `json:"verified_effect,omitempty"`
@@ -61,6 +61,7 @@ type SourceSummary struct {
 }
 
 type UnifiedReport struct {
+	R3Assessments       []R3AssessmentRow        `json:"r3_assessments,omitempty"`
 	WorkflowOutcomes    []WorkflowLedgerEntry    `json:"workflow_outcomes"`
 	AdvisoryReview      []AdvisoryReviewRow      `json:"advisory_review"`
 	CompatibilityReview []CompatibilityReviewRow `json:"application_compatibility_review"`
@@ -78,7 +79,7 @@ type UnifiedReport struct {
 	Observations        []EvidenceEntry          `json:"observations"`
 	NegativeControls    []EvidenceEntry          `json:"negative_controls"`
 	ManualEvidence      []EvidenceEntry          `json:"manual_evidence"`
-	NativeR2LabReviews  []NativeR2LabReview       `json:"r2_native_lab_reviews,omitempty"`
+	NativeR2LabReviews  []NativeR2LabReview      `json:"r2_native_lab_reviews,omitempty"`
 	Summary             map[string]int           `json:"summary"`
 	Limitations         []string                 `json:"limitations"`
 }
@@ -113,13 +114,18 @@ type finding struct {
 	ExploitabilityStatus string      `json:"exploitability_status,omitempty"`
 	ImpactScope          string      `json:"impact_scope"`
 	CVSS                 *CVSSRating `json:"cvss"`
-	CVSSNotScoredReason string `json:"cvss_not_scored_reason,omitempty"`
+	CVSSNotScoredReason  string      `json:"cvss_not_scored_reason,omitempty"`
 	Limitations          string      `json:"limitations"`
 	Description          string      `json:"description"`
 	Remediation          string      `json:"remediation"`
 }
 type sourceReport struct {
-	R2NativeLab *nativeR2LabSource `json:"r2_native_lab"`
+	MutillidaeSecurity *struct {
+		OriginalLevel string `json:"original_level"`
+		VerifiedLevel string `json:"verified_level"`
+		Status        string `json:"status"`
+	} `json:"mutillidae_security"`
+	R2NativeLab        *nativeR2LabSource `json:"r2_native_lab"`
 	NativeR2Regression *struct {
 		AdvisoryID           string `json:"advisory_id"`
 		TestCommit           string `json:"test_commit"`
@@ -404,8 +410,12 @@ func BuildUnifiedReport(paths []string, manualPath string) (UnifiedReport, error
 			auth = s.AuthStatus
 		}
 		r.CompatibilityReview = append(r.CompatibilityReview, compatibilityReview(fn, s.Target, auth, s.Forms, s.ParameterAssessments)...)
+		r.R3Assessments = append(r.R3Assessments, buildR3Rows(fn, s, auth)...)
 		r.addR2NativeLabReview(s.R2NativeLab, fn)
 		r.Sources = append(r.Sources, SourceSummary{File: fn, SHA256: digest, Target: s.Target, Assessment: s.Assessment, Status: s.Status, SecurityLevel: s.SecurityLevel, Authentication: auth, Findings: len(s.Findings), Requests: s.Requests})
+		// Source count and SHA256 above describe the unmodified input.
+		// Only the derived evidence table is reconciled below.
+		reconcileSourceDVWAXSS(&s)
 		if v := s.PHPVersionEvidence; v != nil {
 			status := v.Status
 			if status != "observed" && status != "not_assessed" && status != "inconclusive" {
@@ -652,6 +662,18 @@ func BuildUnifiedReport(paths []string, manualPath string) (UnifiedReport, error
 				category = "Controlled path traversal"
 			case "generic-sql-get", "generic-sql-post":
 				category = "SQL injection"
+			case "dvwa-automatic-sql-blind-confirm":
+				category = "DVWA bounded blind SQL injection"
+			case "mutillidae-automatic-r5-command":
+				category = "Mutillidae bounded command injection"
+			case "dvwa-automatic-r1-file-inclusion":
+				category = "DVWA file selection / inclusion verification"
+			case "dvwa-automatic-r7-traversal":
+				category = "DVWA controlled directory traversal"
+			case "dvwa-automatic-r8-weak-session":
+				category = "DVWA auxiliary cookie predictability"
+			case "dvwa-r8-authz-nonadmin":
+				category = "DVWA cross-role authorization"
 			case "php-controlled-command-vulnerable", "php-controlled-command-secure":
 				category = "Controlled command injection"
 			case "php-controlled-deserialization-vulnerable", "php-controlled-deserialization-secure":
@@ -698,6 +720,11 @@ func BuildUnifiedReport(paths []string, manualPath string) (UnifiedReport, error
 				r.Observations = append(r.Observations, entry)
 			case "observed":
 				entry.Exploitability = "not_established"
+				r.Observations = append(r.Observations, entry)
+			case "file_selection_observed", "controlled_file_inclusion_verified", "controlled_path_traversal_verified", "predictable_demo_cookie_sequence_verified", "nonadmin_admin_only_user_listing_verified", "confirmed_lab_blind_boolean_sqli", "fixed_command_output_verified":
+				// Control evidence, not a second confirmed vulnerability.
+				// The singular confirmed R1/R7 finding is carried in s.Findings.
+				entry.Exploitability = "bounded_controls_only"
 				r.Observations = append(r.Observations, entry)
 			}
 		}

@@ -162,7 +162,7 @@ func mutillidaeCredentialLogin(ctx context.Context, base string, baseClient *htt
 			reader = strings.NewReader(form)
 		}
 		reqCtx := ctx
-		if method == http.MethodGet && path == mutSecurityToggle && requestedSecurity == "5" {
+		if method == http.MethodGet && path == mutSecurityToggle && (requestedSecurity == "0" || requestedSecurity == "5") {
 			reqCtx = context.WithValue(ctx, mutSecurityTogglePermit{}, true)
 		}
 		req, err := http.NewRequestWithContext(reqCtx, method, origin+path, reader)
@@ -239,8 +239,8 @@ func mutillidaeCredentialLogin(ctx context.Context, base string, baseClient *htt
 	diagnostic := &MutillidaeSecurityDiagnostic{Status: "observed", OriginalLevel: mutReadSecurityLevel(protected)}
 	if requestedSecurity != "" {
 		diagnostic.RequestedLevel = requestedSecurity
-		if requestedSecurity != "5" {
-			return "", nil, errors.New("only Mutillidae security level 5 can be initialized")
+		if requestedSecurity != "0" && requestedSecurity != "5" {
+			return "", nil, errors.New("only authorized Mutillidae lab security levels 0 and 5 can be initialized")
 		}
 		// The actual Mutillidae handler cycles 0 -> 1 -> 5 -> 0. Never
 		// toggle on an unreadable or unexpected level.
@@ -248,8 +248,8 @@ func mutillidaeCredentialLogin(ctx context.Context, base string, baseClient *htt
 		if current == "" {
 			return "", nil, errors.New("Mutillidae original security level cannot be verified; no changes attempted")
 		}
-		for current != "5" {
-			if current != "0" && current != "1" {
+		for current != requestedSecurity {
+			if _, ok := mutNextSecurityLevel(current); !ok {
 				return "", nil, errors.New("unexpected Mutillidae security level; no further changes")
 			}
 			if diagnostic.Toggles >= 2 {
@@ -277,9 +277,9 @@ func mutillidaeCredentialLogin(ctx context.Context, base string, baseClient *htt
 				return "", nil, errors.New("post-toggle authenticated page unavailable")
 			}
 			observed := mutReadSecurityLevel(nextPage)
-			expected := "1"
-			if current == "1" {
-				expected = "5"
+			expected, ok := mutNextSecurityLevel(current)
+			if !ok {
+				return "", nil, errors.New("unexpected Mutillidae security level; stopped")
 			}
 			if observed != expected {
 				return "", nil, fmt.Errorf("Mutillidae security transition was not verified (expected %s); stopped", expected)

@@ -67,7 +67,7 @@ func TestMutillidaeUploadBoundedUnknownLevelDoesNotSubmit(t *testing.T) {
 		if r.Method == "POST" {
 			posts++
 		}
-		fmt.Fprint(w, `<p>Security Level: 0</p><form method="POST" enctype="multipart/form-data"><input type="file" name="filename"><input type="submit" name="upload-file-php-submit-button"></form>`)
+		fmt.Fprint(w, `<p>Security Level: 4</p><form method="POST" enctype="multipart/form-data"><input type="file" name="filename"><input type="submit" name="upload-file-php-submit-button"></form>`)
 	}))
 	defer srv.Close()
 	var d contract.MutillidaeUploadDiagnostic

@@ -429,6 +429,22 @@ func (d Definition) Validate(reg Registry) error {
 				s.Status != 0 || s.Seconds != 0 || s.Mode != "" {
 				return errors.New("session evidence requires one fixed read-only correlation step")
 			}
+		case "verify.r3_application_upload":
+			// The operator obtains the exact approved form and bounded benign
+			// request settings at runtime, never from declarative step fields.
+			// It is observation-only: upload success cannot assert PHP execution.
+			if d.ID != "r3-application-upload" || d.ForEach != "form_surface" ||
+				d.Kind != "observation" || d.VulnerabilityID != "" ||
+				d.Requires != "" || d.Provides != "" || len(d.Steps) != 1 || i != 0 ||
+				d.Result.Status != "observed" || d.Result.ConfirmedWhen != s.SaveAs ||
+				s.Value != "" || s.Path != "" || s.Input != "" || s.Body != "" ||
+				s.Parameter != "" || s.Method != "" || s.AuthContext != "" ||
+				s.Baseline != "" || s.ReferenceProof != "" || s.Header != "" ||
+				s.BodyInput != "" || s.TestedProof != "" || s.ExpectedAccess != "" ||
+				s.DenyMarker != "" || s.Status != 0 || s.Seconds != 0 || s.Mode != "" ||
+				s.FalseHTTPStatus != 0 || s.RegionTag != "" || s.ReflectionPrefix != "" {
+				return fmt.Errorf("step %d: generic R3 application upload requires one approved observation-only form operation", i)
+			}
 		case "verify.generic_upload_policy_controls":
 			if d.ForEach != "form_surface" || d.Kind != "observation" || d.VulnerabilityID != "" || d.Provides != "" || len(d.Steps) != 1 || i != 0 || d.Result.Status != "observed" || d.Result.ConfirmedWhen != s.SaveAs || s.Value != "r3_approved_lab" || s.Path != "" || s.Input != "" || s.Body != "" || s.Parameter != "" || s.Method != "" || s.AuthContext != "" || s.Baseline != "" || s.ReferenceProof != "" || s.Header != "" || s.BodyInput != "" || s.TestedProof != "" || s.ExpectedAccess != "" || s.DenyMarker != "" || s.Status != 0 || s.Seconds != 0 || s.Mode != "" {
 				return errors.New("R3 generic upload policy requires one fixed lab observation operation")

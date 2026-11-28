@@ -1,0 +1,11 @@
+{
+  "id": "r3-application-upload",
+  "kind": "observation",
+  "for_each": "form_surface",
+  "name": "R3 authorized real-application multipart upload assessment",
+  "severity": "info",
+  "description": "Discover real PHP multipart forms and send a unique inert upload only with exact, independently configured write approval. Optional same-origin retrieval and plain-text PHP-extension policy controls. Never claims PHP execution without execution evidence.",
+  "remediation": "Apply server-side content and extension validation, store files outside executable roots and enforce access controls.",
+  "steps": [{"use":"verify.r3_application_upload", "save_as":"r3_application_result"}],
+  "result": {"confirmed_when":"r3_application_result", "status":"observed"}
+}

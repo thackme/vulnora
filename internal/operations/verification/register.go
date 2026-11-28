@@ -10,6 +10,7 @@ func Register(reg contract.Registry) {
 	reg["verify.mutillidae_upload_bounded"] = MutillidaeUploadBounded
 	reg["verify.form_surface"] = FormSurface
 	reg["verify.generic_upload_policy_controls"] = R3GenericUploadControls
+	reg["verify.r3_application_upload"] = R3ApplicationUpload
 	reg["verify.php_serialized_post_controls"] = PHPSerializedPOSTControls
 	reg["verify.session_evidence"] = SessionEvidence
 	reg["verify.chain_dependency"] = ChainDependency

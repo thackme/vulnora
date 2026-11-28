@@ -1,6 +1,7 @@
 package assessment
 
 import (
+	"net/url"
 	"strconv"
 	"strings"
 )
@@ -24,6 +25,7 @@ type MatrixRow struct {
 	VerifiedEffect           string         `json:"verified_effect,omitempty"`
 	Confidence               string         `json:"confidence"`
 	CWE                      string         `json:"cwe,omitempty"`
+	CWEName                  string         `json:"cwe_name,omitempty"`
 	OWASP                    string         `json:"owasp,omitempty"`
 	MappingBasis             string         `json:"mapping_basis"`
 	Exploitability           string         `json:"exploitability"`
@@ -37,32 +39,73 @@ type MatrixRow struct {
 	Limitations              string         `json:"limitations"`
 }
 
+// controlledTraversalFixture disambiguates the R7 file-parameter canary from
+// the R1 include/require canary. Taxonomy describes the documented weakness,
+// not proof of additional file access or broader exploitability.
+func controlledTraversalFixture(e EvidenceEntry) bool {
+	if !strings.EqualFold(strings.TrimSpace(e.Parameter), "file") {
+		return false
+	}
+	u, err := url.Parse(e.Endpoint)
+	return err == nil && strings.EqualFold(u.Path, "/traversal-vulnerable.php")
+}
+
 func taxonomy(e EvidenceEntry) (string, string) {
+	const injection = "A05:2025 Injection"
+	const misconfiguration = "A02:2025 Security Misconfiguration"
+	const accessControl = "A01:2025 Broken Access Control"
 	switch e.VulnerabilityID {
-	case "php.controlled_command_injection":
-		return "CWE-78", "A05:2025 Injection"
-	case "php.sql_boolean_injection":
-		return "CWE-89", "A05:2025 Injection"
+	case "php.controlled_command_injection", "php.command_injection":
+		return "CWE-78", injection
+	case "php.sql_boolean_injection", "php.sql_injection_bounded_sqlite_lab":
+		return "CWE-89", injection
+	case "php.path_traversal_bounded_document_root_escape":
+		return "CWE-22", accessControl
+	case "php.file_path_control":
+		if controlledTraversalFixture(e) {
+			return "CWE-22", accessControl
+		}
+		return "CWE-98", injection
 	case "php.browser_verified_xss":
-		return "CWE-79", "A05:2025 Injection"
+		return "CWE-79", injection
 	case "php.unsafe_object_deserialization":
 		return "CWE-502", "A08:2025 Software or Data Integrity Failures"
-	case "php.technology_disclosure", "php.configuration_exposure":
-		return "", "A02:2025 Security Misconfiguration"
+	case "php.broken_object_authorization":
+		return "CWE-639", accessControl
+	case "php.configuration_exposure":
+		// Do not turn a potential phpinfo guess into a confirmed disclosure.
+		if strings.EqualFold(e.Classification, "confirmed") &&
+			strings.EqualFold(e.Category, "Exposed PHP configuration page") {
+			return "CWE-200", misconfiguration
+		}
+		return "", misconfiguration
+	case "php.technology_disclosure":
+		// X-Powered-By / version identification alone is not specific enough.
+		return "", misconfiguration
 	}
-	switch strings.ToLower(e.Category) {
+	switch strings.ToLower(strings.TrimSpace(e.Category)) {
+	case "exposed php configuration page":
+		if strings.EqualFold(e.Classification, "confirmed") {
+			return "CWE-200", misconfiguration
+		}
+		return "", misconfiguration
 	case "controlled local file inclusion canary observed", "controlled file inclusion":
-		return "CWE-98", "A05:2025 Injection"
+		if controlledTraversalFixture(e) {
+			return "CWE-22", accessControl
+		}
+		return "CWE-98", injection
 	case "controlled path traversal":
-		return "CWE-22", "A01:2025 Broken Access Control"
-	case "command injection", "controlled command injection", "controlled php shell metacharacter interpretation in local lab":
-		return "CWE-78", "A05:2025 Injection"
-	case "sql injection":
-		return "CWE-89", "A05:2025 Injection"
+		return "CWE-22", accessControl
+	case "command injection", "controlled command injection", "controlled php shell metacharacter interpretation in local lab",
+		"bounded command interpretation in explicitly authorized dvwa low lab",
+		"bounded command interpretation in owned loopback php fixture":
+		return "CWE-78", injection
+	case "controlled sqlite query manipulation verified in owned loopback php fixture", "sql injection":
+		return "CWE-89", injection
 	case "reflected xss":
-		return "CWE-79", "A05:2025 Injection"
+		return "CWE-79", injection
 	case "php technology disclosure", "potentially exposed phpinfo page":
-		return "", "A02:2025 Security Misconfiguration"
+		return "", misconfiguration
 	default:
 		return "", ""
 	}
@@ -149,7 +192,7 @@ func (r UnifiedReport) Matrix() []MatrixRow {
 				riskBasis = "Only the bounded behavior described by the evidence was verified. Business impact, additional prerequisites and unrestricted exploitation require separate validation."
 			}
 			priority := calculatePriorityScore(g.label, severity, verifiedEffect)
-			out = append(out, MatrixRow{CVSS: e.CVSS, CVSSNotScoredReason: e.CVSSNotScoredReason, PriorityScore: priority, VerifiedEffect: verifiedEffect, ExploitabilityAssessment: assessmentLabel, Reference: g.label + ":" + strconv.Itoa(len(out)+1), Group: g.label, Category: e.Category, Endpoint: e.Endpoint, Parameter: e.Parameter, Classification: e.Classification, Severity: severity, RiskReview: risk, RiskLevel: level, RiskBasis: riskBasis, ImpactScope: impact, Confidence: g.confidence, CWE: cwe, OWASP: ow, MappingBasis: basis, Exploitability: effect, ExploitabilityStatus: status, SourceExploitability: e.Exploitability, ConfidenceBasis: confidenceBasis, Evidence: e.Evidence, Sources: sources, Remediation: e.Remediation, Limitations: e.Limitations})
+			out = append(out, MatrixRow{CVSS: e.CVSS, CVSSNotScoredReason: e.CVSSNotScoredReason, PriorityScore: priority, VerifiedEffect: verifiedEffect, ExploitabilityAssessment: assessmentLabel, Reference: g.label + ":" + strconv.Itoa(len(out)+1), Group: g.label, Category: e.Category, Endpoint: e.Endpoint, Parameter: e.Parameter, Classification: e.Classification, Severity: severity, RiskReview: risk, RiskLevel: level, RiskBasis: riskBasis, ImpactScope: impact, Confidence: g.confidence, CWE: cwe, CWEName: cweName(cwe), OWASP: ow, MappingBasis: basis, Exploitability: effect, ExploitabilityStatus: status, SourceExploitability: e.Exploitability, ConfidenceBasis: confidenceBasis, Evidence: e.Evidence, Sources: sources, Remediation: e.Remediation, Limitations: e.Limitations})
 		}
 	}
 	return out

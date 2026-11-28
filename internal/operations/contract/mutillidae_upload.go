@@ -12,7 +12,8 @@ type MutillidaeUploadSettings struct {
 }
 type MutillidaeUploadDiagnostic struct {
 	Requests                   int
-	Positive, Negative, Reason string
+	Positive, Negative, Reason, SecurityLevel string
+	PositiveSignals, NegativeSignals string // classification-only metadata; never raw response bytes
 }
 type mutUploadKey struct{}
 type mutUploadSinkKey struct{}
