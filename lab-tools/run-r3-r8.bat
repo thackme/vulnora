@@ -30,5 +30,6 @@ echo R3 preflight blocked: an earlier upload proof is present.
 echo Remove ONLY the disposable lab proof files if you own this lab:
 echo   %ROOT%\lab\upload-vulnerable\received\vulnora-r3-allowed.txt
 echo   %ROOT%\lab\upload-vulnerable\received\vulnora-r3-exec.php
-echo Then rerun. No files have been deleted.
+echo After stopping PHP: powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\lab-tools\Reset-R3Lab.ps1" -LabRoot ".\lab"
+echo Then restart PHP and rerun. No files have been deleted.
 exit /b 2
