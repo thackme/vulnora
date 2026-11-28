@@ -113,9 +113,7 @@ func ingest(r *report, path string, seen map[string]bool) error {
 	if s.Status != "completed" || s.Target == "" || s.Stats.Errors != 0 {
 		return fmt.Errorf("%s: only completed, zero-error scans accepted as evidence", path)
 	}
-	if len(s.Assessments) == 0 {
-		return fmt.Errorf("%s: no parameter assessments", path)
-	}
+	startEvidence := len(r.Evidence)
 	r.Sources[path] = h
 	for _, a := range s.Assessments {
 		area, category := relevant(a.Workflow)
@@ -158,6 +156,12 @@ func ingest(r *report, path string, seen map[string]bool) error {
 			notes = "explicitly authorized lab control only"
 		}
 		r.Evidence = append(r.Evidence, evidence{Area: area, Source: path, SHA256: h, Target: s.Target, Workflow: a.Workflow, Outcome: a.Outcome, Category: category, Notes: notes})
+	}
+	if err := ingestExtended(r, path, h, seen); err != nil {
+		return err
+	}
+	if len(s.Assessments) == 0 && len(r.Evidence) == startEvidence {
+		return fmt.Errorf("%s: no recognized evidence or parameter assessments", path)
 	}
 	return nil
 }
@@ -275,5 +279,5 @@ func main() {
 		fmt.Fprintln(os.Stderr, e)
 		os.Exit(1)
 	}
-	fmt.Printf("P368: %s; accepted evidence records %d; pending scope %d/%d; %s\n", r.Decision, len(r.Evidence), r.PendingScope, r.ScopeEntries, *output)
+	fmt.Printf("P368: %s; mapped evidence records %d; pending scope %d/%d; %s\n", r.Decision, len(r.Evidence), r.PendingScope, r.ScopeEntries, *output)
 }
