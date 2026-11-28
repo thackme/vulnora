@@ -3277,6 +3277,10 @@ func sameOrigin(a, b *url.URL) bool {
 	return strings.EqualFold(a.Scheme, b.Scheme) && strings.EqualFold(a.Host, b.Host)
 }
 func WriteJSON(path string, report Report) error {
+	// The CLI can append validated Chromium DVWA findings after Scan returns.
+	// Reapply the same evidence-scoped taxonomy at the final output boundary
+	// so late verified findings receive CWE/OWASP in raw scan JSON too.
+	annotateScanFindingTaxonomy(&report)
 	data, err := json.MarshalIndent(report, "", "  ")
 	if err != nil {
 		return err
