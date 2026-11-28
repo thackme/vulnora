@@ -111,18 +111,18 @@ func verifyR2NativeAcceptance(stageRoot, manifest string) (*scanner.R2NativeLabE
 	}
 	digest := sha256.Sum256(data)
 	return &scanner.R2NativeLabEvidence{
-		Status: "verified_in_isolated_lab",
-		Decision: record.Decision,
-		AffectedPHP: record.AffectedPHP,
-		FixedPHP: record.FixedPHP,
-		ChecksPassed: 14,
-		ChecksTotal: 14,
-		ArtifactsVerified: 8,
-		ArtifactsTotal: 8,
-		ManifestSHA256: hex.EncodeToString(digest[:]),
-		ObservedEffect: "ASan heap-use-after-free in instrumented PHP 8.3.36; PHP 8.3.37 fixed control passed",
+		Status:               "verified_in_isolated_lab",
+		Decision:             record.Decision,
+		AffectedPHP:          record.AffectedPHP,
+		FixedPHP:             record.FixedPHP,
+		ChecksPassed:         14,
+		ChecksTotal:          14,
+		ArtifactsVerified:    8,
+		ArtifactsTotal:       8,
+		ManifestSHA256:       hex.EncodeToString(digest[:]),
+		ObservedEffect:       "ASan heap-use-after-free in instrumented PHP 8.3.36; PHP 8.3.37 fixed control passed",
 		TargetExploitability: "not_established",
-		Reason: "Independent tracked-allocator native lab: not evidence of a native fault in the scanned FPM container or of remote code execution.",
+		Reason:               "Independent tracked-allocator native lab: not evidence of a native fault in the scanned FPM container or of remote code execution.",
 	}, nil
 }
 
@@ -130,11 +130,11 @@ func verifyR2NativeAcceptance(stageRoot, manifest string) (*scanner.R2NativeLabE
 // The originals and their previously verified logs are never overwritten.
 func runR2NativeLab(parent context.Context, scanOutput string) (*scanner.R2NativeLabEvidence, error) {
 	result := &scanner.R2NativeLabEvidence{
-		Status: "inconclusive",
-		AffectedPHP: "8.3.36",
-		FixedPHP: "8.3.37",
+		Status:               "inconclusive",
+		AffectedPHP:          "8.3.36",
+		FixedPHP:             "8.3.37",
 		TargetExploitability: "not_established",
-		Reason: "R2 native laboratory run did not complete; no memory vulnerability is confirmed by this run.",
+		Reason:               "R2 native laboratory run did not complete; no memory vulnerability is confirmed by this run.",
 	}
 	outputDir := filepath.Dir(scanOutput)
 	if err := os.MkdirAll(outputDir, 0700); err != nil {
@@ -169,6 +169,9 @@ func runR2NativeLab(parent context.Context, scanOutput string) (*scanner.R2Nativ
 		content, err := os.ReadFile(filepath.Join(source, name))
 		if err != nil {
 			return result, fmt.Errorf("R2 lab source %s unavailable: %w", name, err)
+		}
+		if strings.HasSuffix(name, ".sh") {
+			content = []byte(strings.ReplaceAll(string(content), "\r\n", "\n"))
 		}
 		if err := os.WriteFile(filepath.Join(stage, name), content, 0600); err != nil {
 			return result, err
