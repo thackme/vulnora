@@ -34,8 +34,13 @@ func TestV09935ConsolidateMatchingAdvisoriesPreservesSources(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(data), "Consolidated advisory applicability review") || !strings.Contains(string(data), "b.json") {
-		t.Fatal("HTML missing grouped provenance")
+	if !strings.Contains(string(data), "Consolidated advisory applicability review") ||
+		!strings.Contains(string(data), "<th>Source count</th>") ||
+		!strings.Contains(string(data), "<td>CVE-FIXTURE-1</td><td>upstream_fixed_range</td><td>not_demonstrated</td><td>upstream_range_only_vendor_review_required</td><td>2</td>") {
+		t.Fatal("HTML missing anonymized grouped source count")
+	}
+	if strings.Contains(string(data), "a.json") || strings.Contains(string(data), "b.json") {
+		t.Fatal("HTML exposed source filenames; provenance belongs in JSON/Markdown")
 	}
 }
 func TestV09935ConflictingAdvisoryEvidenceIsNotCollapsed(t *testing.T) {
