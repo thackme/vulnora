@@ -281,14 +281,18 @@ Test-Path .\examples\approvals\r3-local-8080.json
 
 ## 9.2 Reset only the known R3 lab outputs before repeating
 
-A successful R3 check creates files under the disposable laboratory directory. To make an **absent-before-upload** assertion meaningful on a second scan, first **stop the PHP server** and delete only these two *known generated fixtures*:
+The R3 execution proof requires an HTTP 404 **before upload**. A previous test may have left the inert text proof or fixed harmless PHP echo script in the disposable lab. In that case the next scan must report **inconclusive**: do not relabel stale evidence as confirmed.
+
+Stop the PHP lab before reset. From the repository root run:
 
 ```powershell
-Remove-Item -LiteralPath .\lab\upload-vulnerable\received\vulnora-r3-allowed.txt -ErrorAction SilentlyContinue
-Remove-Item -LiteralPath .\lab\upload-vulnerable\received\vulnora-r3-exec.php -ErrorAction SilentlyContinue
+# Optional preview
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\lab-tools\Reset-R3Lab.ps1 -LabRoot .\lab -WhatIf
+# Remove only verified, known generated fixture files
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\lab-tools\Reset-R3Lab.ps1 -LabRoot .\lab
 ```
 
-Do not remove unrelated files. Start the PHP server again using `start_lab.bat`. The separate Python harness described later uses a temporary copy and resets its own fixture automatically.
+The reset helper checks the exact fixture signatures and file contents, refuses symlinks, and will not delete unexpected files. If your PHP server uses a different **owned Vulnora lab document root**, explicitly provide that path with `-LabRoot`. Restart the PHP server using `start_lab.bat` and rerun the authorized scan; report generation is offline and cannot turn earlier inconclusive source evidence into confirmation. The Python harness uses a disposable lab and already resets its files.
 
 ## 9.3 Enable the two R8 fixture approvals
 
