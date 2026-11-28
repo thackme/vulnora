@@ -515,35 +515,28 @@ Use this checklist before calling a new laptop installation verified:
 **Essential one-screen sequence (Windows)**
 
 ```powershell
-# First-time checkout
+# One-time clone
 cd $HOME\Downloads
 git clone --depth 1 --single-branch --branch clean-clone-ready https://github.com/thackme/vulnora.git vulnora-clean-test
 cd .\vulnora-clean-test
 
-# Update later (not needed immediately after cloning)
+# For subsequent updates (not necessary immediately after cloning)
 git pull --ff-only origin clean-clone-ready
 
-# Validate and build
+# Tests, build and inventory
 go test ./... -count=1
 .\build.bat
 .\vulnora.exe list
 
-# Start lab in a SECOND PowerShell terminal
-.\start_lab.bat
-
-# Then, in the scan terminal, approve controlled R8 fixtures
+# Run the lab in a separate terminal: .\start_lab.bat
+# In the original terminal:
 $env:VULNORA_R8_AUTHZ_APPROVED = "YES"
 $env:VULNORA_R8_LIFECYCLE_APPROVED = "YES"
-
-# Run approved automatic scan
-.\vulnora.exe scan `
-  -u http://127.0.0.1:8080/ -scope path `
+.\vulnora.exe scan -u http://127.0.0.1:8080/ -scope path `
   -r3-control-file .\examples\approvals\r3-local-8080.json `
-  -fi-canary r1-fi-canary.txt `
-  -fi-marker VULNORA_R1_PAIRED_CANARY_2026_65 `
-  -active -authorize-lab `
-  -max-pages 60 -max-requests 240 -max-active-requests 80 `
-  -timeout 10s -output .\local-r3-r8.json
+  -fi-canary r1-fi-canary.txt -fi-marker VULNORA_R1_PAIRED_CANARY_2026_65 `
+  -active -authorize-lab -max-pages 60 -max-requests 240 `
+  -max-active-requests 80 -timeout 10s -output .\local-r3-r8.json
 ```
 
 **References:** [Clean GitHub source branch](https://github.com/thackme/vulnora/tree/clean-clone-ready) · [Reusable R3 approval](https://github.com/thackme/vulnora/blob/clean-clone-ready/examples/approvals/r3-local-8080.json) · [GitHub CI checks](https://github.com/thackme/vulnora/actions)
