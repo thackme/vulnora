@@ -28,6 +28,7 @@ type MatrixRow struct {
 	CWEName                  string         `json:"cwe_name,omitempty"`
 	OWASP                    string         `json:"owasp,omitempty"`
 	MappingBasis             string         `json:"mapping_basis"`
+	TaxonomyNotAssignedReason string       `json:"taxonomy_not_assigned_reason,omitempty"`
 	Exploitability           string         `json:"exploitability"`
 	ExploitabilityStatus     string         `json:"exploitability_status"`
 	ExploitabilityAssessment string         `json:"exploitability_assessment"`
@@ -148,6 +149,45 @@ func annotateEvidenceTaxonomy(entries []EvidenceEntry) {
 	}
 }
 
+// FindingTaxonomy is the shared evidence-scoped mapping for raw scan JSON and
+// offline reports. Missing weakness identifiers are explicit, not fabricated.
+type FindingTaxonomy struct {
+	CWE               string
+	CWEName           string
+	OWASP             string
+	MappingBasis      string
+	NotAssignedReason string
+}
+
+// AssessFindingTaxonomy makes the offline reporting taxonomy available to the
+// scanner without duplicating or weakening the decision rules.
+func AssessFindingTaxonomy(vulnerabilityID, category, classification, endpoint, parameter, evidence string) FindingTaxonomy {
+	e := EvidenceEntry{
+		VulnerabilityID: vulnerabilityID,
+		Category: category,
+		Classification: classification,
+		Endpoint: endpoint,
+		Parameter: parameter,
+		Evidence: evidence,
+	}
+	cwe, owasp := taxonomy(e)
+	result := FindingTaxonomy{CWE: cwe, CWEName: cweName(cwe), OWASP: owasp}
+	if cwe != "" || owasp != "" {
+		result.MappingBasis = "indicative_taxonomy_not_additional_proof"
+	}
+	if cwe == "" || owasp == "" {
+		switch {
+		case vulnerabilityID == "php.technology_disclosure" || strings.EqualFold(category, "PHP technology disclosure"):
+			result.NotAssignedReason = "Technology/version header disclosure alone does not establish a specific CWE weakness; OWASP A02 is a configuration category, not proof of sensitive information exposure."
+		case strings.EqualFold(category, "Reflected input (XSS requires further verification)"):
+			result.NotAssignedReason = "Benign reflected input does not demonstrate XSS. HTML escaping was observed or script execution remains unverified; do not assign CWE-79 or OWASP Injection without stronger evidence."
+		default:
+			result.NotAssignedReason = "Available evidence does not support assigning both a specific CWE and OWASP category."
+		}
+	}
+	return result
+}
+
 func (r UnifiedReport) Matrix() []MatrixRow {
 	out := []MatrixRow{}
 	groups := []struct {
@@ -229,7 +269,7 @@ func (r UnifiedReport) Matrix() []MatrixRow {
 				riskBasis = "Only the bounded behavior described by the evidence was verified. Business impact, additional prerequisites and unrestricted exploitation require separate validation."
 			}
 			priority := calculatePriorityScore(g.label, severity, verifiedEffect)
-			out = append(out, MatrixRow{CVSS: e.CVSS, CVSSNotScoredReason: e.CVSSNotScoredReason, PriorityScore: priority, VerifiedEffect: verifiedEffect, ExploitabilityAssessment: assessmentLabel, Reference: g.label + ":" + strconv.Itoa(len(out)+1), Group: g.label, Category: e.Category, Endpoint: e.Endpoint, Parameter: e.Parameter, Classification: e.Classification, Severity: severity, RiskReview: risk, RiskLevel: level, RiskBasis: riskBasis, ImpactScope: impact, Confidence: g.confidence, CWE: cwe, CWEName: cweName(cwe), OWASP: ow, MappingBasis: basis, Exploitability: effect, ExploitabilityStatus: status, SourceExploitability: e.Exploitability, ConfidenceBasis: confidenceBasis, Evidence: e.Evidence, Sources: sources, Remediation: e.Remediation, Limitations: e.Limitations})
+			out = append(out, MatrixRow{CVSS: e.CVSS, CVSSNotScoredReason: e.CVSSNotScoredReason, PriorityScore: priority, VerifiedEffect: verifiedEffect, ExploitabilityAssessment: assessmentLabel, Reference: g.label + ":" + strconv.Itoa(len(out)+1), Group: g.label, Category: e.Category, Endpoint: e.Endpoint, Parameter: e.Parameter, Classification: e.Classification, Severity: severity, RiskReview: risk, RiskLevel: level, RiskBasis: riskBasis, ImpactScope: impact, Confidence: g.confidence, CWE: cwe, CWEName: cweName(cwe), OWASP: ow, MappingBasis: basis, TaxonomyNotAssignedReason: AssessFindingTaxonomy(e.VulnerabilityID, e.Category, e.Classification, e.Endpoint, e.Parameter, e.Evidence).NotAssignedReason, Exploitability: effect, ExploitabilityStatus: status, SourceExploitability: e.Exploitability, ConfidenceBasis: confidenceBasis, Evidence: e.Evidence, Sources: sources, Remediation: e.Remediation, Limitations: e.Limitations})
 		}
 	}
 	return out
