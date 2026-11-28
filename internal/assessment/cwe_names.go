@@ -14,8 +14,12 @@ func cweName(id string) string {
 		return "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
 	case "CWE-98":
 		return "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion')"
+	case "CWE-183":
+		return "Permissive List of Allowed Inputs"
 	case "CWE-200":
 		return "Exposure of Sensitive Information to an Unauthorized Actor"
+	case "CWE-434":
+		return "Unrestricted Upload of File with Dangerous Type"
 	case "CWE-502":
 		return "Deserialization of Untrusted Data"
 	case "CWE-639":

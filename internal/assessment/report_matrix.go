@@ -54,6 +54,7 @@ func taxonomy(e EvidenceEntry) (string, string) {
 	const injection = "A05:2025 Injection"
 	const misconfiguration = "A02:2025 Security Misconfiguration"
 	const accessControl = "A01:2025 Broken Access Control"
+	const insecureDesign = "A06:2025 Insecure Design"
 	switch e.VulnerabilityID {
 	case "php.controlled_command_injection", "php.command_injection":
 		return "CWE-78", injection
@@ -70,6 +71,17 @@ func taxonomy(e EvidenceEntry) (string, string) {
 		return "CWE-79", injection
 	case "php.unsafe_object_deserialization":
 		return "CWE-502", "A08:2025 Software or Data Integrity Failures"
+	case "php.executable_upload":
+		// Only a fixed harmless script executed in the approved loopback lab.
+		return "CWE-434", insecureDesign
+	case "php.upload_extension_validation":
+		// An inert unexpected extension is not proof of executable upload.
+		// Map only a source-confirmed and specifically named allowlist flaw.
+		if strings.EqualFold(e.Classification, "confirmed") &&
+			strings.EqualFold(strings.TrimSpace(e.Category), "Unrestricted file-extension acceptance in authorized Mutillidae level-0 lab") {
+			return "CWE-183", insecureDesign
+		}
+		return "", ""
 	case "php.broken_object_authorization":
 		return "CWE-639", accessControl
 	case "php.configuration_exposure":
@@ -102,12 +114,37 @@ func taxonomy(e EvidenceEntry) (string, string) {
 		return "CWE-78", injection
 	case "controlled sqlite query manipulation verified in owned loopback php fixture", "sql injection":
 		return "CWE-89", injection
+	case "controlled php upload execution verified":
+		if isConfirmed(e.Classification) {
+			return "CWE-434", insecureDesign
+		}
+		return "", ""
+	case "controlled cross-account authorization violation in owned php fixture":
+		if isConfirmed(e.Classification) {
+			return "CWE-639", accessControl
+		}
+		return "", ""
 	case "reflected xss":
 		return "CWE-79", injection
 	case "php technology disclosure", "potentially exposed phpinfo page":
 		return "", misconfiguration
 	default:
 		return "", ""
+	}
+}
+
+// annotateEvidenceTaxonomy records indicative, evidence-scoped labels in the
+// offline JSON. It never changes a source finding's status or impact.
+func annotateEvidenceTaxonomy(entries []EvidenceEntry) {
+	for i := range entries {
+		cwe, owasp := taxonomy(entries[i])
+		entries[i].CWE = cwe
+		entries[i].CWEName = cweName(cwe)
+		entries[i].OWASP = owasp
+		entries[i].MappingBasis = ""
+		if cwe != "" || owasp != "" {
+			entries[i].MappingBasis = "indicative_taxonomy_not_additional_proof"
+		}
 	}
 }
 
