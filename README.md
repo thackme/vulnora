@@ -4,6 +4,10 @@ Vulnora is a Go-based command-line PHP security assessment utility. It discovers
 
 > **Authorized use only.** `lab/` includes intentionally vulnerable PHP teaching fixtures. Bind labs to loopback and never deploy them publicly. Active uploads, cross-account checks and other state-changing verifications require their separate approvals.
 
+## Complete installation and scanning manual
+
+For step-by-step Git clone/pull, Windows/Linux builds, loopback PHP lab startup, baseline and approved R3/R8 scanning, all report commands, Python verification harnesses and troubleshooting, see **[Installation and Testing Manual](docs/INSTALLATION_AND_TESTING.md)**.
+
 ## Prerequisites
 
 - Go toolchain compatible with `go.mod`
