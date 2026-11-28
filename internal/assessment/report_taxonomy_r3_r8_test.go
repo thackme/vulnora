@@ -12,6 +12,9 @@ func TestRecentFindingTaxonomyMapping(t *testing.T) {
 	cases := []struct { id, name, status, cwe, owasp string } {
 		{"php.executable_upload", "Controlled PHP upload execution verified", "confirmed", "CWE-434", "A06:2025 Insecure Design"},
 		{"php.broken_object_authorization", "Controlled cross-account authorization violation in owned PHP fixture", "confirmed", "CWE-639", "A01:2025 Broken Access Control"},
+		{"php.reflected_xss_browser_bounded", "Browser-executed reflected XSS in authorized DVWA lab", "confirmed", "CWE-79", "A05:2025 Injection"},
+		{"php.reflected_xss_browser_bounded", "Browser-executed reflected XSS in authorized DVWA lab", "potential", "", ""},
+		{"", "Browser-executed reflected XSS in authorized DVWA lab", "confirmed", "CWE-79", "A05:2025 Injection"},
 		{"php.upload_extension_validation", "Unrestricted file-extension acceptance in authorized Mutillidae level-0 lab", "confirmed", "CWE-183", "A06:2025 Insecure Design"},
 		{"php.upload_extension_validation", "Unrestricted file-extension acceptance in authorized Mutillidae level-0 lab", "potential", "", ""},
 		{"php.upload_extension_validation", "Unknown extension issue", "confirmed", "", ""},
@@ -128,5 +131,48 @@ func TestUnverifiedReflectionLeavesTaxonomyUnassigned(t *testing.T) {
 	}
 	if strings.Contains(string(h), "<strong>CWE:</strong> CWE-79") {
 		t.Fatal("HTML fabricated a confirmed XSS weakness from escaped reflection")
+	}
+}
+
+func TestChromiumDVWAConfirmedXSSInUnifiedReport(t *testing.T) {
+	dir := t.TempDir()
+	scan := map[string]any{
+		"target": "http://192.168.28.130/dvwa/", "status": "completed",
+		"findings": []map[string]any{{
+			"vulnerability_id": "php.reflected_xss_browser_bounded",
+			"rule_id": "dvwa-automatic-browser-xss",
+			"name": "Browser-executed reflected XSS in authorized DVWA lab",
+			"status": "confirmed", "severity": "medium",
+			"url": "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+			"parameter": "name",
+			"evidence": "Two independent bounded DOM mutation markers executed in Chromium",
+			"verified_effect": "Fixed JavaScript mutated the DOM in the authorized DVWA lab",
+			"exploitability_status": "bounded_effect_verified",
+		}},
+	}
+	raw, err := json.Marshal(scan)
+	if err != nil { t.Fatal(err) }
+	in := filepath.Join(dir, "scan.json")
+	if err := os.WriteFile(in, raw, 0600); err != nil { t.Fatal(err) }
+	r, err := BuildUnifiedReport([]string{in}, "")
+	if err != nil { t.Fatal(err) }
+	if len(r.Confirmed) != 1 || r.Confirmed[0].CWE != "CWE-79" ||
+		r.Confirmed[0].OWASP != "A05:2025 Injection" {
+		t.Fatalf("browser-confirmed DVWA XSS taxonomy missing: %+v", r.Confirmed)
+	}
+	if len(r.AssessmentMatrix) != 1 || r.AssessmentMatrix[0].CWE != "CWE-79" {
+		t.Fatal("assessment matrix lost verified XSS mapping")
+	}
+	out := filepath.Join(dir, "report.html")
+	if err := WriteHTML(out, r); err != nil { t.Fatal(err) }
+	data, err := os.ReadFile(out)
+	if err != nil { t.Fatal(err) }
+	for _, expected := range []string{
+		"<strong>CWE:</strong> CWE-79:",
+		"<strong>OWASP:</strong> A05:2025 Injection",
+	} {
+		if !strings.Contains(string(data), expected) {
+			t.Fatalf("HTML missing Chromium XSS taxonomy %q", expected)
+		}
 	}
 }
