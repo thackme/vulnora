@@ -62,7 +62,7 @@ func TestPrintFindingTailPreventsOrphanedSourceLines(t *testing.T) {
 		}
 		tail := body[strings.Index(body, `<div class="finding-tail">`):]
 		if !strings.Contains(tail, "Confidence:") ||
-			!strings.Contains(tail, "Evidence source:") ||
+			!strings.Contains(tail, "Detailed evidence provenance is retained in the source JSON") ||
 			!strings.HasSuffix(tail, "</div>") {
 			t.Fatalf("finding %d provenance was not grouped at the end", i+1)
 		}
