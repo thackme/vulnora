@@ -58,12 +58,12 @@ The repository includes **Windows Batch files** (`.bat`) and **Linux / WSL shell
 
 | Purpose | Windows PowerShell | Linux, macOS or WSL |
 |---|---|---|
-| Compile Vulnora | `.\\build.bat` | `bash ./build.sh` |
-| Start the loopback PHP lab | `.\\start_lab.bat` | `bash ./start_lab.sh` |
+| Compile Vulnora | `.\build.bat` | `bash ./build.sh` |
+| Start the loopback PHP lab | `.\start_lab.bat` | `bash ./start_lab.sh` |
 
 `build.bat` creates `vulnora.exe` using `go build -o vulnora.exe ./cmd/vulnora`. `build.sh` compiles `./vulnora` with `CGO_ENABLED=0`. These build scripts **do not** run tests; run `go test ./... -count=1` separately.
 
-`start_lab.bat` and `start_lab.sh` run the bundled intentionally vulnerable PHP site on **127.0.0.1:8080** and keep the terminal occupied. Stop the server using Ctrl+C. The Windows launcher checks PHP on `PATH`, then `C:\\php\\php.exe`, or accepts an explicit `PHP_EXE` environment variable. Example:
+`start_lab.bat` and `start_lab.sh` run the bundled intentionally vulnerable PHP site on **127.0.0.1:8080** and keep the terminal occupied. Stop the server using Ctrl+C. The Windows launcher checks PHP on `PATH`, then `C:\php\php.exe`, or accepts an explicit `PHP_EXE` environment variable. Example:
 
 ```powershell
 $env:PHP_EXE = "C:\php\php.exe"
