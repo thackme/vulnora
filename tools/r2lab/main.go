@@ -102,6 +102,22 @@ func postMultipart(ctx context.Context, c *http.Client, endpoint string) (upload
 func listenLocal() (net.Listener, error) { return net.Listen("tcp", "127.0.0.1:0") }
 func runOne(ctx context.Context, php, fixture string, uploads, progress, cleanup bool) ([]Check, int, error) {
 	// Reserved port is closed immediately before spawn; readiness checks ensure the expected fixture responds.
+	tempFixture, err := os.MkdirTemp("", "vulnora-r2-")
+	if err != nil {
+		return nil, 0, err
+	}
+	defer os.RemoveAll(tempFixture)
+
+	data, err := os.ReadFile(filepath.Join(fixture, "index.php"))
+	if err != nil {
+		return nil, 0, err
+	}
+
+	if err := os.WriteFile(filepath.Join(tempFixture, "index.php"), data, 0600); err != nil {
+		return nil, 0, err
+	}
+	fixture = tempFixture
+
 	ln, err := listenLocal()
 	if err != nil {
 		return nil, 0, err
@@ -163,6 +179,10 @@ func runOne(ctx context.Context, php, fixture string, uploads, progress, cleanup
 	return checks, 2, nil
 }
 func run(ctx context.Context, php, fixture, output string) error {
+	fixture, err := filepath.Abs(fixture)
+	if err != nil {
+		return fmt.Errorf("resolve R2 fixture: %w", err)
+	}
 	st, err := os.Stat(fixture)
 	if err != nil {
 		return err
