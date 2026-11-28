@@ -25,3 +25,14 @@ Thumbs.db
 # Named auth-context config used locally
 auth-contexts.json
 *-auth-contexts.private.json
+
+# Generated project dependencies and scan evidence
+/node_modules/
+/demo-results/
+/acceptance-v*/
+/r2-lab-diagnostic.json
+
+# Patch backups and transient upload controls
+*.bak
+/lab/r3-generic-app/received/*
+!/lab/r3-generic-app/received/.gitkeep
