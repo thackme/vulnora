@@ -76,6 +76,8 @@ func validateEvidenceReportPaths(inputs []string, manual string, outputs ...stri
 	return nil
 }
 
+func boolToInt(b bool) int { if b { return 1 }; return 0 }
+
 func writeJSON(path string, value any) error {
 	data, err := json.MarshalIndent(value, "", "  ")
 	if err != nil {
@@ -1124,6 +1126,7 @@ func main() {
 		r4ControlFile := fs.String("r4-control-file", "", "opt-in exact loopback POST deserialization fixture and non-secret control markers JSON")
 		r2ProgressURL := fs.String("r2-progress-url", "", "opt-in exact loopback /r2-session-progress.php fixture; requires -active -authorize-lab and bounded requests")
 		r2NativeLab := fs.Bool("r2-native-lab", false, "opt-in isolated PHP 8.3.36/8.3.37 ASan diagnostic; local loopback Docker only, requires -active -authorize-lab and -output")
+		r6SQLLab := fs.Bool("r6-sql-lab", false, "opt-in source-attested bounded SQLite positive/secure proof on exact 127.0.0.1:18138 lab; requires -active -authorize-lab and -output")
 		sessionVerifyURL := fs.String("session-verify-url", "", "in-scope protected URL for cookie-dependent authentication verification")
 		sessionVerifyMarker := fs.String("session-verify-marker", "", "non-secret response marker present only for authenticated users")
 		authContexts := fs.String("auth-contexts", "", "optional JSON mapping named contexts to cookie environment variable names")
@@ -1219,6 +1222,14 @@ func main() {
 				fail(err)
 			}
 		}
+		if *r6SQLLab {
+			if err := validateR6SQLLabMode(*target, *scope, *output, *active, *authorizeLab, *maxRequests, *maxActive); err != nil {
+				fail(err)
+			}
+			if *cookie != "" || *sessionCookieEnv != "" || *authContexts != "" || *profilePath != "" {
+				fail(fmt.Errorf("-r6-sql-lab cannot use scan cookies, authentication contexts, or profiles"))
+			}
+		}
 		report, err := scanner.Run(context.Background(), cfg)
 		if err != nil {
 			fail(err)
@@ -1242,6 +1253,52 @@ func main() {
 					fmt.Fprintf(os.Stderr, "R2 native lab inconclusive (web scan still complete): %s\n", nativeErr)
 				}
 			}
+		}
+		if *r6SQLLab {
+			ev := scanner.R6SQLLabEvidence{Status: "inconclusive", Reason: "R6 native SQL lab proof not attempted", Scope: "owned_loopback_sqlite_fixture", Exploitability: "not_established"}
+			switch {
+			case report.Status != "completed":
+				ev.Reason = "web scan did not complete; R6 proof not attempted"
+			case report.AuthStatus != "not-configured":
+				ev.Reason = "R6 proof requires an unauthenticated owned loopback lab"
+			case report.Stats.RequestsTotal+r6LabRequestBudget > *maxRequests || report.Stats.ActiveRequests+r6LabRequestBudget > *maxActive:
+				ev.Reason = "R6 proof requires 15 remaining HTTP requests and 15 remaining active-request budget slots"
+			default:
+				labDir, dirErr := os.Getwd()
+				if dirErr != nil {
+					ev.Reason = "R6 working directory unavailable"
+				} else {
+					var proofErr error
+					ev, proofErr = runR6SQLLab(context.Background(), *target, filepath.Join(labDir, "lab"), *timeout)
+					report.Stats.RequestsTotal += ev.Requests
+					report.Stats.ActiveRequests += ev.Requests
+					report.Stats.WorkflowRequests += ev.Requests
+					report.Stats.WorkflowHTTPGets += ev.Requests
+					report.Stats.SQLControlGets += ev.Requests - boolToInt(ev.Requests > 0)
+					if proofErr != nil {
+						fmt.Fprintf(os.Stderr, "R6 bounded SQLite lab inconclusive: %s\n", proofErr)
+					} else if ev.Status == "confirmed_bounded_sql_query_effect" {
+						report.Findings = append(report.Findings, scanner.Finding{
+							Kind: "finding", RuleID: "r6-bounded-sqlite-lab", VulnerabilityID: "php.sql_injection_bounded_sqlite_lab",
+							Name: "Controlled SQLite query manipulation verified in owned loopback PHP fixture",
+							Severity: "medium", Status: "confirmed",
+							URL: "http://127.0.0.1:18138/sql-vulnerable.php",
+							Parameter: "item",
+							Evidence: "Server-side source SHA-256 matched both local PHP query fixtures; 12 repeated read-only baseline/true/false controls plus 2 invalid-input rejections passed across vulnerable/secure endpoints; fixed SQL data only",
+							VerifiedEffect: "Read-only in-memory SQLite SELECT returned a row under a fixed true condition and no row under a fixed false condition in the source-attested vulnerable fixture; the prepared-statement fixture rejected both as IDs",
+							ExploitabilityStatus: "bounded_effect_verified",
+							CVSSNotScoredReason: "Only a fixed lab query effect is verified; wider SQL access, data impact and exploitability are not established",
+							Description: "Owned loopback SQL injection training fixture concatenates the approved item parameter into an in-memory SQLite SELECT while the secure fixture binds the same input as a parameter; no sensitive data is queried",
+							Remediation: "Use bound parameters for SQL, enforce server-side input validation and minimize database privileges",
+						})
+						report.ParameterAssessments = append(report.ParameterAssessments,
+							scanner.ParameterAssessment{Workflow: "r6-bounded-sqlite-lab", Method: "GET", URL: "http://127.0.0.1:18138/sql-vulnerable.php?item=1", Parameter: "item", Outcome: "confirmed", Reason: "source-attested, repeated SQLite true/false database row controls passed"},
+							scanner.ParameterAssessment{Workflow: "r6-bounded-sqlite-lab", Method: "GET", URL: "http://127.0.0.1:18138/sql-secure.php?item=1", Parameter: "item", Outcome: "not_observed", Reason: "prepared-statement secure negative control did not treat boolean expressions as SQL"},
+						)
+					}
+				}
+			}
+			report.R6SQLLab = &ev
 		}
 		fmt.Printf("Target: %s\nScope: %s | Auth: %s\nScan status: %s\nPages crawled: %d\nHTTP requests: %d (rule requests: %d)\nEndpoints: %d | Forms: %d\nActive probe attempts: %d (FI canary: %d)\nWorkflows: executed %d, skipped %d\nFindings: %d | Observations: %d\n", report.Target, report.Scope, report.AuthStatus, report.Status, report.Stats.PagesCrawled, report.Stats.RequestsTotal, report.Stats.RuleRequests, len(report.Endpoints), len(report.Forms), report.Stats.ActiveRequests, report.Stats.FIRequests, report.Stats.WorkflowsExecuted, report.Stats.WorkflowsSkipped, len(report.Findings), len(report.Observations))
 		if report.Profile != nil {
@@ -1267,6 +1324,14 @@ func main() {
 			}
 		}
 		fmt.Printf("Application findings: %d | Potential PHP advisory reviews: %d\n", len(report.Findings), potentialAdvisories)
+		if report.R6SQLLab != nil {
+			ev := report.R6SQLLab
+			fmt.Printf("R6 bounded SQLite lab: %s | source-attested=%t | HTTP requests=%d | repeated controls=%d | invalid inputs rejected=%t\n", ev.Status, ev.SourceAttested, ev.Requests, ev.RepeatCount, ev.InvalidInputBlocked)
+			fmt.Printf("R6 limitation: fixed read-only owned SQLite fixture only; no unrestricted SQL or production exploitability claim\n")
+			if ev.Status == "inconclusive" {
+				fmt.Fprintf(os.Stderr, "R6 proof reason: %s\n", ev.Reason)
+			}
+		}
 		if report.R2NativeLab != nil {
 			r2 := report.R2NativeLab
 			fmt.Printf("R2 native isolated laboratory: %s | affected=%s | fixed=%s | verified checks=%d/%d | artifacts=%d/%d\n", r2.Status, r2.AffectedPHP, r2.FixedPHP, r2.ChecksPassed, r2.ChecksTotal, r2.ArtifactsVerified, r2.ArtifactsTotal)
