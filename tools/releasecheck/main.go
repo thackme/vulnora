@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"github.com/YOUR_USERNAME/php-assessment/internal/assessment"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -39,7 +40,7 @@ func check() error {
 			return err
 		}
 	}
-	dir, err := os.MkdirTemp(".", "acceptance-v09936-")
+	dir, err := os.MkdirTemp(".", "acceptance-v"+strings.ReplaceAll(assessment.ReportGeneratorVersion, ".", "")+"-")
 	if err != nil {
 		return err
 	}
@@ -82,7 +83,7 @@ func check() error {
 	if err = json.Unmarshal(b, &report); err != nil {
 		return err
 	}
-	if report.Version != "0.99.36" || report.Mode != "offline_aggregation_no_network" || len(report.Sources) != 1 || report.Summary["sources"] != 1 || report.Summary["confirmed_findings"] != 0 || report.Sources[0].SHA256 != fmt.Sprintf("%x", sha256.Sum256(data)) {
+	if report.Version != assessment.ReportGeneratorVersion || report.Mode != "offline_aggregation_no_network" || len(report.Sources) != 1 || report.Summary["sources"] != 1 || report.Summary["confirmed_findings"] != 0 || report.Sources[0].SHA256 != fmt.Sprintf("%x", sha256.Sum256(data)) {
 		return fmt.Errorf("offline smoke report integrity check failed")
 	}
 	for _, p := range []string{mdPath, htmlPath} {
@@ -90,11 +91,11 @@ func check() error {
 		if err != nil {
 			return err
 		}
-		if !strings.Contains(string(b), "0.99.36") || !strings.Contains(string(b), report.Sources[0].SHA256) {
+		if !strings.Contains(string(b), assessment.ReportGeneratorVersion) || !strings.Contains(string(b), report.Sources[0].SHA256) {
 			return fmt.Errorf("report version or hash missing: %s", p)
 		}
 	}
-	result := map[string]string{"version": "0.99.36", "platform": runtime.GOOS, "architecture": runtime.GOARCH, "status": "passed", "scope": "native tests, vet, build, offline synthetic report smoke test"}
+	result := map[string]string{"version": assessment.ReportGeneratorVersion, "platform": runtime.GOOS, "architecture": runtime.GOARCH, "status": "passed", "scope": "native tests, vet, build, offline synthetic report smoke test"}
 	resultBytes, err := json.MarshalIndent(result, "", "  ")
 	if err != nil {
 		return err
