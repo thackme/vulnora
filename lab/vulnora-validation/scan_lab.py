@@ -89,6 +89,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix='vulnora-p387-') as tmp:
         docroot=pathlib.Path(tmp)/'www'
         shutil.copytree(LAB,docroot,ignore=shutil.ignore_patterns('*.zip','*.log','*.bak','vulnora-validation','p368-coverage','r2cgi','r2fpm'))
+        # The source lab may contain artifacts from earlier manual runs. Clean
+        # only the disposable copy so absent-before-upload attribution is valid.
+        for filename in ('vulnora-r3-allowed.txt', 'vulnora-r3-exec.php'):
+            (docroot / 'upload-vulnerable' / 'received' / filename).unlink(missing_ok=True)
         landing(docroot)
         with socket.socket() as s:
             s.bind(('127.0.0.1',0)); port=s.getsockname()[1]

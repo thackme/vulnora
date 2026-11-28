@@ -60,13 +60,21 @@ export async function run(options, loader = () => import('playwright')) {
     await context.addCookies(Object.entries(cookies).map(([name,value])=>({name,value,url:root.href,httpOnly:name==='PHPSESSID',sameSite:'Lax'})));
     // Block all external origins, mutating requests, and out-of-DVWA paths.
     let blocked=0;
+    // Seven top-level navigations only: security pre/post, form preflight,
+    // two clean baselines and two harmless DOM attribute probes. Block every
+    // subresource, image, script download, frame, POST and off-origin request.
+    // Aborted image loads still trigger the test's fixed onerror DOM mutation.
     await context.route('**/*',async route=>{
-      report.browser_requests++;
+      const request=route.request();
       let u;
-      try { u=new URL(route.request().url()); } catch { blocked++; await route.abort(); return; }
-      if (report.browser_requests>100 || u.origin!==root.origin || !u.pathname.startsWith('/dvwa/') || route.request().method()!=='GET') {
+      try { u=new URL(request.url()); } catch { blocked++; await route.abort(); return; }
+      const allowed=u.origin===root.origin && request.method()==='GET' &&
+        request.isNavigationRequest() && request.frame()===page.mainFrame() &&
+        (u.pathname==='/dvwa/security.php' || u.pathname==='/dvwa/vulnerabilities/xss_r/');
+      if (!allowed || report.browser_requests>=7) {
         blocked++; await route.abort(); return;
       }
+      report.browser_requests++;
       await route.continue();
     });
     async function nav(path) {

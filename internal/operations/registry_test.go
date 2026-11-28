@@ -78,6 +78,7 @@ func TestDefaultRegistryOperations(t *testing.T) {
 		"verify.sql_semantic_controls",
 		"verify.traversal_canary",
 		"verify.upload_retrieval",
+		"verify.r3_application_upload",
 	}
 	registry := DefaultRegistry()
 	if len(registry) != len(expected) {

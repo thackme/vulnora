@@ -2,6 +2,8 @@ package scanner
 
 import (
 	"net/http"
+	"net/url"
+	"path"
 	"regexp"
 	"strings"
 )
@@ -49,9 +51,22 @@ func (phpErrorDisclosure) Check(resp Response) []Finding {
 	if !strings.Contains(strings.ToLower(resp.Body), ".php") && !strings.Contains(strings.ToLower(resp.Body), "php ") {
 		return nil
 	}
-	// An exact diagnostic with an internal path is a verified, bounded
-	// disclosure. A generic warning remains only a potential finding.
+	// Documentation pages frequently quote PHP warnings as examples;
+	// their content is not proof of an error in the assessed request. Suppress
+	// these static-text false positives, even when a code sample has paths.
+	if parsed, err := url.Parse(resp.URL); err == nil {
+		switch strings.ToLower(path.Ext(parsed.Path)) {
+		case ".md", ".markdown", ".rst", ".txt":
+			return nil
+		}
+	}
+	// An exact diagnostic with an internal path is stronger evidence. Generic
+	// potential warnings are only useful near the start of the response:
+	// lengthy documentation can mention warnings inside later code examples.
 	confirmed := phpInternalPathLine.MatchString(phpDiagnosticTags.ReplaceAllString(resp.Body, ""))
+	if !confirmed && len(resp.Body) > 1024 && !phpErrorPattern.MatchString(resp.Body[:1024]) {
+		return nil
+	}
 	status, name := "potential", "Possible PHP error disclosure"
 	evidence := "Response resembles a PHP runtime error and references PHP"
 	if confirmed {

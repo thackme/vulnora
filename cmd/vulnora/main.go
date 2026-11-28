@@ -101,6 +101,7 @@ func writePlanJSON(path string, plan profile.AssessmentPlan) error {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "  vulnora advisory-update [-advisories FILE] [-force] (NVD metadata refresh; no target requests)")
+	fmt.Fprintln(os.Stderr, "  vulnora dvwa-r8-authz -u HTTP_PRIVATE_DVWA_ROOT -nonadmin-cookie-env VULNORA_DVWA_NONADMIN_COOKIE -active -authorize-lab [-output r8-authz.json] (6 read-only GET requests)")
 	fmt.Fprintln(os.Stderr, "Usage:\n  vulnora evidence-report -inputs REPORT1.json,REPORT2.json [-manual-xss MANUAL.json] [-output summary.json] [-markdown summary.md] (offline, no HTTP)\n  vulnora list [-rules checks]\n  vulnora dvwa-command-post -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (7 bounded GET/POST requests)\n  vulnora dvwa-xss-reflect -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (7 requests; raw markup only, not browser-executed XSS)\n  vulnora dvwa-sql-confirm -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (11 request bounded confirmation)\n  vulnora dvwa-sql-compare -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE]\n  vulnora auth-workflow -config FILE -authorize-lab -active [-output FILE]\n  vulnora auth-sql-check -u HTTP_PRIVATE_LAB_URL -login-url URL -verify-url URL -sql-endpoint URL -authorize-lab -active [-security-level low] [-output FILE]\n  vulnora auth-discover -u HTTP_PRIVATE_LAB_URL -login-url URL -verify-url URL -authorize-lab [-output FILE]\n  vulnora readiness -profile FILE [-u URL] [-active] [-fi-canary FILE -fi-marker MARKER]\n  vulnora preflight -profile FILE -u URL -active [-fi-canary FILE -fi-marker MARKER] [-timeout 5s]\n  vulnora binding-map -profile FILE -report REPORT.json [-output CANDIDATES.json] [-selections SELECT.json -output-profile PROFILE.json]\n  vulnora input-inventory -report SCAN.json [-output INVENTORY.json] (offline, no probes)\n  vulnora input-plan -inventory INVENTORY.json [-output PLAN.json] (offline, non-executable)\n  vulnora request-templates -inventory INVENTORY.json -plan PLAN.json [-output TEMPLATES.json] (offline, non-executable)\n  vulnora request-templates -validate TEMPLATES.json (offline only)\n  vulnora request-prepare -templates TEMPLATES.json [-output REVIEW.json] (offline only)\n  vulnora request-compose -inventory INVENTORY.json -templates TEMPLATES.json -baseline hello -changed world -out-dir DIR [-max-forms 2] [-conditional-candidates] [-report-only] (offline candidates)\n  vulnora request-workflow -config WORKFLOW.json|WORKFLOW.yaml [-plan | -authorize-lab -active] [-conditional] [-output RESULT.json] (bounded reviewed multi-operation workflow)\n  vulnora request-header-templates -templates TEMPLATES.json -form-id FORM_ID -output HEADER_TEMPLATES.json (offline)\n  vulnora request-operation -templates TEMPLATES.json -form-id FORM_ID -operation response.compare -baseline hello -changed world -authorize-lab -active [-output RESULT.json] (registered operation dispatcher)\n  vulnora request-get-compare -templates TEMPLATES.json -form-id FORM_ID -baseline hello -changed world -authorize-lab -active [-output COMPARE.json] (private lab repeatable GET comparison)\n  vulnora request-runtime-check -templates TEMPLATES.json -authorize-lab [-output RUNTIME.json] (read-only private lab GETs)\n  vulnora assessment-reconcile -plan PLAN.json -report REPORT.json [-output TRACE.json]\n  vulnora assessment-plan -profile FILE [-u URL] [-active -preflight] [-fi-canary FILE -fi-marker MARKER] [-output plan.json]\n  vulnora plan -workflows DIR [-workflow-ids id1,id2] | -profile profiles/lab-basic.json\n  vulnora advisory-check -php-version 8.2.12 [-advisories FILE] [-output results.json] (offline, no HTTP)\n  vulnora scan -u URL [-profile profiles/lab-basic.json] [-rules checks] [-workflows workflows] [-max-pages 10] [-max-requests 0] [-advisories intelligence/php-advisories.json] [-timeout 5s] [-scope host|path] [-cookie SESSION_COOKIE | -session-cookie-env ENV_NAME] [-session-verify-url URL -session-verify-marker TEXT] [-active] [-authorize-lab] [-auto-probes=true|false] [-fi-canary relative.txt -fi-marker UNIQUE_MARKER] [-output report.json] [-report=true|false]")
 }
 func main() {
@@ -221,6 +222,8 @@ func main() {
 			}
 			fmt.Println("Report:", *output)
 		}
+	case "dvwa-r8-authz":
+		runDVWAR8AuthzCommand()
 	case "dvwa-command-post":
 		fs := flag.NewFlagSet("dvwa-command-post", flag.ExitOnError)
 		target := fs.String("u", "", "private IPv4 DVWA lab root ending /dvwa/")
@@ -1125,9 +1128,9 @@ func main() {
 		sessionCookieEnv := fs.String("session-cookie-env", "", "name of environment variable containing named HTTP session cookies")
 		mutUserEnv := fs.String("mutillidae-user-env", "", "environment variable containing authorized Mutillidae username")
 		mutPasswordEnv := fs.String("mutillidae-password-env", "", "environment variable containing authorized Mutillidae password")
-		mutSecurity := fs.String("mutillidae-security-level", "", "opt-in Mutillidae security initialization (only 5, requires authorized credential login)")
+		mutSecurity := fs.String("mutillidae-security-level", "", "opt-in private Mutillidae lab security initialization (0 vulnerable or 5 secure; requires authorized credential login)")
 		cgiURL := fs.String("cgi-check-url", "", "opt-in exact in-scope /php-cgi/php-cgi.exe endpoint; requires private IPv4, -active, -authorize-lab")
-		r3ControlFile := fs.String("r3-control-file", "", "opt-in exact loopback multipart upload policy controls JSON")
+		r3ControlFile := fs.String("r3-control-file", "", "explicitly approved R3 multipart upload JSON (fixture or generic application mode)")
 		r4ControlFile := fs.String("r4-control-file", "", "opt-in exact loopback POST deserialization fixture and non-secret control markers JSON")
 		r2ProgressURL := fs.String("r2-progress-url", "", "opt-in exact loopback /r2-session-progress.php fixture; requires -active -authorize-lab and bounded requests")
 		r2NativeLab := fs.Bool("r2-native-lab", false, "opt-in isolated PHP 8.3.36/8.3.37 ASan diagnostic; local loopback Docker only, requires -active -authorize-lab and -output")
@@ -1142,6 +1145,7 @@ func main() {
 		profilePath := fs.String("profile", "", "local assessment profile (loopback only)")
 		authorizeLab := fs.Bool("authorize-lab", false, "explicit approval for the fixed first-class private DVWA lab workflow")
 		autoProbes := fs.Bool("auto-probes", true, "enable built-in automatic GET probes when -active is set; set false to run workflow probes only")
+		browserXSS := fs.Bool("browser-xss", false, "opt-in private DVWA Playwright Chromium XSS proof; seven bounded top-level GET navigations; Node.js and Playwright required")
 		fiCanary := fs.String("fi-canary", "", "optional relative non-sensitive lab canary file (requires -active and -fi-marker)")
 		fiMarker := fs.String("fi-marker", "", "expected unique content of the lab canary (requires -fi-canary)")
 		fs.Parse(os.Args[2:])
@@ -1279,9 +1283,50 @@ func main() {
 				cfg.MaxActiveRequests = 1
 			}
 		}
+		// Private DVWA: reserve independent, verified SQL and inert HTML controls
+		// within the user's existing HTTP and active-request budgets.
+		autoDVWA := selectAutomaticDVWA(autoDVWAOptions{
+			Target: *target, Scope: *scope, CookieEnv: *sessionCookieEnv,
+			RawCookie: *cookie, MutillidaeUserEnv: *mutUserEnv, BrowserXSS: *browserXSS,
+			Profile: *profilePath, WorkflowIDs: *workflowIDs,
+			Active: *active, Authorized: *authorizeLab,
+			MaxRequests: *maxRequests, MaxActiveRequests: *maxActive,
+			Timeout: *timeout,
+		})
+		if *browserXSS && !autoDVWA.Enabled {
+			fail(fmt.Errorf("-browser-xss requires the authorized private DVWA normal automatic scan and remaining request budget: %s", autoDVWA.Reason))
+		}
+		if autoDVWA.Enabled {
+			cfg.MaxRequests -= autoDVWA.ReservedRequests()
+			cfg.MaxActiveRequests -= autoDVWA.ReservedRequests()
+		}
+		// Mutillidae authenticated DNS command compatibility is automatic
+		// only on a private, explicitly authorized and budgeted full scan.
+		autoMutR5 := selectAutomaticMutR5(autoMutR5Options{
+			Target: *target, Scope: *scope,
+			UserEnv: *mutUserEnv, PasswordEnv: *mutPasswordEnv,
+			Profile: *profilePath, WorkflowIDs: *workflowIDs,
+			RawCookie: *cookie, SessionCookieEnv: *sessionCookieEnv,
+			SecurityLevel: *mutSecurity, Active: *active, Authorized: *authorizeLab,
+			Timeout: *timeout, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive,
+		})
+		if autoMutR5.Enabled {
+			cfg.MaxRequests -= mutR5MaxReservedRequests
+			cfg.MaxActiveRequests -= mutR5MaxReservedRequests
+		}
 		report, err := scanner.Run(context.Background(), cfg)
 		if err != nil {
 			fail(err)
+		}
+		if autoMutR5.Eligible {
+			runAutomaticMutR5(context.Background(), &report, autoMutR5, *mutUserEnv, *mutPasswordEnv, *timeout)
+		}
+		if autoDVWA.Eligible {
+			if autoDVWA.Enabled {
+				runAutomaticDVWA(context.Background(), &report, autoDVWA, *sessionCookieEnv, *timeout)
+			} else {
+				appendAutoDVWANotAssessed(&report, autoDVWA.Reason)
+			}
 		}
 		if loadedProfile != nil {
 			report.ParameterAssessments = scanner.CanonicalParameterAssessments(report.ParameterAssessments)

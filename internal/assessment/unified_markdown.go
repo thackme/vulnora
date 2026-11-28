@@ -49,7 +49,7 @@ func (r UnifiedReport) Markdown() string {
 		location := reportFindingLocation(m.Endpoint, m.Parameter)
 		fmt.Fprintf(&b, "| F-%02d | %s (%s) | %s | %s | %s | %s |\n", i+1, cleanCell(m.Category), cleanCell(location), cleanCell(m.Classification), cleanCell(m.Severity), cleanCell(m.ExploitabilityAssessment), cleanCell(cvssSummary))
 	}
-	b.WriteString("\n† marks a hypothetical CVSS scenario with unverified impact assumptions. Published CVE scores are advisory references, not proof of target exploitability; version-only advisories are shown separately.\n\n")
+	b.WriteString("\n† marks a hypothetical CVSS scenario with unverified impact assumptions. Published CVE scores are advisory references, not proof of target exploitability; version-only advisories are shown separately. CWE labels are indicative and do not add evidence of exploitability.\n\n")
 	for i, m := range findings {
 		fmt.Fprintf(&b, "### F-%02d — %s\n\n", i+1, cleanCell(m.Category))
 		fmt.Fprintf(&b, "**Location:** %s\n\n", cleanCell(reportFindingLocation(m.Endpoint, m.Parameter)))
@@ -62,6 +62,11 @@ func (r UnifiedReport) Markdown() string {
 			cvssText = fmt.Sprintf("%.1f (v%s); %s; source: %s; observed: %s; assumed metrics: %s", m.CVSS.Score, m.CVSS.Version, m.CVSS.Vector, m.CVSS.Source, m.CVSS.ObservedEvidence, m.CVSS.Assumptions)
 		}
 		fmt.Fprintf(&b, "**CVSS:** %s\n\n", cleanCell(cvssText))
+		cweText := cweLabel(m.CWE)
+		if cweText == "" {
+			cweText = "Not assigned (insufficient evidence for a specific weakness mapping)"
+		}
+		fmt.Fprintf(&b, "**CWE:** %s\n\n", cleanCell(cweText))
 		if m.VerifiedEffect != "" {
 			broader := "not established beyond the source-described bounded effect; no broader exploitability is demonstrated"
 			if m.ExploitabilityStatus == "not_established" {
@@ -96,6 +101,19 @@ func (r UnifiedReport) Markdown() string {
 			fmt.Fprintf(&b, "**Lab status:** %s | **Checks:** %d/%d | **Evidence artifacts:** %d/%d\n\n", cleanCell(item.Status), item.ChecksPassed, item.ChecksTotal, item.ArtifactsVerified, item.ArtifactsTotal)
 			fmt.Fprintf(&b, "**Observed effect:** %s\n\n**Manifest SHA-256:** %s\n\n**Evidence directory:** %s\n\n**Limitations:** %s\n\n", cleanCell(item.ObservedEffect), cleanCell(item.ManifestSHA256), cleanCell(item.EvidenceDirectory), cleanCell(item.Limitations))
 		}
+	}
+	if len(r.R3Assessments) > 0 {
+		b.WriteString("## File upload assessment (R3) — observations, not confirmed vulnerabilities\n\n")
+		b.WriteString("These rows preserve authorized upload workflow outcomes; acceptance or retrieval does not by itself prove executable PHP upload or exploitation. No new requests were made during report generation.\n\n")
+		b.WriteString("| Source | Workflow | Endpoint / parameter | Outcome | Evidence and limits | Authentication | Security level |\n|---|---|---|---|---|---|---|\n")
+		for _, item := range r.R3Assessments {
+			fmt.Fprintf(&b, "| %s | %s | %s | %s | %s | %s | %s |\n",
+				cleanCell(item.SourceFile), cleanCell(item.Workflow),
+				cleanCell(reportFindingLocation(item.Endpoint, item.Parameter)),
+				cleanCell(item.Outcome), cleanCell(item.Reason),
+				cleanCell(humanAssessmentLabel(item.Authentication)), cleanCell(item.SecurityLevel))
+		}
+		b.WriteString("\n")
 	}
 	b.WriteString("## Technical appendix — supporting observations, controls and tests\n\nThe sections below are supporting assessment details, not additional vulnerabilities.\n\n")
 	b.WriteString("## Vulnerability coverage by source\n\nOnly recorded evidence is represented; missing categories are not assessed by this summary.\n\n| Source | Security level | Category | Outcomes | References |\n|---|---|---|---|---|\n")

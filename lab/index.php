@@ -21,6 +21,7 @@ header('X-Powered-By: PHP/8.x');
     <h2>R3 - File Upload</h2>
     <a href="/upload-vulnerable/">Vulnerable Upload</a>
     <a href="/upload-secure/">Secure Upload</a>
+    <a href="/r3-generic-app/">Generic R3 Application Upload Fixture</a>
 
     <h2>R4 - Deserialization</h2>
     <a href="/deser-vulnerable.php">Vulnerable Deserialization</a>

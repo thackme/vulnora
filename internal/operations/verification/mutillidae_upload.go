@@ -84,18 +84,67 @@ func mutApprovedForm(body []byte) ([]mutField, bool) {
 	}
 	return nil, false
 }
+
+var mutRejectedFile = regexp.MustCompile(`(?i)file\s+extension\s+\S{1,100}\s+not\s+allowed|file\s+type\s+.{1,140}?\s+not\s+allowed`)
+
+// Strip formatting before matching server messages: a <b> wrapper around the
+// filename or file extension must not hide the response classification.
+// No response content or filename is exported to a report.
+func mutUploadNormalized(body []byte) string {
+	plain := html.UnescapeString(mutTags.ReplaceAllString(string(body), " "))
+	return strings.ToLower(strings.Join(strings.Fields(plain), " "))
+}
+
+// Only the fixed control's unique filename AND server move marker establish
+// acceptance. HTTP 200 by itself (often a redisplayed form) proves nothing.
+// mutApprovedTempDirectory accepts only conventional PHP temporary folders.
+// Explicitly reject traversal, UNC paths, webroots and drive-relative paths;
+// never infer a destination from the uploaded filename or response body.
+var mutWindowsTempDirectory = regexp.MustCompile(`(?i)^[a-z]:/(?:xampp/tmp|windows/temp|windows/tmp|temp|tmp|users/[^/]+/appdata/local/temp)$`)
+
+func mutApprovedTempDirectory(value string) bool {
+	if len(value) == 0 || len(value) > 260 || strings.TrimSpace(value) != value {
+		return false
+	}
+	if strings.ContainsAny(value, "\r\n\x00") {
+		return false
+	}
+	clean := strings.ReplaceAll(value, "\\", "/")
+	clean = strings.TrimSuffix(clean, "/")
+	if strings.Contains(clean, "//") {
+		return false
+	}
+	for _, segment := range strings.Split(clean, "/") {
+		if segment == "." || segment == ".." {
+			return false
+		}
+	}
+	return clean == "/tmp" || clean == "/var/tmp" || mutWindowsTempDirectory.MatchString(clean)
+}
+
 func mutClassify(code int, body []byte, name string) string {
 	if code != 200 {
 		return "unknown"
 	}
-	s := strings.ToLower(string(body))
+	s := mutUploadNormalized(body)
 	if strings.Contains(s, "file moved to") && strings.Contains(s, strings.ToLower(name)) {
 		return "accepted_observed"
 	}
-	if regexp.MustCompile(`(?is)file\s+extension\s+[^<\s]{1,100}\s+not\s+allowed`).MatchString(s) || regexp.MustCompile(`(?is)file\s+type\s+[^<]{1,140}?\s+not\s+allowed`).MatchString(s) {
+	if mutRejectedFile.MatchString(s) {
 		return "rejected_observed"
 	}
 	return "unknown"
+}
+
+// Safe, bounded observations for differentiating an upload failure from a
+// parser mismatch. Never include response bodies, paths, cookies or filenames.
+func mutUploadSignalSummary(code int, body []byte, name string) string {
+	s := mutUploadNormalized(body)
+	return fmt.Sprintf("http=%d move=%t filename=%t reject=%t form=%t",
+		code, strings.Contains(s, "file moved to"),
+		strings.Contains(s, strings.ToLower(name)),
+		mutRejectedFile.MatchString(s),
+		strings.Contains(strings.ToLower(string(body)), "<form"))
 }
 
 // MutillidaeUploadBounded is deliberately restricted to an authorized private
@@ -164,14 +213,33 @@ func MutillidaeUploadBounded(step contract.Step, _ map[string]any, _ contract.Fe
 	clean := html.UnescapeString(mutTags.ReplaceAllString(string(page), " "))
 	clean = strings.Join(strings.Fields(clean), " ")
 	level := mutSecurity.FindStringSubmatch(clean)
-	if len(level) != 2 || (level[1] != "5" && level[1] != "2") {
-		d.Reason = "validated server-reported security level 2 or 5 not established; no files sent"
+	if len(level) != 2 || (level[1] != "0" && level[1] != "5" && level[1] != "2") {
+		d.Reason = "validated server-reported security level 0, 2 or 5 not established; no files sent"
 		return nil, nil
 	}
+	d.SecurityLevel = level[1]
 	fields, ok := mutApprovedForm(page)
 	if !ok {
 		d.Reason = "known multipart upload form and submit control not verified; no files sent"
 		return nil, nil
+	}
+	// At security level 0, Mutillidae reads the client-supplied
+	// UPLOAD_DIRECTORY field. Omitting it makes the handler attempt an
+	// invalid destination. Only copy an already discovered, approved
+	// server-rendered temporary directory; never choose a webroot or
+	// permit arbitrary upload destinations.
+	if d.SecurityLevel == "0" {
+		approvedDirectory := false
+		for _, field := range fields {
+			if field.name == "UPLOAD_DIRECTORY" && field.typ == "hidden" && mutApprovedTempDirectory(field.value) {
+				approvedDirectory = true
+				break
+			}
+		}
+		if !approvedDirectory {
+			d.Reason = "level-0 server-rendered temporary upload destination absent or unapproved; no files sent"
+			return nil, nil
+		}
 	}
 	png, e := base64.StdEncoding.DecodeString("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYGAAAAAEAAH2FzhVAAAAAElFTkSuQmCC")
 	if e != nil {
@@ -189,7 +257,11 @@ func MutillidaeUploadBounded(step contract.Step, _ map[string]any, _ contract.Fe
 		w := multipart.NewWriter(&b)
 		for _, field := range fields {
 			if field.name == "UPLOAD_DIRECTORY" {
-				continue
+				// Only level 0 uses this field. The value was validated
+				// against fixed temporary-directory shapes above.
+				if d.SecurityLevel != "0" || field.typ != "hidden" {
+					continue
+				}
 			}
 			if field.typ == "hidden" || field.typ == "submit" {
 				if e = w.WriteField(field.name, field.value); e != nil {
@@ -216,12 +288,17 @@ func MutillidaeUploadBounded(step contract.Step, _ map[string]any, _ contract.Fe
 			return nil, errors.New("bounded multipart request failed")
 		}
 		result := mutClassify(code, body, filename)
+		signals := mutUploadSignalSummary(code, body, filename)
 		if test.name == "positive" {
 			d.Positive = result
+			d.PositiveSignals = signals
 		} else {
 			d.Negative = result
+			d.NegativeSignals = signals
 		}
 	}
 	d.Reason = "validated level and inert upload controls evaluated; no arbitrary execution demonstrated; remove inert test artifacts from lab storage"
-	return d.Positive == "accepted_observed" && d.Negative == "rejected_observed", nil
+	// The level-0 insecure setting can accept an unexpected filename extension.
+	// This is reported only as upload-policy behavior, never PHP execution.
+	return d.Positive == "accepted_observed" && (d.Negative == "rejected_observed" || (d.SecurityLevel == "0" && d.Negative == "accepted_observed")), nil
 }
