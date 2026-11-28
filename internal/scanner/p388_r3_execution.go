@@ -3,6 +3,7 @@ package scanner
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"io"
 	"mime/multipart"
 	"net/http"
@@ -46,8 +47,14 @@ func verifyR3FixedExecution(ctx context.Context, client *http.Client, action, ex
 	}
 	_ = timeout // Context and shared client enforce the pre-existing scanner timeout.
 	status, body, err := do("GET", executionURL, "", nil, countGet)
-	if err != nil || status != 404 || strings.Contains(body, marker) {
-		return r3ExecutionProof{"inconclusive", "fixed PHP script must be absent (HTTP 404) before upload; cannot use stale execution evidence"}
+	if err != nil {
+		return r3ExecutionProof{"inconclusive", "fixed PHP execution baseline GET failed (network or request error); verify the approved loopback PHP server is running"}
+	}
+	if status != 404 || strings.Contains(body, marker) {
+		if status == 200 && strings.Contains(body, marker) {
+			return r3ExecutionProof{"inconclusive", "fixed PHP execution baseline already contains the execution marker (HTTP 200); reset the actual served disposable lab before scanning"}
+		}
+		return r3ExecutionProof{"inconclusive", fmt.Sprintf("fixed PHP execution baseline returned HTTP %d, expected HTTP 404; check the process serving port 8080 and its document root", status)}
 	}
 	var upload bytes.Buffer
 	writer := multipart.NewWriter(&upload)
