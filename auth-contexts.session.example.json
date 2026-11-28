@@ -1,3 +1,0 @@
-{
-  "authenticated": {"type": "cookie", "cookie_env": "VULNORA_SESSION_COOKIE"}
-}

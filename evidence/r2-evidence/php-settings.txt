@@ -1,5 +1,0 @@
-﻿
-memory_limit=512M
-file_uploads=On
-
-
