@@ -2,6 +2,8 @@ package scanner
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -21,6 +23,8 @@ func TestRawScanFindingTaxonomyEvidenceBoundaries(t *testing.T) {
 		{"php.unsafe_object_deserialization", "Controlled PHP object instantiation during deserialization", "confirmed", "/deser-vulnerable.php", "data", "fixed __wakeup", want{"CWE-502", "A08:2025 Software or Data Integrity Failures"}},
 		{"php.executable_upload", "Controlled PHP upload execution verified", "confirmed", "/upload-vulnerable/upload.php", "", "fixed script executed", want{"CWE-434", "A06:2025 Insecure Design"}},
 		{"php.broken_object_authorization", "Controlled cross-account authorization violation in owned PHP fixture", "confirmed", "/r8-authorization-vulnerable.php", "", "cross-owner test", want{"CWE-639", "A01:2025 Broken Access Control"}},
+		{"php.reflected_xss_browser_bounded", "Browser-executed reflected XSS in authorized DVWA lab", "confirmed", "/dvwa/vulnerabilities/xss_r/", "name", "two Chromium DOM markers verified", want{"CWE-79", "A05:2025 Injection"}},
+		{"php.reflected_xss_browser_bounded", "Browser-executed reflected XSS in authorized DVWA lab", "potential", "/dvwa/vulnerabilities/xss_r/", "name", "unverified browser output", want{"", ""}},
 		{"php.technology_disclosure", "PHP technology disclosure", "potential", "/", "", "X-Powered-By: PHP", want{"", "A02:2025 Security Misconfiguration"}},
 		{"", "Reflected input (XSS requires further verification)", "potential", "/dynamic-parameters.php", "search", "HTML metacharacters appear escaped; XSS execution not established", want{"", ""}},
 	}
@@ -63,5 +67,34 @@ func TestRawScanFindingTaxonomyEvidenceBoundaries(t *testing.T) {
 		if !strings.Contains(string(encoded), token) {
 			t.Fatalf("raw scan JSON missing %s", token)
 		}
+	}
+}
+
+func TestLateChromiumFindingIsAnnotatedOnJSONWrite(t *testing.T) {
+	r := Report{
+		Target: "http://192.168.28.130/dvwa/", Status: "completed",
+		Findings: []Finding{{
+			RuleID: "dvwa-automatic-browser-xss",
+			VulnerabilityID: "php.reflected_xss_browser_bounded",
+			Name: "Browser-executed reflected XSS in authorized DVWA lab",
+			Status: "confirmed", Severity: "medium", Parameter: "name",
+			URL: "http://192.168.28.130/dvwa/vulnerabilities/xss_r/",
+			Evidence: "two isolated DOM mutation markers verified by Chromium",
+			VerifiedEffect: "fixed JavaScript DOM mutation",
+			ExploitabilityStatus: "bounded_effect_verified",
+		}},
+	}
+	// Simulate the automatic DVWA browser step appending a finding after Scan.
+	path := filepath.Join(t.TempDir(), "late-browser.json")
+	if err := WriteJSON(path, r); err != nil { t.Fatal(err) }
+	raw, err := os.ReadFile(path)
+	if err != nil { t.Fatal(err) }
+	var parsed Report
+	if err := json.Unmarshal(raw, &parsed); err != nil { t.Fatal(err) }
+	if len(parsed.Findings) != 1 ||
+		parsed.Findings[0].CWE != "CWE-79" ||
+		parsed.Findings[0].OWASP != "A05:2025 Injection" ||
+		parsed.Findings[0].MappingBasis != "indicative_taxonomy_not_additional_proof" {
+		t.Fatalf("saved scan lost confirmed browser-XSS taxonomy: %+v", parsed.Findings)
 	}
 }
