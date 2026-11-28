@@ -95,3 +95,38 @@ func TestRecentFindingTaxonomyInUnifiedJSONMarkdownHTML(t *testing.T) {
 		if strings.Contains(string(h), unwanted) { t.Fatalf("HTML exposes unwanted presentation detail %q", unwanted) }
 	}
 }
+
+func TestUnverifiedReflectionLeavesTaxonomyUnassigned(t *testing.T) {
+	dir := t.TempDir()
+	payload := map[string]any{
+		"target": "http://127.0.0.1:8080/", "status": "completed",
+		"findings": []map[string]any{
+			{"vulnerability_id": "php.technology_disclosure", "name": "PHP technology disclosure", "status": "potential", "severity": "info", "url": "http://127.0.0.1:8080/", "evidence": "X-Powered-By contains PHP"},
+			{"name": "Reflected input (XSS requires further verification)", "status": "potential", "severity": "info", "url": "http://127.0.0.1:8080/dynamic-parameters.php", "parameter": "search", "evidence": "HTML metacharacters appear escaped; XSS execution not established"},
+		},
+	}
+	raw, err := json.Marshal(payload)
+	if err != nil { t.Fatal(err) }
+	in := filepath.Join(dir, "scan.json")
+	if err := os.WriteFile(in, raw, 0600); err != nil { t.Fatal(err) }
+	r, err := BuildUnifiedReport([]string{in}, "")
+	if err != nil { t.Fatal(err) }
+	matrix := r.Matrix()
+	if len(matrix) != 2 { t.Fatalf("unexpected matrix count %d", len(matrix)) }
+	if matrix[0].CWE != "" || matrix[0].OWASP != "A02:2025 Security Misconfiguration" || matrix[0].TaxonomyNotAssignedReason == "" {
+		t.Fatalf("technology disclosure mapping unsound: %+v", matrix[0])
+	}
+	if matrix[1].CWE != "" || matrix[1].OWASP != "" || matrix[1].TaxonomyNotAssignedReason == "" {
+		t.Fatalf("escaped reflection must not be called XSS: %+v", matrix[1])
+	}
+	out := filepath.Join(dir, "report.html")
+	if err := WriteHTML(out, r); err != nil { t.Fatal(err) }
+	h, err := os.ReadFile(out)
+	if err != nil { t.Fatal(err) }
+	if strings.Count(string(h), "<strong>Taxonomy limitation:</strong>") != 2 {
+		t.Fatal("HTML does not explain both deliberately absent mappings")
+	}
+	if strings.Contains(string(h), "<strong>CWE:</strong> CWE-79") {
+		t.Fatal("HTML fabricated a confirmed XSS weakness from escaped reflection")
+	}
+}
