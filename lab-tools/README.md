@@ -28,7 +28,7 @@ Output: `demo-results/lab-r3-r8.json` and its `-summary.json`, `-summary.md` and
 
 The R3 test intentionally checks a fixed harmless PHP echo script **only in the owned fixture**. It also checks inert upload acceptance/rejection and retrieval. This is not arbitrary remote code execution on other sites. R8 checks the Alice/Bob disposable document fixtures, not real user accounts.
 
-**R3 repeat-run preflight:** the checked-in launcher refuses to run if an old `vulnora-r3-allowed.txt` or `vulnora-r3-exec.php` proof exists in `lab/upload-vulnerable/received/`. This prevents a stale file from counting as new proof. Inspect and remove only these two generated fixtures before repeating; the launcher will never delete them for you. The Python harness instead creates a clean disposable copy every run.
+**R3 repeat-run preflight:** the checked-in launcher refuses to run if an old `vulnora-r3-allowed.txt` or `vulnora-r3-exec.php` proof exists in `lab/upload-vulnerable/received/`. This prevents a stale file from counting as new proof. Stop PHP, then run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\lab-tools\Reset-R3Lab.ps1 -LabRoot .\lab` from the repository root. The guarded helper removes only matching disposable fixture files, not unexpected content. The launcher does not delete files. The Python harness instead creates a clean disposable copy every run.
 
 ## 3. R8 session lifecycle (separate exact target)
 
