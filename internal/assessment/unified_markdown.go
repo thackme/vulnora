@@ -29,7 +29,8 @@ func (r UnifiedReport) Markdown() string {
 		fmt.Fprintf(&b, "**Generator:** Vulnora v%s | **Generated (UTC):** %s\n\n", r.GeneratorVersion, r.GeneratedAt)
 	}
 	b.WriteString("**Mode:** Offline aggregation of existing assessment reports. **No new scans or exploitation performed.**\n\n")
-	fmt.Fprintf(&b, "Source reports: %d | Confirmed findings: %d | Potential findings: %d | Observations: %d | Negative controls: %d | Manual evidence: %d\n\n", len(r.Sources), len(r.Confirmed), len(r.Potential), len(r.Observations), len(r.NegativeControls), len(r.ManualEvidence))
+	_, sourceAdvisories, _, sourceApplicationPotential := reportPresentationRows(r.Matrix())
+	fmt.Fprintf(&b, "Source reports: %d | Confirmed findings: %d | Potential application findings: %d | Version-only advisory reviews: %d | Observations: %d | Negative controls: %d | Manual evidence: %d\n\n", len(r.Sources), len(r.Confirmed), sourceApplicationPotential, len(sourceAdvisories), len(r.Observations), len(r.NegativeControls), len(r.ManualEvidence))
 	summary := r.SubmissionSummary()
 	b.WriteString("## Executive summary\n\n" + summary.ExecutiveSummary + "\n\n")
 	rows := r.Matrix()
@@ -88,7 +89,15 @@ func (r UnifiedReport) Markdown() string {
 			fmt.Fprintf(&b, "**Version-range evidence:** %s\n\n**Assessed target:** %s\n\n**Unverified prerequisites:** %s\n\n**Remediation guidance:** %s\n\n**Source reference:** %s (%s)\n\n", cleanCell(m.Evidence), cleanCell(m.Endpoint), cleanCell(m.Limitations), cleanCell(m.Remediation), cleanCell(m.Reference), cleanCell(m.Sources))
 		}
 	}
-		b.WriteString("## Technical appendix — supporting observations, controls and tests\n\nThe sections below are supporting assessment details, not additional vulnerabilities.\n\n")
+
+	if len(r.NativeR2LabReviews) != 0 {
+		b.WriteString("## R2 native laboratory verification — independent of the scanned deployment\n\n")
+		for _, item := range r.NativeR2LabReviews {
+			fmt.Fprintf(&b, "**Lab status:** %s | **Checks:** %d/%d | **Evidence artifacts:** %d/%d\n\n", cleanCell(item.Status), item.ChecksPassed, item.ChecksTotal, item.ArtifactsVerified, item.ArtifactsTotal)
+			fmt.Fprintf(&b, "**Observed effect:** %s\n\n**Manifest SHA-256:** %s\n\n**Evidence directory:** %s\n\n**Limitations:** %s\n\n", cleanCell(item.ObservedEffect), cleanCell(item.ManifestSHA256), cleanCell(item.EvidenceDirectory), cleanCell(item.Limitations))
+		}
+	}
+	b.WriteString("## Technical appendix — supporting observations, controls and tests\n\nThe sections below are supporting assessment details, not additional vulnerabilities.\n\n")
 	b.WriteString("## Vulnerability coverage by source\n\nOnly recorded evidence is represented; missing categories are not assessed by this summary.\n\n| Source | Security level | Category | Outcomes | References |\n|---|---|---|---|---|\n")
 	for _, c := range summary.Coverage {
 		fmt.Fprintf(&b, "| %s | %s | %s | %s | %s |\n", cleanCell(c.Source), cleanCell(c.SecurityLevel), cleanCell(c.Category), cleanCell(strings.Join(c.Outcomes, ", ")), cleanCell(strings.Join(c.EvidenceReferences, ", ")))

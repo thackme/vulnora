@@ -255,6 +255,7 @@ type Report struct {
 	SessionVerification   *SessionVerificationDiagnostic  `json:"session_verification,omitempty"`
 	MutillidaeSecurity    *MutillidaeSecurityDiagnostic   `json:"mutillidae_security,omitempty"`
 	CGIPrerequisite       *CGIPrerequisiteEvidence        `json:"cgi_prerequisite,omitempty"`
+	R2NativeLab           *R2NativeLabEvidence            `json:"r2_native_lab,omitempty"`
 }
 
 // DiscoveryFilter is an opt-in applicability rule for discovered GET parameters.

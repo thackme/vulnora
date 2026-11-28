@@ -78,6 +78,7 @@ type UnifiedReport struct {
 	Observations        []EvidenceEntry          `json:"observations"`
 	NegativeControls    []EvidenceEntry          `json:"negative_controls"`
 	ManualEvidence      []EvidenceEntry          `json:"manual_evidence"`
+	NativeR2LabReviews  []NativeR2LabReview       `json:"r2_native_lab_reviews,omitempty"`
 	Summary             map[string]int           `json:"summary"`
 	Limitations         []string                 `json:"limitations"`
 }
@@ -118,6 +119,7 @@ type finding struct {
 	Remediation          string      `json:"remediation"`
 }
 type sourceReport struct {
+	R2NativeLab *nativeR2LabSource `json:"r2_native_lab"`
 	NativeR2Regression *struct {
 		AdvisoryID           string `json:"advisory_id"`
 		TestCommit           string `json:"test_commit"`
@@ -402,6 +404,7 @@ func BuildUnifiedReport(paths []string, manualPath string) (UnifiedReport, error
 			auth = s.AuthStatus
 		}
 		r.CompatibilityReview = append(r.CompatibilityReview, compatibilityReview(fn, s.Target, auth, s.Forms, s.ParameterAssessments)...)
+		r.addR2NativeLabReview(s.R2NativeLab, fn)
 		r.Sources = append(r.Sources, SourceSummary{File: fn, SHA256: digest, Target: s.Target, Assessment: s.Assessment, Status: s.Status, SecurityLevel: s.SecurityLevel, Authentication: auth, Findings: len(s.Findings), Requests: s.Requests})
 		if v := s.PHPVersionEvidence; v != nil {
 			status := v.Status
