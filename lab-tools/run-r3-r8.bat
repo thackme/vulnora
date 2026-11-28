@@ -3,11 +3,17 @@ setlocal EnableExtensions
 for %%I in ("%~dp0..") do set "ROOT=%%~fI"
 if exist "%ROOT%\lab\upload-vulnerable\received\vulnora-r3-allowed.txt" goto stale
 if exist "%ROOT%\lab\upload-vulnerable\received\vulnora-r3-exec.php" goto stale
-if not exist "%ROOT%\vulnora.exe" (
-  call "%ROOT%\build.bat"
-  if errorlevel 1 exit /b 1
-)
 pushd "%ROOT%" || exit /b 1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\lab-tools\Check-R3Lab.ps1"
+if errorlevel 1 (
+  popd
+  exit /b 2
+)
+call ".\build.bat"
+if errorlevel 1 (
+  popd
+  exit /b 1
+)
 if not exist "demo-results" mkdir "demo-results"
 set "VULNORA_R8_AUTHZ_APPROVED=YES"
 set "VULNORA_R8_LIFECYCLE_APPROVED=YES"
