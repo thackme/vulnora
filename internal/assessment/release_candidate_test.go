@@ -33,7 +33,11 @@ func TestV099ReportMetadataAndPrint(t *testing.T) {
 			t.Errorf("missing %q", expected)
 		}
 	}
-	// Generation timestamps belong in the machine-readable/Markdown evidence, not the visible HTML report.\n	if strings.Contains(string(b), r.GeneratedAt) || strings.Contains(string(b), "Reporting date") || strings.Contains(string(b), "source.json") {\n		t.Fatal("HTML exposed hidden timestamp or source filename")\n	}\n	if !strings.Contains(r.Markdown(), r.GeneratedAt) {
+	// Generation timestamps belong in the machine-readable/Markdown evidence, not the visible HTML report.
+	if strings.Contains(string(b), r.GeneratedAt) || strings.Contains(string(b), "Reporting date") || strings.Contains(string(b), "source.json") {
+		t.Fatal("HTML exposed hidden timestamp or source filename")
+	}
+	if !strings.Contains(r.Markdown(), r.GeneratedAt) {
 		t.Fatal("missing metadata in Markdown")
 	}
 }
