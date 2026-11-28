@@ -1123,6 +1123,7 @@ func main() {
 		r3ControlFile := fs.String("r3-control-file", "", "opt-in exact loopback multipart upload policy controls JSON")
 		r4ControlFile := fs.String("r4-control-file", "", "opt-in exact loopback POST deserialization fixture and non-secret control markers JSON")
 		r2ProgressURL := fs.String("r2-progress-url", "", "opt-in exact loopback /r2-session-progress.php fixture; requires -active -authorize-lab and bounded requests")
+		r2NativeLab := fs.Bool("r2-native-lab", false, "opt-in isolated PHP 8.3.36/8.3.37 ASan diagnostic; local loopback Docker only, requires -active -authorize-lab and -output")
 		sessionVerifyURL := fs.String("session-verify-url", "", "in-scope protected URL for cookie-dependent authentication verification")
 		sessionVerifyMarker := fs.String("session-verify-marker", "", "non-secret response marker present only for authenticated users")
 		authContexts := fs.String("auth-contexts", "", "optional JSON mapping named contexts to cookie environment variable names")
@@ -1213,6 +1214,11 @@ func main() {
 				fail(err)
 			}
 		}
+		if *r2NativeLab {
+			if err := validateR2NativeLabMode(*target, *output, *active, *authorizeLab); err != nil {
+				fail(err)
+			}
+		}
 		report, err := scanner.Run(context.Background(), cfg)
 		if err != nil {
 			fail(err)
@@ -1221,6 +1227,21 @@ func main() {
 			report.ParameterAssessments = scanner.CanonicalParameterAssessments(report.ParameterAssessments)
 			coverage := loadedProfile.Coverage(report)
 			report.Profile = &scanner.ProfileSummary{ID: loadedProfile.Manifest.ID, Name: loadedProfile.Manifest.Name, Coverage: coverage, CoverageSummary: scanner.SummarizeCoverage(coverage), ParameterCoverage: loadedProfile.ParameterCoverage(report), BindingDiagnostics: loadedProfile.BindingDiagnostics(report)}
+		}
+		if *r2NativeLab {
+			if report.Status != "completed" || report.PHPVersionEvidence.Status != "observed" || report.PHPVersionEvidence.Version != "8.3.36" {
+				report.R2NativeLab = &scanner.R2NativeLabEvidence{
+					Status: "inconclusive", AffectedPHP: "8.3.36", FixedPHP: "8.3.37",
+					TargetExploitability: "not_established",
+					Reason: "scanned loopback runtime is not an independently observed PHP 8.3.36 deployment; native lab not run",
+				}
+			} else {
+				var nativeErr error
+				report.R2NativeLab, nativeErr = runR2NativeLab(context.Background(), *output)
+				if nativeErr != nil {
+					fmt.Fprintf(os.Stderr, "R2 native lab inconclusive (web scan still complete): %s\n", nativeErr)
+				}
+			}
 		}
 		fmt.Printf("Target: %s\nScope: %s | Auth: %s\nScan status: %s\nPages crawled: %d\nHTTP requests: %d (rule requests: %d)\nEndpoints: %d | Forms: %d\nActive probe attempts: %d (FI canary: %d)\nWorkflows: executed %d, skipped %d\nFindings: %d | Observations: %d\n", report.Target, report.Scope, report.AuthStatus, report.Status, report.Stats.PagesCrawled, report.Stats.RequestsTotal, report.Stats.RuleRequests, len(report.Endpoints), len(report.Forms), report.Stats.ActiveRequests, report.Stats.FIRequests, report.Stats.WorkflowsExecuted, report.Stats.WorkflowsSkipped, len(report.Findings), len(report.Observations))
 		if report.Profile != nil {
@@ -1238,6 +1259,21 @@ func main() {
 		}
 		for _, t := range report.Technologies {
 			fmt.Printf("Technology: %s (%s; %s)\n", t.Name, t.Confidence, t.Evidence)
+		}
+		potentialAdvisories := 0
+		for _, a := range report.AdvisoryAssessments {
+			if a.ExposureStatus == "potential" && a.VersionStatus == "upstream_affected_range" {
+				potentialAdvisories++
+			}
+		}
+		fmt.Printf("Application findings: %d | Potential PHP advisory reviews: %d\n", len(report.Findings), potentialAdvisories)
+		if report.R2NativeLab != nil {
+			r2 := report.R2NativeLab
+			fmt.Printf("R2 native isolated laboratory: %s | affected=%s | fixed=%s | verified checks=%d/%d | artifacts=%d/%d\n", r2.Status, r2.AffectedPHP, r2.FixedPHP, r2.ChecksPassed, r2.ChecksTotal, r2.ArtifactsVerified, r2.ArtifactsTotal)
+			fmt.Printf("R2 limitation: %s\n", r2.Reason)
+			if r2.EvidenceDirectory != "" {
+				fmt.Printf("R2 native evidence directory: %s\n", r2.EvidenceDirectory)
+			}
 		}
 		for _, a := range report.AdvisoryAssessments {
 			// Advisory metadata remains distinct from runtime disclosure evidence.
