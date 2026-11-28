@@ -67,6 +67,11 @@ func (r UnifiedReport) Markdown() string {
 			cweText = "Not assigned (insufficient evidence for a specific weakness mapping)"
 		}
 		fmt.Fprintf(&b, "**CWE:** %s\n\n", cleanCell(cweText))
+		owaspText := m.OWASP
+		if owaspText == "" {
+			owaspText = "Not assigned"
+		}
+		fmt.Fprintf(&b, "**OWASP Top 10:2025:** %s\n\n", cleanCell(owaspText))
 		if m.VerifiedEffect != "" {
 			broader := "not established beyond the source-described bounded effect; no broader exploitability is demonstrated"
 			if m.ExploitabilityStatus == "not_established" {

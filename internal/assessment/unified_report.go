@@ -18,6 +18,10 @@ const ReportGeneratorVersion = "0.99.50"
 // EvidenceEntry is a conservative synthesis of existing report evidence. No new probes are run.
 type EvidenceEntry struct {
 	VulnerabilityID      string      `json:"vulnerability_id,omitempty"`
+	CWE                  string      `json:"cwe,omitempty"`
+	CWEName              string      `json:"cwe_name,omitempty"`
+	OWASP                string      `json:"owasp,omitempty"`
+	MappingBasis         string      `json:"mapping_basis,omitempty"`
 	Category             string      `json:"category"`
 	Endpoint             string      `json:"endpoint,omitempty"`
 	Parameter            string      `json:"parameter,omitempty"`
@@ -790,6 +794,11 @@ func BuildUnifiedReport(paths []string, manualPath string) (UnifiedReport, error
 	}
 	sort.Slice(r.Sources, func(i, j int) bool { return r.Sources[i].File < r.Sources[j].File })
 	r.Summary = map[string]int{"sources": len(r.Sources), "confirmed_findings": len(r.Confirmed), "potential_findings": len(r.Potential), "observations": len(r.Observations), "negative_controls": len(r.NegativeControls), "manual_evidence": len(r.ManualEvidence)}
+	annotateEvidenceTaxonomy(r.Confirmed)
+	annotateEvidenceTaxonomy(r.Potential)
+	annotateEvidenceTaxonomy(r.Observations)
+	annotateEvidenceTaxonomy(r.NegativeControls)
+	annotateEvidenceTaxonomy(r.ManualEvidence)
 	r.AssessmentMatrix = r.Matrix()
 	if r.AdvisoryReview == nil {
 		r.AdvisoryReview = []AdvisoryReviewRow{}
