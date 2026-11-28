@@ -1,0 +1,12 @@
+{
+  "action_url": "http://127.0.0.1:8080/upload-vulnerable/upload.php",
+  "parameter": "file",
+  "accept_marker": "VULNORA_UPLOAD_ACCEPTED",
+  "reject_marker": "VULNORA_UPLOAD_REJECTED",
+  "retrieval_url": "http://127.0.0.1:8080/r3-proof.php",
+  "retrieval_marker": "VULNORA_R3_INERT_ALLOWED",
+  "php_extension_control": true,
+  "execution_control": true,
+  "execution_url": "http://127.0.0.1:8080/upload-vulnerable/received/vulnora-r3-exec.php",
+  "execution_marker": "VULNORA_R3_FIXED_PHP_EXECUTED"
+}
