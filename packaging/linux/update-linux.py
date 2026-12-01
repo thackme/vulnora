@@ -94,7 +94,7 @@ def verify_metadata(metadata, signature, pin, work):
     if fingerprint(certs) != pin:
         raise ValueError("Release metadata certificate does not match installed signing pin")
     command("openssl", "cms", "-verify", "-binary", "-inform", "DER", "-in", str(signature),
-            "-content", str(metadata), "-noverify", "-out", os.devnull, stdout=subprocess.DEVNULL)
+            "-content", str(metadata), "-nointern", "-certfile", str(certs), "-noverify", "-out", os.devnull, stdout=subprocess.DEVNULL)
     signed = json.loads(metadata.read_bytes().decode("utf-8"))
     if signed.get("repository") != REPO:
         raise ValueError("Signed Linux release metadata has wrong repository")
