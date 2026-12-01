@@ -19,6 +19,12 @@
       <Component Id="VulnoraManifest" Guid="*">
         <File Id="ManifestFile" Source="$(var.PayloadDir)\manifest.json" KeyPath="yes"/>
       </Component>
+      <Component Id="VulnoraUpdater" Guid="*">
+        <File Id="UpdateScript" Source="$(var.PayloadDir)\update-msi.ps1" KeyPath="yes" />
+      </Component>
+      <Component Id="VulnoraUpdateTrust" Guid="*">
+        <File Id="UpdateTrust" Source="$(var.PayloadDir)\update-trust.json" KeyPath="yes" />
+      </Component>
     </ComponentGroup>
     <ComponentGroup Id="CoreAssets" Directory="INSTALLFOLDER">
       <Files Directory="INSTALLFOLDER" Subdirectory="workflows" Include="$(var.PayloadDir)\workflows\**" />
