@@ -61,6 +61,36 @@ func installedAsset(name string) string {
  if root!="" {p:=filepath.Join(root,name);if _,err:=os.Stat(p);err==nil{return p}}
  return name
 }
+// resolvePackagedScanPath preserves explicit existing/absolute paths. Only
+// conventional paths to bundled non-secret resources can fall back to the
+// installation root when invoked from an unrelated working directory.
+// This does not make a sample approval automatic: callers must still pass
+// -r3-control-file explicitly, and scanner authorization remains mandatory.
+func resolvePackagedScanPath(raw string) string {
+ return resolvePackagedScanPathAt(raw, installationRoot())
+}
+
+func resolvePackagedScanPathAt(raw, root string) string {
+ if raw=="" || filepath.IsAbs(raw) {return raw}
+ if _,err:=os.Stat(raw);err==nil {return raw}
+ clean:=filepath.Clean(raw)
+ normalized:=filepath.ToSlash(clean)
+ allowed:=false
+ switch normalized {
+ case "workflows", "checks", "rules", "profiles",
+      "intelligence/php-advisories.json", "lab-tools/r3-approval-8080.json":
+  allowed=true
+ }
+ if !allowed || root=="" {return raw}
+ // Only use package files with an installed manifest, rather than guessing
+ // an adjacent directory in a source build or user-controlled environment.
+ if _,err:=os.Stat(filepath.Join(root,"manifest.json"));err!=nil {return raw}
+ p:=filepath.Join(root,clean)
+ if _,err:=os.Stat(p);err!=nil {return raw}
+ fmt.Fprintf(os.Stderr,"[Vulnora] Using installed resource: %s (instead of %s)\n",p,raw)
+ return p
+}
+
 func managementVersion() {
  m,_:=installedManifest()
  version,commit:=buildVersion,buildCommit
