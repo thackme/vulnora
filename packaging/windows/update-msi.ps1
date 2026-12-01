@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 [CmdletBinding()]
 param(
- [ValidateSet('Check','Update','Apply')][string]$Action = 'Check',
+ [ValidateSet('Check','Update','Apply','VerifyMetadata')][string]$Action = 'Check',
  [switch]$Yes,
  [int]$WaitForPid = 0,
  [string]$ApplyFile = '',
@@ -101,6 +101,12 @@ function Latest-Release {
   if ($code -eq 404) { return $null }
   throw "GitHub release check failed: $($_.Exception.Message)"
  }
+}
+if ($Action -eq 'VerifyMetadata') {
+ if (!$MetadataFile -or !$SignatureFile) { throw 'Both metadata and signature paths are required' }
+ $check = Verify-ReleaseMetadata $MetadataFile $SignatureFile
+ Write-Host "Verified release metadata $($check.version), SHA-256 $($check.sha256)"
+ exit 0
 }
 if ($Action -eq 'Apply') {
  if ($WaitForPid -le 0 -or !$ApplyFile -or !$ExpectedVersion -or !$MetadataFile -or !$SignatureFile) {
