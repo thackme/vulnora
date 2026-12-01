@@ -553,3 +553,41 @@ In the authorized PHP lab at `http://127.0.0.1:8080/`, bounded findings have bee
 Before repeating an R3 demonstration, remove only the known disposable proof files with `lab-tools/Reset-R3Lab.ps1`, then check the approved retrieval and execution URLs return HTTP 404. Scans generate raw JSON and companion summary JSON, Markdown, and HTML.
 
 The maintained checkout is `main`. No changes need to be duplicated onto an additional release-source branch.
+
+
+---
+
+## Managed Windows and Linux installation (developer/test mode)
+
+The maintained GitHub branch is `main`. The full installers install missing Git/Go/Node.js/npm/npx/Python/PHP prerequisites (using supported system package managers and asking approval for system changes), clone a managed copy of the source, install the pinned Playwright npm package and managed Chromium, run `go test ./... -count=1`, and build Vulnora. A private repository requires normal GitHub authentication through Git.
+
+**Windows PowerShell**: Save the repository's `install.ps1` and execute:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Mode Full
+```
+
+The default per-user installation is `%LOCALAPPDATA%\Programs\Vulnora`; PATH is added to the user environment. Use `-InstallDir` for a custom path. `-Yes` accepts the installer requests to install missing system dependencies via winget; without it the installer asks before those changes.
+
+**Linux** (Debian/Ubuntu/Fedora with supported package managers):
+
+```bash
+sh ./install.sh --mode full
+```
+
+The default managed location is `~/.local/share/vulnora` (or `$XDG_DATA_HOME/vulnora`), with a symlink under `~/.local/bin/vulnora`. Use `--install-dir PATH` for a custom location or `--yes` to approve supported package installation steps. The Linux installer asks before modifying system Chromium libraries. If the distro package manager cannot provide a compatible Go or Node runtime, the installer fails with an actionable error rather than claiming success.
+
+After a completed installation:
+
+```text
+vulnora version
+vulnora doctor -full
+vulnora check-update
+vulnora update
+```
+
+`doctor` verifies the scanner's installed workflow, intelligence, rule, and profile assets. `doctor -full` additionally checks developer dependencies and Playwright Chromium. `check-update` uses the authenticated managed checkout's `origin/main` Git ref; the main branch contains development changes, not a signed stable release feed. `update` runs the installer again, validates the Go suite and browser environment, refreshes managed assets, and preserves custom data outside installed application assets.
+
+The standard `scan` command locates installed workflows, intelligence, checks, and rules relative to the executable when they are absent from the current working directory. An explicit flag can still override the installed path. Existing source-folder scans work without an installer.
+
+**Important limits:** These are initial source-based installers, not signed Windows MSI/MSIX or Linux DEB/RPM packages. A Windows update to a running `vulnora.exe` may finish replacing the executable after the command exits. System package upgrades are outside Vulnora's atomic rollback boundary. Full native installer tests on a clean Windows and Linux machine are required before declaring the installation flow production-ready.
