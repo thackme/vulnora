@@ -71,7 +71,7 @@ jobs:
           mkdir -p dist/linux/assets dist/packages
           CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/linux/vulnora ./cmd/vulnora
           chmod +x dist/linux/vulnora
-          for name in workflows intelligence checks rules profiles lab tools; do
+          for name in workflows intelligence checks rules profiles lab examples fixtures tools lab-tools; do
             test -d "$name"
             cp -a "$name" "dist/linux/assets/$name"
           done
