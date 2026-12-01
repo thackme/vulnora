@@ -22,7 +22,7 @@ From another terminal at repository root:
 - Windows: `.\lab-tools\run-r3-r8.bat`
 - Linux: `sh ./lab-tools/run-r3-r8.sh`
 
-Both helpers use the checked-in `lab-tools/r3-approval-8080.json`, set the disposable fixture authorization gates for R8, and run Vulnora's **automatic** workflow selection. They do not set `-workflow-ids`.
+Both helpers use the checked-in `config/r3/loopback-8080.json`, set the disposable fixture authorization gates for R8, and run Vulnora's **automatic** workflow selection. They do not set `-workflow-ids`.
 
 Output: `demo-results/lab-r3-r8.json` and its `-summary.json`, `-summary.md` and `-summary.html` companions.
 
