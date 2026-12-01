@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/inputinventory"
+	"github.com/thackme/vulnora/internal/inputinventory"
 )
 
 func makeWorkflowProofTest(t *testing.T) (string, string, string) {

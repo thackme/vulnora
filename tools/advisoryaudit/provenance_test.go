@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/YOUR_USERNAME/php-assessment/internal/advisory"
+	"github.com/thackme/vulnora/internal/advisory"
 	"testing"
 )
 
