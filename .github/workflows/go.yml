@@ -43,9 +43,3 @@ jobs:
           $parseErrors = $null
           [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .\packaging\windows\update-msi.ps1).Path, [ref]$tokens, [ref]$parseErrors) | Out-Null
           if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; exit 1 }
-
-  native-msi-upgrade-validation:
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/signed-release-upgrade-validation-20261201'
-    uses: ./.github/workflows/native-packages.yml
-    permissions:
-      contents: read
