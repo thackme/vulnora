@@ -136,7 +136,7 @@ func main() {
 		} else {
 			cliHelp(os.Stdout)
 		}
-	case "version", "doctor", "check-update", "update":
+	case "version", "doctor", "check-update", "update", "setup":
 		if err := managementCommand(os.Args[1],os.Args[2:]);err!=nil {fail(err)}
 	case "advisory-update":
 		fs := flag.NewFlagSet("advisory-update", flag.ExitOnError)
