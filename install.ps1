@@ -16,6 +16,11 @@ $missing = @()
 function Require-Tool([string]$Name, [string]$WinGetId) {
  $cmd = Get-Command $Name -ErrorAction SilentlyContinue
  if ($cmd) { Write-Host "[OK] $Name"; return }
+ if ($Name -eq "php" -and $env:PHP_EXE -and (Test-Path $env:PHP_EXE)) {
+  $env:PATH = "$(Split-Path -Parent $env:PHP_EXE);$env:PATH"
+  Write-Host "[OK] PHP from PHP_EXE"
+  return
+ }
  if ($Name -eq "php" -and (Test-Path "C:\php\php.exe")) {
   $env:PATH = "C:\php;$env:PATH"
   Write-Host "[OK] PHP from C:\php"
@@ -46,7 +51,7 @@ Require-Tool "node" "OpenJS.NodeJS.LTS"
 Require-Tool "npm" "OpenJS.NodeJS.LTS"
 Require-Tool "npx" "OpenJS.NodeJS.LTS"
 Require-Tool "python" "Python.Python.3.12"
-Require-Tool "php" ""
+Require-Tool "php" "PHP.PHP.8.5"
 if ((& go version) -notmatch 'go1\.(2[3-9]|[3-9][0-9])') { throw "Go 1.23 or newer is required by go.mod" }
 New-Item -ItemType Directory -Force $InstallDir | Out-Null
 if (Test-Path (Join-Path $source ".git")) {
@@ -69,9 +74,9 @@ if (Test-Path (Join-Path $source ".git")) {
 Push-Location $source
 try {
  # The package.json pins Playwright. npm and npx are supplied by Node.js.
- & npm install --no-audit --no-fund --package-lock=false
+ & npm.cmd install --no-audit --no-fund --package-lock=false
  if ($LASTEXITCODE -ne 0) { throw "Playwright package installation failed" }
- & npx --no-install playwright install chromium
+ & npx.cmd --no-install playwright install chromium
  if ($LASTEXITCODE -ne 0) { throw "Playwright Chromium installation failed" }
  Write-Host "Running Go regression tests"
  & go test ./... -count=1
@@ -87,7 +92,7 @@ try {
  }
  $commit = (& git rev-parse HEAD).Trim()
  $manifest = [ordered]@{version="dev";commit=$commit;branch="main";mode="full";installed_at=(Get-Date).ToUniversalTime().ToString("o")}
- $manifest | ConvertTo-Json | Set-Content (Join-Path $staging "manifest.json") -Encoding UTF8
+ [IO.File]::WriteAllText((Join-Path $staging "manifest.json"), ($manifest | ConvertTo-Json), (New-Object System.Text.UTF8Encoding($false)))
  Copy-Item (Join-Path $source "install.ps1") (Join-Path $staging "install.ps1")
  Copy-Item (Join-Path $source "install.sh") (Join-Path $staging "install.sh")
 } finally { Pop-Location }
@@ -133,6 +138,7 @@ Remove-Item $MyInvocation.MyCommand.Path -Force
 }
 if (Test-Path $backup) { Remove-Item $backup -Recurse -Force -ErrorAction SilentlyContinue }
 $path=[Environment]::GetEnvironmentVariable("PATH","User")
+if ($null -eq $path) { $path = "" }
 if (($path -split ';') -notcontains $InstallDir) {
  [Environment]::SetEnvironmentVariable("PATH",($path.TrimEnd(';') + ";" + $InstallDir).TrimStart(';'),"User")
 }
