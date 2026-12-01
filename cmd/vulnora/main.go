@@ -1170,6 +1170,7 @@ func main() {
 		r2ProgressURL := fs.String("r2-progress-url", "", "opt-in exact loopback /r2-session-progress.php fixture; requires -active -authorize-lab and bounded requests")
 		r2NativeLab := fs.Bool("r2-native-lab", false, "opt-in isolated PHP 8.3.36/8.3.37 ASan diagnostic; local loopback Docker only, requires -active -authorize-lab and -output")
 		r6SQLLab := fs.Bool("r6-sql-lab", false, "opt-in source-attested bounded SQLite proof on authorized 127.0.0.1:<port> lab; requires -active -authorize-lab and -output")
+		labDirFlag := fs.String("lab-dir", "", "path to separately extracted trusted PHP lab; alternatively use VULNORA_LAB_DIR")
 		r7TraversalLab := fs.Bool("r7-traversal-lab", false, "opt-in source-attested 15-GET outside-document-root lab proof on exact 127.0.0.1:18141; requires -active -authorize-lab -output")
 		sessionVerifyURL := fs.String("session-verify-url", "", "in-scope protected URL for cookie-dependent authentication verification")
 		sessionVerifyMarker := fs.String("session-verify-marker", "", "non-secret response marker present only for authenticated users")
@@ -1224,7 +1225,10 @@ func main() {
 		// authorized lab. Every custom R3 target still requires an explicit
 		// user-supplied approval file, scope and existing scanner validation.
 		*r3ControlFile = defaultR3ApprovalFile(*r3ControlFile, *target, *scope, *active, *authorizeLab, *maxRequests)
-		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: installedAsset("lab"), RequireWorkflows: workflowsExplicit || len(ids)>0, MaxPages: *maxPages, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker}
+		localLabDir := *labDirFlag
+		if localLabDir == "" { localLabDir = os.Getenv("VULNORA_LAB_DIR") }
+		if localLabDir == "" { localLabDir = installedAsset("lab") }
+		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: localLabDir, RequireWorkflows: workflowsExplicit || len(ids)>0, MaxPages: *maxPages, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker}
 		provided := 0
 
 		for _, value := range []string{
@@ -1407,7 +1411,7 @@ func main() {
 					ev.Reason = "R6 working directory unavailable"
 				} else {
 					var proofErr error
-					ev, proofErr = runR6SQLLab(context.Background(), *target, filepath.Join(labDir, "lab"), *timeout)
+					ev, proofErr = runR6SQLLab(context.Background(), *target, cfg.LabDir, *timeout)
 					report.Stats.RequestsTotal += ev.Requests
 					report.Stats.ActiveRequests += ev.Requests
 					report.Stats.WorkflowRequests += ev.Requests
@@ -1462,7 +1466,7 @@ func main() {
 					ev.Reason = "R7 working directory unavailable"
 				} else {
 					var proofErr error
-					ev, proofErr = runR7TraversalLab(context.Background(), *target, installedAsset("lab"), *timeout)
+					ev, proofErr = runR7TraversalLab(context.Background(), *target, cfg.LabDir, *timeout)
 					report.Stats.RequestsTotal += ev.Requests
 					report.Stats.ActiveRequests += ev.Requests
 					report.Stats.WorkflowRequests += ev.Requests
