@@ -107,7 +107,7 @@ func defaultR3ApprovalFile(explicit, target, scope string, active, authorized bo
  path:=installedAsset(filepath.FromSlash("config/r3/loopback-8080.json"))
  info,err:=os.Stat(path)
  if err!=nil || !info.Mode().IsRegular() {return ""}
- fmt.Fprintf(os.Stderr,"[Vulnora] Using installed exact-loopback R3 approval: %s\\n",path)
+ fmt.Fprintf(os.Stderr,"[Vulnora] Using installed exact-loopback R3 approval: %s\n",path)
  return path
 }
 
