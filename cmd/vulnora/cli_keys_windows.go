@@ -26,7 +26,7 @@ func cliConsoleKey() (string, error) {
 	ok, _, err := cliGetConsoleMode.Call(handle, uintptr(unsafe.Pointer(&mode)))
 	if ok == 0 { return "", fmt.Errorf("GetConsoleMode: %w", err) }
 	// Disable line input and echo; retain processed input for Ctrl+C handling.
-	newMode := mode &^ uint32(0x0002|0x0004)
+	newMode := mode &^ uint32(0x0001|0x0002|0x0004)
 	ok, _, err = cliSetConsoleMode.Call(handle, uintptr(newMode))
 	if ok == 0 { return "", fmt.Errorf("SetConsoleMode: %w", err) }
 	defer cliSetConsoleMode.Call(handle, uintptr(mode))
