@@ -1,5 +1,6 @@
 name: Native installer packages
 on:
+  workflow_call:
   workflow_dispatch:
   pull_request:
     paths:
