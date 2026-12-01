@@ -66,7 +66,7 @@ stable release is available. Native Linux updates remain with APT/DNF.
 The `nfpm` configuration packages the scanner, asset directories and manifest
 into `/opt/vulnora`, with `/usr/bin/vulnora` as the CLI entry point.
 Distro package managers own upgrades and uninstall, not the source-clone updater.
-Full developer dependencies and browsers are provisioned separately.
+Native packages now declare system developer dependencies (Git, Go, Node.js/npm/npx, Python, PHP/SQLite) through APT/DNF; the package post-install hook provisions pinned Playwright and Chromium when a compatible Node.js 22+ runtime and network are available. This hook never invokes APT/DNF inside a package transaction. Browser download or library incompatibility is reported by `vulnora doctor -full`, which is diagnostic-only. There is no separate Linux `vulnora setup --full` command.
 
 Install via `sudo apt install ./vulnora_...deb` or
 `sudo dnf install ./vulnora-...rpm`.
