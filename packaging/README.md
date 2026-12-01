@@ -32,6 +32,35 @@ not overwritten by the package installer.
 To build locally, install .NET and the matching WiX CLI + UI and Util extensions, then
 run the packaging workflow's Windows staging and `wix build` commands.
 
+## Native MSI upgrades from the CLI
+
+`vulnora check-update` checks the latest **stable** release in the official
+`thackme/vulnora` GitHub Releases feed. `vulnora update` asks for confirmation,
+downloads the matching x64 MSI to the user's local update cache, verifies its
+GitHub release asset SHA-256 digest and Windows Authenticode status, and checks
+the signer certificate against the **publisher thumbprint pinned into the
+installed package**. It validates the MSI product name and UpgradeCode before
+starting an independent Windows Installer process. This allows the current
+Vulnora executable to exit before the MSI replaces it.
+
+`vulnora update --yes` skips only the in-app confirmation; it **never bypasses
+Windows UAC**. MSI upgrade logs are written in
+`%LOCALAPPDATA%\\Vulnora\\logs`. User configurations and evidence remain
+outside the package-managed directories and are not replaced.
+
+This intentionally does **not** update from GitHub Actions development artifacts
+or unsigned installers. For signed release builds, configure the pinned
+`VULNORA_SIGNER_THUMBPRINT` packaging secret to the *exact SHA-1 thumbprint of
+the trusted publisher signing certificate* and ensure the release MSI is validly
+Authenticode-signed with that certificate. A blank/mismatching pin blocks
+automatic installation. Do not configure a pin before establishing the
+release-signing process; dev installers stay fail-closed.
+
+The update command does not yet automatically publish signed releases, create
+a repository package feed, or update unrelated system dependencies. Until
+the first signed stable release is published, check-update reports that no
+stable release is available. Native Linux updates remain with APT/DNF.
+
 ## Linux
 
 The `nfpm` configuration packages the scanner, asset directories and manifest
@@ -50,3 +79,45 @@ fresh-VM install, upgrade, PATH, doctor, and removal tests pass on both platform
 The existing source-based installers remain available for developers.
 
 GitHub PR #15 supplies compatible installed asset lookup on Windows/Linux.
+
+## Official signed Windows release procedure
+
+The normal `native-packages.yml` build only produces **unsigned test artifacts**.
+A real release must be signed and published through the separate,
+manual `Publish signed Vulnora MSI` workflow on the **main** branch.
+
+Before triggering this workflow:
+
+1. Merge and validate the installer and updater branches. Review and add an
+   approved `LICENSE` file, complete the release acceptance tests, and obtain
+   a publicly trusted **code-signing certificate** with an exportable PFX.
+2. Configure the **release** GitHub Actions environment with required reviewers,
+   and add the following encrypted secrets (do not commit the certificate):
+   - `VULNORA_CODESIGN_PFX_B64` — Base64-encoded PFX binary
+   - `VULNORA_CODESIGN_PASSWORD` — PFX password
+   - `VULNORA_SIGNER_THUMBPRINT` — SHA-1 certificate thumbprint (40 hex digits)
+3. Create an official `vX.Y.Z` tag at the current `main` commit. Invoke the
+   manual release workflow from `main` with that same tag.
+4. The workflow builds the MSI, signs it with Authenticode SHA-256 and a
+   trusted timestamp, validates the signer against the pinned thumbprint,
+   verifies native MSI install/removal, and **only then** publishes the installer
+   as a stable GitHub Release. Existing release tags are not overwritten.
+5. On an installation made with the trusted-pin MSI, `vulnora check-update`
+   discovers newer stable releases and `vulnora update` downloads and
+   verifies the matching release before handing off to Windows Installer.
+
+**Do not use an untrusted self-signed test certificate as a production publisher.**
+The current GitHub Actions integration does not support hardware-backed/
+nonexportable signing keys, Azure Trusted Signing, or a certificate-authority
+signing service; those would require a separate secure signing integration.
+
+For an unsigned dev build, the updater is deliberately disabled. The first
+transition from the old unsigned installation to an official signed MSI remains
+a manual, verified installer upgrade. After that, CLI-based signed upgrades can
+use the pinned publisher identity.
+
+The native package CI also builds adjacent development MSI versions and
+tests an actual Windows Installer **major upgrade**, checking the installed
+version and preservation of a user-data sentinel outside Program Files.
+This does not exercise a live GitHub Release download or an interactive UAC
+prompt; those still require an end-to-end release candidate test on Windows.
