@@ -115,7 +115,7 @@ func main() {
 		if err := managementCommand(os.Args[1],os.Args[2:]);err!=nil {fail(err)}
 	case "advisory-update":
 		fs := flag.NewFlagSet("advisory-update", flag.ExitOnError)
-		path := fs.String("advisories", "intelligence/php-advisories.json", "existing advisory database")
+		path := fs.String("advisories", installedAsset(filepath.FromSlash("intelligence/php-advisories.json")), "existing advisory database")
 		force := fs.Bool("force", false, "refresh even if cache is under 24 hours old")
 		fs.Parse(os.Args[2:])
 		db, updated, err := advisory.Refresh(context.Background(), *path, *force)
@@ -160,7 +160,7 @@ func main() {
 		fmt.Printf("Offline evidence summary: %d sources | confirmed=%d potential=%d negative=%d manual=%d | %s (no HTTP requests)\n", len(result.Sources), len(result.Confirmed), len(result.Potential), len(result.NegativeControls), len(result.ManualEvidence), *output)
 	case "advisory-check":
 		fs := flag.NewFlagSet("advisory-check", flag.ExitOnError)
-		dbPath := fs.String("advisories", "intelligence/php-advisories.json", "local curated advisory database (no network)")
+		dbPath := fs.String("advisories", installedAsset(filepath.FromSlash("intelligence/php-advisories.json")), "local curated advisory database (no network)")
 		version := fs.String("php-version", "", "exact observed PHP version, e.g. 8.2.12")
 		output := fs.String("output", "", "optional JSON output")
 		fs.Parse(os.Args[2:])
@@ -1113,7 +1113,7 @@ func main() {
 	case "scan":
 		fs := flag.NewFlagSet("scan", flag.ExitOnError)
 		target := fs.String("u", "", "authorized target URL")
-		dir := fs.String("rules", "checks", "legacy JSON rule directory")
+		dir := fs.String("rules", installedAsset("checks"), "legacy JSON rule directory")
 		workflows := fs.String("workflows", installedAsset("workflows"), "YAML/JSON workflow directory")
 		maxPages := fs.Int("max-pages", 10, "maximum pages to crawl (not an HTTP request ceiling)")
 		maxRequests := fs.Int("max-requests", 0, "hard ceiling for all HTTP requests including redirects (0 = unlimited)")
