@@ -1182,6 +1182,14 @@ func main() {
 		fiCanary := fs.String("fi-canary", "", "optional relative non-sensitive lab canary file (requires -active and -fi-marker)")
 		fiMarker := fs.String("fi-marker", "", "expected unique content of the lab canary (requires -fi-canary)")
 		fs.Parse(os.Args[2:])
+		// Installed MSI/DEB/RPM deployments own these bundled resources.
+		// Resolve only recognized relative package paths that do not exist
+		// at the caller's current working directory. Preserve explicit
+		// absolute paths and existing caller-selected files.
+		*dir = resolvePackagedScanPath(*dir)
+		*workflows = resolvePackagedScanPath(*workflows)
+		*advisories = resolvePackagedScanPath(*advisories)
+		*r3ControlFile = resolvePackagedScanPath(*r3ControlFile)
 		if *target == "" {
 			usage()
 			os.Exit(2)
