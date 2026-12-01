@@ -294,6 +294,7 @@ type Config struct {
 	Target                  string
 	RulesDir                string
 	WorkflowsDir            string
+	LabDir                  string // optional installed PHP fixture directory, default repository lab/
 	R6LegacyProof           bool // explicit CLI compatibility proof; avoid duplicated R6 workflow
 	RequireWorkflows        bool                       // set only for explicitly supplied -workflows CLI flag
 	WorkflowDefinitions     []workflow.Definition      // prevalidated definitions selected by a local profile
@@ -1176,15 +1177,19 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
                 report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: reason})
                 continue
             }
-            labDir, workErr := os.Getwd()
-            if workErr != nil {
-                report.Stats.WorkflowsSkipped++
-                report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: "R6 owned fixture source directory unavailable"})
-                continue
+            fixtureDir := cfg.LabDir
+            if fixtureDir == "" {
+                cwd, workErr := os.Getwd()
+                if workErr != nil {
+                    report.Stats.WorkflowsSkipped++
+                    report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: "R6 owned fixture source directory unavailable"})
+                    continue
+                }
+                fixtureDir = filepath.Join(cwd, "lab")
             }
             var ev r6sqlite.Evidence
             runCtx := contract.WithR6SQLiteSettings(ctx, contract.R6SQLiteSettings{
-                Target: target.String(), LabDir: filepath.Join(labDir, "lab"), Timeout: cfg.Timeout,
+                Target: target.String(), LabDir: fixtureDir, Timeout: cfg.Timeout,
             })
             runCtx = contract.WithR6SQLiteSink(runCtx, func(result r6sqlite.Evidence) { ev = result })
             _, runErr := workflow.Execute(runCtx, def, reg, nil)
