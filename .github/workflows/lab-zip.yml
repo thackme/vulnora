@@ -1,6 +1,14 @@
 name: Package standalone Vulnora PHP Lab
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'lab/**'
+      - 'lab-tools/**'
+      - 'start_lab.bat'
+      - 'start_lab.sh'
+      - 'packaging/lab/**'
+      - '.github/workflows/lab-zip.yml'
   push:
     branches: [main]
     paths:
