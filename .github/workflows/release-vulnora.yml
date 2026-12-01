@@ -266,7 +266,9 @@ jobs:
           test -f /opt/vulnora/update-linux.py
           test -f /opt/vulnora/setup-full.sh
           test -f /opt/vulnora/lab/r6-bounded-sqlite-lab/index.php || test -d /opt/vulnora/lab
-          python3 -m py_compile /opt/vulnora/update-linux.py
+          # /opt/vulnora is root-owned. Validate installed script syntax
+          # without creating __pycache__ in the package-managed directory.
+          python3 -c 'import ast, pathlib; ast.parse(pathlib.Path("/opt/vulnora/update-linux.py").read_text())'
           sudo dpkg -r vulnora
       - name: Sign Linux package hashes with pinned release CMS identity
         shell: bash
