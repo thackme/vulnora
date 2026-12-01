@@ -1395,6 +1395,12 @@ func main() {
 			report.R6SQLLab = &ev
 		}
 		if enableR7TraversalLab {
+			r7VulnerableURL := "http://127.0.0.1:18141/traversal-vulnerable.php"
+			r7SecureURL := "http://127.0.0.1:18141/traversal-secure.php"
+			if *target == "http://127.0.0.1:8080/" {
+				r7VulnerableURL = "http://127.0.0.1:8080/r7-docroot-vulnerable.php"
+				r7SecureURL = "http://127.0.0.1:8080/r7-docroot-secure.php"
+			}
 			ev := scanner.R7TraversalLabEvidence{
 				Status: "inconclusive", Reason: "R7 bounded PHP path traversal proof not attempted",
 				Scope: "owned_loopback_php_directory_escape_fixture", Exploitability: "not_established",
@@ -1424,7 +1430,7 @@ func main() {
 							Kind: "finding", RuleID: "r7-bounded-traversal-lab",
 							VulnerabilityID: "php.path_traversal_bounded_document_root_escape",
 							Name:            "Controlled path traversal", Severity: "medium", Status: "confirmed",
-							URL: "http://127.0.0.1:18141/traversal-vulnerable.php", Parameter: "file",
+							URL: r7VulnerableURL, Parameter: "file",
 							Evidence:             "Server source and canary SHA-256 values matched the local PHP fixture; 2 repetitions of 7 fixed read-only controls verified the distinct inside/outside-root responses, missing-file rejection and secure allowlist rejection",
 							VerifiedEffect:       "The source-attested PHP fixture read a unique non-sensitive file outside its document root through the approved parent-directory path; the secure implementation rejected the same identifier",
 							ExploitabilityStatus: "bounded_effect_verified",
@@ -1433,15 +1439,15 @@ func main() {
 							Remediation:          "Use server-side file allowlists and verify canonicalized paths remain within the intended document root",
 						})
 						report.ParameterAssessments = append(report.ParameterAssessments,
-							scanner.ParameterAssessment{Workflow: "r7-bounded-traversal-lab", Method: "GET", URL: "http://127.0.0.1:18141/traversal-vulnerable.php", Parameter: "file", Outcome: "confirmed", Reason: "attested outside-root canary with repeated positive and negative controls"},
-							scanner.ParameterAssessment{Workflow: "r7-bounded-traversal-lab", Method: "GET", URL: "http://127.0.0.1:18141/traversal-secure.php", Parameter: "file", Outcome: "not_observed", Reason: "secure allowlist rejected the repeated controlled traversal value"},
+							scanner.ParameterAssessment{Workflow: "r7-bounded-traversal-lab", Method: "GET", URL: r7VulnerableURL, Parameter: "file", Outcome: "confirmed", Reason: "attested outside-root canary with repeated positive and negative controls"},
+							scanner.ParameterAssessment{Workflow: "r7-bounded-traversal-lab", Method: "GET", URL: r7SecureURL, Parameter: "file", Outcome: "not_observed", Reason: "secure allowlist rejected the repeated controlled traversal value"},
 						)
 					}
 				}
 			}
 			if ev.Status != "confirmed_bounded_directory_escape" {
 				report.ParameterAssessments = append(report.ParameterAssessments,
-					scanner.ParameterAssessment{Workflow: "r7-bounded-traversal-lab", Method: "GET", URL: "http://127.0.0.1:18141/traversal-vulnerable.php", Parameter: "file", Outcome: "inconclusive", Reason: ev.Reason})
+					scanner.ParameterAssessment{Workflow: "r7-bounded-traversal-lab", Method: "GET", URL: r7VulnerableURL, Parameter: "file", Outcome: "inconclusive", Reason: ev.Reason})
 			}
 			report.R7TraversalLab = &ev
 		}
