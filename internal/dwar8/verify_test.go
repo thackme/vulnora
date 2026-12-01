@@ -43,7 +43,8 @@ func TestWeakIDConsecutiveAndSafe(t *testing.T) {
 	if err != nil || !got.Confirmed || got.Outcome != "predictable_demo_cookie_sequence_verified" || got.Requests != 6 || postCount != 3 {
 		t.Fatalf("result=%+v error=%v posts=%d", got, err, postCount)
 	}
-	if strings.Contains(fmt.Sprintf("%+v", got), "32") || strings.Contains(fmt.Sprintf("%+v", got), "test;") {
+	exported := fmt.Sprintf("%+v", got)
+	if strings.Contains(exported, "dvwaSession=32") || strings.Contains(exported, "dvwaSession=33") || strings.Contains(exported, "dvwaSession=34") || strings.Contains(exported, "PHPSESSID=test") || strings.Contains(exported, "test;") {
 		t.Fatalf("exported cookie data: %+v", got)
 	}
 }
