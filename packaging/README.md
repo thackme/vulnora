@@ -32,6 +32,35 @@ not overwritten by the package installer.
 To build locally, install .NET and the matching WiX CLI + UI and Util extensions, then
 run the packaging workflow's Windows staging and `wix build` commands.
 
+## Native MSI upgrades from the CLI
+
+`vulnora check-update` checks the latest **stable** release in the official
+`thackme/vulnora` GitHub Releases feed. `vulnora update` asks for confirmation,
+downloads the matching x64 MSI to the user's local update cache, verifies its
+GitHub release asset SHA-256 digest and Windows Authenticode status, and checks
+the signer certificate against the **publisher thumbprint pinned into the
+installed package**. It validates the MSI product name and UpgradeCode before
+starting an independent Windows Installer process. This allows the current
+Vulnora executable to exit before the MSI replaces it.
+
+`vulnora update --yes` skips only the in-app confirmation; it **never bypasses
+Windows UAC**. MSI upgrade logs are written in
+`%LOCALAPPDATA%\\Vulnora\\logs`. User configurations and evidence remain
+outside the package-managed directories and are not replaced.
+
+This intentionally does **not** update from GitHub Actions development artifacts
+or unsigned installers. For signed release builds, configure the pinned
+`VULNORA_SIGNER_THUMBPRINT` packaging secret to the *exact SHA-1 thumbprint of
+the trusted publisher signing certificate* and ensure the release MSI is validly
+Authenticode-signed with that certificate. A blank/mismatching pin blocks
+automatic installation. Do not configure a pin before establishing the
+release-signing process; dev installers stay fail-closed.
+
+The update command does not yet automatically publish signed releases, create
+a repository package feed, or update unrelated system dependencies. Until
+the first signed stable release is published, check-update reports that no
+stable release is available. Native Linux updates remain with APT/DNF.
+
 ## Linux
 
 The `nfpm` configuration packages the scanner, asset directories and manifest
