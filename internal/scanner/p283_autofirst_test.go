@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+	"github.com/thackme/vulnora/internal/workflow"
 )
 
 // P283 proves target-only discovery and scoped strategy selection, without a

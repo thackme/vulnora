@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+	"github.com/thackme/vulnora/internal/workflow"
 )
 
 func TestP366SkippedWorkflowDoesNotErasePartialEvidence(t *testing.T) {

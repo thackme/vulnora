@@ -2,7 +2,7 @@ package scanner
 
 import (
 	"context"
-	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+	"github.com/thackme/vulnora/internal/workflow"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
