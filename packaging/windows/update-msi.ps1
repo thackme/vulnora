@@ -33,7 +33,7 @@ function Read-Thumbprint {
 }
 function Parse-Version([string]$text) {
  if ($text -notmatch '^v?(\d+)\.(\d+)\.(\d+)$') { throw "Unrecognized release version: $text" }
- return New-Object System.Version([int]$Matches[1], [int]$Matches[2], [int]$Matches[3])
+ return [version]::new([int]$Matches[1], [int]$Matches[2], [int]$Matches[3])
 }
 function Verify-Package([string]$path, [string]$expectedHash) {
  if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "MSI file not found: $path" }
