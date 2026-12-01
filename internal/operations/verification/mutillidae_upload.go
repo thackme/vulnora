@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/operations/contract"
 )
 
 const mutUploadPage = "/mutillidae/index.php?page=upload-file.php"
