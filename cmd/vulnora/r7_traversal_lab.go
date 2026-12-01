@@ -24,6 +24,17 @@ const r7InsideMarker = "VULNORA_R7_INSIDE_ROOT_P229"
 const r7OutsideMarker = "VULNORA_R7_OUTSIDE_ROOT_P229"
 const r7Readme = "Vulnora authorized R7 baseline"
 
+// Windows Git checkouts can store the same fixed inert marker with CRLF,
+// while GitHub archives and Linux checkouts use LF. Only these two exact byte
+// sequences are accepted; arbitrary whitespace/markers are never trusted.
+func r7KnownInsideCanaryDigest(digest string) bool {
+    for _, content := range []string{r7InsideMarker + "\n", r7InsideMarker + "\r\n"} {
+        h := sha256.Sum256([]byte(content))
+        if strings.EqualFold(digest, hex.EncodeToString(h[:])) { return true }
+    }
+    return false
+}
+
 // The first-class R7 proof is purposefully stricter than generic canary
 // workflows: only the bundled fixture at an exact owned-loopback origin.
 func validateR7TraversalLabMode(target, scope, output string, active, authorized bool, maxRequests, maxActive int) error {
@@ -220,10 +231,14 @@ func runR7TraversalLab(ctx context.Context, baseURL, labDir string, timeout time
 		server.SAPI != "cli-server" || !server.DocumentRootVerified ||
 		!strings.EqualFold(server.VulnerableSHA256, contract.VulnerableSHA256) ||
 		!strings.EqualFold(server.SecureSHA256, contract.SecureSHA256) ||
-		!strings.EqualFold(server.InsideCanarySHA256, contract.InsideCanarySHA256) ||
+		!(strings.EqualFold(server.InsideCanarySHA256, contract.InsideCanarySHA256) ||
+            (isMainLab && labDir == "" && r7KnownInsideCanaryDigest(server.InsideCanarySHA256))) ||
 		!strings.EqualFold(server.OutsideCanarySHA256, contract.OutsideCanarySHA256) {
 		return fail("R7 served source, document root, or canary digests do not match the bundled fixture")
 	}
+	// Preserve the byte-accurate served marker hash in reported evidence.
+	// In embedded mode the server may use either pinned LF or CRLF encoding.
+	ev.InsideCanarySHA256 = server.InsideCanarySHA256
 	ev.SourceAttested = true
 	controls := []struct {
 		path, file string
