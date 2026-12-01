@@ -3,6 +3,13 @@
 # they already hold the installation transaction lock.
 set -u
 if [[ "${1:-configure}" == "remove" ]]; then exit 0; fi
+# CI validates package installation separately from the optional browser download.
+# The default is unchanged for real installations; only an explicit test env
+# may skip fetching Playwright and Chromium in a fresh smoke-test runner.
+if [[ "${VULNORA_SKIP_BROWSER_SETUP:-0}" == "1" ]]; then
+  echo "[Vulnora] CI smoke test: skipping Playwright/Chromium download."
+  exit 0
+fi
 home=/var/lib/vulnora/browser
 browsers=/var/lib/vulnora/ms-playwright
 if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
