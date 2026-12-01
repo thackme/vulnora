@@ -2,6 +2,9 @@ package main
 
 import (
 	"context"
+    "crypto/sha256"
+    "encoding/hex"
+    "os"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -174,4 +177,27 @@ func TestR7TraversalLabRejectsUnapprovedLocalFixture(t *testing.T) {
 	if err == nil {
 		t.Fatal("R7 accepted nonexistent fixture")
 	}
+}
+
+func TestR7MainLabContractDoesNotRequireOutsideFileInInstallRoot(t *testing.T) {
+    source := filepath.Join("..", "..", "lab")
+    // Construct an isolated, read-only-style installation containing only
+    // the inside fixture files, never a sibling outside-root proof.
+    root := t.TempDir()
+    lab := filepath.Join(root, "lab")
+    if err := os.Mkdir(lab, 0755); err != nil { t.Fatal(err) }
+    for _, name := range []string{"r7-docroot-vulnerable.php", "r7-docroot-secure.php", "r7-inside-root-proof.txt", "r7-readme.txt"} {
+        data, err := os.ReadFile(filepath.Join(source, name))
+        if err != nil { t.Fatal(err) }
+        if err := os.WriteFile(filepath.Join(lab, name), data, 0644); err != nil { t.Fatal(err) }
+    }
+    contract, err := r7FixtureSourceContract8080(lab)
+    if err != nil { t.Fatalf("embedded R7 contract must not require outside-root file in install: %v", err) }
+    expected := sha256.Sum256([]byte(r7OutsideMarker + "\n"))
+    if contract.OutsideCanarySHA256 != hex.EncodeToString(expected[:]) {
+        t.Fatalf("outside marker digest mismatch: %s", contract.OutsideCanarySHA256)
+    }
+    if _, err := os.Stat(filepath.Join(root, "r7-outside-root-proof.txt")); !os.IsNotExist(err) {
+        t.Fatalf("source validation must not create an outside-root file: %v", err)
+    }
 }
