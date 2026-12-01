@@ -65,7 +65,16 @@ if ($nodeMajor -lt 22) {
  $nodeMajor = [int]((& node -p "process.versions.node.split('.')[0]").Trim())
  if ($nodeMajor -lt 22) { throw "Node.js 22+ still unavailable; reopen PowerShell and rerun." }
 }
-if ((& go version) -notmatch 'go1\.(2[3-9]|[3-9][0-9])') { throw "Go 1.23 or newer is required by go.mod" }
+if ((& go version) -notmatch 'go1\.(2[3-9]|[3-9][0-9])') {
+ if (!$Yes) {
+  $answer = Read-Host "Go 1.23+ required. Upgrade Go via winget? [y/N]"
+  if ($answer -notin @("y","Y","yes","YES")) { throw "Go toolchain upgrade declined" }
+ }
+ & winget upgrade --id GoLang.Go --exact --accept-package-agreements --accept-source-agreements
+ if ($LASTEXITCODE -ne 0) { throw "Go upgrade failed" }
+ $env:PATH = [Environment]::GetEnvironmentVariable("PATH","Machine") + ";" + [Environment]::GetEnvironmentVariable("PATH","User") + ";" + $env:PATH
+ if ((& go version) -notmatch 'go1\.(2[3-9]|[3-9][0-9])') { throw "Go 1.23+ still unavailable; reopen shell and rerun" }
+}
 New-Item -ItemType Directory -Force $InstallDir | Out-Null
 if (Test-Path (Join-Path $source ".git")) {
  Push-Location $source
@@ -151,7 +160,6 @@ Remove-Item $MyInvocation.MyCommand.Path -Force
 } finally {
  if (Test-Path $staging) { Remove-Item $staging -Recurse -Force }
 }
-if (Test-Path $backup) { Remove-Item $backup -Recurse -Force -ErrorAction SilentlyContinue }
 $path=[Environment]::GetEnvironmentVariable("PATH","User")
 if ($null -eq $path) { $path = "" }
 if (($path -split ';') -notcontains $InstallDir) {
@@ -169,4 +177,5 @@ Set-ItemProperty -Path $reg -Name UninstallString -Value ('powershell.exe -NoPro
 Write-Host "Installed Vulnora at $InstallDir. Restart your shell for PATH changes."
 & (Join-Path $InstallDir "vulnora.exe") version
 & (Join-Path $InstallDir "vulnora.exe") doctor -full
-if ($LASTEXITCODE -ne 0) { throw "Post-install doctor verification failed" }
+if ($LASTEXITCODE -ne 0) { throw "Post-install doctor verification failed. Backup retained at $backup" }
+if (Test-Path $backup) { Remove-Item $backup -Recurse -Force -ErrorAction SilentlyContinue }
