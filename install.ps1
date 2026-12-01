@@ -4,13 +4,24 @@ param(
  [ValidateSet("Full")][string]$Mode = "Full",
  [string]$InstallDir = (Join-Path $env:LOCALAPPDATA "Programs\Vulnora"),
  [switch]$Update,
+ [switch]$AllUsers,
  [switch]$Yes,
  [int]$WaitForPid = 0
 )
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 $repo = "https://github.com/thackme/vulnora.git"
+$systemRoot = Join-Path $env:ProgramFiles "Vulnora"
+if ($AllUsers) { $InstallDir = $systemRoot }
 $InstallDir = [IO.Path]::GetFullPath($InstallDir)
+$systemInstall = $AllUsers -or ($InstallDir.TrimEnd('\') -ieq $systemRoot.TrimEnd('\'))
+if ($systemInstall) {
+ $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+ $principal = New-Object Security.Principal.WindowsPrincipal($identity)
+ if (!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+  throw "System-wide installation requires an elevated PowerShell window (Run as administrator)."
+ }
+}
 $source = Join-Path $InstallDir "source"
 $assets = @("workflows","intelligence","checks","rules","profiles","lab","examples","fixtures","tools","lab-tools")
 $missing = @()
@@ -113,7 +124,7 @@ try {
   Copy-Item $from (Join-Path $staging $name) -Recurse -Force
  }
  $commit = (& git rev-parse HEAD).Trim()
- $manifest = [ordered]@{version="dev";commit=$commit;branch="main";mode="full";installed_at=(Get-Date).ToUniversalTime().ToString("o")}
+ $manifest = [ordered]@{version="dev";commit=$commit;branch="main";mode="full";scope=$(if ($systemInstall) {"system"} else {"user"});installed_at=(Get-Date).ToUniversalTime().ToString("o")}
  [IO.File]::WriteAllText((Join-Path $staging "manifest.json"), ($manifest | ConvertTo-Json), (New-Object System.Text.UTF8Encoding($false)))
  Copy-Item (Join-Path $source "install.ps1") (Join-Path $staging "install.ps1")
  Copy-Item (Join-Path $source "install.sh") (Join-Path $staging "install.sh")
@@ -161,13 +172,14 @@ Remove-Item $MyInvocation.MyCommand.Path -Force
 } finally {
  if (Test-Path $staging) { Remove-Item $staging -Recurse -Force }
 }
-$path=[Environment]::GetEnvironmentVariable("PATH","User")
+$pathScope = if ($systemInstall) {"Machine"} else {"User"}
+$path=[Environment]::GetEnvironmentVariable("PATH",$pathScope)
 if ($null -eq $path) { $path = "" }
 if (($path -split ';') -notcontains $InstallDir) {
- [Environment]::SetEnvironmentVariable("PATH",($path.TrimEnd(';') + ";" + $InstallDir).TrimStart(';'),"User")
+ [Environment]::SetEnvironmentVariable("PATH",($path.TrimEnd(';') + ";" + $InstallDir).TrimStart(';'),$pathScope)
 }
 $env:PATH="$InstallDir;$env:PATH"
-$reg="HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Vulnora"
+$reg=if ($systemInstall) {"HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Vulnora"} else {"HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Vulnora"}
 New-Item -Path $reg -Force | Out-Null
 Set-ItemProperty -Path $reg -Name DisplayName -Value "Vulnora"
 Set-ItemProperty -Path $reg -Name DisplayVersion -Value "Development"

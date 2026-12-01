@@ -23,6 +23,7 @@ type installManifest struct {
  Commit string `json:"commit"`
  Branch string `json:"branch"`
  Mode string `json:"mode"`
+ PackageManager string `json:"package_manager,omitempty"`
 }
 
 func installationRoot() string {
@@ -37,9 +38,26 @@ func installedManifest() (installManifest,error) {
  return m,err
 }
 func installedAsset(name string) string {
- // Preserve repository-relative behavior while running from source.
- if _,err:=os.Stat(name);err==nil{return name}
+ // Explicit command-line paths are handled by callers. VULNORA_DATA_DIR
+ // allows externally managed definitions without modifying installed assets.
+ if dir:=strings.TrimSpace(os.Getenv("VULNORA_DATA_DIR"));dir!="" {
+  if filepath.IsAbs(dir) {
+   p:=filepath.Join(dir,name)
+   if _,err:=os.Stat(p);err==nil{return p}
+  }
+ }
  root:=installationRoot()
+ // Installed resources must win over coincidentally named folders in the
+ // current working directory (including folders in scan targets/projects).
+ if root!="" {
+  if _,err:=os.Stat(filepath.Join(root,"manifest.json"));err==nil {
+   p:=filepath.Join(root,name)
+   if _,err:=os.Stat(p);err==nil{return p}
+   return p // expose a clear missing-installed-asset error
+  }
+ }
+ // Source checkout development behavior is intentionally unchanged.
+ if _,err:=os.Stat(name);err==nil{return name}
  if root!="" {p:=filepath.Join(root,name);if _,err:=os.Stat(p);err==nil{return p}}
  return name
 }
@@ -91,18 +109,24 @@ func managementDoctor(full bool) error {
    fmt.Printf("[INCOMPATIBLE] Node.js 22+ is required by Playwright (detected: %s)\n",strings.TrimSpace(string(nodeVersion)))
    missing=true
   }
-  if _,err:=os.Stat(filepath.Join(installationRoot(),"source","node_modules","playwright"));err!=nil {
-   fmt.Println("[MISSING] local Playwright package (source/node_modules/playwright)");missing=true
+  browserHome:=filepath.Join(installationRoot(),"source")
+  if home:=strings.TrimSpace(os.Getenv("VULNORA_BROWSER_HOME"));filepath.IsAbs(home) {
+   browserHome=home
+  }else if runtime.GOOS=="windows" {
+   if pd:=os.Getenv("ProgramData");pd!="" {
+    path:=filepath.Join(pd,"Vulnora","browser")
+    if _,err:=os.Stat(filepath.Join(path,"node_modules","playwright"));err==nil {browserHome=path}
+   }
   }
-  if _,err:=os.Stat(filepath.Join(installationRoot(),"source","node_modules","playwright","cli.js"));err!=nil {
-   fmt.Println("[MISSING] Playwright CLI");missing=true
+  if _,err:=os.Stat(filepath.Join(browserHome,"node_modules","playwright","cli.js"));err!=nil {
+   fmt.Println("[MISSING] Playwright CLI at",browserHome);missing=true
+  }else{
+   browser:=exec.Command("node","-e","const p=require('playwright'); const fs=require('fs'); process.exit(fs.existsSync(p.chromium.executablePath())?0:1)")
+   browser.Dir=browserHome
+   if err:=browser.Run();err!=nil {fmt.Println("[MISSING] Playwright-managed Chromium executable");missing=true
+   }else{fmt.Println("[OK] Playwright-managed Chromium executable")}
   }
-  browser:=exec.Command("node","-e","const p=require('playwright'); const fs=require('fs'); process.exit(fs.existsSync(p.chromium.executablePath())?0:1)")
-  browser.Dir=filepath.Join(installationRoot(),"source")
-  if err:=browser.Run();err!=nil {fmt.Println("[MISSING] Playwright-managed Chromium executable");missing=true
-  }else{fmt.Println("[OK] Playwright-managed Chromium executable")}
-
-  if _,err:=os.Stat(filepath.Join(installationRoot(),"source","lab"));err!=nil {
+  if _,err:=os.Stat(installedAsset("lab"));err!=nil {
    fmt.Println("[MISSING] development PHP lab");missing=true
   }
  }
@@ -130,7 +154,39 @@ func remoteSourceCommit(src string) (string,error) {
  if len(fields)<2 || fields[1]!="refs/heads/main" {return "",errors.New("GitHub origin/main not available")}
  return fields[0],nil
 }
+func nativePackageHint() string {
+ m,err:=installedManifest()
+ if err!=nil || m.PackageManager=="" {return ""}
+ switch m.PackageManager {
+ case "msi": return "This installation is owned by Windows Installer. Upgrade using a newer Vulnora MSI in Installed Apps; do not replace package files manually."
+ case "native": return "This installation is owned by the Linux package manager. Use apt upgrade vulnora or dnf upgrade vulnora after configuring the package repository."
+ default: return "This installation is package-managed; use its package manager to check for and install upgrades."
+ }
+}
+func managementMSIUpdate(action string, yes bool) error {
+ if runtime.GOOS!="windows" {return errors.New("MSI upgrades require Windows")}
+ script:=filepath.Join(installationRoot(),"update-msi.ps1")
+ if _,err:=os.Stat(script);err!=nil {
+  return fmt.Errorf("native updater is not installed (upgrade to a newer Vulnora MSI first): %w",err)
+ }
+ ps,err:=exec.LookPath("powershell.exe")
+ if err!=nil{return fmt.Errorf("PowerShell is required for signed MSI updates: %w",err)}
+ args:=[]string{"-NoProfile","-ExecutionPolicy","Bypass","-File",script,"-Action",action}
+ if action=="Update" {
+  args=append(args,"-WaitForPid",strconv.Itoa(os.Getpid()))
+  if yes {args=append(args,"-Yes")}
+ }
+ cmd:=exec.Command(ps,args...)
+ cmd.Stdout=os.Stdout
+ cmd.Stderr=os.Stderr
+ cmd.Stdin=os.Stdin
+ return cmd.Run()
+}
 func managementCheckUpdate() (bool,error) {
+ if m,err:=installedManifest();err==nil && m.PackageManager=="msi" {
+  return false,managementMSIUpdate("Check",false)
+ }
+ if hint:=nativePackageHint();hint!="" {fmt.Println(hint);return false,nil}
  src,err:=sourceCheckout();if err!=nil{return false,err}
  local,err:=localSourceCommit(src);if err!=nil{return false,err}
  if manifest,err:=installedManifest();err==nil && manifest.Commit!="" {local=manifest.Commit}
@@ -141,7 +197,12 @@ func managementCheckUpdate() (bool,error) {
  fmt.Println("Note: main is a development branch; updates are not equivalent to a tagged release.")
  return true,nil
 }
-func managementUpdate() error {
+func managementUpdate(yes bool) error {
+ if m,err:=installedManifest();err==nil && m.PackageManager=="msi" {
+  return managementMSIUpdate("Update",yes)
+ }
+ if hint:=nativePackageHint();hint!="" {return errors.New(hint)}
+ if yes {return errors.New("--yes is only supported for verified native MSI updates")}
  if _,err:=managementCheckUpdate();err!=nil{return err}
  root:=installationRoot()
  var cmd *exec.Cmd
@@ -149,7 +210,9 @@ func managementUpdate() error {
   ps,err:=exec.LookPath("powershell.exe");if err!=nil{return err}
   cmd=exec.Command(ps,"-NoProfile","-ExecutionPolicy","Bypass","-File",filepath.Join(root,"install.ps1"),"-Mode","Full","-Update","-InstallDir",root,"-WaitForPid",strconv.Itoa(os.Getpid()))
  }else{
-  cmd=exec.Command("sh",filepath.Join(root,"install.sh"),"--mode","full","--update","--install-dir",root)
+  arguments:=[]string{filepath.Join(root,"install.sh"),"--mode","full","--update","--install-dir",root}
+  if filepath.Clean(root)=="/opt/vulnora" {arguments=append(arguments,"--system")}
+  cmd=exec.Command("sh",arguments...)
  }
  cmd.Stdin=os.Stdin;cmd.Stdout=os.Stdout;cmd.Stderr=os.Stderr
  return cmd.Run()
@@ -157,13 +220,18 @@ func managementUpdate() error {
 func managementCommand(command string,args []string) error {
  fs:=flag.NewFlagSet(command,flag.ContinueOnError)
  full:=fs.Bool("full",false,"also validate the complete developer/test toolchain")
- if command!="doctor" && len(args)>0{return fmt.Errorf("%s does not accept arguments",command)}
- if command=="doctor" {if err:=fs.Parse(args);err!=nil{return err}}
+ yes:=fs.Bool("yes",false,"confirm verified MSI release upgrade (Windows UAC still required)")
+ if command!="doctor" && command!="update" && len(args)>0{return fmt.Errorf("%s does not accept arguments",command)}
+ if command=="doctor" || command=="update" {
+  if err:=fs.Parse(args);err!=nil{return err}
+  if len(fs.Args())>0 {return fmt.Errorf("unexpected arguments: %s",strings.Join(fs.Args()," "))}
+  if command=="doctor" && *yes {return errors.New("--yes is only supported for updates")}
+ }
  switch command {
  case "version":managementVersion();return nil
  case "doctor":return managementDoctor(*full)
  case "check-update":_,err:=managementCheckUpdate();return err
- case "update":return managementUpdate()
+ case "update":return managementUpdate(*yes)
  }
  return errors.New("unknown management command")
 }
