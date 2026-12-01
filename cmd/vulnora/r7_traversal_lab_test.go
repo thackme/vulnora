@@ -14,6 +14,9 @@ import (
 
 func TestR7TraversalLabRequiresExactApprovedOrigin(t *testing.T) {
 	valid := "http://127.0.0.1:18141/"
+	if err := validateR7TraversalLabMode("http://127.0.0.1:8080/", "path", "r7.json", true, true, 50, 20); err != nil {
+		t.Fatalf("owned 8080 lab should be supported: %v",err)
+	}
 	if err := validateR7TraversalLabMode(valid, "path", "r7.json", true, true, 50, 20); err != nil {
 		t.Fatal(err)
 	}
@@ -143,6 +146,27 @@ func TestR7TraversalLabFailsClosedOnSpoofedSourceAndControls(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestR7MainLabSourceContract(t *testing.T) {
+    contract, err := r7FixtureSourceContract8080(filepath.Join("..", "..", "lab"))
+    if err != nil { t.Fatal(err) }
+    for name, digest := range map[string]string{
+        "vulnerable": contract.VulnerableSHA256,
+        "secure": contract.SecureSHA256,
+        "inside": contract.InsideCanarySHA256,
+        "outside": contract.OutsideCanarySHA256,
+    } {
+        if len(digest) != 64 {
+            t.Fatalf("%s: incomplete SHA-256",name)
+        }
+    }
+    if contract.InsideCanarySHA256 == contract.OutsideCanarySHA256 {
+        t.Fatal("8080 inside and outside canaries must be different")
+    }
+    if _, err := r7FixtureSourceContract8080(t.TempDir()); err == nil {
+        t.Fatal("8080 source attestation accepted a missing fixture")
+    }
 }
 
 func TestR7TraversalLabRejectsUnapprovedLocalFixture(t *testing.T) {
