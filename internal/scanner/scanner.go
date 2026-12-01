@@ -1177,16 +1177,9 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
                 report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: reason})
                 continue
             }
+            // Empty LabDir uses the pinned PHP sources embedded in the CLI.
+            // Explicit VULNORA_LAB_DIR keeps file-based attestation fail-closed.
             fixtureDir := cfg.LabDir
-            if fixtureDir == "" {
-                cwd, workErr := os.Getwd()
-                if workErr != nil {
-                    report.Stats.WorkflowsSkipped++
-                    report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: "R6 owned fixture source directory unavailable"})
-                    continue
-                }
-                fixtureDir = filepath.Join(cwd, "lab")
-            }
             var ev r6sqlite.Evidence
             runCtx := contract.WithR6SQLiteSettings(ctx, contract.R6SQLiteSettings{
                 Target: target.String(), LabDir: fixtureDir, Timeout: cfg.Timeout,
