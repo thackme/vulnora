@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+"github.com/thackme/vulnora/internal/labcontract"
 )
 
 const RequestBudget = 15
@@ -67,11 +68,15 @@ type r6Attestation struct {
 // prepared-statement control. The running PHP service independently exposes
 // their hashes from its own document root; mismatches fail closed.
 func SourceContract(labDir string) (string, string, error) {
-	vulnerable, err := os.ReadFile(filepath.Join(labDir, "sql-vulnerable.php"))
+	read := func(file, embedded string) ([]byte, error) {
+		if labDir == "" { return labcontract.Read(embedded) }
+		return os.ReadFile(filepath.Join(labDir, file))
+	}
+	vulnerable, err := read("sql-vulnerable.php", "r6-vulnerable.txt")
 	if err != nil {
 		return "", "", fmt.Errorf("R6 vulnerable source unavailable: %w", err)
 	}
-	secure, err := os.ReadFile(filepath.Join(labDir, "sql-secure.php"))
+	secure, err := read("sql-secure.php", "r6-secure.txt")
 	if err != nil {
 		return "", "", fmt.Errorf("R6 secure source unavailable: %w", err)
 	}

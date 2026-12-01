@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/thackme/vulnora/internal/labcontract"
 	"github.com/thackme/vulnora/internal/scanner"
 )
 
@@ -98,7 +99,16 @@ func r7FixtureSourceContract(labDir string) (r7SourceAttestation, error) {
 // The served lab separately proves the physical outside-root file exists.
 func r7FixtureSourceContract8080(labDir string) (r7SourceAttestation, error) {
     var out r7SourceAttestation
-    read := func(name string) ([]byte,error) { return os.ReadFile(filepath.Join(labDir,name)) }
+    read := func(name string) ([]byte,error) {
+        if labDir != "" { return os.ReadFile(filepath.Join(labDir,name)) }
+        switch name {
+        case "r7-docroot-vulnerable.php": return labcontract.Read("r7-vulnerable.txt")
+        case "r7-docroot-secure.php": return labcontract.Read("r7-secure.txt")
+        case "r7-inside-root-proof.txt": return []byte(r7InsideMarker + "\n"),nil
+        case "r7-readme.txt": return []byte(r7Readme + "\n"),nil
+        default: return nil,fmt.Errorf("unexpected embedded R7 fixture %s",name)
+        }
+    }
     v, err := read("r7-docroot-vulnerable.php")
     if err != nil { return out, fmt.Errorf("R7 8080 vulnerable source missing: %w",err) }
     secure, err := read("r7-docroot-secure.php")
