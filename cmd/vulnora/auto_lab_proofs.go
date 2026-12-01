@@ -30,16 +30,12 @@ func selectAutomaticLabProofs(o automaticLabProofOptions) (runR6, runR7 bool) {
 		strings.TrimSpace(o.WorkflowIDs) != "" {
 		return false, false
 	}
-	// Preserve the dedicated R7 fixture before checking general loopback R6.
-	// R6 is only confirmed after the server proves it hosts the exact
-	// source-attested SQLite positive and secure controls.
+	// R6 automatic execution is now definition-driven by the scanner.
+	// Keep only the explicit compatibility flag here. R7 still uses its
+	// dedicated bounded automatic fixture mode.
 	if validateR7TraversalLabMode(o.Target, o.Scope, o.Output,
 		o.Active, o.Authorized, o.MaxRequests, o.MaxActive) == nil {
 		return false, true
-	}
-	if validateR6SQLLabMode(o.Target, o.Scope, o.Output,
-		o.Active, o.Authorized, o.MaxRequests, o.MaxActive) == nil {
-		return true, false
 	}
 	return false, false
 }
