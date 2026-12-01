@@ -100,6 +100,7 @@ jobs:
               & $installedExe version
               if ($LASTEXITCODE -ne 0) { throw 'vulnora version failed outside repo' }
               if (!(Test-Path (Join-Path $env:ProgramFiles 'Vulnora/config/r3/loopback-8080.json'))) { throw 'MSI missing installed default R3 config' }
+              if (!(Test-Path (Join-Path $env:ProgramFiles 'Vulnora/r7-outside-root-proof.txt'))) { throw 'MSI missing outside-root R7 proof' }
               & $installedExe doctor
               if ($LASTEXITCODE -ne 0) { throw 'vulnora doctor failed outside repo' }
             } finally { Pop-Location }
@@ -218,6 +219,7 @@ jobs:
           (cd /tmp && vulnora version && vulnora doctor)
           test -f /opt/vulnora/workflows/r6-bounded-sqlite-lab.json
           test -f /opt/vulnora/config/r3/loopback-8080.json
+          grep -qx 'VULNORA_R7_OUTSIDE_ROOT_P229' /opt/vulnora/r7-outside-root-proof.txt
           (cd /tmp && vulnora plan > /dev/null)
           sudo dpkg -r vulnora
           test ! -e /usr/bin/vulnora
