@@ -33,7 +33,7 @@
 
 # 1. What comes with Vulnora
 
-Vulnora includes the Go CLI, internal scanner and registered operators, 28 installed YAML/JSON workflow definitions, advisory intelligence, profiles, local PHP fixtures, Python automation, and convenience scripts. It omits accumulated build binaries, historical release evidence, previous scan reports, backups, and private local configuration.
+Vulnora includes the Go CLI, internal scanner and registered operators, installed YAML/JSON workflow definitions, advisory intelligence, profiles, local PHP fixtures, Python automation, and convenience scripts. It omits accumulated build binaries, historical release evidence, previous scan reports, backups, and private local configuration. `main` is the sole maintained source branch.
 
 | Location | Purpose |
 |---|---|
@@ -84,14 +84,7 @@ py -3 --version
 
 # 3. Clone the repository for the first time
 
-The commands below select the maintained source branch on the current GitHub project. Once Vulnora is published in a separate repository with its distribution files on the default `main` branch, clone that repository normally instead:
-
-```powershell
-git clone https://github.com/YOUR_ACCOUNT/vulnora.git vulnora
-cd .\vulnora
-```
-
-For the existing source repository and its published distribution branch, use the command below.
+Clone the maintained `main` branch of the source repository:
 
 Open **PowerShell**, then run:
 
@@ -99,7 +92,7 @@ Open **PowerShell**, then run:
 cd $HOME\Downloads
 
 git clone --depth 1 --single-branch `
-  --branch clean-clone-ready `
+  --branch main `
   https://github.com/thackme/vulnora.git vulnora
 
 cd .\vulnora
@@ -111,7 +104,7 @@ What the flags mean:
 |---|---|
 | `--depth 1` | Downloads only the newest commit history needed for the clone |
 | `--single-branch` | Checks out only the specified branch |
-| `--branch clean-clone-ready` | Selects the distribution source branch on this source repository |
+| `--branch main` | Selects the distribution source branch on this source repository |
 | `vulnora` | Name of the new folder on the laptop |
 
 Verify you have the correct branch:
@@ -121,7 +114,7 @@ git branch --show-current
 git status --short
 ```
 
-Expected branch: `clean-clone-ready`. A new untouched clone should have no local changes. If the repository is private, use your GitHub credentials/access method when prompted.
+Expected branch: `main`. A new untouched clone should have no local changes. If the repository is private, use your GitHub credentials/access method when prompted.
 
 # 4. Update an existing clone using Git pull
 
@@ -130,7 +123,7 @@ Expected branch: `clean-clone-ready`. A new untouched clone should have no local
 ```powershell
 cd $HOME\Downloads\vulnora
 
-git pull --ff-only origin clean-clone-ready
+git pull --ff-only origin main
 ```
 
 This retrieves versioned updates to source files, tests, the R3 approval example and the Windows PHP launcher.
@@ -192,7 +185,7 @@ $env:PHP_EXE = "C:\php\php.exe"
 **Linux / WSL example:**
 
 ```bash
-git clone --depth 1 --single-branch --branch clean-clone-ready https://github.com/thackme/vulnora.git vulnora
+git clone --depth 1 --single-branch --branch main https://github.com/thackme/vulnora.git vulnora
 cd vulnora
 go test ./... -count=1
 bash ./build.sh
@@ -257,7 +250,7 @@ In your **first PowerShell terminal** (repository root), run:
 | `-timeout` | Request timeout |
 | `-output` | Path of raw scan JSON; related reports get companion filenames |
 
-The previously observed baseline scan completed with **23 pages, 62 HTTP requests, 12 executed workflows, 7 findings, and 3 observations**. These are **historical results for this specific lab run**, not exact counts every new environment must reproduce.
+Earlier local baseline scans produced different totals as workflows evolved; use the current JSON outcomes rather than fixed finding counts. These are **historical results for this specific lab run**, not exact counts every new environment must reproduce.
 
 # 9. Run the approved R3 and R8 scan
 
@@ -529,11 +522,11 @@ Use this checklist before calling a new laptop installation verified:
 ```powershell
 # One-time clone
 cd $HOME\Downloads
-git clone --depth 1 --single-branch --branch clean-clone-ready https://github.com/thackme/vulnora.git vulnora
+git clone --depth 1 --single-branch --branch main https://github.com/thackme/vulnora.git vulnora
 cd .\vulnora
 
 # For subsequent updates (not necessary immediately after cloning)
-git pull --ff-only origin clean-clone-ready
+git pull --ff-only origin main
 
 # Tests, build and inventory
 go test ./... -count=1
@@ -551,4 +544,12 @@ $env:VULNORA_R8_LIFECYCLE_APPROVED = "YES"
   -max-active-requests 80 -timeout 10s -output .\local-r3-r8.json
 ```
 
-**References:** [GitHub source branch](https://github.com/thackme/vulnora/tree/clean-clone-ready) · [Reusable R3 approval](https://github.com/thackme/vulnora/blob/clean-clone-ready/examples/approvals/r3-local-8080.json) · [GitHub CI checks](https://github.com/thackme/vulnora/actions)
+**References:** [GitHub source branch](https://github.com/thackme/vulnora/tree/main) · [Reusable R3 approval](https://github.com/thackme/vulnora/blob/main/examples/approvals/r3-local-8080.json) · [GitHub CI checks](https://github.com/thackme/vulnora/actions)
+
+## Verified V1 laboratory coverage (December 2026)
+
+In the authorized PHP lab at `http://127.0.0.1:8080/`, bounded findings have been demonstrated for R1 and R3–R9. The R7 outside-document-root verifier is automatically selected for this exact approved loopback fixture; its 15-request source-attested proof is not a generic traversal exploit against other websites. R6 remains workflow-driven with source-attested SQLite controls. R2 CGI/FPM compatibility and runtime CVE exploitability have separate evidence requirements; the PHP CLI server alone cannot confirm them.
+
+Before repeating an R3 demonstration, remove only the known disposable proof files with `lab-tools/Reset-R3Lab.ps1`, then check the approved retrieval and execution URLs return HTTP 404. Scans generate raw JSON and companion summary JSON, Markdown, and HTML.
+
+The maintained checkout is `main`. No changes need to be duplicated onto an additional release-source branch.
