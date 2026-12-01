@@ -44,7 +44,7 @@ func cliHelp(out io.Writer) {
 	fmt.Fprintln(out, "  vulnora update                  Install a verified release using package manager")
 	fmt.Fprintln(out, "  vulnora evidence-report ...     Offline JSON, Markdown and HTML reporting")
 	fmt.Fprintln(out, "  vulnora list                    List legacy checks")
-	fmt.Fprintln(out, "  vulnora plan -workflows DIR     Inspect auto-discovered workflows")
+	fmt.Fprintln(out, "  vulnora plan                    Inspect installed or overridden workflows")
 	fmt.Fprintln(out, "  vulnora help advanced           Full command reference")
 	fmt.Fprintln(out, "")
 	fmt.Fprintln(out, "Active checks require explicit authorization. Reports redact sensitive evidence.")
