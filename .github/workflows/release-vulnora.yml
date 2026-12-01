@@ -161,6 +161,7 @@ jobs:
           $p = Start-Process msiexec.exe -Wait -PassThru -ArgumentList @('/i',('"' + $msi + '"'),'/qn','/norestart')
           if ($p.ExitCode -notin @(0,3010)) { throw "MSI install returned $($p.ExitCode)" }
           try {
+            if (!(Test-Path "$env:ProgramFiles\Vulnora\config\r3\loopback-8080.json")) { throw 'Signed MSI missing default R3 config' }
             & "$env:ProgramFiles\Vulnora\vulnora.exe" doctor
             if ($LASTEXITCODE -ne 0) { throw 'Installed CLI doctor failed' }
             $config = Get-Content "$env:ProgramFiles\Vulnora\update-trust.json" -Raw | ConvertFrom-Json
