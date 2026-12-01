@@ -68,15 +68,13 @@ fi
 cd "$SOURCE"
 npm install --no-audit --no-fund --package-lock=false
 npx --no-install playwright install chromium
-# Chromium requires system libraries. Allow an explicit package-manager approval.
-if ! npx --no-install playwright install-deps --dry-run chromium >/dev/null 2>&1; then
- echo "Playwright dependency preflight not supported; Chromium may need system libraries." >&2
+# Linux Chromium needs shared system libraries. Obtain approval for host changes.
+if [ "$YES" -eq 0 ]; then
+ printf "Install/verify Chromium shared system libraries using the package manager? [y/N] "
+ read -r answer
+ case "$answer" in y|Y|yes|YES) ;; *) echo "Full browser test installation requires approved Chromium libraries" >&2; exit 1;; esac
 fi
-if [ "$YES" -eq 1 ]; then
- npx --no-install playwright install-deps chromium
-else
- echo "For first-time Linux Chromium system libraries, approve: npx playwright install-deps chromium"
-fi
+npx --no-install playwright install-deps chromium
 go test ./... -count=1
 mkdir -p "$STAGE"
 trap 'rm -rf "$STAGE"' EXIT HUP INT TERM
@@ -104,6 +102,13 @@ if [ -L "$HOME/.local/bin/vulnora" ] || [ ! -e "$HOME/.local/bin/vulnora" ]; the
 else
  echo "Existing ~/.local/bin/vulnora is not a symlink; preserve it and use $INSTALL_DIR/vulnora" >&2
 fi
-"$INSTALL_DIR/vulnora" doctor -full
+if ! "$INSTALL_DIR/vulnora" doctor -full; then
+ echo "Post-install verification failed; restoring previous installed runtime assets" >&2
+ for asset in $ASSETS manifest.json install.sh install.ps1 vulnora; do
+  rm -rf "$INSTALL_DIR/$asset"
+  if [ -e "$BACKUP/$asset" ]; then mv "$BACKUP/$asset" "$INSTALL_DIR/$asset"; fi
+ done
+ exit 1
+fi
 rm -rf "$BACKUP"
 echo "Installed Vulnora in $INSTALL_DIR. Add ~/.local/bin to PATH if necessary."
