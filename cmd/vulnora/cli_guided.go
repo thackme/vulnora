@@ -97,7 +97,16 @@ func (m *cliMenu) guidedScan() error {
         }
         cfg.scope="path"; cfg.maxPages=60; cfg.maxRequests=240; cfg.maxActive=90; cfg.timeout="10s"
     }
+    if profile==guidedDVWA {
+        // Budget for automatic DVWA compatibility workflows and optional
+        // browser verification; the scanner still applies its own ceilings.
+        if cfg.maxPages==20 {cfg.maxPages=50}
+        if cfg.maxRequests==120 {cfg.maxRequests=180}
+        if cfg.maxActive==20 {cfg.maxActive=32}
+    }
     if profile==guidedMutillidae {
+        if cfg.maxRequests==120 {cfg.maxRequests=160}
+
         ip:=net.ParseIP(parsed.Hostname())
         if parsed.Scheme!="http" || parsed.EscapedPath()!="/mutillidae/" ||
             ip==nil || ip.To4()==nil || (!ip.IsPrivate() && !ip.IsLoopback()) {
