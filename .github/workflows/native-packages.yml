@@ -39,6 +39,7 @@ jobs:
             if (!(Test-Path $name -PathType Container)) { throw "Missing source directory: $name" }
             Copy-Item -Recurse -Force $name "dist/windows/$name"
           }
+          Copy-Item r7-outside-root-proof.txt dist/windows/r7-outside-root-proof.txt
           Copy-Item package.json dist/windows/package.json
           Copy-Item packaging/windows/setup-full.ps1 dist/windows/setup-full.ps1
           Copy-Item packaging/windows/setup-full.cmd dist/windows/setup-full.cmd
