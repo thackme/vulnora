@@ -123,12 +123,25 @@ if ($Action -eq 'Apply') {
  $installed = Read-Json $manifestPath
  if ($verified.version -le (Parse-Version ([string]$installed.version))) { throw 'Refusing an MSI downgrade or reinstall' }
  Verify-MSI $ApplyFile $verified.sha256
- New-Item -ItemType Directory -Force $logRoot | Out-Null
- $log = Join-Path $logRoot ("msi-upgrade-$(Get-Date -Format yyyyMMdd-HHmmss).log")
- Write-Host 'Signed release metadata and MSI hash verified. Windows may display Unknown Publisher because Authenticode is optional.'
- $arguments = '/i "' + $ApplyFile + '" /norestart /l*v "' + $log + '"'
- $process = Start-Process -FilePath msiexec.exe -Verb RunAs -ArgumentList $arguments -Wait -PassThru
- if ($process.ExitCode -notin @(0,3010)) { throw "Windows Installer returned $($process.ExitCode). Log: $log" }
+ # Apply is elevated. Stage into an administrators-only directory, then verify
+ # again to avoid installing a mutable, user-writable cache copy.
+ $staging = Join-Path $env:ProgramData ('Vulnora\protected-updates\' + [guid]::NewGuid().ToString('N'))
+ New-Item -ItemType Directory -Force $staging | Out-Null
+ & icacls.exe $staging /inheritance:r /grant:r '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-18:(OI)(CI)F' | Out-Null
+ if ($LASTEXITCODE -ne 0) { throw 'Unable to secure administrator-only installer staging directory' }
+ $stagedMSI = Join-Path $staging $verified.filename
+ try {
+  Copy-Item -LiteralPath $ApplyFile -Destination $stagedMSI -Force
+  Verify-MSI $stagedMSI $verified.sha256
+  New-Item -ItemType Directory -Force $logRoot | Out-Null
+  $log = Join-Path $logRoot ("msi-upgrade-$(Get-Date -Format yyyyMMdd-HHmmss).log")
+  Write-Host 'Signed metadata and protected MSI verified. Windows may display Unknown Publisher because Authenticode is optional.'
+  $arguments = '/i "' + $stagedMSI + '" /norestart /l*v "' + $log + '"'
+  $process = Start-Process -FilePath msiexec.exe -ArgumentList $arguments -Wait -PassThru
+  if ($process.ExitCode -notin @(0,3010)) { throw "Windows Installer returned $($process.ExitCode). Log: $log" }
+ } finally {
+  Remove-Item -LiteralPath $staging -Force -Recurse -ErrorAction SilentlyContinue
+ }
  $after = Read-Json $manifestPath
  if ([string]$after.version -ne $ExpectedVersion) { throw "MSI returned success but installed version differs. Review log: $log" }
  Write-Host "Vulnora upgraded successfully to $ExpectedVersion. Log: $log"
@@ -188,5 +201,7 @@ if ($WaitForPid -le 0) { throw 'Missing CLI PID, refusing updater handoff' }
 $arguments = '-NoProfile -ExecutionPolicy Bypass -File "' + $PSCommandPath + '" -Action Apply -WaitForPid ' +
  $WaitForPid + ' -ApplyFile "' + $msi + '" -ExpectedVersion ' + $new.ToString() +
  ' -MetadataFile "' + $meta + '" -SignatureFile "' + $sig + '"'
-Start-Process -FilePath powershell.exe -ArgumentList $arguments | Out-Null
-Write-Host 'Verified update handed to independent Windows Installer launcher.'
+# Elevate the independent verifier (not a mutable downloaded installer).
+# Windows UAC prompts here; the verifier waits until vulnora.exe has exited.
+Start-Process -FilePath powershell.exe -Verb RunAs -ArgumentList $arguments | Out-Null
+Write-Host 'Verified update handed to elevated verifier and Windows Installer launcher.'
