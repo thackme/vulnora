@@ -101,6 +101,51 @@ jobs:
             if ($p.ExitCode -notin @(0,3010)) { Get-Content $uninstallLog -Tail 90; throw "MSI uninstall failed: $($p.ExitCode)" }
             if (Test-Path $installedExe) { throw 'MSI uninstall left executable behind' }
           }
+      - name: Smoke-test MSI major upgrade and preserve user data
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $newVersion = [version]$env:PRODUCT_VERSION
+          $oldPatch = $newVersion.Build - 1
+          if ($oldPatch -lt 0) { throw 'Cannot form previous development package version for upgrade test' }
+          $oldVersion = "$($newVersion.Major).$($newVersion.Minor).$oldPatch"
+          $oldStage = (Join-Path (Get-Location) 'dist\windows-old')
+          Copy-Item dist/windows $oldStage -Recurse -Force
+          $oldManifest = @{version=$oldVersion;commit=$env:GITHUB_SHA;mode='full';package_manager='msi'} | ConvertTo-Json
+          [IO.File]::WriteAllText((Join-Path $oldStage 'manifest.json'),$oldManifest)
+          $oldMSI = (Join-Path (Get-Location) "dist\packages\Vulnora-Setup-$oldVersion-x64.msi")
+          wix build packaging/windows/Vulnora.wxs -arch x64 -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext -d "PayloadDir=$oldStage" -d "ProductVersion=$oldVersion" -o $oldMSI
+          if ($LASTEXITCODE -ne 0) { throw 'Previous MSI build failed' }
+          $newMSI = (Resolve-Path "dist/packages/Vulnora-Setup-$env:PRODUCT_VERSION-x64.msi").Path
+          $installedExe = Join-Path $env:ProgramFiles 'Vulnora\vulnora.exe'
+          $userData = Join-Path $env:LOCALAPPDATA 'Vulnora\reports\upgrade-preservation.txt'
+          New-Item -ItemType Directory -Force (Split-Path $userData) | Out-Null
+          Set-Content -Path $userData -Value 'DO_NOT_REPLACE_USER_DATA'
+          $installed = $false
+          try {
+            $p = Start-Process msiexec.exe -PassThru -Wait -ArgumentList @('/i', ('"' + $oldMSI + '"'), '/qn','/norestart')
+            if ($p.ExitCode -notin @(0,3010)) { throw "Older MSI install failed: $($p.ExitCode)" }
+            $installed = $true
+            $before = Get-Content (Join-Path $env:ProgramFiles 'Vulnora\manifest.json') -Raw | ConvertFrom-Json
+            if ($before.version -ne $oldVersion) { throw 'Older MSI version is not installed' }
+            $p = Start-Process msiexec.exe -PassThru -Wait -ArgumentList @('/i', ('"' + $newMSI + '"'), '/qn','/norestart')
+            if ($p.ExitCode -notin @(0,3010)) { throw "MSI major upgrade failed: $($p.ExitCode)" }
+            $after = Get-Content (Join-Path $env:ProgramFiles 'Vulnora\manifest.json') -Raw | ConvertFrom-Json
+            if ($after.version -ne $env:PRODUCT_VERSION) { throw "Major upgrade version mismatch: $($after.version)" }
+            Push-Location $env:RUNNER_TEMP
+            try {
+              & $installedExe doctor
+              if ($LASTEXITCODE -ne 0) { throw 'Doctor failed after MSI upgrade' }
+            } finally { Pop-Location }
+            if ((Get-Content $userData -Raw).Trim() -ne 'DO_NOT_REPLACE_USER_DATA') { throw 'User data modified by upgrade' }
+          } finally {
+            if ($installed) {
+              $p = Start-Process msiexec.exe -PassThru -Wait -ArgumentList @('/x', ('"' + $newMSI + '"'), '/qn','/norestart')
+              if ($p.ExitCode -notin @(0,3010)) { throw "Uninstall after upgrade failed: $($p.ExitCode)" }
+              if (Test-Path $installedExe) { throw 'MSI left executable after uninstall' }
+              if ((Get-Content $userData -Raw).Trim() -ne 'DO_NOT_REPLACE_USER_DATA') { throw 'User data deleted during MSI removal' }
+            }
+          }
       - name: Upload MSI artifact
         uses: actions/upload-artifact@v4
         with:
