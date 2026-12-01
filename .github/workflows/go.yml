@@ -43,3 +43,11 @@ jobs:
           $parseErrors = $null
           [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .\packaging\windows\update-msi.ps1).Path, [ref]$tokens, [ref]$parseErrors) | Out-Null
           if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; exit 1 }
+          $parseErrors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .\packaging\windows\test-free-update-metadata.ps1).Path, [ref]$tokens, [ref]$parseErrors) | Out-Null
+          if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; exit 1 }
+      - name: Test free release signing and tamper rejection
+        shell: powershell
+        run: |
+          & .\packaging\windows\test-free-update-metadata.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
