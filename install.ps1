@@ -108,13 +108,15 @@ try {
  [IO.File]::WriteAllText((Join-Path $staging "manifest.json"), ($manifest | ConvertTo-Json), (New-Object System.Text.UTF8Encoding($false)))
  Copy-Item (Join-Path $source "install.ps1") (Join-Path $staging "install.ps1")
  Copy-Item (Join-Path $source "install.sh") (Join-Path $staging "install.sh")
+ Copy-Item (Join-Path $source "uninstall.ps1") (Join-Path $staging "uninstall.ps1")
+ Copy-Item (Join-Path $source "uninstall.sh") (Join-Path $staging "uninstall.sh")
 } finally { Pop-Location }
 # Stage-and-swap assets without overwriting user settings, reports, or source.
 $backup = Join-Path $InstallDir (".backup-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force $backup | Out-Null
 $moved = @()
 try {
- foreach ($name in ($assets + @("manifest.json","install.ps1","install.sh"))) {
+ foreach ($name in ($assets + @("manifest.json","install.ps1","install.sh","uninstall.ps1","uninstall.sh"))) {
   $old = Join-Path $InstallDir $name
   if (Test-Path $old) { Move-Item $old (Join-Path $backup $name); $moved += $name }
   Move-Item (Join-Path $staging $name) $old
@@ -156,6 +158,14 @@ if (($path -split ';') -notcontains $InstallDir) {
  [Environment]::SetEnvironmentVariable("PATH",($path.TrimEnd(';') + ";" + $InstallDir).TrimStart(';'),"User")
 }
 $env:PATH="$InstallDir;$env:PATH"
+$reg="HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Vulnora"
+New-Item -Path $reg -Force | Out-Null
+Set-ItemProperty -Path $reg -Name DisplayName -Value "Vulnora"
+Set-ItemProperty -Path $reg -Name DisplayVersion -Value "Development"
+Set-ItemProperty -Path $reg -Name Publisher -Value "Vulnora"
+Set-ItemProperty -Path $reg -Name InstallLocation -Value $InstallDir
+Set-ItemProperty -Path $reg -Name NoModify -Type DWord -Value 1
+Set-ItemProperty -Path $reg -Name UninstallString -Value ('powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + (Join-Path $InstallDir "uninstall.ps1") + '" -InstallDir "' + $InstallDir + '"')
 Write-Host "Installed Vulnora at $InstallDir. Restart your shell for PATH changes."
 & (Join-Path $InstallDir "vulnora.exe") version
 & (Join-Path $InstallDir "vulnora.exe") doctor -full
