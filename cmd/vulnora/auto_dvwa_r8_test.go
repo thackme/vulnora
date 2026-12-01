@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 func TestAutomaticDVWAR8FindingFromBoundedLowCookie(t *testing.T) {

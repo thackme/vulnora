@@ -10,8 +10,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/mutr5"
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/mutr5"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 const mutR5MaxReservedRequests = mutr5.MaxRequests

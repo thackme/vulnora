@@ -3,7 +3,7 @@ package verification
 import (
 	"context"
 	"errors"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/operations/contract"
 )
 
 func ChainDependency(s contract.Step, values map[string]any, _ contract.Fetch, _ context.Context) (any, error) {

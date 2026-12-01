@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/operations/contract"
 )
 
 // CommandInjectionLab verifies that a deliberately vulnerable *localhost PHP fixture*

@@ -4,8 +4,8 @@ import (
     "context"
     "errors"
 
-    "github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
-    "github.com/YOUR_USERNAME/php-assessment/internal/r6sqlite"
+    "github.com/thackme/vulnora/internal/operations/contract"
+    "github.com/thackme/vulnora/internal/r6sqlite"
 )
 
 // R6SQLiteLab is executable only with scanner-provided loopback authorization.

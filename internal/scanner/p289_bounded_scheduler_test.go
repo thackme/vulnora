@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+	"github.com/thackme/vulnora/internal/workflow"
 )
 
 func p289CatalogSubset(t *testing.T, names ...string) string {

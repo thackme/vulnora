@@ -2,8 +2,8 @@ package workflow
 
 import (
 	"context"
-	"github.com/YOUR_USERNAME/php-assessment/internal/advisory"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/advisoryops"
+	"github.com/thackme/vulnora/internal/advisory"
+	"github.com/thackme/vulnora/internal/operations/advisoryops"
 	"testing"
 )
 

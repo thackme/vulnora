@@ -2,8 +2,8 @@ package scanner
 
 import (
 	"context"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
-	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+	"github.com/thackme/vulnora/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/workflow"
 	"net/http"
 	"net/http/httptest"
 	"strings"

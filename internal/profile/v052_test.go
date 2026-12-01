@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 func TestV052POSTDiscoveryHintsButNoExecutionBinding(t *testing.T) {

@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/dvwafi"
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/dvwafi"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 const autoDVWAFIReservedRequests = dvwafi.MaxRequests

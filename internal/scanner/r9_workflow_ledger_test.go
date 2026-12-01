@@ -3,7 +3,7 @@ package scanner
 import (
 	"testing"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+	"github.com/thackme/vulnora/internal/workflow"
 )
 
 func TestR9MergedPHPinfoFindingLedger(t *testing.T) {

@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 type Input struct {

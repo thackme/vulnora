@@ -3,8 +3,8 @@ package main
 import (
     "context"
     "time"
-    "github.com/YOUR_USERNAME/php-assessment/internal/r6sqlite"
-    "github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+    "github.com/thackme/vulnora/internal/r6sqlite"
+    "github.com/thackme/vulnora/internal/scanner"
 )
 
 const r6LabRequestBudget = r6sqlite.RequestBudget

@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/assessment"
-	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+	"github.com/thackme/vulnora/internal/assessment"
+	"github.com/thackme/vulnora/internal/workflow"
 )
 
 // CapabilityLink summarizes an explicitly declared workflow prerequisite.

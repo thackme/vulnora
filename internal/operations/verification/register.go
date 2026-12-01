@@ -1,6 +1,6 @@
 package verification
 
-import "github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+import "github.com/thackme/vulnora/internal/operations/contract"
 
 func Register(reg contract.Registry) {
 	reg["verify.r6_sqlite_lab"] = R6SQLiteLab

@@ -1,6 +1,6 @@
 package scanner
 
-import "github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+import "github.com/thackme/vulnora/internal/workflow"
 
 // prioritizeDVWABoundedCommand executes the already authorized, fixed-budget
 // DVWA command verifier before generic active workflows compete for its slots.

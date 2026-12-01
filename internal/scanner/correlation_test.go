@@ -1,8 +1,8 @@
 package scanner
 
 import (
-	"github.com/YOUR_USERNAME/php-assessment/internal/assessment"
-	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+	"github.com/thackme/vulnora/internal/assessment"
+	"github.com/thackme/vulnora/internal/workflow"
 	"strings"
 	"testing"
 )

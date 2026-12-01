@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 	"testing"
 	"time"
 )

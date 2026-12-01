@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/authdiscovery"
+	"github.com/thackme/vulnora/internal/authdiscovery"
 )
 
 type Options struct {

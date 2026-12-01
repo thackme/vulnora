@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/assessment"
+	"github.com/thackme/vulnora/internal/assessment"
 )
 
 // scanEvidencePaths contains the three formatted reports generated beside raw scan JSON.

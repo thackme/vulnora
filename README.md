@@ -1,5 +1,22 @@
 # VULNORA
 
+## Current installation layout (V1 release preparation)
+
+Vulnora Scanner and the intentionally vulnerable PHP training lab are now distributed separately:
+
+- **Scanner:** Windows MSI or Linux DEB/RPM contains the CLI, definitions, configuration, and developer tooling; does not install a writable `lab/` under Program Files or `/opt/vulnora`.
+- **Lab:** download `vulnora-php-lab.zip` from the GitHub Actions **Package standalone Vulnora PHP Lab** artifact or an official GitHub Release once published. Extract to a writable *private* directory and launch `start_lab.bat` (Windows) or `start_lab.sh` (Linux). Do not expose the intentionally vulnerable lab to the internet.
+- For a source checkout, `lab/` stays in the repository so existing development and regression tests work. The installed scanner accesses an extracted lab using `-lab-dir <absolute-path-to-lab>` or `VULNORA_LAB_DIR`.
+- Example: `vulnora scan -u http://127.0.0.1:8080/ -scope path -active -authorize-lab -lab-dir "D:\\VulnoraLab\\vulnora-lab\\lab" -max-requests 240 -max-active-requests 90 -output scan.json`.
+- The ZIP is built from Git-tracked sources by `python packaging/lab/build_lab_zip.py --output vulnora-php-lab.zip`; `packaging/lab/README.md` contains the full standalone lab instructions.
+
+The Go module is `github.com/thackme/vulnora`; update imports if you maintain downstream Go integrations.
+
+> Historical walkthrough sections below describe a source checkout and may refer to legacy bundled installer assets. Use the separate lab package for MSI/DEB/RPM installations.
+
+---
+
+
 ## Installation, Lab Scanning and Validation Guide
 
 **For:** Vulnora users on Windows, Linux, or WSL  
