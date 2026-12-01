@@ -9,7 +9,7 @@ maintainer: Vulnora Project
 description: |
   Vulnora PHP vulnerability assessment CLI with managed workflow definitions.
 homepage: https://github.com/thackme/vulnora
-license: MIT
+license: Apache-2.0
 contents:
   - src: ./dist/linux/vulnora
     dst: /opt/vulnora/vulnora
@@ -30,10 +30,37 @@ contents:
   - src: ./dist/linux/assets/profiles/
     dst: /opt/vulnora/profiles/
     type: tree
+  - src: ./dist/linux/assets/lab/
+    dst: /opt/vulnora/lab/
+    type: tree
+  - src: ./dist/linux/assets/examples/
+    dst: /opt/vulnora/examples/
+    type: tree
+  - src: ./dist/linux/assets/fixtures/
+    dst: /opt/vulnora/fixtures/
+    type: tree
+  - src: ./dist/linux/assets/lab-tools/
+    dst: /opt/vulnora/lab-tools/
+    type: tree
+  - src: ./dist/linux/assets/tools/
+    dst: /opt/vulnora/tools/
+    type: tree
+  - src: ./dist/linux/package.json
+    dst: /opt/vulnora/package.json
+  - src: ./dist/linux/update-linux.py
+    dst: /opt/vulnora/update-linux.py
+    file_info:
+      mode: 0755
+  - src: ./dist/linux/setup-full.sh
+    dst: /opt/vulnora/setup-full.sh
+    file_info:
+      mode: 0755
+  - src: ./dist/linux/update-trust.json
+    dst: /opt/vulnora/update-trust.json
   - src: ./dist/linux/manifest.json
     dst: /opt/vulnora/manifest.json
   - src: /opt/vulnora/vulnora
     dst: /usr/bin/vulnora
     type: symlink
 # Package manager owns installed assets. User files belong under XDG directories.
-# Do not bundle Go, Node.js, Playwright, PHP, or Chromium into distro packages.
+# Developer tools, Node.js, Playwright and Chromium are installed separately by setup --full.

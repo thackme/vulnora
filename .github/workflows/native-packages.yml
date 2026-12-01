@@ -58,7 +58,13 @@ jobs:
             [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $script).Path, [ref]$tokens, [ref]$parseErrors) | Out-Null
             if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; throw "PowerShell script syntax is invalid: $script" }
           }
-          $version = if ("$env:GITHUB_REF_TYPE" -eq "tag") { "$env:GITHUB_REF_NAME".TrimStart("v") } else { "0.99.$env:GITHUB_RUN_NUMBER" }
+          $version = if ("$env:GITHUB_REF_TYPE" -eq "tag" -and "$env:GITHUB_REF_NAME" -match '^v1\.0\.0-rc\.([1-9][0-9]*)$') {
+            "0.100.$($Matches[1])"
+          } elseif ("$env:GITHUB_REF_TYPE" -eq "tag") {
+            "$env:GITHUB_REF_NAME".TrimStart("v")
+          } else {
+            "0.99.$env:GITHUB_RUN_NUMBER"
+          }
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Version must be numeric: $version" }
           $manifest = @{version=$version;commit="$env:GITHUB_SHA";mode="full";package_manager="msi"} | ConvertTo-Json
           [IO.File]::WriteAllText((Resolve-Path dist/windows).Path + "\manifest.json", $manifest)
@@ -171,13 +177,26 @@ jobs:
           mkdir -p dist/linux/assets dist/packages
           CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/linux/vulnora ./cmd/vulnora
           chmod +x dist/linux/vulnora
-          for name in workflows intelligence checks rules profiles; do
+          for name in workflows intelligence checks rules profiles lab examples fixtures tools lab-tools; do
             test -d "$name"
             cp -a "$name" "dist/linux/assets/$name"
           done
-          if [[ "$GITHUB_REF_TYPE" == tag ]]; then version="${GITHUB_REF_NAME#v}"; else version="0.99.$GITHUB_RUN_NUMBER"; fi
+          cp package.json dist/linux/package.json
+          cp packaging/linux/update-linux.py dist/linux/update-linux.py
+          cp packaging/linux/setup-full.sh dist/linux/setup-full.sh
+          chmod +x dist/linux/update-linux.py dist/linux/setup-full.sh
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" =~ ^v1\.0\.0-rc\.([1-9][0-9]*)$ ]]; then
+            version="0.100.${BASH_REMATCH[1]}"
+          elif [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="0.99.$GITHUB_RUN_NUMBER"
+          fi
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
-          printf '{"version":"%s","commit":"%s","mode":"core","package_manager":"native"}\n' "$version" "$GITHUB_SHA" > dist/linux/manifest.json
+          printf '{"version":"%s","commit":"%s","mode":"full","package_manager":"native"}\n' "$version" "$GITHUB_SHA" > dist/linux/manifest.json
+          printf '{"release_signer_thumbprint":""}\n' > dist/linux/update-trust.json
+          python3 -m py_compile packaging/linux/update-linux.py
+          bash -n packaging/linux/setup-full.sh
           echo "VULNORA_VERSION=$version" >> "$GITHUB_ENV"
       - name: Install nFPM
         shell: bash
