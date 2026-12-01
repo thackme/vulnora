@@ -5,7 +5,8 @@ param(
  [switch]$Yes,
  [int]$WaitForPid = 0,
  [string]$ApplyFile = '',
- [string]$ExpectedSHA256 = ''
+ [string]$ExpectedSHA256 = '',
+ [string]$ExpectedVersion = ''
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -88,7 +89,7 @@ function Latest-Release {
 }
 
 if ($Action -eq 'Apply') {
- if ($WaitForPid -le 0 -or $ApplyFile -eq '' -or $ExpectedSHA256 -eq '') {
+ if ($WaitForPid -le 0 -or $ApplyFile -eq '' -or $ExpectedSHA256 -eq '' -or $ExpectedVersion -eq '') {
    throw 'Incomplete hand-off arguments for MSI upgrade'
  }
  New-Item -ItemType Directory -Force $logRoot | Out-Null
@@ -107,7 +108,26 @@ if ($Action -eq 'Apply') {
  $arguments = '/i "' + $ApplyFile + '" /norestart /l*v "' + $log + '"'
  $process = Start-Process -FilePath 'msiexec.exe' -Verb RunAs -ArgumentList $arguments -Wait -PassThru
  if ($process.ExitCode -notin @(0,3010)) { throw "Windows Installer returned $($process.ExitCode). Log: $log" }
- Write-Host "Vulnora MSI upgrade completed. Installer log: $log"
+ $after = Read-Json $manifestPath
+ if ([string]$after.version -ne $ExpectedVersion) {
+   throw "MSI returned success but installed version is $($after.version), expected $ExpectedVersion. Review log: $log"
+ }
+ Write-Host "Vulnora MSI upgrade completed to $ExpectedVersion. Installer log: $log"
+ if ($process.ExitCode -eq 3010) { Write-Warning 'Windows Installer requested a restart to finish applying the update.' }
+ # Full-profile installs can need new browser versions after an MSI upgrade.
+ # Check runtime dependencies and offer the existing privilege-aware repair.
+ $fullSetup = Join-Path $root 'setup-full.ps1'
+ if (Test-Path -LiteralPath $fullSetup -PathType Leaf) {
+   & (Join-Path $root 'vulnora.exe') doctor -full
+   if ($LASTEXITCODE -ne 0) {
+     Write-Warning 'Full developer dependencies need repair; requesting approval to run Full Setup.'
+     $repairArgs = '-NoProfile -ExecutionPolicy Bypass -File "' + $fullSetup + '"'
+     $repair = Start-Process -FilePath 'powershell.exe' -ArgumentList $repairArgs -Wait -PassThru
+     if ($repair.ExitCode -ne 0) {
+       Write-Warning "MSI upgraded successfully, but dependency repair returned $($repair.ExitCode). Run setup-full.cmd after reviewing its logs."
+     }
+   }
+ }
  exit 0
 }
 
@@ -151,7 +171,7 @@ try {
 # replaces its currently running executable.
 $script = $PSCommandPath
 $scriptArgs = '-NoProfile -ExecutionPolicy Bypass -File "' + $script + '" -Action Apply -WaitForPid ' + $WaitForPid +
-              ' -ApplyFile "' + $downloadPath + '" -ExpectedSHA256 ' + $latest.digest
+              ' -ApplyFile "' + $downloadPath + '" -ExpectedSHA256 ' + $latest.digest + ' -ExpectedVersion ' + $latest.version.ToString()
 if ($WaitForPid -le 0) { throw 'Missing Vulnora process ID; refusing upgrade handoff' }
 Start-Process -FilePath 'powershell.exe' -ArgumentList $scriptArgs | Out-Null
 Write-Host 'Verified MSI upgrade handed to a separate process. Close this terminal command if it remains open; Windows may request UAC approval.'
