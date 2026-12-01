@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
-  <!-- Native MSI: Full feature is selected by default. Third-party SDKs require
-       approved external installation; MSI does not silently change system tools. -->
+  <!-- Full resources selected by default. User chooses whether to run the
+       separate privileged third-party dependency setup after MSI completion. -->
   <Package Name="Vulnora" Manufacturer="Vulnora" Version="$(var.ProductVersion)"
            UpgradeCode="EAFB47CB-13B7-4B33-944D-0BC55C7B1852"
            Scope="perMachine" Language="1033">
@@ -33,6 +33,10 @@
       <Files Include="$(var.PayloadDir)\fixtures\**" />
       <Files Include="$(var.PayloadDir)\tools\**" />
       <Files Include="$(var.PayloadDir)\lab-tools\**" />
+      <Component Id="FullSetupScript" Guid="*">
+        <File Id="FullSetupPS1" Source="$(var.PayloadDir)\setup-full.ps1" KeyPath="yes" />
+        <File Id="FullSetupCmd" Source="$(var.PayloadDir)\setup-full.cmd" />
+      </Component>
       <Component Id="BrowserPackageConfig" Guid="*">
         <File Id="PackageJson" Source="$(var.PayloadDir)\package.json" KeyPath="yes" />
       </Component>
@@ -42,11 +46,22 @@
       <ComponentGroupRef Id="ExecutableFiles" />
       <ComponentGroupRef Id="CoreAssets" />
       <Feature Id="Full" Title="Full Developer and Test Resources"
-               Description="Local labs and browser test source assets (external toolchains are provisioned separately)"
+               Description="Local labs, browser resources, and optional setup of Git, Go, Node.js, PHP, Python, Playwright and Chromium"
                Level="1">
         <ComponentGroupRef Id="FullAssets" />
       </Feature>
     </Feature>
+    <!-- A project-approved actual software license is still required for release. -->
+    <WixVariable Id="WixUILicenseRtf" Value="packaging/windows/INSTALL-NOTICE.rtf" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Set up Full profile dependencies (Git, Go, Node.js, Python, PHP, Playwright, Chromium)"/>
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <Property Id="WixShellExecTarget" Value="[#FullSetupCmd]" />
+    <CustomAction Id="LaunchFullSetup" BinaryRef="Wix4UtilCA_X64"
+                  DllEntry="WixShellExec" Execute="immediate" Return="check" Impersonate="yes"/>
     <ui:WixUI Id="WixUI_FeatureTree" />
+    <UI>
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchFullSetup"
+               Condition="NOT Installed AND (&amp;Full=3) AND WIXUI_EXITDIALOGOPTIONALCHECKBOX=1" Order="1"/>
+    </UI>
   </Package>
 </Wix>
