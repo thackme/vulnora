@@ -68,6 +68,7 @@ func managementDoctor(full bool) error {
  }
  if full {
   for _,name:=range []string{"git","go","node","npm","npx","python","php"} {
+   if name=="python" && runtime.GOOS!="windows" {name="python3"}
    if name=="python" && runtime.GOOS=="windows" {
     if _,err:=exec.LookPath("py");err==nil {fmt.Println("[OK] Python launcher py");continue}
    }
