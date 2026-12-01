@@ -84,11 +84,10 @@ jobs:
           New-Item -ItemType Directory -Force dist/windows,dist/packages | Out-Null
           go build -o dist/windows/vulnora.exe ./cmd/vulnora
           if ($LASTEXITCODE -ne 0) { throw 'Go build failed' }
-          foreach ($name in @('workflows','intelligence','checks','rules','profiles','examples','fixtures','tools','lab-tools','config')) {
+          foreach ($name in @('workflows','intelligence','checks','rules','profiles','examples','fixtures','tools','config')) {
             if (!(Test-Path $name -PathType Container)) { throw "Missing asset directory $name" }
             Copy-Item -Recurse -Force $name "dist/windows/$name"
           }
-          python packaging/lab/build_lab_zip.py --output dist/packages/vulnora-php-lab.zip
           Copy-Item package.json dist/windows/package.json
           Copy-Item packaging/windows/setup-full.ps1 dist/windows/setup-full.ps1
           Copy-Item packaging/windows/setup-full.cmd dist/windows/setup-full.cmd
@@ -177,7 +176,6 @@ jobs:
           name: release-windows
           path: |
             dist/packages/*.msi
-            dist/packages/vulnora-php-lab.zip
             dist/packages/vulnora-release.json
             dist/packages/vulnora-release.p7s
           if-no-files-found: error
@@ -239,7 +237,7 @@ jobs:
           mkdir -p dist/linux/assets dist/packages
           CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/linux/vulnora ./cmd/vulnora
           chmod +x dist/linux/vulnora
-          for name in workflows intelligence checks rules profiles examples fixtures tools lab-tools config; do
+          for name in workflows intelligence checks rules profiles examples fixtures tools config; do
             test -d "$name"
             cp -a "$name" "dist/linux/assets/$name"
           done
@@ -348,8 +346,8 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           files=(dist/release/*)
-          if (( ${#files[@]} != 8 )); then
-            echo "Expected exactly eight release assets (MSI, DEB, RPM, lab ZIP and four signature/metadata files)" >&2
+          if (( ${#files[@]} != 7 )); then
+            echo "Expected exactly seven release assets (MSI, DEB, RPM and four signature/metadata files)" >&2
             exit 1
           fi
           msis=(dist/release/*.msi)
@@ -358,7 +356,6 @@ jobs:
           (( ${#msis[@]} == 1 && ${#debs[@]} == 1 && ${#rpms[@]} == 1 )) || {
             echo "Expected exactly one MSI, DEB and RPM" >&2; exit 1;
           }
-          [[ -s dist/release/vulnora-php-lab.zip ]] || { echo 'Missing standalone lab ZIP' >&2; exit 1; }
           for file in vulnora-release.json vulnora-release.p7s vulnora-linux-release.json vulnora-linux-release.p7s; do
             [[ -s "dist/release/$file" ]] || { echo "Missing release signature/metadata: $file" >&2; exit 1; }
           done
@@ -390,8 +387,8 @@ jobs:
           gh release create "$RELEASE_TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" \
             --verify-tag --draft --title "$title" --generate-notes "${extra[@]}"
           actual="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')"
-          if [[ "$actual" != 8 ]]; then
-            echo "Draft has $actual assets rather than eight; refusing to publish" >&2
+          if [[ "$actual" != 7 ]]; then
+            echo "Draft has $actual assets rather than seven; refusing to publish" >&2
             exit 1
           fi
           # Verify exact uploaded asset names, not just the count.
