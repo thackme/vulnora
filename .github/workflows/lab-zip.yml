@@ -1,0 +1,40 @@
+name: Package standalone Vulnora PHP Lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/**'
+      - 'lab-tools/**'
+      - 'start_lab.bat'
+      - 'start_lab.sh'
+      - 'packaging/lab/**'
+      - '.github/workflows/lab-zip.yml'
+permissions:
+  contents: read
+jobs:
+  lab-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Package tracked lab sources
+        run: |
+          python packaging/lab/build_lab_zip.py --output dist/vulnora-php-lab.zip
+          python - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('dist/vulnora-php-lab.zip') as archive:
+              assert archive.testzip() is None
+              names = set(archive.namelist())
+              assert 'vulnora-lab/lab/index.php' in names
+              assert 'vulnora-lab/start_lab.bat' in names
+              assert 'vulnora-lab/start_lab.sh' in names
+              assert 'vulnora-lab/lab/r7-docroot-attestation.php' in names
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vulnora-php-lab
+          path: dist/vulnora-php-lab.zip
+          if-no-files-found: error
