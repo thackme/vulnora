@@ -3,16 +3,24 @@ set -eu
 MODE=full
 UPDATE=0
 YES=0
-INSTALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/vulnora"
+INSTALL_DIR=""
+SYSTEM=0
 while [ "$#" -gt 0 ]; do
  case "$1" in
   --mode) MODE="$2"; shift 2;;
   --install-dir) INSTALL_DIR="$2"; shift 2;;
+  --system) SYSTEM=1; shift;;
   --update) UPDATE=1; shift;;
   --yes) YES=1; shift;;
   *) echo "Unknown option: $1" >&2; exit 2;;
  esac
 done
+if [ "$SYSTEM" -eq 1 ]; then
+ [ "$(id -u)" -eq 0 ] || { echo "System-wide installation requires root (sudo)." >&2; exit 1; }
+ [ -n "$INSTALL_DIR" ] || INSTALL_DIR="/opt/vulnora"
+else
+ [ -n "$INSTALL_DIR" ] || INSTALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/vulnora"
+fi
 [ "$MODE" = full ] || { echo "Only full developer/test mode is implemented" >&2; exit 2; }
 case "$INSTALL_DIR" in
  /*) ;;
@@ -122,11 +130,18 @@ for asset in $ASSETS manifest.json install.sh install.ps1 uninstall.sh uninstall
 done
 chmod 755 "$INSTALL_DIR/vulnora"
 # The managed binary is the single canonical command. Do not overwrite unrelated executables.
-mkdir -p "$HOME/.local/bin"
-if [ -L "$HOME/.local/bin/vulnora" ] || [ ! -e "$HOME/.local/bin/vulnora" ]; then
- ln -sfn "$INSTALL_DIR/vulnora" "$HOME/.local/bin/vulnora"
+if [ "$SYSTEM" -eq 1 ]; then
+ LINK="/usr/local/bin/vulnora"
+ mkdir -p /usr/local/bin /etc/vulnora
+ chmod 755 /etc/vulnora
 else
- echo "Existing ~/.local/bin/vulnora is not a symlink; preserve it and use $INSTALL_DIR/vulnora" >&2
+ LINK="$HOME/.local/bin/vulnora"
+ mkdir -p "$HOME/.local/bin"
+fi
+if [ -L "$LINK" ] || [ ! -e "$LINK" ]; then
+ ln -sfn "$INSTALL_DIR/vulnora" "$LINK"
+else
+ echo "Existing $LINK is not a symlink; preserving it. Use $INSTALL_DIR/vulnora" >&2
 fi
 if ! "$INSTALL_DIR/vulnora" doctor -full; then
  echo "Post-install verification failed; restoring previous installed runtime assets" >&2
@@ -137,4 +152,4 @@ if ! "$INSTALL_DIR/vulnora" doctor -full; then
  exit 1
 fi
 rm -rf "$BACKUP"
-echo "Installed Vulnora in $INSTALL_DIR. Add ~/.local/bin to PATH if necessary."
+echo "Installed Vulnora in $INSTALL_DIR. Command link: $LINK"
