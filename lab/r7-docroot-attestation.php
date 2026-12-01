@@ -19,7 +19,11 @@ $ownedLoopbackLab = PHP_SAPI === 'cli-server'
     && $parent !== $labRoot
     && !str_starts_with($parent, $labRoot . DIRECTORY_SEPARATOR)
     && is_file(__DIR__ . '/r7-inside-root-proof.txt')
-    && file_get_contents(__DIR__ . '/r7-inside-root-proof.txt') === "VULNORA_R7_INSIDE_ROOT_P229\n"
+    && in_array(
+        file_get_contents(__DIR__ . '/r7-inside-root-proof.txt'),
+        ["VULNORA_R7_INSIDE_ROOT_P229\n", "VULNORA_R7_INSIDE_ROOT_P229\r\n"],
+        true
+    )
     && is_file(__DIR__ . '/r7-docroot-vulnerable.php')
     && is_file(__DIR__ . '/r7-docroot-secure.php');
 
