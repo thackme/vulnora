@@ -56,13 +56,17 @@ func r6FixtureTestServer(t *testing.T, brokenSecure bool, brokenHash bool) *http
 
 func TestR6SQLLabAllowsOnlyExactApprovedLoopback(t *testing.T) {
 	valid := "http://127.0.0.1:18138/"
+	for _, target := range []string{"http://127.0.0.1:8080/", "http://127.0.0.1:18139/"} {
+		if err := validateR6SQLLabMode(target, "path", "r6.json", true, true, 90, 40); err != nil { t.Fatalf("valid loopback port rejected %q: %v", target, err) }
+	}
 	if err := validateR6SQLLabMode(valid, "path", "demo-results/r6.json", true, true, 90, 40); err != nil {
 		t.Fatal(err)
 	}
 	for _, target := range []string{
 		"https://127.0.0.1:18138/",
 		"http://localhost:18138/",
-		"http://127.0.0.1:8080/",
+		"http://127.0.0.1:0/",
+		"http://127.0.0.1:65536/",
 		"http://127.0.0.1:18138/sql-vulnerable.php",
 		"http://127.0.0.1:18138/?item=1",
 		"http://192.168.1.9:18138/",
