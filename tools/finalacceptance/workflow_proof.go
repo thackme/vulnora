@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/inputinventory"
+	"github.com/thackme/vulnora/internal/inputinventory"
 )
 
 type selectionRow struct {

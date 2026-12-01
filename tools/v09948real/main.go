@@ -20,8 +20,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/dvwacmd"
-	"github.com/YOUR_USERNAME/php-assessment/internal/dvwasql"
+	"github.com/thackme/vulnora/internal/dvwacmd"
+	"github.com/thackme/vulnora/internal/dvwasql"
 )
 
 type Item struct {
