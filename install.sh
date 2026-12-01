@@ -63,7 +63,7 @@ if ! php -m | grep -iq '^pdo_sqlite$'; then
  fi
  php -m | grep -iq '^pdo_sqlite$' || { echo "PHP CLI PDO SQLite extension unavailable; check php.ini" >&2; exit 1; }
 fi
-if ! go version | grep -Eq 'go1\\.(2[3-9]|[3-9][0-9])'; then
+if ! go version | grep -Eq 'go1[.](2[3-9]|[3-9][0-9])'; then
  echo "System Go is older than 1.23; Go auto-toolchain will resolve the required compiler."
  export GOTOOLCHAIN=auto
 fi
