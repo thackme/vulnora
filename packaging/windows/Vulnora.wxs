@@ -21,18 +21,18 @@
       </Component>
     </ComponentGroup>
     <ComponentGroup Id="CoreAssets" Directory="INSTALLFOLDER">
-      <Files Include="$(var.PayloadDir)\workflows\**" />
-      <Files Include="$(var.PayloadDir)\intelligence\**" />
-      <Files Include="$(var.PayloadDir)\checks\**" />
-      <Files Include="$(var.PayloadDir)\rules\**" />
-      <Files Include="$(var.PayloadDir)\profiles\**" />
+      <Files Directory="INSTALLFOLDER" Subdirectory="workflows" Include="$(var.PayloadDir)\workflows\**" />
+      <Files Directory="INSTALLFOLDER" Subdirectory="intelligence" Include="$(var.PayloadDir)\intelligence\**" />
+      <Files Directory="INSTALLFOLDER" Subdirectory="checks" Include="$(var.PayloadDir)\checks\**" />
+      <Files Directory="INSTALLFOLDER" Subdirectory="rules" Include="$(var.PayloadDir)\rules\**" />
+      <Files Directory="INSTALLFOLDER" Subdirectory="profiles" Include="$(var.PayloadDir)\profiles\**" />
     </ComponentGroup>
     <ComponentGroup Id="FullAssets" Directory="INSTALLFOLDER">
-      <Files Include="$(var.PayloadDir)\lab\**" />
-      <Files Include="$(var.PayloadDir)\examples\**" />
-      <Files Include="$(var.PayloadDir)\fixtures\**" />
-      <Files Include="$(var.PayloadDir)\tools\**" />
-      <Files Include="$(var.PayloadDir)\lab-tools\**" />
+      <Files Directory="INSTALLFOLDER" Subdirectory="lab" Include="$(var.PayloadDir)\lab\**" />
+      <Files Directory="INSTALLFOLDER" Subdirectory="examples" Include="$(var.PayloadDir)\examples\**" />
+      <Files Directory="INSTALLFOLDER" Subdirectory="fixtures" Include="$(var.PayloadDir)\fixtures\**" />
+      <Files Directory="INSTALLFOLDER" Subdirectory="tools" Include="$(var.PayloadDir)\tools\**" />
+      <Files Directory="INSTALLFOLDER" Subdirectory="lab-tools" Include="$(var.PayloadDir)\lab-tools\**" />
       <Component Id="FullSetupScript" Guid="*">
         <File Id="FullSetupPS1" Source="$(var.PayloadDir)\setup-full.ps1" KeyPath="yes" />
       </Component>
