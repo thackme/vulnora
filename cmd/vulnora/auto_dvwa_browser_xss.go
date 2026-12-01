@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -116,9 +117,22 @@ func runDVWABrowserRunner(ctx context.Context, target, cookieEnv, level string, 
 	if err != nil {
 		return empty, errors.New("Node.js is unavailable")
 	}
-	script, err := filepath.Abs(filepath.Join("tools", "dvwa-xss-browser.mjs"))
-	if err != nil {
-		return empty, errors.New("browser script path unavailable")
+	script := installedAsset(filepath.Join("tools", "dvwa-xss-browser.mjs"))
+	if home := strings.TrimSpace(os.Getenv("VULNORA_BROWSER_HOME")); filepath.IsAbs(home) {
+		candidate := filepath.Join(home, "dvwa-xss-browser.mjs")
+		if info, err := os.Stat(candidate); err == nil && !info.IsDir() {
+			script = candidate
+		}
+	}
+	// A native Full installation keeps Playwright next to this executable
+	// script under ProgramData so Node's ESM resolution finds its node_modules.
+	if runtime.GOOS == "windows" && !filepath.IsAbs(os.Getenv("VULNORA_BROWSER_HOME")) {
+		if pd := os.Getenv("ProgramData"); pd != "" {
+			candidate := filepath.Join(pd, "Vulnora", "browser", "dvwa-xss-browser.mjs")
+			if info, err := os.Stat(candidate); err == nil && !info.IsDir() {
+				script = candidate
+			}
+		}
 	}
 	stat, err := os.Stat(script)
 	if err != nil || stat.IsDir() {
