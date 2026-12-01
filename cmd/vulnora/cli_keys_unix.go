@@ -24,7 +24,7 @@ func cliConsoleKey() (string, error) {
 	}
 	saved := strings.TrimSpace(string(original))
 	defer func() { _, _ = cliStty(saved) }()
-	if _, err := cliStty("-echo", "-icanon", "min", "1", "time", "0"); err != nil {
+	if _, err := cliStty("-echo", "-icanon", "-isig", "min", "1", "time", "0"); err != nil {
 		return "", err
 	}
 	var bytebuf [1]byte
