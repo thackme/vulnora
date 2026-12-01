@@ -6,6 +6,7 @@ func TestDefaultRegistryOperations(t *testing.T) {
 	expected := []string{
 		"verify.r8_lifecycle_fixture",
 		"verify.r8_authorization_fixture",
+		"verify.r6_sqlite_lab",
 		"advisory.upstream_affected",
 		"auth.dvwa_security_low",
 		"auth.form_login",
