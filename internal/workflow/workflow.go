@@ -468,6 +468,20 @@ func (d Definition) Validate(reg Registry) error {
 				s.ExpectedAccess != "" || s.DenyMarker != "" || s.Status != 0 || s.Seconds != 0 || s.Mode != "" {
 				return errors.New("form surface requires a single read-only metadata observation step")
 			}
+		case "verify.r6_sqlite_lab":
+            // Definition selects a pre-registered Go operator. It cannot supply
+            // arbitrary URLs, SQL inputs, credentials or a proof classification.
+            if d.Kind != "vulnerability" || d.VulnerabilityID != "php.sql_injection_bounded_sqlite_lab" ||
+                d.ForEach != "" || d.Requires != "" || d.Provides != "" ||
+                len(d.Steps) != 1 || i != 0 || d.Result.Status != "confirmed" ||
+                d.Result.ConfirmedWhen != s.SaveAs || s.SaveAs != "verified" ||
+                s.Path != "" || s.Input != "" || s.Value != "" || s.Body != "" ||
+                s.Method != "" || s.AuthContext != "" || s.Parameter != "" ||
+                s.Header != "" || s.BodyInput != "" || s.Baseline != "" ||
+                s.ReferenceProof != "" || s.TestedProof != "" || s.ExpectedAccess != "" ||
+                s.DenyMarker != "" || s.Status != 0 || s.Seconds != 0 || s.Mode != "" {
+                return errors.New("R6 SQLite confirmation requires one fixed authorized lab operator")
+            }
 		case "verify.r2_session_progress":
 			// Fixed observation only; no user-supplied HTTP inputs or hidden workflow payloads.
 			if d.ID != "r2-session-upload-progress" || d.Kind != "observation" || d.VulnerabilityID != "" || d.ForEach != "" || d.Requires != "" || d.Provides != "" || len(d.Steps) != 1 || i != 0 || d.Result.Status != "observed" || d.Result.ConfirmedWhen != s.SaveAs || s.Value != "config_probe" || s.Path != "" || s.Input != "" || s.Body != "" || s.Parameter != "" || s.Method != "" || s.AuthContext != "" || s.Baseline != "" || s.ReferenceProof != "" || s.Header != "" || s.BodyInput != "" || s.TestedProof != "" || s.ExpectedAccess != "" || s.DenyMarker != "" || s.Status != 0 || s.Seconds != 0 || s.Mode != "" {
