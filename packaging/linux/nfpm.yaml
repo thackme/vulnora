@@ -62,6 +62,9 @@ contents:
   - src: ./dist/linux/assets/lab/
     dst: /opt/vulnora/lab/
     type: tree
+  # Owned R7 proof stays outside the served lab document root.
+  - src: ./dist/linux/assets/r7-outside-root-proof.txt
+    dst: /opt/vulnora/r7-outside-root-proof.txt
   - src: ./dist/linux/assets/examples/
     dst: /opt/vulnora/examples/
     type: tree
