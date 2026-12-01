@@ -1,6 +1,0 @@
-{
-  "action_url": "http://127.0.0.1:8080/r4lab/reader.php",
-  "parameter": "serialized",
-  "object_marker": "R4_OBJECT_WAKEUP_PROOF",
-  "scalar_marker": "R4_SCALAR_SAFE_PROOF"
-}
