@@ -27,7 +27,7 @@ func cliHelp(out io.Writer) {
 	fmt.Fprintln(out, "  vulnora help advanced           Detailed legacy command reference")
 	fmt.Fprintln(out, "")
 	fmt.Fprintln(out, "NOTES")
-	fmt.Fprintln(out, "  An MSI, DEB or RPM installation is upgraded using its native package manager.")
+	fmt.Fprintln(out, "  MSI updates use the verified Windows installer; Linux DEB/RPM updates use APT/DNF.")
 	fmt.Fprintln(out, "  Active checks require explicit authorization. Reports do not export cookies or response bodies.")
 }
 
