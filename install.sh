@@ -14,6 +14,13 @@ while [ "$#" -gt 0 ]; do
  esac
 done
 [ "$MODE" = full ] || { echo "Only full developer/test mode is implemented" >&2; exit 2; }
+case "$INSTALL_DIR" in
+ /*) ;;
+ *) echo "Installation path must be absolute" >&2; exit 2;;
+esac
+case "$INSTALL_DIR" in
+ "/"|"$HOME"|"$HOME/" ) echo "Unsafe installation root" >&2; exit 2;;
+esac
 case "$(uname -s)" in Linux) ;; *) echo "This installer supports Linux only" >&2; exit 2;; esac
 REPO="https://github.com/thackme/vulnora.git"
 SOURCE="$INSTALL_DIR/source"
