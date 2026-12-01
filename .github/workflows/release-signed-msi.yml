@@ -1,0 +1,131 @@
+name: Publish signed Vulnora MSI
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing stable version tag at main HEAD (e.g. v1.0.0)"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: signed-vulnora-msi
+  cancel-in-progress: false
+jobs:
+  signed-release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    environment: release
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      VULNORA_SIGNER_THUMBPRINT: ${{ secrets.VULNORA_SIGNER_THUMBPRINT }}
+      VULNORA_CODESIGN_PFX_B64: ${{ secrets.VULNORA_CODESIGN_PFX_B64 }}
+      VULNORA_CODESIGN_PASSWORD: ${{ secrets.VULNORA_CODESIGN_PASSWORD }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Release safety gate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RELEASE_TAG -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Expected stable version tag e.g. v1.0.0' }
+          if (!(Test-Path LICENSE -PathType Leaf)) { throw 'Publish an approved project LICENSE file before release.' }
+          foreach ($name in @('VULNORA_SIGNER_THUMBPRINT','VULNORA_CODESIGN_PFX_B64','VULNORA_CODESIGN_PASSWORD')) {
+            if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) { throw "Missing signing secret $name" }
+          }
+          $pin = $env:VULNORA_SIGNER_THUMBPRINT.Trim().ToUpperInvariant()
+          if ($pin -cnotmatch '^[0-9A-F]{40}$') { throw 'Invalid publisher certificate thumbprint' }
+          git fetch --force origin "refs/tags/$env:RELEASE_TAG:refs/tags/$env:RELEASE_TAG"
+          if ($LASTEXITCODE -ne 0) { throw 'Release tag does not exist' }
+          $tagSha = (git rev-parse "$env:RELEASE_TAG^{commit}").Trim()
+          $headSha = (git rev-parse HEAD).Trim()
+          if ($tagSha -ne $headSha) { throw 'Tag must reference current main HEAD exactly' }
+          "PRODUCT_VERSION=$($env:RELEASE_TAG.Substring(1))" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "SIGNER_PIN=$pin" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Test and stage Windows MSI payload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          go test ./... -count=1
+          if ($LASTEXITCODE -ne 0) { throw 'Go tests failed' }
+          New-Item -ItemType Directory -Force dist/windows,dist/packages | Out-Null
+          go build -o dist/windows/vulnora.exe ./cmd/vulnora
+          if ($LASTEXITCODE -ne 0) { throw 'Go build failed' }
+          foreach ($name in @('workflows','intelligence','checks','rules','profiles','lab','examples','fixtures','tools','lab-tools')) {
+            if (!(Test-Path $name -PathType Container)) { throw "Missing asset directory $name" }
+            Copy-Item -Recurse -Force $name "dist/windows/$name"
+          }
+          Copy-Item package.json dist/windows/package.json
+          Copy-Item packaging/windows/setup-full.ps1 dist/windows/setup-full.ps1
+          Copy-Item packaging/windows/setup-full.cmd dist/windows/setup-full.cmd
+          Copy-Item packaging/windows/update-msi.ps1 dist/windows/update-msi.ps1
+          @{publisher_thumbprint=$env:SIGNER_PIN} | ConvertTo-Json | Set-Content dist/windows/update-trust.json -Encoding UTF8
+          @{version=$env:PRODUCT_VERSION;commit=$env:GITHUB_SHA;mode='full';package_manager='msi'} |
+            ConvertTo-Json | Set-Content dist/windows/manifest.json -Encoding UTF8
+      - name: Build WiX MSI
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 6.0.2
+          if ($LASTEXITCODE -ne 0) { throw 'WiX setup failed' }
+          wix extension add WixToolset.UI.wixext/6.0.2
+          wix extension add WixToolset.Util.wixext/6.0.2
+          if ($LASTEXITCODE -ne 0) { throw 'WiX extension setup failed' }
+          $payload = (Resolve-Path dist/windows).Path
+          wix build packaging/windows/Vulnora.wxs -arch x64 -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext -d "PayloadDir=$payload" -d "ProductVersion=$env:PRODUCT_VERSION" -o "dist/packages/Vulnora-Setup-$env:PRODUCT_VERSION-x64.msi"
+          if ($LASTEXITCODE -ne 0) { throw 'MSI build failed' }
+      - name: Sign MSI and validate pinned certificate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pfx = Join-Path $env:RUNNER_TEMP 'vulnora-signing.pfx'
+          $msi = (Resolve-Path "dist/packages/Vulnora-Setup-$env:PRODUCT_VERSION-x64.msi").Path
+          try {
+            [IO.File]::WriteAllBytes($pfx,[Convert]::FromBase64String($env:VULNORA_CODESIGN_PFX_B64))
+            $tools = @(Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Recurse -Filter signtool.exe -File -ErrorAction SilentlyContinue |
+              Where-Object { $_.FullName.EndsWith('x64\signtool.exe') } | Sort-Object FullName -Descending)
+            if ($tools.Count -eq 0) { throw 'Missing Windows SDK signtool.exe' }
+            & $tools[0].FullName sign /fd SHA256 /tr https://timestamp.digicert.com /td SHA256 /f $pfx /p $env:VULNORA_CODESIGN_PASSWORD $msi
+            if ($LASTEXITCODE -ne 0) { throw 'Authenticode signing failed' }
+            $signature = Get-AuthenticodeSignature -LiteralPath $msi
+            if ($signature.Status -ne 'Valid' -or !$signature.SignerCertificate) { throw 'Untrusted MSI signature' }
+            if ($signature.SignerCertificate.Thumbprint -ne $env:SIGNER_PIN) { throw 'Signer differs from pinned publisher certificate' }
+            "SIGNED_MSI=$msi" | Out-File -FilePath $env:GITHUB_ENV -Append
+          } finally {
+            Remove-Item -LiteralPath $pfx -Force -ErrorAction SilentlyContinue
+          }
+      - name: Install and uninstall signed MSI on Windows
+        shell: pwsh
+        run: |
+          $msi = (Resolve-Path $env:SIGNED_MSI).Path
+          $p = Start-Process msiexec.exe -Wait -PassThru -ArgumentList @('/i',('"' + $msi + '"'),'/qn','/norestart')
+          if ($p.ExitCode -notin @(0,3010)) { throw "MSI install returned $($p.ExitCode)" }
+          try {
+            & "$env:ProgramFiles\Vulnora\vulnora.exe" doctor
+            if ($LASTEXITCODE -ne 0) { throw 'Installed CLI doctor failed' }
+            $config = Get-Content "$env:ProgramFiles\Vulnora\update-trust.json" -Raw | ConvertFrom-Json
+            if ($config.publisher_thumbprint -ne $env:SIGNER_PIN) { throw 'Installed certificate pin mismatch' }
+          } finally {
+            $p = Start-Process msiexec.exe -Wait -PassThru -ArgumentList @('/x',('"' + $msi + '"'),'/qn','/norestart')
+            if ($p.ExitCode -notin @(0,3010)) { throw "MSI uninstall returned $($p.ExitCode)" }
+          }
+      - name: Publish signed installer to stable GitHub Release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $releases = gh release list --repo "$env:GITHUB_REPOSITORY" --limit 100 --json tagName
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to verify existing GitHub Releases' }
+          $existing = @($releases | ConvertFrom-Json | Where-Object { $_.tagName -ceq $env:RELEASE_TAG })
+          if ($existing.Count -gt 0) { throw 'Release already exists; refusing overwrite' }
+          gh release create "$env:RELEASE_TAG" "$env:SIGNED_MSI" --repo "$env:GITHUB_REPOSITORY" --verify-tag --title "Vulnora $env:PRODUCT_VERSION" --generate-notes
+          if ($LASTEXITCODE -ne 0) { throw 'GitHub Release publication failed' }
