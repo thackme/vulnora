@@ -27,6 +27,8 @@ jobs:
           bash -n packaging/linux/setup-full.sh
           python3 -m py_compile packaging/linux/update-linux.py
           python3 packaging/linux/test-update-verification.py
+      - name: Validate Linux publishing GitHub Actions workflow
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 .github/workflows/release-linux.yml
 
   windows-installer-syntax:
     runs-on: windows-latest
