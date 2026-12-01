@@ -339,12 +339,14 @@ jobs:
             echo "Expected exactly seven release assets (MSI, DEB, RPM and four signature/metadata files)" >&2
             exit 1
           fi
-          for pattern in '*.msi' '*.deb' '*.rpm' 'vulnora-release.json' 'vulnora-release.p7s' 'vulnora-linux-release.json' 'vulnora-linux-release.p7s'; do
-            n=0
-            for file in "${files[@]}"; do
-              if [[ "$(basename "$file")" == $pattern ]]; then (( n+=1 )); fi
-            done
-            (( n == 1 )) || { echo "Missing or duplicate release asset $pattern" >&2; exit 1; }
+          msis=(dist/release/*.msi)
+          debs=(dist/release/*.deb)
+          rpms=(dist/release/*.rpm)
+          (( ${#msis[@]} == 1 && ${#debs[@]} == 1 && ${#rpms[@]} == 1 )) || {
+            echo "Expected exactly one MSI, DEB and RPM" >&2; exit 1;
+          }
+          for file in vulnora-release.json vulnora-release.p7s vulnora-linux-release.json vulnora-linux-release.p7s; do
+            [[ -s "dist/release/$file" ]] || { echo "Missing release signature/metadata: $file" >&2; exit 1; }
           done
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release already exists; refusing to overwrite published assets" >&2
