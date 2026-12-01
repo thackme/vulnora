@@ -109,19 +109,19 @@ func main() {
 	if len(os.Args) < 2 {
 		err := cliHome(os.Stdin, os.Stdout, cliTTY(), func(args []string) error {
 			switch args[0] {
-			case "doctor", "version", "check-update":
+			case "doctor", "version", "check-update", "update":
 				return managementCommand(args[0], args[1:])
 			case "help":
-				usage()
+				if len(args) > 1 && args[1] == "advanced" { usage() } else { cliHelp(os.Stdout) }
 				return nil
-			case "scan":
+			case "scan", "list", "plan", "evidence-report":
 				previous := os.Args
 				os.Args = append([]string{previous[0]}, args...)
 				defer func() { os.Args = previous }()
-				main() // Route through the existing scan command, flags and limits.
+				main() // Reuse original parser, workflow discovery and safety gates.
 				return nil
 			default:
-				return fmt.Errorf("unsupported menu action")
+				return fmt.Errorf("unsupported interactive action: %s", args[0])
 			}
 		})
 		if err != nil {
