@@ -176,7 +176,8 @@ func TestR7MainLabSourceContract(t *testing.T) {
     if err != nil { t.Fatalf("installed scanner missing embedded R7 proof: %v",err) }
     if contract.VulnerableSHA256 != embedded.VulnerableSHA256 ||
         contract.SecureSHA256 != embedded.SecureSHA256 ||
-        contract.InsideCanarySHA256 != embedded.InsideCanarySHA256 ||
+        !r7KnownInsideCanaryDigest(contract.InsideCanarySHA256) ||
+        !r7KnownInsideCanaryDigest(embedded.InsideCanarySHA256) ||
         contract.OutsideCanarySHA256 != embedded.OutsideCanarySHA256 {
         t.Fatalf("embedded R7 proof differs from tracked lab sources: %#v / %#v",embedded,contract)
     }
@@ -209,5 +210,21 @@ func TestR7MainLabContractDoesNotRequireOutsideFileInInstallRoot(t *testing.T) {
     }
     if _, err := os.Stat(filepath.Join(root, "r7-outside-root-proof.txt")); !os.IsNotExist(err) {
         t.Fatalf("source validation must not create an outside-root file: %v", err)
+    }
+}
+
+func TestR7EmbeddedInsideMarkerAllowsOnlyExactNewlineEncodings(t *testing.T) {
+    for _, marker := range []string{r7InsideMarker + "\n", r7InsideMarker + "\r\n"} {
+        h := sha256.Sum256([]byte(marker))
+        if !r7KnownInsideCanaryDigest(hex.EncodeToString(h[:])) {
+            t.Fatalf("rejected trusted marker encoding %q", marker)
+        }
+    }
+    for _, marker := range []string{r7InsideMarker, r7InsideMarker + "\n\n",
+        r7InsideMarker + " \n", "WRONG_MARKER\n"} {
+        h := sha256.Sum256([]byte(marker))
+        if r7KnownInsideCanaryDigest(hex.EncodeToString(h[:])) {
+            t.Fatalf("accepted unapproved marker encoding %q", marker)
+        }
     }
 }
