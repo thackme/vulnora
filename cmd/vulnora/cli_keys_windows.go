@@ -46,6 +46,7 @@ func cliConsoleKey() (string, error) {
 		case 0x0d: return "enter", nil
 		case 0x1b: return "esc", nil
 		}
+		if ch == 3 { return "esc", nil }
 		if ch >= 32 && ch <= 126 {
 			return string(rune(ch)), nil
 		}
