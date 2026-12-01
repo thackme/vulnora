@@ -23,6 +23,7 @@ type installManifest struct {
  Commit string `json:"commit"`
  Branch string `json:"branch"`
  Mode string `json:"mode"`
+ PackageManager string `json:"package_manager,omitempty"`
 }
 
 func installationRoot() string {
@@ -147,7 +148,17 @@ func remoteSourceCommit(src string) (string,error) {
  if len(fields)<2 || fields[1]!="refs/heads/main" {return "",errors.New("GitHub origin/main not available")}
  return fields[0],nil
 }
+func nativePackageHint() string {
+ m,err:=installedManifest()
+ if err!=nil || m.PackageManager=="" {return ""}
+ switch m.PackageManager {
+ case "msi": return "This installation is owned by Windows Installer. Upgrade using a newer Vulnora MSI in Installed Apps; do not replace package files manually."
+ case "native": return "This installation is owned by the Linux package manager. Use apt upgrade vulnora or dnf upgrade vulnora after configuring the package repository."
+ default: return "This installation is package-managed; use its package manager to check for and install upgrades."
+ }
+}
 func managementCheckUpdate() (bool,error) {
+ if hint:=nativePackageHint();hint!="" {fmt.Println(hint);return false,nil}
  src,err:=sourceCheckout();if err!=nil{return false,err}
  local,err:=localSourceCommit(src);if err!=nil{return false,err}
  if manifest,err:=installedManifest();err==nil && manifest.Commit!="" {local=manifest.Commit}
@@ -159,6 +170,7 @@ func managementCheckUpdate() (bool,error) {
  return true,nil
 }
 func managementUpdate() error {
+ if hint:=nativePackageHint();hint!="" {return errors.New(hint)}
  if _,err:=managementCheckUpdate();err!=nil{return err}
  root:=installationRoot()
  var cmd *exec.Cmd
