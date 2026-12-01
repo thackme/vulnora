@@ -74,3 +74,43 @@ func TestResolvePackagedScanPathDoesNotGuessWithoutManifest(t *testing.T) {
   t.Fatalf("unsafe source build fallback: %q",got)
  }
 }
+
+func TestDefaultR3ApprovalIsExactAuthorizedLoopbackOnly(t *testing.T) {
+ root:=t.TempDir()
+ p:=filepath.Join(root,filepath.FromSlash("config/r3/loopback-8080.json"))
+ if err:=os.MkdirAll(filepath.Dir(p),0755);err!=nil {t.Fatal(err)}
+ if err:=os.WriteFile(p,[]byte("{}"),0600);err!=nil{t.Fatal(err)}
+ t.Setenv("VULNORA_DATA_DIR",root)
+ good:="http://127.0.0.1:8080/"
+ if got:=defaultR3ApprovalFile("",good,"path",true,true,240);got!=p{
+  t.Fatalf("authorized loopback default: got %q want %q",got,p)
+ }
+ for _,tc:=range []struct{url,scope string;active,auth bool;budget int}{
+  {good,"path",false,true,240},
+  {good,"path",true,false,240},
+  {good,"host",true,true,240},
+  {good,"path",true,true,0},
+  {"http://127.0.0.1:8081/","path",true,true,240},
+  {"http://localhost:8080/","path",true,true,240},
+  {"http://192.168.28.130:8080/","path",true,true,240},
+  {"https://127.0.0.1:8080/","path",true,true,240},
+  {"http://127.0.0.1:8080/dvwa/","path",true,true,240},
+  {"http://127.0.0.1:8080/?redirect=x","path",true,true,240},
+  {"http://user@127.0.0.1:8080/","path",true,true,240},
+ }{
+  if got:=defaultR3ApprovalFile("",tc.url,tc.scope,tc.active,tc.auth,tc.budget);got!=""{
+   t.Errorf("unexpected default for %+v: %q",tc,got)
+  }
+ }
+ custom:=filepath.Join(root,"custom.json")
+ if got:=defaultR3ApprovalFile(custom,"http://example.org/","host",false,false,0);got!=custom{
+  t.Fatalf("explicit custom override changed: %q",got)
+ }
+}
+
+func TestDefaultR3ApprovalMissingFileDoesNotAutoAuthorize(t *testing.T){
+ t.Setenv("VULNORA_DATA_DIR",t.TempDir())
+ if got:=defaultR3ApprovalFile("","http://127.0.0.1:8080/","path",true,true,240);got!=""{
+  t.Fatalf("missing approval file unexpectedly enabled: %q",got)
+ }
+}
