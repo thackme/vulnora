@@ -38,7 +38,7 @@
       </Component>
     </ComponentGroup>
     <Feature Id="Core" Title="Vulnora Scanner" Description="Scanner and R1-R9 assessment definitions"
-             Level="1" Absent="disallow" ConfigurableDirectory="INSTALLFOLDER">
+             Level="1" ConfigurableDirectory="INSTALLFOLDER">
       <ComponentGroupRef Id="ExecutableFiles" />
       <ComponentGroupRef Id="CoreAssets" />
       <Feature Id="Full" Title="Full Developer and Test Resources"
