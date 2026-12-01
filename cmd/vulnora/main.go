@@ -1091,8 +1091,12 @@ func main() {
 		selected := fs.String("workflow-ids", "", "optional comma-separated exact IDs")
 		profilePath := fs.String("profile", "", "local assessment profile manifest")
 		fs.Parse(os.Args[2:])
+		workflowDirExplicit := false
+		fs.Visit(func(f *flag.Flag) {
+			if f.Name == "workflows" {workflowDirExplicit = true}
+		})
 		if *profilePath != "" {
-			if *directory != "" || *selected != "" {
+			if workflowDirExplicit || *selected != "" {
 				fail(fmt.Errorf("-profile cannot be combined with -workflows or -workflow-ids"))
 			}
 			loaded, err := profile.Load(*profilePath)
