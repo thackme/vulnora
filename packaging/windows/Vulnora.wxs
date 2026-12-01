@@ -32,6 +32,7 @@
       <Files Directory="INSTALLFOLDER" Subdirectory="checks" Include="$(var.PayloadDir)\checks\**" />
       <Files Directory="INSTALLFOLDER" Subdirectory="rules" Include="$(var.PayloadDir)\rules\**" />
       <Files Directory="INSTALLFOLDER" Subdirectory="profiles" Include="$(var.PayloadDir)\profiles\**" />
+      <Files Directory="INSTALLFOLDER" Subdirectory="config" Include="$(var.PayloadDir)\config\**" />
     </ComponentGroup>
     <ComponentGroup Id="FullAssets" Directory="INSTALLFOLDER">
       <Files Directory="INSTALLFOLDER" Subdirectory="lab" Include="$(var.PayloadDir)\lab\**" />
