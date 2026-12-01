@@ -23,7 +23,7 @@ if ($systemInstall) {
  }
 }
 $source = Join-Path $InstallDir "source"
-$assets = @("workflows","intelligence","checks","rules","profiles","lab","examples","fixtures","tools","lab-tools","config")
+$assets = @("workflows","intelligence","checks","rules","profiles","examples","fixtures","tools","lab-tools","config")
 $missing = @()
 function Require-Tool([string]$Name, [string]$WinGetId) {
  $cmd = Get-Command $Name -ErrorAction SilentlyContinue
@@ -130,14 +130,13 @@ try {
  Copy-Item (Join-Path $source "install.sh") (Join-Path $staging "install.sh")
  Copy-Item (Join-Path $source "uninstall.ps1") (Join-Path $staging "uninstall.ps1")
  Copy-Item (Join-Path $source "uninstall.sh") (Join-Path $staging "uninstall.sh")
- Copy-Item (Join-Path $source "r7-outside-root-proof.txt") (Join-Path $staging "r7-outside-root-proof.txt")
 } finally { Pop-Location }
 # Stage-and-swap assets without overwriting user settings, reports, or source.
 $backup = Join-Path $InstallDir (".backup-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force $backup | Out-Null
 $moved = @()
 try {
- foreach ($name in ($assets + @("manifest.json","install.ps1","install.sh","uninstall.ps1","uninstall.sh","r7-outside-root-proof.txt"))) {
+ foreach ($name in ($assets + @("manifest.json","install.ps1","install.sh","uninstall.ps1","uninstall.sh"))) {
   $old = Join-Path $InstallDir $name
   if (Test-Path $old) { Move-Item $old (Join-Path $backup $name); $moved += $name }
   Move-Item (Join-Path $staging $name) $old
