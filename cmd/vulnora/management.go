@@ -73,6 +73,16 @@ func managementDoctor(full bool) error {
    if name=="python" && runtime.GOOS=="windows" {
     if _,err:=exec.LookPath("py");err==nil {fmt.Println("[OK] Python launcher py");continue}
    }
+   if name=="php" && runtime.GOOS=="windows" {
+    if php:=os.Getenv("PHP_EXE");php!="" {
+      if info,err:=os.Stat(php);err==nil && !info.IsDir() {
+        fmt.Println("[OK] PHP_EXE:",php);continue
+      }
+    }
+    if info,err:=os.Stat("C:\\php\\php.exe");err==nil && !info.IsDir() {
+      fmt.Println("[OK] PHP at C:\\php\\php.exe");continue
+    }
+   }
    if !dependencyStatus(name){missing=true}
   }
   if _,err:=os.Stat(filepath.Join(installationRoot(),"source","node_modules","playwright"));err!=nil {
