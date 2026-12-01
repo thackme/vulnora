@@ -19,7 +19,7 @@ overrides:
       - ca-certificates
       - git
       - golang-go
-      - nodejs (>= 22)
+      - nodejs
       - npm
       - python3
       - php-cli
@@ -30,7 +30,7 @@ overrides:
       - ca-certificates
       - git
       - golang
-      - nodejs >= 22
+      - nodejs
       - npm
       - python3
       - php-cli
