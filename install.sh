@@ -56,8 +56,15 @@ ensure npm npm
 ensure npx npm
 ensure python3 python3
 ensure php php-cli
-if ! php -m | grep -iq '^pdo_sqliteif ! go version | grep -Eq 'go1\.(2[3-9]|[3-9][0-9])'; then
- echo "System Go is older than 1.23; Go auto-toolchain will attempt a compatible toolchain during build."
+if ! php -m | grep -iq '^pdo_sqlite$'; then
+ echo "Missing PHP PDO SQLite extension used by the R6 lab"
+ if has apt-get; then install_pkg php-sqlite3
+ elif has dnf; then install_pkg php-pdo
+ fi
+ php -m | grep -iq '^pdo_sqlite$' || { echo "PHP CLI PDO SQLite extension unavailable; check php.ini" >&2; exit 1; }
+fi
+if ! go version | grep -Eq 'go1\\.(2[3-9]|[3-9][0-9])'; then
+ echo "System Go is older than 1.23; Go auto-toolchain will resolve the required compiler."
  export GOTOOLCHAIN=auto
 fi
 NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
