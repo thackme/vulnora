@@ -109,18 +109,24 @@ func managementDoctor(full bool) error {
    fmt.Printf("[INCOMPATIBLE] Node.js 22+ is required by Playwright (detected: %s)\n",strings.TrimSpace(string(nodeVersion)))
    missing=true
   }
-  if _,err:=os.Stat(filepath.Join(installationRoot(),"source","node_modules","playwright"));err!=nil {
-   fmt.Println("[MISSING] local Playwright package (source/node_modules/playwright)");missing=true
+  browserHome:=filepath.Join(installationRoot(),"source")
+  if home:=strings.TrimSpace(os.Getenv("VULNORA_BROWSER_HOME"));filepath.IsAbs(home) {
+   browserHome=home
+  }else if runtime.GOOS=="windows" {
+   if pd:=os.Getenv("ProgramData");pd!="" {
+    path:=filepath.Join(pd,"Vulnora","browser")
+    if _,err:=os.Stat(filepath.Join(path,"node_modules","playwright"));err==nil {browserHome=path}
+   }
   }
-  if _,err:=os.Stat(filepath.Join(installationRoot(),"source","node_modules","playwright","cli.js"));err!=nil {
-   fmt.Println("[MISSING] Playwright CLI");missing=true
+  if _,err:=os.Stat(filepath.Join(browserHome,"node_modules","playwright","cli.js"));err!=nil {
+   fmt.Println("[MISSING] Playwright CLI at",browserHome);missing=true
+  }else{
+   browser:=exec.Command("node","-e","const p=require('playwright'); const fs=require('fs'); process.exit(fs.existsSync(p.chromium.executablePath())?0:1)")
+   browser.Dir=browserHome
+   if err:=browser.Run();err!=nil {fmt.Println("[MISSING] Playwright-managed Chromium executable");missing=true
+   }else{fmt.Println("[OK] Playwright-managed Chromium executable")}
   }
-  browser:=exec.Command("node","-e","const p=require('playwright'); const fs=require('fs'); process.exit(fs.existsSync(p.chromium.executablePath())?0:1)")
-  browser.Dir=filepath.Join(installationRoot(),"source")
-  if err:=browser.Run();err!=nil {fmt.Println("[MISSING] Playwright-managed Chromium executable");missing=true
-  }else{fmt.Println("[OK] Playwright-managed Chromium executable")}
-
-  if _,err:=os.Stat(filepath.Join(installationRoot(),"source","lab"));err!=nil {
+  if _,err:=os.Stat(installedAsset("lab"));err!=nil {
    fmt.Println("[MISSING] development PHP lab");missing=true
   }
  }
