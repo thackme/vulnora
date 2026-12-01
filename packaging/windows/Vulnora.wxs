@@ -38,7 +38,6 @@
       <Files Directory="INSTALLFOLDER" Subdirectory="examples" Include="$(var.PayloadDir)\examples\**" />
       <Files Directory="INSTALLFOLDER" Subdirectory="fixtures" Include="$(var.PayloadDir)\fixtures\**" />
       <Files Directory="INSTALLFOLDER" Subdirectory="tools" Include="$(var.PayloadDir)\tools\**" />
-      <Files Directory="INSTALLFOLDER" Subdirectory="lab-tools" Include="$(var.PayloadDir)\lab-tools\**" />
       <Component Id="FullSetupScript" Guid="*">
         <File Id="FullSetupPS1" Source="$(var.PayloadDir)\setup-full.ps1" KeyPath="yes" />
       </Component>
