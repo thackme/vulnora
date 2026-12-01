@@ -46,8 +46,8 @@ jobs:
           if (!(Get-Command php -ErrorAction SilentlyContinue)) { throw 'Windows CI runner must provide PHP CLI for fixture coverage' }
           go test ./tools/labacceptance -run '^TestLocalPHPAllFiveAreas$' -count=1 -v
           if ($LASTEXITCODE -ne 0) { throw 'Windows PHP fixture test failed' }
-          go test ./cmd/vulnora -run '^TestCLI' -count=1 -v
-          if ($LASTEXITCODE -ne 0) { throw 'Windows interactive menu tests failed' }
+          go test ./cmd/vulnora -run '^(TestCLI|TestResolvePackagedScanPath)' -count=1 -v
+          if ($LASTEXITCODE -ne 0) { throw 'Windows CLI and installed-resource path tests failed' }
       - name: Validate PowerShell installer grammar
         shell: powershell
         run: |
