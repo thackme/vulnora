@@ -51,8 +51,11 @@ func cliHelp(out io.Writer) {
 }
 
 func cliTTY() bool {
-	fi, err := os.Stdin.Stat()
-	return err == nil && (fi.Mode()&os.ModeCharDevice) != 0
+	in, inErr := os.Stdin.Stat()
+	out, outErr := os.Stdout.Stat()
+	return inErr == nil && outErr == nil &&
+		(in.Mode()&os.ModeCharDevice) != 0 &&
+		(out.Mode()&os.ModeCharDevice) != 0
 }
 
 func cliScanTarget(raw string) (string, error) {
@@ -75,6 +78,7 @@ type cliSession struct {
 	maxActive  int
 	timeout    string
 	sessionEnv string
+	profilePath string
 	outputDir  string
 }
 
@@ -231,6 +235,9 @@ func (m *cliMenu) scan(quick bool) error {
 		if cfg.sessionEnv != "" {
 			args = append(args, "-session-cookie-env", cfg.sessionEnv)
 		}
+		if cfg.profilePath != "" {
+			args = append(args, "-profile", cfg.profilePath)
+		}
 	}
 	output, err := m.ask("Save JSON report (HTML/Markdown generated automatically)", m.outputName())
 	if err != nil { return err }
@@ -259,7 +266,7 @@ func (m *cliMenu) settings() error {
 		n, err := m.menu("SCAN PROFILES & SETTINGS (session only)", []string{
 			"Set scope (host/path)", "Set request and page budgets",
 			"Set timeout and active-request cap", "Set session cookie environment-variable name",
-			"Set report directory", "Restore bounded defaults"}, false)
+			"Set report directory", "Set local assessment profile", "Restore bounded defaults"}, false)
 		if err != nil || n == 0 { return err }
 		switch n {
 		case 1:
@@ -283,6 +290,12 @@ func (m *cliMenu) settings() error {
 			fi,e:=os.Stat(v);if e!=nil||!fi.IsDir() {fmt.Fprintln(m.out,"Directory does not exist");continue}
 			m.cfg.outputDir=v
 		case 6:
+			v,e:=m.ask("Existing local profile manifest (blank clears)",m.cfg.profilePath);if e!=nil{return e}
+			if v!="" {
+				fi,e:=os.Stat(v);if e!=nil||fi.IsDir(){fmt.Fprintln(m.out,"Profile file does not exist.");continue}
+			}
+			m.cfg.profilePath=v
+		case 7:
 			m.cfg=cliDefaults()
 			fmt.Fprintln(m.out,"Safe session defaults restored.")
 		}
@@ -299,7 +312,7 @@ func cliEnvName(s string) bool {
 
 func (m *cliMenu) reports() error {
 	for {
-		n,err:=m.menu("REPORTS & FINDINGS",[]string{"List local JSON reports","Generate offline evidence summary (JSON, Markdown, HTML)"},false)
+		n,err:=m.menu("REPORTS & FINDINGS",[]string{"List local JSON reports","View saved report findings (offline, redacted summary)","Generate offline evidence summary (JSON, Markdown, HTML)"},false)
 		if err!=nil||n==0{return err}
 		switch n {
 		case 1:
@@ -314,6 +327,9 @@ func (m *cliMenu) reports() error {
 			}
 			if count==0{fmt.Fprintln(m.out,"No JSON reports found.")}
 		case 2:
+			input,e:=m.ask("Existing scan report JSON path","");if e!=nil{return e}
+			if e=cliPreviewReport(m.out,input);e!=nil {fmt.Fprintln(m.out,"Report preview:",e)}
+		case 3:
 			input,e:=m.ask("Existing scan report JSON path","");if e!=nil{return e}
 			if !strings.HasSuffix(strings.ToLower(input),".json"){fmt.Fprintln(m.out,"A JSON input report is required.");continue}
 			if fi,e:=os.Stat(input);e!=nil||fi.IsDir(){fmt.Fprintln(m.out,"Input file does not exist.");continue}
@@ -339,7 +355,7 @@ func (m *cliMenu) workflows() error {
 
 func (m *cliMenu) management() error {
 	for {
-		n,err:=m.menu("INSTALLATION & UPDATES",[]string{"Installation doctor","Full toolchain doctor (read-only)","Version","Check stable updates","Check release candidates","Install verified update"},false)
+		n,err:=m.menu("INSTALLATION & UPDATES",[]string{"Installation doctor","Full toolchain doctor (read-only)","Version","Check stable updates","Check release candidates","Install verified stable update","Install verified release candidate"},false)
 		if err!=nil||n==0{return err}
 		switch n {
 		case 1:m.run([]string{"doctor"})
@@ -352,6 +368,11 @@ func (m *cliMenu) management() error {
 			approve,e:=m.ask("Run verified update? (yes/no)","no")
 			if e!=nil{return e}
 			if strings.EqualFold(approve,"yes"){m.run([]string{"update"})}
+		case 7:
+			fmt.Fprintln(m.out,"Prerelease updates may be unstable and require package-manager privileges.")
+			approve,e:=m.ask("Run verified release-candidate update? (yes/no)","no")
+			if e!=nil{return e}
+			if strings.EqualFold(approve,"yes"){m.run([]string{"update","-prerelease"})}
 		}
 	}
 }
