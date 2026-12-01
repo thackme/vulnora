@@ -44,39 +44,10 @@ jobs:
         shell: pwsh
         run: |
           if (!(Get-Command php -ErrorAction SilentlyContinue)) { throw 'Windows CI runner must provide PHP CLI for fixture coverage' }
-          go test ./tools/labacceptance -run '^TestLocalPHPAllFiveAreas
-          if ($LASTEXITCODE -ne 0) { throw 'Windows PHP fixture test failed' }
-      - name: Validate PowerShell installer grammar
-        shell: powershell
-        run: |
-          $tokens = $null
-          $parseErrors = $null
-          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .\install.ps1).Path, [ref]$tokens, [ref]$parseErrors) | Out-Null
-          if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; exit 1 }
-          $parseErrors = $null
-          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .\uninstall.ps1).Path, [ref]$tokens, [ref]$parseErrors) | Out-Null
-          if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; exit 1 }
-          $parseErrors = $null
-          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .\packaging\windows\update-msi.ps1).Path, [ref]$tokens, [ref]$parseErrors) | Out-Null
-          if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; exit 1 }
-          $parseErrors = $null
-          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path .\packaging\windows\test-free-update-metadata.ps1).Path, [ref]$tokens, [ref]$parseErrors) | Out-Null
-          if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; exit 1 }
-      - name: Test free release signing and tamper rejection
-        shell: powershell
-        run: |
-          & .\packaging\windows\test-free-update-metadata.ps1
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Test metadata signing compatibility with PowerShell 7
-        shell: pwsh
-        run: |
-          & .\packaging\windows\test-free-update-metadata.ps1
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
- -count=1 -v
+          go test ./tools/labacceptance -run '^TestLocalPHPAllFiveAreas$' -count=1 -v
           if ($LASTEXITCODE -ne 0) { throw 'Windows PHP fixture test failed' }
           go test ./cmd/vulnora -run '^TestCLI' -count=1 -v
           if ($LASTEXITCODE -ne 0) { throw 'Windows interactive menu tests failed' }
-          if ($LASTEXITCODE -ne 0) { throw 'Windows PHP fixture test failed' }
       - name: Validate PowerShell installer grammar
         shell: powershell
         run: |
