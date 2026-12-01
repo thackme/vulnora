@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 const r7LabRequestBudget = 15 // one attestation + seven fixed GET controls repeated twice
