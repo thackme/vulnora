@@ -6,6 +6,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"sort"
 	"strconv"
@@ -115,11 +116,15 @@ func main() {
 				if len(args) > 1 && args[1] == "advanced" { usage() } else { cliHelp(os.Stdout) }
 				return nil
 			case "scan", "list", "plan", "evidence-report":
-				previous := os.Args
-				os.Args = append([]string{previous[0]}, args...)
-				defer func() { os.Args = previous }()
-				main() // Reuse original parser, workflow discovery and safety gates.
-				return nil
+				executable, err := os.Executable()
+				if err != nil { return err }
+				cmd := exec.Command(executable, args...)
+				cmd.Stdin = os.Stdin
+				cmd.Stdout = os.Stdout
+				cmd.Stderr = os.Stderr
+				// Run unchanged CLI commands in a child process. A scan or
+				// report failure cannot terminate the interactive parent menu.
+				return cmd.Run()
 			default:
 				return fmt.Errorf("unsupported interactive action: %s", args[0])
 			}
