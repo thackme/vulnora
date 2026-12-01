@@ -14,8 +14,8 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/authdiscovery"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations"
+	"github.com/thackme/vulnora/internal/authdiscovery"
+	"github.com/thackme/vulnora/internal/operations"
 )
 
 type Config struct {

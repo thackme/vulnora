@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/operations/contract"
 )
 
 func TestPostSessionPolicyControls(t *testing.T) {

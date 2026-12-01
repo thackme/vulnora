@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 // validateR2NativeLabMode restricts native memory diagnostics to the exact, owned

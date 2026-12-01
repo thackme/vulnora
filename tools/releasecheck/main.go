@@ -5,7 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
-	"github.com/YOUR_USERNAME/php-assessment/internal/assessment"
+	"github.com/thackme/vulnora/internal/assessment"
 	"os"
 	"os/exec"
 	"path/filepath"

@@ -3,7 +3,7 @@ package httpops
 import (
 	"context"
 	"fmt"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/operations/contract"
 )
 
 func Get(s contract.Step, values map[string]any, fetch contract.Fetch, ctx context.Context) (any, error) {

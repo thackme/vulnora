@@ -3,7 +3,7 @@ package inputinventory
 import (
 	"context"
 	"fmt"
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 	"net/http"
 	"net/http/httptest"
 	"testing"

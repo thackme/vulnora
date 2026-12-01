@@ -5,7 +5,7 @@ package profile
 import (
 	"errors"
 	"fmt"
-	"github.com/YOUR_USERNAME/php-assessment/internal/jsoninput"
+	"github.com/thackme/vulnora/internal/jsoninput"
 	"net"
 	"net/url"
 	"os"
@@ -14,8 +14,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
-	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+	"github.com/thackme/vulnora/internal/scanner"
+	"github.com/thackme/vulnora/internal/workflow"
 )
 
 type Discovery struct {

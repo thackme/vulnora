@@ -4,7 +4,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 // sameDVWAXSSEndpoint matches the route, not query values. Input parameter

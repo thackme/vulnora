@@ -3,8 +3,8 @@ package authops
 import (
 	"context"
 	"errors"
-	"github.com/YOUR_USERNAME/php-assessment/internal/authdiscovery"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/authdiscovery"
+	"github.com/thackme/vulnora/internal/operations/contract"
 	"net/url"
 	"strings"
 )

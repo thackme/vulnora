@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/advisory"
+	"github.com/thackme/vulnora/internal/advisory"
 )
 
 func TestV09948DeploymentTargetBinding(t *testing.T) {

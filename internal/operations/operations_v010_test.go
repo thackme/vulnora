@@ -2,7 +2,7 @@ package operations
 
 import (
 	"context"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/operations/contract"
 	"net/http"
 	"strings"
 	"testing"

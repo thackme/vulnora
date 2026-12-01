@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"github.com/YOUR_USERNAME/php-assessment/internal/branchreview"
-	"github.com/YOUR_USERNAME/php-assessment/internal/inputinventory"
+	"github.com/thackme/vulnora/internal/branchreview"
+	"github.com/thackme/vulnora/internal/inputinventory"
 	"os"
 )
 

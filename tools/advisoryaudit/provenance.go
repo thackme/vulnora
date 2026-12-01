@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/advisory"
+	"github.com/thackme/vulnora/internal/advisory"
 )
 
 // UpstreamFixReview is a narrowly scoped reconciliation of the PHP project's

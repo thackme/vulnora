@@ -35,11 +35,6 @@
       <Files Directory="INSTALLFOLDER" Subdirectory="config" Include="$(var.PayloadDir)\config\**" />
     </ComponentGroup>
     <ComponentGroup Id="FullAssets" Directory="INSTALLFOLDER">
-      <!-- Fixed source-attested R7 control lives beside lab, not inside it. -->
-      <Component Id="R7OutsideRootCanary" Guid="*">
-        <File Id="R7OutsideRootProof" Source="$(var.PayloadDir)\r7-outside-root-proof.txt" KeyPath="yes" />
-      </Component>
-      <Files Directory="INSTALLFOLDER" Subdirectory="lab" Include="$(var.PayloadDir)\lab\**" />
       <Files Directory="INSTALLFOLDER" Subdirectory="examples" Include="$(var.PayloadDir)\examples\**" />
       <Files Directory="INSTALLFOLDER" Subdirectory="fixtures" Include="$(var.PayloadDir)\fixtures\**" />
       <Files Directory="INSTALLFOLDER" Subdirectory="tools" Include="$(var.PayloadDir)\tools\**" />
@@ -65,7 +60,7 @@
       <ComponentGroupRef Id="ExecutableFiles" />
       <ComponentGroupRef Id="CoreAssets" />
       <Feature Id="Full" Title="Full Developer and Test Resources"
-               Description="Local labs, browser resources, and optional setup of Git, Go, Node.js, PHP, Python, Playwright and Chromium"
+               Description="Developer tooling and browser resources; vulnerable PHP laboratory distributed separately"
                Level="1">
         <ComponentGroupRef Id="FullAssets" />
       </Feature>

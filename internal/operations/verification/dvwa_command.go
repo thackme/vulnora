@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/dvwacmd"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/dvwacmd"
+	"github.com/thackme/vulnora/internal/operations/contract"
 )
 
 // DVWACommandBounded adapts the pre-existing, independently budgeted DVWA

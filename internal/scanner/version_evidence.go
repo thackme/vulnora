@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/advisory"
+	"github.com/thackme/vulnora/internal/advisory"
 )
 
 // VersionEvidence reconciles self-reported version strings without assuming

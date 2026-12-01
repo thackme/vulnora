@@ -2,7 +2,7 @@
 package httpops
 
 import (
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/operations/contract"
 )
 
 func Register(reg contract.Registry) {

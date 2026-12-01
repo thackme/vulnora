@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/advisory"
-	"github.com/YOUR_USERNAME/php-assessment/internal/assessment"
+	"github.com/thackme/vulnora/internal/advisory"
+	"github.com/thackme/vulnora/internal/assessment"
 )
 
 // The automatic scan, not the report renderer, must save published CVSS

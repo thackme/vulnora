@@ -2,7 +2,7 @@ package verification
 
 import (
 	"context"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/operations/contract"
 )
 
 // R8LifecycleFixture can only be scheduled by scanner's explicitly approved fixture branch.

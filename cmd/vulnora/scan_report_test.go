@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/assessment"
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/assessment"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 func TestScanEvidenceOutputPaths(t *testing.T) {
