@@ -38,6 +38,12 @@
       </Component>
       <Component Id="FullSetupLauncher" Guid="*">
         <File Id="FullSetupCmd" Source="$(var.PayloadDir)\setup-full.cmd" KeyPath="yes" />
+        <Environment Id="BrowserHomeEnvironment" Name="VULNORA_BROWSER_HOME"
+                     Value="[CommonAppDataFolder]Vulnora\browser" Action="set"
+                     Permanent="no" System="yes" />
+        <Environment Id="PlaywrightBrowsersEnvironment" Name="PLAYWRIGHT_BROWSERS_PATH"
+                     Value="[CommonAppDataFolder]Vulnora\ms-playwright" Action="set"
+                     Permanent="no" System="yes" />
       </Component>
       <Component Id="BrowserPackageConfig" Guid="*">
         <File Id="PackageJson" Source="$(var.PayloadDir)\package.json" KeyPath="yes" />
