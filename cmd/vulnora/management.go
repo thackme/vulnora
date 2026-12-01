@@ -5,13 +5,11 @@ import (
  "errors"
  "flag"
  "fmt"
- "net/http"
  "os"
  "os/exec"
  "path/filepath"
  "runtime"
  "strings"
- "time"
 )
 
 // Set at build time with -ldflags "-X main.buildVersion=v1.0.0 -X main.buildCommit=<sha>".
@@ -34,7 +32,7 @@ func installedManifest() (installManifest,error) {
  b,err:=os.ReadFile(filepath.Join(installationRoot(),"manifest.json"))
  if err!=nil{return installManifest{},err}
  var m installManifest
- err=json.Unmarshal(b,&m)
+ err=json.Unmarshal([]byte(strings.TrimPrefix(string(b),"\ufeff")),&m)
  return m,err
 }
 func installedAsset(name string) string {
@@ -81,6 +79,11 @@ func managementDoctor(full bool) error {
   if _,err:=os.Stat(filepath.Join(installationRoot(),"source","node_modules","playwright","cli.js"));err!=nil {
    fmt.Println("[MISSING] Playwright CLI");missing=true
   }
+  browser:=exec.Command("node","-e","const p=require('playwright'); const fs=require('fs'); process.exit(fs.existsSync(p.chromium.executablePath())?0:1)")
+  browser.Dir=filepath.Join(installationRoot(),"source")
+  if err:=browser.Run();err!=nil {fmt.Println("[MISSING] Playwright-managed Chromium executable");missing=true
+  }else{fmt.Println("[OK] Playwright-managed Chromium executable")}
+
   if _,err:=os.Stat(filepath.Join(installationRoot(),"source","lab"));err!=nil {
    fmt.Println("[MISSING] development PHP lab");missing=true
   }
@@ -112,6 +115,7 @@ func remoteSourceCommit(src string) (string,error) {
 func managementCheckUpdate() (bool,error) {
  src,err:=sourceCheckout();if err!=nil{return false,err}
  local,err:=localSourceCommit(src);if err!=nil{return false,err}
+ if manifest,err:=installedManifest();err==nil && manifest.Commit!="" {local=manifest.Commit}
  remote,err:=remoteSourceCommit(src);if err!=nil{return false,err}
  fmt.Printf("Installed source: %.12s\nGitHub main:      %.12s\n",local,remote)
  if local==remote {fmt.Println("Vulnora is current with origin/main.");return false,nil}
@@ -146,8 +150,5 @@ func managementCommand(command string,args []string) error {
  return errors.New("unknown management command")
 }
 
-// Version checks intentionally use the authenticated git origin of the managed
-// source checkout rather than blindly installing unsigned binaries or every
-// arbitrary GitHub API response. Explicit release channels can be added later.
-var _ = http.MethodGet
-var _ = time.Second
+// Checks use the authenticated Git origin of the managed checkout. Source-branch
+// revisions are not signed/tagged releases; no unverified binary is downloaded.
