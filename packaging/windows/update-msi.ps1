@@ -125,7 +125,11 @@ if ($Action -eq 'Apply') {
  Verify-MSI $ApplyFile $verified.sha256
  # Apply is elevated. Stage into an administrators-only directory, then verify
  # again to avoid installing a mutable, user-writable cache copy.
- $staging = Join-Path $env:ProgramData ('Vulnora\protected-updates\' + [guid]::NewGuid().ToString('N'))
+ $stageRoot = Join-Path $env:ProgramData 'Vulnora\protected-updates'
+ New-Item -ItemType Directory -Force $stageRoot | Out-Null
+ & icacls.exe $stageRoot /inheritance:r /grant:r '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-18:(OI)(CI)F' | Out-Null
+ if ($LASTEXITCODE -ne 0) { throw 'Unable to lock down privileged staging root' }
+ $staging = Join-Path $stageRoot ([guid]::NewGuid().ToString('N'))
  New-Item -ItemType Directory -Force $staging | Out-Null
  & icacls.exe $staging /inheritance:r /grant:r '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-18:(OI)(CI)F' | Out-Null
  if ($LASTEXITCODE -ne 0) { throw 'Unable to secure administrator-only installer staging directory' }
@@ -148,6 +152,19 @@ if ($Action -eq 'Apply') {
  if ($process.ExitCode -eq 3010) { Write-Warning 'Restart required to finish installation' }
  & (Join-Path $root 'vulnora.exe') doctor
  if ($LASTEXITCODE -ne 0) { Write-Warning 'Vulnora installed, but doctor found missing assets.' }
+ # Full install remains the default. Check test dependencies and attempt the
+ # existing guided repair when the Full setup launcher is present.
+ $fullSetup = Join-Path $root 'setup-full.cmd'
+ if (Test-Path -LiteralPath $fullSetup -PathType Leaf) {
+  & (Join-Path $root 'vulnora.exe') doctor -full
+  if ($LASTEXITCODE -ne 0) {
+   Write-Warning 'Full dependencies need repair; running installed dependency setup.'
+   $repair = Start-Process -FilePath $fullSetup -Wait -PassThru
+   if ($repair.ExitCode -ne 0) {
+    Write-Warning "Core MSI upgrade succeeded, but dependency repair returned $($repair.ExitCode). Run setup-full.cmd to retry."
+   }
+  }
+ }
  exit 0
 }
 $installed = Read-Json $manifestPath
