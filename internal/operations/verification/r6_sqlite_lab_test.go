@@ -4,7 +4,7 @@ import (
     "context"
     "testing"
 
-    "github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+    "github.com/thackme/vulnora/internal/operations/contract"
 )
 
 func TestR6SQLiteOperatorRequiresScannerOwnedAuthorization(t *testing.T) {
