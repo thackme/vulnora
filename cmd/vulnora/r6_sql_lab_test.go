@@ -111,6 +111,13 @@ func TestR6SQLLabRejectsUnattestedServerSource(t *testing.T) {
 	if err == nil || ev.Status != "inconclusive" || ev.SourceAttested {
 		t.Fatalf("server/source mismatch incorrectly accepted: %+v, %v", ev, err)
 	}
+	if !strings.Contains(ev.Reason, "secure local/server=") ||
+		!strings.Contains(ev.Reason, "vulnerable local/server=") {
+		t.Fatalf("R6 mismatch must identify which attested source differs: %s", ev.Reason)
+	}
+	if strings.Contains(ev.Reason, "SELECT label") {
+		t.Fatalf("R6 report must not include PHP source contents: %s", ev.Reason)
+	}
 }
 
 func TestR6SQLFixtureDigestsAreSHA256(t *testing.T) {
