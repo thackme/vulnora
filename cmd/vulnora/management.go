@@ -37,9 +37,18 @@ func installedManifest() (installManifest,error) {
  return m,err
 }
 func installedAsset(name string) string {
- // Preserve repository-relative behavior while running from source.
- if _,err:=os.Stat(name);err==nil{return name}
+ // Managed installations must not accidentally load resources from the current
+ // working directory. Explicit CLI paths still override this default.
  root:=installationRoot()
+ if root!="" {
+  if _,err:=os.Stat(filepath.Join(root,"manifest.json"));err==nil {
+   p:=filepath.Join(root,name)
+   if _,err:=os.Stat(p);err==nil{return p}
+   return p // missing installed assets must not silently fall back to CWD
+  }
+ }
+ // Preserve repository-relative behavior for developers running from source.
+ if _,err:=os.Stat(name);err==nil{return name}
  if root!="" {p:=filepath.Join(root,name);if _,err:=os.Stat(p);err==nil{return p}}
  return name
 }
