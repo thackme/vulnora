@@ -190,22 +190,10 @@ def main():
         else:
             command("dnf", "install", "-y", str(package))
         print("Native Linux package upgrade completed.")
-        # Keep the Full toolchain healthy across updates without hiding a
-        # successful package upgrade when optional dependencies need repair.
+        # Diagnostic only. Native package hooks and APT/DNF own dependencies.
         doctor = subprocess.run(["/usr/bin/vulnora", "doctor", "-full"], check=False)
         if doctor.returncode:
-            print("The optional Full toolchain needs dependency repair.")
-            repair = args.yes
-            if not repair:
-                repair = input("Run full dependency setup now? [y/N] ").lower() in ("y", "yes")
-            if repair:
-                setup = subprocess.run(["/usr/bin/vulnora", "setup", "--full"], check=False)
-                if setup.returncode:
-                    print("Core package upgraded, but full setup failed. Retry: sudo vulnora setup --full", file=sys.stderr)
-            else:
-                print("You can repair later with: sudo vulnora setup --full")
-        else:
-            print("Full developer/test dependencies are healthy.")
+            print("Optional dependencies need attention; see doctor output above.")
 
 
 def shutil_which(name):
