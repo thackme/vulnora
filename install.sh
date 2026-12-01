@@ -49,7 +49,17 @@ ensure npm npm
 ensure npx npm
 ensure python3 python3
 ensure php php-cli
-go version | grep -Eq 'go1\.(2[3-9]|[3-9][0-9])' || { echo "Go 1.23+ is needed; package-manager Go is too old" >&2; exit 1; }
+if ! go version | grep -Eq 'go1\.(2[3-9]|[3-9][0-9])'; then
+ echo "System Go is older than 1.23; Go auto-toolchain will attempt a compatible toolchain during build."
+ export GOTOOLCHAIN=auto
+fi
+NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
+if [ "$NODE_MAJOR" -lt 22 ]; then
+ echo "Node.js 22+ is required by the pinned Playwright version; trying the system package manager." >&2
+ install_pkg nodejs
+ NODE_MAJOR=$(node -p 'process.versions.node.split(".")[0]')
+ [ "$NODE_MAJOR" -ge 22 ] || { echo "System package manager does not provide Node.js 22+. Install a trusted LTS 22/24/26 package and rerun." >&2; exit 1; }
+fi
 mkdir -p "$INSTALL_DIR"
 if [ -d "$SOURCE/.git" ]; then
  origin=$(git -C "$SOURCE" remote get-url origin)
