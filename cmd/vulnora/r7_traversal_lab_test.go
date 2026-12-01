@@ -167,8 +167,18 @@ func TestR7MainLabSourceContract(t *testing.T) {
     if contract.InsideCanarySHA256 == contract.OutsideCanarySHA256 {
         t.Fatal("8080 inside and outside canaries must be different")
     }
+    // An explicitly configured but missing trusted lab directory must fail;
+    // only an absent configuration uses the embedded immutable source.
     if _, err := r7FixtureSourceContract8080(t.TempDir()); err == nil {
-        t.Fatal("8080 source attestation accepted a missing fixture")
+        t.Fatal("8080 source attestation accepted a missing explicitly supplied fixture")
+    }
+    embedded, err := r7FixtureSourceContract8080("")
+    if err != nil { t.Fatalf("installed scanner missing embedded R7 proof: %v",err) }
+    if contract.VulnerableSHA256 != embedded.VulnerableSHA256 ||
+        contract.SecureSHA256 != embedded.SecureSHA256 ||
+        contract.InsideCanarySHA256 != embedded.InsideCanarySHA256 ||
+        contract.OutsideCanarySHA256 != embedded.OutsideCanarySHA256 {
+        t.Fatalf("embedded R7 proof differs from tracked lab sources: %#v / %#v",embedded,contract)
     }
 }
 
