@@ -27,10 +27,10 @@ const r7Readme = "Vulnora authorized R7 baseline"
 // workflows: only the bundled fixture at an exact owned-loopback origin.
 func validateR7TraversalLabMode(target, scope, output string, active, authorized bool, maxRequests, maxActive int) error {
 	u, err := url.Parse(target)
-	if err != nil || u == nil || u.Scheme != "http" || u.Host != "127.0.0.1:18141" ||
+	if err != nil || u == nil || u.Scheme != "http" || (u.Host != "127.0.0.1:18141" && u.Host != "127.0.0.1:8080") ||
 		u.EscapedPath() != "/" || u.RawQuery != "" || u.Fragment != "" || u.User != nil ||
 		scope != "path" || !active || !authorized || output == "" {
-		return errors.New("-r7-traversal-lab requires exact http://127.0.0.1:18141/ with -scope path -active -authorize-lab and -output")
+		return errors.New("-r7-traversal-lab requires exact http://127.0.0.1:18141/ or http://127.0.0.1:8080/ with -scope path -active -authorize-lab and -output")
 	}
 	if maxRequests < r7LabRequestBudget || maxActive < r7LabRequestBudget {
 		return fmt.Errorf("-r7-traversal-lab requires at least %d available HTTP and active requests with finite limits", r7LabRequestBudget)
@@ -94,13 +94,53 @@ func r7FixtureSourceContract(labDir string) (r7SourceAttestation, error) {
 	return out, nil
 }
 
+// The main 8080 lab uses the repository root as its outside-document-root
+// location. Validate the exact owned sources and distinct canaries locally.
+func r7FixtureSourceContract8080(labDir string) (r7SourceAttestation, error) {
+    var out r7SourceAttestation
+    root := filepath.Dir(labDir)
+    read := func(name string) ([]byte,error) { return os.ReadFile(filepath.Join(labDir,name)) }
+    v, err := read("r7-docroot-vulnerable.php")
+    if err != nil { return out, fmt.Errorf("R7 8080 vulnerable source missing: %w",err) }
+    secure, err := read("r7-docroot-secure.php")
+    if err != nil { return out,fmt.Errorf("R7 8080 secure source missing: %w",err) }
+    inside, err := read("r7-inside-root-proof.txt")
+    if err != nil { return out,err }
+    outside, err := os.ReadFile(filepath.Join(root,"r7-outside-root-proof.txt"))
+    if err != nil { return out,err }
+    readme, err := read("r7-readme.txt")
+    if err != nil { return out,err }
+    if strings.TrimSpace(string(inside)) != r7InsideMarker ||
+        strings.TrimSpace(string(outside)) != r7OutsideMarker ||
+        strings.TrimSpace(string(readme)) != r7Readme ||
+        !strings.Contains(string(v), "__DIR__ . DIRECTORY_SEPARATOR . $file") ||
+        !strings.Contains(string(v), "readfile($path);") ||
+        !strings.Contains(string(secure), "array_key_exists($file, $allowed)") ||
+        !strings.Contains(string(secure), "readfile($allowed[$file]);") {
+        return out,errors.New("R7 8080 local source and canary contract mismatch")
+    }
+    digest := func(b []byte) string { h:=sha256.Sum256(b);return hex.EncodeToString(h[:]) }
+    out.VulnerableSHA256=digest(v)
+    out.SecureSHA256=digest(secure)
+    out.InsideCanarySHA256=digest(inside)
+    out.OutsideCanarySHA256=digest(outside)
+    return out,nil
+}
+
 func runR7TraversalLab(ctx context.Context, baseURL, labDir string, timeout time.Duration) (scanner.R7TraversalLabEvidence, error) {
 	ev := scanner.R7TraversalLabEvidence{
 		Status: "inconclusive", Reason: "R7 source and repeated controls incomplete",
 		RepeatCount: 2, Scope: "owned_loopback_php_directory_escape_fixture",
 		Exploitability: "not_established",
 	}
-	contract, err := r7FixtureSourceContract(labDir)
+	isMainLab := baseURL == "http://127.0.0.1:8080/"
+	var contract r7SourceAttestation
+	var err error
+	if isMainLab {
+		contract, err = r7FixtureSourceContract8080(labDir)
+	} else {
+		contract, err = r7FixtureSourceContract(labDir)
+	}
 	if err != nil {
 		ev.Reason = err.Error()
 		return ev, err
@@ -154,12 +194,18 @@ func runR7TraversalLab(ctx context.Context, baseURL, labDir string, timeout time
 		ev.Reason = reason
 		return ev, errors.New(reason)
 	}
-	status, body, ct, err := fetch("/r7-source-attestation.php", "")
+	attestationPath := "/r7-source-attestation.php"
+	expectedFixture := "vulnora-r7-outside-root-v1"
+	if isMainLab {
+		attestationPath = "/r7-docroot-attestation.php"
+		expectedFixture = "vulnora-r7-8080-docroot-v1"
+	}
+	status, body, ct, err := fetch(attestationPath, "")
 	if err != nil || status != http.StatusOK || !strings.HasPrefix(ct, "application/json") {
 		return fail("R7 loopback server source attestation unavailable")
 	}
 	var server r7SourceAttestation
-	if json.Unmarshal([]byte(body), &server) != nil || server.Fixture != "vulnora-r7-outside-root-v1" ||
+	if json.Unmarshal([]byte(body), &server) != nil || server.Fixture != expectedFixture ||
 		server.SAPI != "cli-server" || !server.DocumentRootVerified ||
 		!strings.EqualFold(server.VulnerableSHA256, contract.VulnerableSHA256) ||
 		!strings.EqualFold(server.SecureSHA256, contract.SecureSHA256) ||
@@ -181,6 +227,21 @@ func runR7TraversalLab(ctx context.Context, baseURL, labDir string, timeout time
 		{"/traversal-secure.php", "canary.txt", 200, r7InsideMarker},
 		{"/traversal-secure.php", "../canary.txt", 400, "Invalid file identifier"},
 	}
+	if isMainLab {
+        controls = []struct {
+            path, file string
+            status int
+            body string
+        }{
+            {"/r7-docroot-vulnerable.php", "r7-readme.txt", 200, r7Readme},
+            {"/r7-docroot-vulnerable.php", "r7-inside-root-proof.txt", 200, r7InsideMarker},
+            {"/r7-docroot-vulnerable.php", "../r7-outside-root-proof.txt", 200, r7OutsideMarker},
+            {"/r7-docroot-vulnerable.php", "../r7-nonexistent-proof.txt", 404, "File not found"},
+            {"/r7-docroot-secure.php", "r7-readme.txt", 200, r7Readme},
+            {"/r7-docroot-secure.php", "r7-inside-root-proof.txt", 200, r7InsideMarker},
+            {"/r7-docroot-secure.php", "../r7-outside-root-proof.txt", 400, "Invalid file identifier"},
+        }
+    }
 	for repetition := 0; repetition < ev.RepeatCount; repetition++ {
 		for i, control := range controls {
 			gotStatus, gotBody, gotType, getErr := fetch(control.path, control.file)
