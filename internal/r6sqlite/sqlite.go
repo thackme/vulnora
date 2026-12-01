@@ -165,7 +165,19 @@ func Run(ctx context.Context, baseURL, labDir string, timeout time.Duration) (Ev
 		attested.Fixture != "vulnora-r6-sqlite-bounded-v1" || !attested.PDOSQLite ||
 		!strings.EqualFold(attested.VulnerableSHA256, vhash) ||
 		!strings.EqualFold(attested.SecureSHA256, shash) {
-		e := errors.New("R6 PHP server source hashes or fixture identity mismatch")
+		// Show only digest prefixes (not source contents or response bodies).
+		// The most common cause is a running PHP server serving an older
+		// source checkout while Vulnora reads its newer packaged lab files.
+		shortHash := func(v string) string {
+			if len(v) > 12 { return v[:12] }
+			if v == "" { return "missing" }
+			return v
+		}
+		e := fmt.Errorf(
+			"R6 PHP server source hashes or fixture identity mismatch (fixture=%q pdo_sqlite=%t vulnerable local/server=%s/%s secure local/server=%s/%s); confirm the PHP server and Vulnora use identical owned lab sources",
+			attested.Fixture, attested.PDOSQLite,
+			shortHash(vhash), shortHash(attested.VulnerableSHA256),
+			shortHash(shash), shortHash(attested.SecureSHA256))
 		ev.Reason = e.Error()
 		return ev, e
 	}
