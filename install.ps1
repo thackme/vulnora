@@ -4,7 +4,8 @@ param(
  [ValidateSet("Full")][string]$Mode = "Full",
  [string]$InstallDir = (Join-Path $env:LOCALAPPDATA "Programs\Vulnora"),
  [switch]$Update,
- [switch]$Yes
+ [switch]$Yes,
+ [int]$WaitForPid = 0
 )
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
@@ -126,7 +127,7 @@ $next = Join-Path $root "vulnora.next.exe"
 if (Test-Path $next) { Move-Item $next $old -Force }
 Remove-Item $MyInvocation.MyCommand.Path -Force
 '@ | Set-Content $pending
-   Start-Process powershell.exe -WindowStyle Hidden -ArgumentList @("-NoProfile","-ExecutionPolicy","Bypass","-File",('"' + $pending + '"'),"-ParentPid",$PID)
+   Start-Process powershell.exe -WindowStyle Hidden -ArgumentList @("-NoProfile","-ExecutionPolicy","Bypass","-File",('"' + $pending + '"'),"-ParentPid",$(if ($WaitForPid -gt 0) { $WaitForPid } else { $PID }))
    Write-Warning "The running executable will be replaced after Vulnora exits. Reopen the terminal before checking the new version."
   }
  } else { Copy-Item (Join-Path $staging "vulnora.exe") $current }
