@@ -55,6 +55,34 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force dist/packages | Out-Null
           wix build packaging/windows/Vulnora.wxs -arch x64 -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext -d PayloadDir="$((Resolve-Path dist/windows).Path)" -d ProductVersion="$env:PRODUCT_VERSION" -o "dist/packages/Vulnora-Setup-$env:PRODUCT_VERSION-x64.msi"
+      - name: Smoke-test MSI install, run from outside repo and uninstall
+        shell: pwsh
+        run: |
+          $msi = (Resolve-Path "dist/packages/Vulnora-Setup-$env:PRODUCT_VERSION-x64.msi").Path
+          $installLog = Join-Path $env:RUNNER_TEMP 'vulnora-msi-install.log'
+          $uninstallLog = Join-Path $env:RUNNER_TEMP 'vulnora-msi-uninstall.log'
+          $installedExe = Join-Path $env:ProgramFiles 'Vulnora/vulnora.exe'
+          $p = Start-Process msiexec.exe -PassThru -Wait -ArgumentList @('/i', ('"' + $msi + '"'), '/qn', '/norestart', '/l*v', ('"' + $installLog + '"'))
+          if ($p.ExitCode -notin @(0,3010)) {
+            Get-Content $installLog -Tail 90
+            throw "MSI installation failed: $($p.ExitCode)"
+          }
+          try {
+            if (!(Test-Path $installedExe)) { throw 'MSI omitted Vulnora executable' }
+            Push-Location $env:RUNNER_TEMP
+            try {
+              & $installedExe version
+              if ($LASTEXITCODE -ne 0) { throw 'vulnora version failed outside repo' }
+              & $installedExe doctor
+              if ($LASTEXITCODE -ne 0) { throw 'vulnora doctor failed outside repo' }
+            } finally { Pop-Location }
+            if (!(Test-Path (Join-Path $env:ProgramFiles 'Vulnora/setup-full.ps1'))) { throw 'Full setup script missing' }
+            if (!(Test-Path (Join-Path $env:ProgramFiles 'Vulnora/tools/dvwa-xss-browser.mjs'))) { throw 'Full browser script missing' }
+          } finally {
+            $p = Start-Process msiexec.exe -PassThru -Wait -ArgumentList @('/x', ('"' + $msi + '"'), '/qn', '/norestart', '/l*v', ('"' + $uninstallLog + '"'))
+            if ($p.ExitCode -notin @(0,3010)) { Get-Content $uninstallLog -Tail 90; throw "MSI uninstall failed: $($p.ExitCode)" }
+            if (Test-Path $installedExe) { throw 'MSI uninstall left executable behind' }
+          }
       - name: Upload MSI artifact
         uses: actions/upload-artifact@v4
         with:
