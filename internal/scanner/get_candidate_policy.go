@@ -4,7 +4,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+	"github.com/thackme/vulnora/internal/workflow"
 )
 
 // eligibleGETCandidate is a conservative, workflow-defined selection policy.

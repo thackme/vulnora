@@ -1,6 +1,6 @@
 package scanner
 
-import "github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+import "github.com/thackme/vulnora/internal/operations/contract"
 
 // A server allowing an unexpected filename extension is a policy observation,
 // not proof of PHP script execution, remote code execution, or exploitability.

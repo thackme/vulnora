@@ -2,7 +2,7 @@ package scanner
 
 import (
 	"fmt"
-	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+	"github.com/thackme/vulnora/internal/workflow"
 	"sort"
 	"strings"
 )

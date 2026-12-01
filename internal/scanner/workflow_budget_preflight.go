@@ -1,6 +1,6 @@
 package scanner
 
-import "github.com/YOUR_USERNAME/php-assessment/internal/workflow"
+import "github.com/thackme/vulnora/internal/workflow"
 
 // workflowMinimumRequestBudget is a conservative preflight for ordinary
 // declarative HTTP workflows. Even a GET http.request requires a free active
