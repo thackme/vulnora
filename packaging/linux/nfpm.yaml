@@ -1,0 +1,39 @@
+name: vulnora
+arch: amd64
+platform: linux
+version: ${VULNORA_VERSION}
+release: "1"
+section: utils
+priority: optional
+maintainer: Vulnora Project
+description: |
+  Vulnora PHP vulnerability assessment CLI with managed workflow definitions.
+homepage: https://github.com/thackme/vulnora
+license: MIT
+contents:
+  - src: ./dist/linux/vulnora
+    dst: /opt/vulnora/bin/vulnora
+    file_info:
+      mode: 0755
+  - src: ./dist/linux/assets/workflows/
+    dst: /opt/vulnora/workflows/
+    type: tree
+  - src: ./dist/linux/assets/intelligence/
+    dst: /opt/vulnora/intelligence/
+    type: tree
+  - src: ./dist/linux/assets/checks/
+    dst: /opt/vulnora/checks/
+    type: tree
+  - src: ./dist/linux/assets/rules/
+    dst: /opt/vulnora/rules/
+    type: tree
+  - src: ./dist/linux/assets/profiles/
+    dst: /opt/vulnora/profiles/
+    type: tree
+  - src: ./dist/linux/manifest.json
+    dst: /opt/vulnora/manifest.json
+  - src: ./dist/linux/vulnora
+    dst: /usr/bin/vulnora
+    type: symlink
+# Package manager owns installed assets. User files belong under XDG directories.
+# Do not bundle Go, Node.js, Playwright, PHP, or Chromium into distro packages.
