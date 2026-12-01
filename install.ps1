@@ -23,7 +23,7 @@ if ($systemInstall) {
  }
 }
 $source = Join-Path $InstallDir "source"
-$assets = @("workflows","intelligence","checks","rules","profiles","lab","examples","fixtures","tools","lab-tools")
+$assets = @("workflows","intelligence","checks","rules","profiles","lab","examples","fixtures","tools","lab-tools","config")
 $missing = @()
 function Require-Tool([string]$Name, [string]$WinGetId) {
  $cmd = Get-Command $Name -ErrorAction SilentlyContinue

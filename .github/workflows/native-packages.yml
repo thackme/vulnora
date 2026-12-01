@@ -35,7 +35,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           go build -o dist/windows/vulnora.exe ./cmd/vulnora
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          foreach ($name in @("workflows","intelligence","checks","rules","profiles","lab","examples","fixtures","tools","lab-tools")) {
+          foreach ($name in @("workflows","intelligence","checks","rules","profiles","lab","examples","fixtures","tools","lab-tools","config")) {
             if (!(Test-Path $name -PathType Container)) { throw "Missing source directory: $name" }
             Copy-Item -Recurse -Force $name "dist/windows/$name"
           }
@@ -98,6 +98,7 @@ jobs:
             try {
               & $installedExe version
               if ($LASTEXITCODE -ne 0) { throw 'vulnora version failed outside repo' }
+              if (!(Test-Path (Join-Path $env:ProgramFiles 'Vulnora/config/r3/loopback-8080.json'))) { throw 'MSI missing installed default R3 config' }
               & $installedExe doctor
               if ($LASTEXITCODE -ne 0) { throw 'vulnora doctor failed outside repo' }
             } finally { Pop-Location }
@@ -177,7 +178,7 @@ jobs:
           mkdir -p dist/linux/assets dist/packages
           CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/linux/vulnora ./cmd/vulnora
           chmod +x dist/linux/vulnora
-          for name in workflows intelligence checks rules profiles lab examples fixtures tools lab-tools; do
+          for name in workflows intelligence checks rules profiles lab examples fixtures tools lab-tools config; do
             test -d "$name"
             cp -a "$name" "dist/linux/assets/$name"
           done
@@ -214,6 +215,8 @@ jobs:
           sudo apt-get install -y ./dist/packages/*.deb
           (cd /tmp && vulnora version && vulnora doctor)
           test -f /opt/vulnora/workflows/r6-bounded-sqlite-lab.json
+          test -f /opt/vulnora/config/r3/loopback-8080.json
+          (cd /tmp && vulnora plan > /dev/null)
           sudo dpkg -r vulnora
           test ! -e /usr/bin/vulnora
       - name: Upload Linux packages

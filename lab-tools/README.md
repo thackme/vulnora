@@ -22,7 +22,7 @@ From another terminal at repository root:
 - Windows: `.\lab-tools\run-r3-r8.bat`
 - Linux: `sh ./lab-tools/run-r3-r8.sh`
 
-Both helpers use the checked-in `lab-tools/r3-approval-8080.json`, set the disposable fixture authorization gates for R8, and run Vulnora's **automatic** workflow selection. They do not set `-workflow-ids`.
+Both helpers use the checked-in `config/r3/loopback-8080.json`, set the disposable fixture authorization gates for R8, and run Vulnora's **automatic** workflow selection. They do not set `-workflow-ids`.
 
 Output: `demo-results/lab-r3-r8.json` and its `-summary.json`, `-summary.md` and `-summary.html` companions.
 
@@ -59,3 +59,27 @@ Inspect saved JSON rather than counting workflow executions alone. In particular
 - `r8-controlled-session-lifecycle` with the session validation outcome (separate scan).
 
 A completed scan or a fixture-positive response is not a blanket R1–R9 verification claim. Check `skipped_workflows` for exact reasons when these are absent.
+
+
+## Installed resource defaults
+
+Installed Vulnora automatically resolves the workflow definitions and advisory
+intelligence from its own installation. You can override those paths using
+`-workflows DIR` and `-advisories FILE` if you need a custom source.
+
+`vulnora plan` lists the installed workflow definitions without network access.
+For one workflow, use `vulnora scan -u URL -workflow-ids ID`; the
+`-workflows` path is optional. Use `-auto-probes=false` when you intend
+to focus on selected workflows rather than also run built-in active probes.
+
+The fixture's R3 upload approval has moved from `lab-tools` into
+`config/r3/loopback-8080.json`. An installed Vulnora automatically selects
+that file **only** for an exactly matching
+`http://127.0.0.1:8080/` target using `-scope path -active -authorize-lab`
+and a finite positive `-max-requests` budget. The workflow still checks the
+actual multipart form, exact origin/scope, markers and shared budgets. This is
+a bounded *lab-specific* approval, not a universal authorization to upload
+files to real applications. For other authorized applications or for a different
+approval policy, provide `-r3-control-file /path/to/approval.json` explicitly.
+The approval JSON describes permitted controls and markers; it is not a file
+containing a user-chosen arbitrary upload payload.

@@ -56,6 +56,9 @@ contents:
   - src: ./dist/linux/assets/profiles/
     dst: /opt/vulnora/profiles/
     type: tree
+  - src: ./dist/linux/assets/config/
+    dst: /opt/vulnora/config/
+    type: tree
   - src: ./dist/linux/assets/lab/
     dst: /opt/vulnora/lab/
     type: tree

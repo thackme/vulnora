@@ -5,6 +5,7 @@ import (
  "errors"
  "flag"
  "fmt"
+ "net/url"
  "os"
  "os/exec"
  "path/filepath"
@@ -78,7 +79,7 @@ func resolvePackagedScanPathAt(raw, root string) string {
  allowed:=false
  switch normalized {
  case "workflows", "checks", "rules", "profiles",
-      "intelligence/php-advisories.json", "lab-tools/r3-approval-8080.json":
+      "intelligence/php-advisories.json", "config/r3/loopback-8080.json":
   allowed=true
  }
  if !allowed || root=="" {return raw}
@@ -89,6 +90,25 @@ func resolvePackagedScanPathAt(raw, root string) string {
  if _,err:=os.Stat(p);err!=nil {return raw}
  fmt.Fprintf(os.Stderr,"[Vulnora] Using installed resource: %s (instead of %s)\n",p,raw)
  return p
+}
+
+// defaultR3ApprovalFile opts into a bundled approval only for the exact
+// authorized loopback fixture. Possession of a config file never authorizes
+// uploads to arbitrary hosts; all R3 form, scope and budget checks still run
+// inside the scanner. Explicit custom approval files always take precedence.
+func defaultR3ApprovalFile(explicit, target, scope string, active, authorized bool, budget int) string {
+ if explicit!="" {return explicit}
+ if !active || !authorized || scope!="path" || budget<=0 {return ""}
+ u,err:=url.Parse(target)
+ if err!=nil || u.Scheme!="http" || u.Host!="127.0.0.1:8080" ||
+    (u.Path!="" && u.Path!="/") || u.RawQuery!="" || u.Fragment!="" || u.User!=nil {
+  return ""
+ }
+ path:=installedAsset(filepath.FromSlash("config/r3/loopback-8080.json"))
+ info,err:=os.Stat(path)
+ if err!=nil || !info.Mode().IsRegular() {return ""}
+ fmt.Fprintf(os.Stderr,"[Vulnora] Using installed exact-loopback R3 approval: %s\n",path)
+ return path
 }
 
 func managementVersion() {
