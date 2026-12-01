@@ -263,7 +263,9 @@ jobs:
           set -euo pipefail
           deb="$(find dist/packages -maxdepth 1 -name '*.deb' -print -quit)"
           test -n "$deb"
-          sudo apt-get install -y "./$deb"
+          # Smoke-test scanner packaging without repeatedly downloading Chromium.
+           # Browser provisioning remains enabled for normal installations.
+           sudo env VULNORA_SKIP_BROWSER_SETUP=1 timeout 420s apt-get install -y "./$deb"
           (cd /tmp && vulnora version && vulnora doctor)
           test -f /opt/vulnora/update-linux.py
           test -f /opt/vulnora/config/r3/loopback-8080.json
