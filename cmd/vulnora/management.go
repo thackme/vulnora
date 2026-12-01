@@ -166,7 +166,9 @@ func managementUpdate() error {
   ps,err:=exec.LookPath("powershell.exe");if err!=nil{return err}
   cmd=exec.Command(ps,"-NoProfile","-ExecutionPolicy","Bypass","-File",filepath.Join(root,"install.ps1"),"-Mode","Full","-Update","-InstallDir",root,"-WaitForPid",strconv.Itoa(os.Getpid()))
  }else{
-  cmd=exec.Command("sh",filepath.Join(root,"install.sh"),"--mode","full","--update","--install-dir",root)
+  arguments:=[]string{filepath.Join(root,"install.sh"),"--mode","full","--update","--install-dir",root}
+  if filepath.Clean(root)=="/opt/vulnora" {arguments=append(arguments,"--system")}
+  cmd=exec.Command("sh",arguments...)
  }
  cmd.Stdin=os.Stdin;cmd.Stdout=os.Stdout;cmd.Stderr=os.Stderr
  return cmd.Run()
