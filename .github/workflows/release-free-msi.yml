@@ -141,7 +141,7 @@ jobs:
             & "$env:ProgramFiles\Vulnora\vulnora.exe" doctor
             if ($LASTEXITCODE -ne 0) { throw 'Installed CLI doctor failed' }
             $config = Get-Content "$env:ProgramFiles\Vulnora\update-trust.json" -Raw | ConvertFrom-Json
-            if ($config.publisher_thumbprint -ne $env:SIGNER_PIN) { throw 'Installed certificate pin mismatch' }
+            if ($config.release_signer_thumbprint -ne $env:SIGNER_PIN) { throw 'Installed release metadata signing pin mismatch' }
           } finally {
             $p = Start-Process msiexec.exe -Wait -PassThru -ArgumentList @('/x',('"' + $msi + '"'),'/qn','/norestart')
             if ($p.ExitCode -notin @(0,3010)) { throw "MSI uninstall returned $($p.ExitCode)" }
