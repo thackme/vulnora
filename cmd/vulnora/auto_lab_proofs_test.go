@@ -10,7 +10,9 @@ func TestAutomaticLabProofsExactAuthorizedFixtures(t *testing.T) {
 	}
 	base.Target = "http://127.0.0.1:8080/"
 	r6, r7 = selectAutomaticLabProofs(base)
-	if r6 || r7 { t.Fatalf("R6 8080 should be workflow-only: %v,%v", r6, r7) }
+	if r6 || !r7 {
+		t.Fatalf("R6 8080 must remain workflow-only and R7 8080 must select the approved bounded proof: %v,%v", r6, r7)
+	}
 	base.Target = "http://127.0.0.1:18141/"
 	r6, r7 = selectAutomaticLabProofs(base)
 	if r6 || !r7 {
