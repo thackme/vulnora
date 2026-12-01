@@ -3,7 +3,7 @@ package httpops
 import (
 	"context"
 	"fmt"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/operations/contract"
 )
 
 // Request executes an explicitly declared scoped HTTP GET/POST; its transport is injected by the scanner.
