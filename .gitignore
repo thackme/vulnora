@@ -1,38 +1,54 @@
-# Generated binaries
-/phpcheck
+# Build outputs and caches
 /vulnora
 /vulnora.exe
-*.test
+/dist/
+/build/
 *.exe
+*.test
 *.out
+*.o
+*.a
+*.so
+*.dll
+*.log
+*.bak
+*.pyc
+__pycache__/
+.pytest_cache/
+node_modules/
+.venv/
+.DS_Store
+Thumbs.db
 
-# Scan results, which may contain sensitive target information
-/reports/
-/report.json
-/results.json
-
-# Local settings
+# Credentials and local configuration
 .env
 .env.*
 !.env.example
-.vscode/settings.json
+!.env.sample
+/auth-contexts.json
+*auth-contexts.private.json
+*.pem
+*.key
+*.p12
+*.pfx
 
-# OS files
-.DS_Store
-Thumbs.db
-/release/
-
-# Named auth-context config used locally
-auth-contexts.json
-*-auth-contexts.private.json
-
-# Generated project dependencies and scan evidence
-/node_modules/
+# Generated scan/release evidence
 /demo-results/
+/release/
+/reports/
+/results/
+/artifacts/
+/output/
+/p*-results/
 /acceptance-v*/
 /r2-lab-diagnostic.json
+/*.db
+/*.sqlite
+/*.sqlite3
 
-# Patch backups and transient upload controls
-*.bak
-/lab/r3-generic-app/received/*
-!/lab/r3-generic-app/received/.gitkeep
+# Lab-generated upload outputs
+/lab/**/received/*
+!/lab/**/received/.gitkeep
+/lab/**/uploads/*
+!/lab/**/uploads/.gitkeep
+/lab/p389-r2-native-uaf/evidence/

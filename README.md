@@ -99,7 +99,7 @@ Open **PowerShell**, then run:
 cd $HOME\Downloads
 
 git clone --depth 1 --single-branch `
-  --branch main `
+  --branch clean-clone-ready `
   https://github.com/thackme/vulnora.git vulnora
 
 cd .\vulnora
@@ -111,7 +111,7 @@ What the flags mean:
 |---|---|
 | `--depth 1` | Downloads only the newest commit history needed for the clone |
 | `--single-branch` | Checks out only the specified branch |
-| `--branch main` | Selects the distribution source branch on this source repository |
+| `--branch clean-clone-ready` | Selects the distribution source branch on this source repository |
 | `vulnora` | Name of the new folder on the laptop |
 
 Verify you have the correct branch:
@@ -121,7 +121,7 @@ git branch --show-current
 git status --short
 ```
 
-Expected branch: `main`. A new untouched clone should have no local changes. If the repository is private, use your GitHub credentials/access method when prompted.
+Expected branch: `clean-clone-ready`. A new untouched clone should have no local changes. If the repository is private, use your GitHub credentials/access method when prompted.
 
 # 4. Update an existing clone using Git pull
 
@@ -130,7 +130,7 @@ Expected branch: `main`. A new untouched clone should have no local changes. If 
 ```powershell
 cd $HOME\Downloads\vulnora
 
-git pull --ff-only origin main
+git pull --ff-only origin clean-clone-ready
 ```
 
 This retrieves versioned updates to source files, tests, the R3 approval example and the Windows PHP launcher.
@@ -192,7 +192,7 @@ $env:PHP_EXE = "C:\php\php.exe"
 **Linux / WSL example:**
 
 ```bash
-git clone --depth 1 --single-branch --branch main https://github.com/thackme/vulnora.git vulnora
+git clone --depth 1 --single-branch --branch clean-clone-ready https://github.com/thackme/vulnora.git vulnora
 cd vulnora
 go test ./... -count=1
 bash ./build.sh
@@ -529,11 +529,11 @@ Use this checklist before calling a new laptop installation verified:
 ```powershell
 # One-time clone
 cd $HOME\Downloads
-git clone --depth 1 --single-branch --branch main https://github.com/thackme/vulnora.git vulnora
+git clone --depth 1 --single-branch --branch clean-clone-ready https://github.com/thackme/vulnora.git vulnora
 cd .\vulnora
 
 # For subsequent updates (not necessary immediately after cloning)
-git pull --ff-only origin main
+git pull --ff-only origin clean-clone-ready
 
 # Tests, build and inventory
 go test ./... -count=1
@@ -551,4 +551,4 @@ $env:VULNORA_R8_LIFECYCLE_APPROVED = "YES"
   -max-active-requests 80 -timeout 10s -output .\local-r3-r8.json
 ```
 
-**References:** [GitHub source branch](https://github.com/thackme/vulnora/tree/main) · [Reusable R3 approval](https://github.com/thackme/vulnora/blob/main/examples/approvals/r3-local-8080.json) · [GitHub CI checks](https://github.com/thackme/vulnora/actions)
+**References:** [GitHub source branch](https://github.com/thackme/vulnora/tree/clean-clone-ready) · [Reusable R3 approval](https://github.com/thackme/vulnora/blob/clean-clone-ready/examples/approvals/r3-local-8080.json) · [GitHub CI checks](https://github.com/thackme/vulnora/actions)

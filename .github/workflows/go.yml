@@ -1,0 +1,19 @@
+name: Go build and tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Test Go packages
+        run: go test ./... -count=1
+      - name: Build Vulnora
+        run: CGO_ENABLED=0 go build -o vulnora ./cmd/vulnora
