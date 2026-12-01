@@ -6,6 +6,8 @@ import (
 	"errors"
 	"net/http"
 	"time"
+
+    "github.com/YOUR_USERNAME/php-assessment/internal/r6sqlite"
 )
 
 type Response struct {
@@ -218,4 +220,28 @@ func WithSQLPOSTSettings(ctx context.Context, v SQLPOSTSettings) context.Context
 func SQLPOSTSettingsFrom(ctx context.Context) (SQLPOSTSettings, bool) {
 	v, ok := ctx.Value(sqlPOSTSettingsKey{}).(SQLPOSTSettings)
 	return v, ok
+}
+
+// R6SQLiteSettings is supplied only by scanner after approval and budget checks.
+type R6SQLiteSettings struct {
+    Target string
+    LabDir string
+    Timeout time.Duration
+}
+type r6SQLiteContextKey struct{}
+type r6SQLiteSinkKey struct{}
+func WithR6SQLiteSettings(ctx context.Context, settings R6SQLiteSettings) context.Context {
+    return context.WithValue(ctx, r6SQLiteContextKey{}, settings)
+}
+func R6SQLiteSettingsFrom(ctx context.Context) (R6SQLiteSettings, bool) {
+    settings, ok := ctx.Value(r6SQLiteContextKey{}).(R6SQLiteSettings)
+    return settings, ok
+}
+func WithR6SQLiteSink(ctx context.Context, sink func(r6sqlite.Evidence)) context.Context {
+    return context.WithValue(ctx, r6SQLiteSinkKey{}, sink)
+}
+func PublishR6SQLiteEvidence(ctx context.Context, ev r6sqlite.Evidence) {
+    if sink, ok := ctx.Value(r6SQLiteSinkKey{}).(func(r6sqlite.Evidence)); ok && sink != nil {
+        sink(ev)
+    }
 }
