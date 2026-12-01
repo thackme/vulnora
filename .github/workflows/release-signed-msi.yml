@@ -62,7 +62,7 @@ jobs:
           New-Item -ItemType Directory -Force dist/windows,dist/packages | Out-Null
           go build -o dist/windows/vulnora.exe ./cmd/vulnora
           if ($LASTEXITCODE -ne 0) { throw 'Go build failed' }
-          foreach ($name in @('workflows','intelligence','checks','rules','profiles','examples','fixtures','tools','lab-tools')) {
+          foreach ($name in @('workflows','intelligence','checks','rules','profiles','examples','fixtures','tools')) {
             if (!(Test-Path $name -PathType Container)) { throw "Missing asset directory $name" }
             Copy-Item -Recurse -Force $name "dist/windows/$name"
           }

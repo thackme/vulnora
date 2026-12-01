@@ -36,7 +36,7 @@ STAGE="$INSTALL_DIR/.stage-$"
 # Keep user-authored definitions outside managed application assets.
 # A managed update replaces only files belonging to this installation.
 BACKUP="$INSTALL_DIR/.backup-$$"
-ASSETS="workflows intelligence checks rules profiles examples fixtures tools lab-tools config"
+ASSETS="workflows intelligence checks rules profiles examples fixtures tools config"
 has() { command -v "$1" >/dev/null 2>&1; }
 install_pkg() {
  pkg="$1"

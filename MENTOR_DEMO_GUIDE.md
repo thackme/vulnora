@@ -18,7 +18,7 @@ A clean build does not replace the regression suite. If either command fails, re
 In a separate terminal:
 
 ```powershell
-.\start_lab.bat
+& "C:\php\php.exe" -S 127.0.0.1:8080 -t .\lab
 ```
 
 Confirm `http://127.0.0.1:8080/` serves the local PHP lab. Leave the terminal running.
