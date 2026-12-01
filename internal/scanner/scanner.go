@@ -13,6 +13,7 @@ import (
 	"github.com/YOUR_USERNAME/php-assessment/internal/operations/advisoryops"
 	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
 	"github.com/YOUR_USERNAME/php-assessment/internal/r3application"
+	"github.com/YOUR_USERNAME/php-assessment/internal/r6sqlite"
 	"github.com/YOUR_USERNAME/php-assessment/internal/r8authorization"
 	"github.com/YOUR_USERNAME/php-assessment/internal/r8lifecycle"
 	"github.com/YOUR_USERNAME/php-assessment/internal/workflow"
@@ -293,6 +294,7 @@ type Config struct {
 	Target                  string
 	RulesDir                string
 	WorkflowsDir            string
+	R6LegacyProof           bool // explicit CLI compatibility proof; avoid duplicated R6 workflow
 	RequireWorkflows        bool                       // set only for explicitly supplied -workflows CLI flag
 	WorkflowDefinitions     []workflow.Definition      // prevalidated definitions selected by a local profile
 	DiscoveryFilters        map[string]DiscoveryFilter // optional per-workflow discovery policy
@@ -1146,6 +1148,81 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: "missing verified capability: " + strings.Join(missing, ", ")})
 			continue
 		}
+		if len(def.Steps) == 1 && def.Steps[0].Use == "verify.r6_sqlite_lab" {
+            if cfg.R6LegacyProof {
+                report.Stats.WorkflowsSkipped++
+                report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: "explicit legacy R6 proof selected; avoid duplicate verification"})
+                continue
+            }
+            // The declarative definition, not the CLI, selects this verifier.
+            // It only runs for an unauthenticated, expressly approved loopback
+            // site that has sufficient remaining request capacity.
+            reason := ""
+            switch {
+            case !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" ||
+                cfg.Cookie != "" || cfg.SessionCookieEnv != "" || cfg.AuthContextsFile != "":
+                reason = "requires authorized unauthenticated loopback path scan"
+            case cfg.MaxRequests == 0 || cfg.MaxActiveRequests < r6sqlite.RequestBudget ||
+                report.Stats.RequestsTotal+r6sqlite.RequestBudget > cfg.MaxRequests ||
+                report.Stats.ActiveRequests+r6sqlite.RequestBudget > workflowActiveLimit:
+                reason = "insufficient bounded request capacity for R6 SQLite source-attested proof"
+            default:
+                if err := r6sqlite.Validate(target.String(), cfg.Scope, "workflow-report.json", cfg.Active, cfg.AuthorizeLab, cfg.MaxRequests, cfg.MaxActiveRequests); err != nil {
+                    reason = "not_applicable: R6 proof requires approved 127.0.0.1 root and finite limits"
+                }
+            }
+            if reason != "" {
+                report.Stats.WorkflowsSkipped++
+                report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: reason})
+                continue
+            }
+            labDir, workErr := os.Getwd()
+            if workErr != nil {
+                report.Stats.WorkflowsSkipped++
+                report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: "R6 owned fixture source directory unavailable"})
+                continue
+            }
+            var ev r6sqlite.Evidence
+            runCtx := contract.WithR6SQLiteSettings(ctx, contract.R6SQLiteSettings{
+                Target: target.String(), LabDir: filepath.Join(labDir, "lab"), Timeout: cfg.Timeout,
+            })
+            runCtx = contract.WithR6SQLiteSink(runCtx, func(result r6sqlite.Evidence) { ev = result })
+            _, runErr := workflow.Execute(runCtx, def, reg, nil)
+            report.Stats.RequestsTotal += ev.Requests
+            report.Stats.ActiveRequests += ev.Requests
+            report.Stats.WorkflowRequests += ev.Requests
+            report.Stats.WorkflowHTTPGets += ev.Requests
+            if ev.Requests > 0 { report.Stats.SQLControlGets += ev.Requests - 1 }
+            if runErr != nil {
+                ev.Status = "inconclusive"
+                ev.Reason = "R6 workflow execution failed validation or runtime prerequisites"
+            }
+            report.R6SQLLab = &ev
+            item := ParameterAssessment{
+                Workflow: def.ID, Method: "GET",
+                URL: target.ResolveReference(&url.URL{Path: "/sql-vulnerable.php"}).String(),
+                Parameter: "item", Outcome: ev.Status, Reason: ev.Reason,
+            }
+            if ev.Status == "confirmed_bounded_sql_query_effect" && ev.SourceAttested && ev.Requests == r6sqlite.RequestBudget {
+                item.Outcome = "confirmed"
+                report.Findings = append(report.Findings, Finding{
+                    Kind: "finding", RuleID: def.ID, VulnerabilityID: def.VulnerabilityID,
+                    Name: "Controlled SQLite query manipulation verified in owned loopback PHP fixture",
+                    Severity: def.Severity, Status: "confirmed", URL: item.URL, Parameter: "item",
+                    Evidence: "Source SHA-256, repeated positive/negative SQL responses and invalid-input controls verified; fixed read-only lab queries only",
+                    VerifiedEffect: "Bounded SQLite SELECT changes output for fixed true and false conditions; matched prepared statement does not",
+                    ExploitabilityStatus: "bounded_effect_verified",
+                    CVSSNotScoredReason: "Only a fixed lab query effect is verified; production exploitability and wider data access not established",
+                    Description: def.Description, Remediation: def.Remediation,
+                })
+            } else if ev.Status == "" {
+                item.Outcome = "inconclusive"
+                item.Reason = "R6 operator provided no validated source-attested evidence"
+            }
+            report.ParameterAssessments = append(report.ParameterAssessments, item)
+            report.Stats.WorkflowsExecuted++
+            continue
+        }
 		if len(def.Steps) == 1 && def.Steps[0].Use == "verify.r2_session_progress" {
 			if r2ProgressTarget == nil {
 				report.Stats.WorkflowsSkipped++
