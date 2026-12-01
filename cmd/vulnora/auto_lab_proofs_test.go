@@ -25,6 +25,7 @@ func TestAutomaticLabProofsFailClosed(t *testing.T) {
 		modify func(*automaticLabProofOptions)
 	}{
 		{"real application", func(o *automaticLabProofOptions) { o.Target = "https://example.org/app/" }},
+		{"DVWA stays on standard SQL workflows", func(o *automaticLabProofOptions) { o.Target = "http://192.168.28.130/dvwa/" }},
 		{"invalid port", func(o *automaticLabProofOptions) { o.Target = "http://127.0.0.1:0/" }},
 		{"target query", func(o *automaticLabProofOptions) { o.Target += "?file=default" }},
 		{"wrong scope", func(o *automaticLabProofOptions) { o.Scope = "host" }},
