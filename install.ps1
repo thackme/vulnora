@@ -53,6 +53,18 @@ Require-Tool "npm" "OpenJS.NodeJS.LTS"
 Require-Tool "npx" "OpenJS.NodeJS.LTS"
 Require-Tool "python" "Python.Python.3.12"
 Require-Tool "php" "PHP.PHP.8.5"
+$nodeMajor = [int]((& node -p "process.versions.node.split('.')[0]").Trim())
+if ($nodeMajor -lt 22) {
+ if (!$Yes) {
+  $answer = Read-Host "Node.js 22+ required for Playwright. Upgrade the Node.js LTS installation via winget? [y/N]"
+  if ($answer -notin @("y","Y","yes","YES")) { throw "Node.js 22+ is required; upgrade declined." }
+ }
+ & winget upgrade --id OpenJS.NodeJS.LTS --exact --accept-package-agreements --accept-source-agreements
+ if ($LASTEXITCODE -ne 0) { throw "Node.js LTS upgrade failed" }
+ $env:PATH = [Environment]::GetEnvironmentVariable("PATH","Machine") + ";" + [Environment]::GetEnvironmentVariable("PATH","User") + ";" + $env:PATH
+ $nodeMajor = [int]((& node -p "process.versions.node.split('.')[0]").Trim())
+ if ($nodeMajor -lt 22) { throw "Node.js 22+ still unavailable; reopen PowerShell and rerun." }
+}
 if ((& go version) -notmatch 'go1\.(2[3-9]|[3-9][0-9])') { throw "Go 1.23 or newer is required by go.mod" }
 New-Item -ItemType Directory -Force $InstallDir | Out-Null
 if (Test-Path (Join-Path $source ".git")) {
