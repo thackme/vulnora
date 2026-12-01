@@ -91,10 +91,16 @@ def verify_metadata(metadata, signature, pin, work):
     certs = work / "signer.pem"
     with certs.open("wb") as dest:
         command("openssl", "pkcs7", "-inform", "DER", "-in", str(signature), "-print_certs", stdout=dest)
-    if fingerprint(certs) != pin:
+    # Pin exactly one extracted public certificate. Never pass the entire
+    # embedded certificate bundle to OpenSSL as a trust candidate: an attacker
+    # could otherwise add the pinned certificate alongside a forged signer.
+    pinned_cert = work / "pinned-signer.pem"
+    with pinned_cert.open("wb") as dest:
+        command("openssl", "x509", "-in", str(certs), "-outform", "PEM", stdout=dest)
+    if fingerprint(pinned_cert) != pin:
         raise ValueError("Release metadata certificate does not match installed signing pin")
     command("openssl", "cms", "-verify", "-binary", "-inform", "DER", "-in", str(signature),
-            "-content", str(metadata), "-nointern", "-certfile", str(certs), "-noverify", "-out", os.devnull, stdout=subprocess.DEVNULL)
+            "-content", str(metadata), "-nointern", "-certfile", str(pinned_cert), "-noverify", "-out", os.devnull, stdout=subprocess.DEVNULL)
     signed = json.loads(metadata.read_bytes().decode("utf-8"))
     if signed.get("repository") != REPO:
         raise ValueError("Signed Linux release metadata has wrong repository")
