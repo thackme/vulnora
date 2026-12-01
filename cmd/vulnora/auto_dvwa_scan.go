@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/dvwasql"
-	"github.com/YOUR_USERNAME/php-assessment/internal/dvwaxss"
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/dvwasql"
+	"github.com/thackme/vulnora/internal/dvwaxss"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 const autoDVWAReservedRequests = 18        // SQL confirmation 11 + HTML reflection 7

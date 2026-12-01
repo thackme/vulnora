@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/dwar8"
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/dwar8"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 const autoDVWAR8WeakReservedRequests = dwar8.WeakMaxRequests

@@ -1,3 +1,3 @@
-module github.com/YOUR_USERNAME/php-assessment
+module github.com/thackme/vulnora
 
 go 1.23
