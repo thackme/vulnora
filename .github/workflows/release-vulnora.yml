@@ -257,23 +257,30 @@ jobs:
           go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.43.4
           "$(go env GOPATH)/bin/nfpm" package --config packaging/linux/nfpm.yaml --packager deb --target dist/packages/
           "$(go env GOPATH)/bin/nfpm" package --config packaging/linux/nfpm.yaml --packager rpm --target dist/packages/
-      - name: Smoke-test DEB, updater presence, and complete asset manifest
+      - name: Smoke-test DEB payload and CLI without installing third-party dependencies
         shell: bash
         run: |
           set -euo pipefail
           deb="$(find dist/packages -maxdepth 1 -name '*.deb' -print -quit)"
           test -n "$deb"
-          # Smoke-test scanner packaging without repeatedly downloading Chromium.
-           # Browser provisioning remains enabled for normal installations.
-           sudo env VULNORA_SKIP_BROWSER_SETUP=1 timeout 420s apt-get install -y "./$deb"
-          (cd /tmp && vulnora version && vulnora doctor)
-          test -f /opt/vulnora/update-linux.py
-          test -f /opt/vulnora/config/r3/loopback-8080.json
-          (cd /tmp && vulnora plan > /dev/null)
-          # /opt/vulnora is root-owned. Validate installed script syntax
-          # without creating __pycache__ in the package-managed directory.
-          python3 -c 'import ast, pathlib; ast.parse(pathlib.Path("/opt/vulnora/update-linux.py").read_text())'
-          sudo dpkg -r vulnora
+          # APT's install path pulls in ~400 Node/Go/PHP packages on fresh
+          # runners, which is not needed to check the scanner's package files.
+          # Actual users still install with apt and receive declared deps.
+          stage="$(mktemp -d)"
+          trap 'rm -rf "$stage"' EXIT
+          dpkg-deb --info "$deb"
+          dpkg-deb --extract "$deb" "$stage"
+          exe="$stage/opt/vulnora/vulnora"
+          test -x "$exe"
+          test -f "$stage/opt/vulnora/update-linux.py"
+          test -f "$stage/opt/vulnora/config/r3/loopback-8080.json"
+          test ! -d "$stage/opt/vulnora/lab"
+          test -L "$stage/usr/bin/vulnora"
+          (cd /tmp && "$exe" version && "$exe" doctor && "$exe" plan > /dev/null)
+          python3 - "$stage/opt/vulnora/update-linux.py" <<'PY'
+          import ast, pathlib, sys
+          ast.parse(pathlib.Path(sys.argv[1]).read_text())
+          PY
       - name: Sign Linux package hashes with pinned release CMS identity
         shell: bash
         run: |
