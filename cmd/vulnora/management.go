@@ -117,12 +117,17 @@ func managementDoctor(full bool) error {
     path:=filepath.Join(pd,"Vulnora","browser")
     if _,err:=os.Stat(filepath.Join(path,"node_modules","playwright"));err==nil {browserHome=path}
    }
+  }else if runtime.GOOS=="linux" {
+   browserHome="/var/lib/vulnora/browser"
   }
   if _,err:=os.Stat(filepath.Join(browserHome,"node_modules","playwright","cli.js"));err!=nil {
    fmt.Println("[MISSING] Playwright CLI at",browserHome);missing=true
   }else{
    browser:=exec.Command("node","-e","const p=require('playwright'); const fs=require('fs'); process.exit(fs.existsSync(p.chromium.executablePath())?0:1)")
    browser.Dir=browserHome
+   if runtime.GOOS=="linux" && os.Getenv("PLAYWRIGHT_BROWSERS_PATH")=="" {
+    browser.Env=append(os.Environ(),"PLAYWRIGHT_BROWSERS_PATH=/var/lib/vulnora/ms-playwright")
+   }
    if err:=browser.Run();err!=nil {fmt.Println("[MISSING] Playwright-managed Chromium executable");missing=true
    }else{fmt.Println("[OK] Playwright-managed Chromium executable")}
   }
@@ -159,7 +164,7 @@ func nativePackageHint() string {
  if err!=nil || m.PackageManager=="" {return ""}
  switch m.PackageManager {
  case "msi": return "This installation is owned by Windows Installer. Upgrade using a newer Vulnora MSI in Installed Apps; do not replace package files manually."
- case "native": return "This installation is owned by the Linux package manager. Use apt upgrade vulnora or dnf upgrade vulnora after configuring the package repository."
+ case "native": return "This installation is owned by the Linux package manager. Upgrade only through the verified package-manager update workflow."
  default: return "This installation is package-managed; use its package manager to check for and install upgrades."
  }
 }
@@ -182,7 +187,32 @@ func managementMSIUpdate(action string, yes bool) error {
  cmd.Stdin=os.Stdin
  return cmd.Run()
 }
-func managementCheckUpdate() (bool,error) {
+func managementLinuxAction(action string, prerelease,yes bool) error {
+ if runtime.GOOS!="linux" {return errors.New("Linux package upgrades require Linux")}
+ script:=filepath.Join(installationRoot(),"update-linux.py")
+ if _,err:=os.Stat(script);err!=nil{return fmt.Errorf("Linux release updater not installed; manually install an official release package first: %w",err)}
+ python,err:=exec.LookPath("python3");if err!=nil{return err}
+ args:=[]string{script,action}
+ if prerelease {args=append(args,"--prerelease")}
+ if yes {args=append(args,"--yes")}
+ cmd:=exec.Command(python,args...)
+ cmd.Stdin=os.Stdin;cmd.Stdout=os.Stdout;cmd.Stderr=os.Stderr
+ return cmd.Run()
+}
+func managementSetup(full bool) error {
+ if !full {return errors.New("use vulnora setup --full")}
+ if runtime.GOOS!="linux" {return errors.New("Linux native setup requires Linux")}
+ m,err:=installedManifest();if err!=nil||m.PackageManager!="native" {return errors.New("setup --full is supported for Linux native packages")}
+ script:=filepath.Join(installationRoot(),"setup-full.sh")
+ if _,err:=os.Stat(script);err!=nil {return fmt.Errorf("full setup script missing: %w",err)}
+ cmd:=exec.Command("bash",script)
+ cmd.Stdin=os.Stdin;cmd.Stdout=os.Stdout;cmd.Stderr=os.Stderr
+ return cmd.Run()
+}
+func managementCheckUpdate(prerelease bool) (bool,error) {
+ if m,err:=installedManifest();err==nil && m.PackageManager=="native" {return false,managementLinuxAction("check",prerelease,false)}
+ if prerelease {return false,errors.New("--prerelease is supported for Linux native packages")}
+
  if m,err:=installedManifest();err==nil && m.PackageManager=="msi" {
   return false,managementMSIUpdate("Check",false)
  }
@@ -197,13 +227,16 @@ func managementCheckUpdate() (bool,error) {
  fmt.Println("Note: main is a development branch; updates are not equivalent to a tagged release.")
  return true,nil
 }
-func managementUpdate(yes bool) error {
+func managementUpdate(yes,prerelease bool) error {
+ if m,err:=installedManifest();err==nil && m.PackageManager=="native" {return managementLinuxAction("update",prerelease,yes)}
+ if prerelease {return errors.New("--prerelease is supported for Linux native packages")}
+
  if m,err:=installedManifest();err==nil && m.PackageManager=="msi" {
   return managementMSIUpdate("Update",yes)
  }
  if hint:=nativePackageHint();hint!="" {return errors.New(hint)}
  if yes {return errors.New("--yes is only supported for verified native MSI updates")}
- if _,err:=managementCheckUpdate();err!=nil{return err}
+ if _,err:=managementCheckUpdate(false);err!=nil{return err}
  root:=installationRoot()
  var cmd *exec.Cmd
  if runtime.GOOS=="windows" {
@@ -220,18 +253,22 @@ func managementUpdate(yes bool) error {
 func managementCommand(command string,args []string) error {
  fs:=flag.NewFlagSet(command,flag.ContinueOnError)
  full:=fs.Bool("full",false,"also validate the complete developer/test toolchain")
- yes:=fs.Bool("yes",false,"confirm verified MSI release upgrade (Windows UAC still required)")
- if command!="doctor" && command!="update" && len(args)>0{return fmt.Errorf("%s does not accept arguments",command)}
- if command=="doctor" || command=="update" {
+ yes:=fs.Bool("yes",false,"approve a verified native package upgrade")
+ prerelease:=fs.Bool("prerelease",false,"opt in to GitHub release candidates on Linux")
+ if command!="doctor" && command!="update" && command!="check-update" && command!="setup" && len(args)>0{return fmt.Errorf("%s does not accept arguments",command)}
+ if command=="doctor" || command=="update" || command=="check-update" || command=="setup" {
   if err:=fs.Parse(args);err!=nil{return err}
   if len(fs.Args())>0 {return fmt.Errorf("unexpected arguments: %s",strings.Join(fs.Args()," "))}
-  if command=="doctor" && *yes {return errors.New("--yes is only supported for updates")}
+  if command!="update" && *yes {return errors.New("--yes is only supported for updates")}
+  if command!="update" && command!="check-update" && *prerelease {return errors.New("--prerelease is only supported for update checks")}
+  if command=="setup" && *prerelease {return errors.New("--prerelease is only supported for update checks")}
  }
  switch command {
  case "version":managementVersion();return nil
  case "doctor":return managementDoctor(*full)
- case "check-update":_,err:=managementCheckUpdate();return err
- case "update":return managementUpdate(*yes)
+ case "check-update":_,err:=managementCheckUpdate(*prerelease);return err
+ case "update":return managementUpdate(*yes,*prerelease)
+ case "setup":return managementSetup(*full)
  }
  return errors.New("unknown management command")
 }
