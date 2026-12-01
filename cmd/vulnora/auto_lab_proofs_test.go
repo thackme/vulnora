@@ -5,12 +5,12 @@ import "testing"
 func TestAutomaticLabProofsExactAuthorizedFixtures(t *testing.T) {
 	base := automaticLabProofOptions{Target: "http://127.0.0.1:18138/", Scope: "path", Output: "lab.json", Active: true, Authorized: true, MaxRequests: 120, MaxActive: 60}
 	r6, r7 := selectAutomaticLabProofs(base)
-	if !r6 || r7 {
-		t.Fatalf("R6 fixture selection: %v,%v", r6, r7)
+	if r6 || r7 {
+		t.Fatalf("R6 must be discovered by workflow engine, not CLI: %v,%v", r6, r7)
 	}
 	base.Target = "http://127.0.0.1:8080/"
 	r6, r7 = selectAutomaticLabProofs(base)
-	if !r6 || r7 { t.Fatalf("R6 any-port selection: %v,%v", r6, r7) }
+	if r6 || r7 { t.Fatalf("R6 8080 should be workflow-only: %v,%v", r6, r7) }
 	base.Target = "http://127.0.0.1:18141/"
 	r6, r7 = selectAutomaticLabProofs(base)
 	if r6 || !r7 {
