@@ -69,7 +69,10 @@ try {
     Ensure-Package 'go' 'GoLang.Go'
     Ensure-Package 'node' 'OpenJS.NodeJS.LTS'
     Ensure-Package 'python' 'Python.Python.3.12'
-    if (-not (Test-Command 'php') -and -not (Test-Path 'C:\php\php.exe')) {
+    if (-not (Test-Command 'php') -and (Test-Path 'C:\php\php.exe')) {
+        $env:PATH = "C:\php;$env:PATH"
+    }
+    if (-not (Test-Command 'php') -and -not ($env:PHP_EXE -and (Test-Path $env:PHP_EXE))) {
         Ensure-Package 'php' 'PHP.PHP.8.5'
     }
 
@@ -97,8 +100,22 @@ try {
     $env:PLAYWRIGHT_BROWSERS_PATH = $browserCache
     [Environment]::SetEnvironmentVariable('PLAYWRIGHT_BROWSERS_PATH',$browserCache,'Machine')
     [Environment]::SetEnvironmentVariable('VULNORA_BROWSER_HOME',$browserHome,'Machine')
-    Invoke-Checked 'npm.cmd' @('install','--prefix',$browserHome,'--no-audit','--no-fund','--package-lock=true')
-    Invoke-Checked (Join-Path $browserHome 'node_modules\.bin\playwright.cmd') @('install','chromium')
+    # npm on Windows can fall back to the elevated process working directory
+    # (often C:\Windows\System32). Always enter our managed package directory.
+    Push-Location -LiteralPath $browserHome
+    try {
+        if (-not (Test-Path -LiteralPath '.\package.json' -PathType Leaf)) {
+            throw "Managed Playwright package.json missing in $browserHome"
+        }
+        Invoke-Checked 'npm.cmd' @('install','--no-audit','--no-fund','--package-lock=true')
+        $playwrightCLI = Join-Path $browserHome 'node_modules\.bin\playwright.cmd'
+        if (-not (Test-Path -LiteralPath $playwrightCLI -PathType Leaf)) {
+            throw "Playwright CLI was not installed in $browserHome"
+        }
+        Invoke-Checked $playwrightCLI @('install','chromium')
+    } finally {
+        Pop-Location
+    }
 
     $env:VULNORA_BROWSER_HOME = $browserHome
     & (Join-Path $root 'vulnora.exe') doctor -full
