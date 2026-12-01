@@ -12,7 +12,7 @@ homepage: https://github.com/thackme/vulnora
 license: MIT
 contents:
   - src: ./dist/linux/vulnora
-    dst: /opt/vulnora/bin/vulnora
+    dst: /opt/vulnora/vulnora
     file_info:
       mode: 0755
   - src: ./dist/linux/assets/workflows/
@@ -32,7 +32,7 @@ contents:
     type: tree
   - src: ./dist/linux/manifest.json
     dst: /opt/vulnora/manifest.json
-  - src: ./dist/linux/vulnora
+  - src: /opt/vulnora/vulnora
     dst: /usr/bin/vulnora
     type: symlink
 # Package manager owns installed assets. User files belong under XDG directories.
