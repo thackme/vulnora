@@ -211,7 +211,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sudo dpkg -i dist/packages/*.deb
+          sudo apt-get install -y dist/packages/*.deb
           (cd /tmp && vulnora version && vulnora doctor)
           test -f /opt/vulnora/workflows/r6-bounded-sqlite-lab.json
           sudo dpkg -r vulnora
