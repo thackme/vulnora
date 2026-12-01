@@ -10,7 +10,8 @@ $parent = realpath(dirname(__DIR__));
 $outsidePath = dirname(__DIR__) . '/r7-outside-root-proof.txt';
 $marker = "VULNORA_R7_OUTSIDE_ROOT_P229\n";
 $ownedLoopbackLab = PHP_SAPI === 'cli-server'
-    && ($_SERVER['SERVER_ADDR'] ?? '') === '127.0.0.1'
+    && ($_SERVER['SERVER_NAME'] ?? '') === '127.0.0.1'
+    && (string) ($_SERVER['SERVER_PORT'] ?? '') === '8080'
     && ($_SERVER['REMOTE_ADDR'] ?? '') === '127.0.0.1'
     && $documentRoot !== false
     && $documentRoot === $labRoot
