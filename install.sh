@@ -36,7 +36,7 @@ STAGE="$INSTALL_DIR/.stage-$"
 # Keep user-authored definitions outside managed application assets.
 # A managed update replaces only files belonging to this installation.
 BACKUP="$INSTALL_DIR/.backup-$$"
-ASSETS="workflows intelligence checks rules profiles lab examples fixtures tools lab-tools config"
+ASSETS="workflows intelligence checks rules profiles examples fixtures tools lab-tools config"
 has() { command -v "$1" >/dev/null 2>&1; }
 install_pkg() {
  pkg="$1"
@@ -119,12 +119,12 @@ for asset in $ASSETS; do
 done
 COMMIT=$(git rev-parse HEAD)
 printf '{"version":"dev","commit":"%s","branch":"main","mode":"full"}\n' "$COMMIT" > "$STAGE/manifest.json"
-cp install.sh install.ps1 uninstall.sh uninstall.ps1 r7-outside-root-proof.txt "$STAGE/"
+cp install.sh install.ps1 uninstall.sh uninstall.ps1 "$STAGE/"
 # Verify staged executable and data before changing the existing installation.
 "$STAGE/vulnora" version
 cd "$INSTALL_DIR"
 mkdir -p "$BACKUP"
-for asset in $ASSETS manifest.json install.sh install.ps1 uninstall.sh uninstall.ps1 r7-outside-root-proof.txt vulnora; do
+for asset in $ASSETS manifest.json install.sh install.ps1 uninstall.sh uninstall.ps1 vulnora; do
  if [ -e "$asset" ]; then mv "$asset" "$BACKUP/$asset"; fi
  if [ -e "$STAGE/$asset" ]; then mv "$STAGE/$asset" "$asset"; fi
 done
