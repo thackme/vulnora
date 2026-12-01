@@ -163,7 +163,29 @@ func nativePackageHint() string {
  default: return "This installation is package-managed; use its package manager to check for and install upgrades."
  }
 }
+func managementMSIUpdate(action string, yes bool) error {
+ if runtime.GOOS!="windows" {return errors.New("MSI upgrades require Windows")}
+ script:=filepath.Join(installationRoot(),"update-msi.ps1")
+ if _,err:=os.Stat(script);err!=nil {
+  return fmt.Errorf("native updater is not installed (upgrade to a newer Vulnora MSI first): %w",err)
+ }
+ ps,err:=exec.LookPath("powershell.exe")
+ if err!=nil{return fmt.Errorf("PowerShell is required for signed MSI updates: %w",err)}
+ args:=[]string{"-NoProfile","-ExecutionPolicy","Bypass","-File",script,"-Action",action}
+ if action=="Update" {
+  args=append(args,"-WaitForPid",strconv.Itoa(os.Getpid()))
+  if yes {args=append(args,"-Yes")}
+ }
+ cmd:=exec.Command(ps,args...)
+ cmd.Stdout=os.Stdout
+ cmd.Stderr=os.Stderr
+ cmd.Stdin=os.Stdin
+ return cmd.Run()
+}
 func managementCheckUpdate() (bool,error) {
+ if m,err:=installedManifest();err==nil && m.PackageManager=="msi" {
+  return false,managementMSIUpdate("Check",false)
+ }
  if hint:=nativePackageHint();hint!="" {fmt.Println(hint);return false,nil}
  src,err:=sourceCheckout();if err!=nil{return false,err}
  local,err:=localSourceCommit(src);if err!=nil{return false,err}
@@ -175,8 +197,12 @@ func managementCheckUpdate() (bool,error) {
  fmt.Println("Note: main is a development branch; updates are not equivalent to a tagged release.")
  return true,nil
 }
-func managementUpdate() error {
+func managementUpdate(yes bool) error {
+ if m,err:=installedManifest();err==nil && m.PackageManager=="msi" {
+  return managementMSIUpdate("Update",yes)
+ }
  if hint:=nativePackageHint();hint!="" {return errors.New(hint)}
+ if yes {return errors.New("--yes is only supported for verified native MSI updates")}
  if _,err:=managementCheckUpdate();err!=nil{return err}
  root:=installationRoot()
  var cmd *exec.Cmd
@@ -194,13 +220,18 @@ func managementUpdate() error {
 func managementCommand(command string,args []string) error {
  fs:=flag.NewFlagSet(command,flag.ContinueOnError)
  full:=fs.Bool("full",false,"also validate the complete developer/test toolchain")
- if command!="doctor" && len(args)>0{return fmt.Errorf("%s does not accept arguments",command)}
- if command=="doctor" {if err:=fs.Parse(args);err!=nil{return err}}
+ yes:=fs.Bool("yes",false,"confirm verified MSI release upgrade (Windows UAC still required)")
+ if command!="doctor" && command!="update" && len(args)>0{return fmt.Errorf("%s does not accept arguments",command)}
+ if command=="doctor" || command=="update" {
+  if err:=fs.Parse(args);err!=nil{return err}
+  if len(fs.Args())>0 {return fmt.Errorf("unexpected arguments: %s",strings.Join(fs.Args()," "))}
+  if command=="doctor" && *yes {return errors.New("--yes is only supported for updates")}
+ }
  switch command {
  case "version":managementVersion();return nil
  case "doctor":return managementDoctor(*full)
  case "check-update":_,err:=managementCheckUpdate();return err
- case "update":return managementUpdate()
+ case "update":return managementUpdate(*yes)
  }
  return errors.New("unknown management command")
 }
