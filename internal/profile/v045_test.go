@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 func TestV045PortableParameterAliasesAndEvidence(t *testing.T) {

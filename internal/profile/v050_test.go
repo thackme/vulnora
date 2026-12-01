@@ -1,7 +1,7 @@
 package profile
 
 import (
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 	"strings"
 	"testing"
 )
