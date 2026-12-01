@@ -131,12 +131,23 @@ func managementDoctor(full bool) error {
    if err:=browser.Run();err!=nil {fmt.Println("[MISSING] Playwright-managed Chromium executable");missing=true
    }else{fmt.Println("[OK] Playwright-managed Chromium executable")}
   }
+  if runtime.GOOS=="linux" {
+   if output,err:=exec.Command("php","-m").Output();err!=nil || !strings.Contains(strings.ToLower(string(output)),"pdo_sqlite") {
+    fmt.Println("[MISSING] PHP PDO SQLite extension (APT: php-sqlite3 | DNF: php-pdo)")
+    missing=true
+   }
+  }
   if _,err:=os.Stat(installedAsset("lab"));err!=nil {
    fmt.Println("[MISSING] development PHP lab");missing=true
   }
  }
  if missing {
-  if runtime.GOOS=="linux" {fmt.Println("[REPAIR] Missing system tools: use APT/DNF to install the packages named above; for browser resources, reinstall the verified Vulnora package once network access and Node.js 22+ are available.")}
+  if runtime.GOOS=="linux" {
+   fmt.Println("[REPAIR] System tools (Debian/Kali/Ubuntu): sudo apt install git golang-go nodejs npm python3 php-cli php-sqlite3")
+   fmt.Println("[REPAIR] System tools (Fedora/RHEL): sudo dnf install git golang nodejs npm python3 php-cli php-pdo")
+   fmt.Println("[REPAIR] Playwright/Chromium: reinstall the verified Vulnora package after fixing network access, Node.js 22+, and system library dependencies.")
+   fmt.Println("[INFO] doctor -full only inspects dependencies; it does not install packages.")
+  }
   return errors.New("installation verification failed; review missing dependencies above")
  }
  return nil
