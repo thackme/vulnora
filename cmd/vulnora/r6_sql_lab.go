@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -24,11 +25,15 @@ const r6LabRequestBudget = 15
 // Never promote a generic SQL response differential into a confirmed finding.
 func validateR6SQLLabMode(target, scope, output string, active, authorized bool, maxRequests, maxActive int) error {
 	u, err := url.Parse(target)
-	if err != nil || u == nil ||
-		u.Scheme != "http" || u.Host != "127.0.0.1:18138" ||
+	if err != nil || u == nil {
+		return errors.New("-r6-sql-lab requires a valid loopback HTTP target")
+	}
+	port, portErr := strconv.Atoi(u.Port())
+	if portErr != nil || port < 1 || port > 65535 ||
+		u.Scheme != "http" || u.Hostname() != "127.0.0.1" ||
 		u.EscapedPath() != "/" || u.RawQuery != "" || u.Fragment != "" || u.User != nil ||
 		scope != "path" || !active || !authorized || output == "" {
-		return errors.New("-r6-sql-lab requires exact http://127.0.0.1:18138/ with -scope path -active -authorize-lab and -output")
+		return errors.New("-r6-sql-lab requires http://127.0.0.1:<port>/ with -scope path -active -authorize-lab and -output")
 	}
 	if maxRequests < r6LabRequestBudget || maxActive < r6LabRequestBudget {
 		return fmt.Errorf("-r6-sql-lab needs at least %d available HTTP and active requests with finite limits", r6LabRequestBudget)
