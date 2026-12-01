@@ -1,0 +1,19 @@
+{
+  "id": "r6-bounded-sqlite-lab",
+  "vulnerability_id": "php.sql_injection_bounded_sqlite_lab",
+  "kind": "vulnerability",
+  "name": "Source-attested bounded SQLite query verification",
+  "severity": "medium",
+  "description": "Confirms only a fixed read-only SQL query effect against the owned loopback lab after source integrity and secure control verification. Not generic exploitability.",
+  "remediation": "Use parameterized queries and server-side validation.",
+  "steps": [
+    {
+      "use": "verify.r6_sqlite_lab",
+      "save_as": "verified"
+    }
+  ],
+  "result": {
+    "confirmed_when": "verified",
+    "status": "confirmed"
+  }
+}
