@@ -74,8 +74,8 @@ its installed manifest and MSI product version report `0.100.1`. A later
 stable `1.0.0` can upgrade it normally. Do not retag or overwrite prereleases:
 publish `rc.2` if the first candidate needs a fix.
 
-Use the official GitHub **Publish free verified Vulnora MSI** workflow from
-`main`, with the `v1.0.0-rc.1` tag input. For RC tags only, the workflow can
+Use the unified **Publish Vulnora Release (Windows + Linux)** workflow from
+`main` for `v1.0.0-rc.2` and later RCs. The previous rc.1 was Windows-only. For RC tags only, the workflow can
 create the tag automatically at the verified `main` commit, after the MSI
 signing and installation checks pass. Stable versions still require a
 pre-existing tag. The same protected `release` environment secrets are required. The first RC is a development candidate, not a
@@ -100,13 +100,15 @@ git push origin v1.0.0
 
 ## 4. Publish the release (without paying for Authenticode)
 
-Open GitHub Actions → **Publish free verified Vulnora MSI** (workflow file:
-`.github/workflows/release-free-msi.yml`). Choose `main`, enter
-`v1.0.0`, and approve the protected `release` environment.
+Open GitHub Actions → **Publish Vulnora Release (Windows + Linux)**
+(workflow file: `.github/workflows/release-vulnora.yml`). Choose `main`,
+enter `v1.0.0` (or `v1.0.0-rc.2` for RC testing), and approve the protected
+`release` environment. **Both platform builds must succeed** before a
+single complete Release is published.
 
 After tests, the workflow builds an MSI, creates signed release metadata with
 the protected PFX, checks the signature, installs and removes the MSI in CI, and
-publishes exactly these three assets:
+publishes the three Windows assets along with four Linux assets (DEB, RPM, Linux JSON metadata, Linux CMS signature):
 
 - `Vulnora-Setup-1.0.0-x64.msi`
 - `vulnora-release.json`
@@ -115,7 +117,7 @@ publishes exactly these three assets:
 The manifest is UTF-8 JSON with `repository`, `version`, `filename`, and
 `sha256`. The detached CMS signature authenticates its **exact bytes**.
 
-No GitHub Release exists until this workflow successfully publishes one.
+Release publication is atomic at the workflow level: a draft is published only after both platform jobs pass; the final release is made public only after seven assets are verified. A partially failed draft is not an official public release.
 
 ## 5. Initial trusted installation and subsequent updates
 
