@@ -98,6 +98,7 @@ jobs:
             try {
               & $installedExe version
               if ($LASTEXITCODE -ne 0) { throw 'vulnora version failed outside repo' }
+              if (!(Test-Path (Join-Path $env:ProgramFiles 'Vulnora/config/r3/loopback-8080.json'))) { throw 'MSI missing installed default R3 config' }
               & $installedExe doctor
               if ($LASTEXITCODE -ne 0) { throw 'vulnora doctor failed outside repo' }
             } finally { Pop-Location }
