@@ -51,3 +51,8 @@ jobs:
         run: |
           & .\packaging\windows\test-free-update-metadata.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test metadata signing compatibility with PowerShell 7
+        shell: pwsh
+        run: |
+          & .\packaging\windows\test-free-update-metadata.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
