@@ -85,17 +85,11 @@ func managementDoctor(full bool) error {
    }
    if !dependencyStatus(name){missing=true}
   }
-  versionCmd:=exec.Command("node","-p","process.versions.node.split('.')[0]")
-  if output,err:=versionCmd.Output();err!=nil || strings.TrimSpace(string(output))<"22" {
-   // Parse as a number, not a lexicographic version.
-   if err!=nil {fmt.Println("[MISSING] Node.js 22+");missing=true
-   }else{ var major int; _,_ = fmt.Sscanf(strings.TrimSpace(string(output)),"%d",&major)
-    if major<22 {fmt.Printf("[INCOMPATIBLE] Node.js %d; Playwright needs 22+\\n",major);missing=true}
-   }
-  }else{
-   var major int
-   _,_ = fmt.Sscanf(strings.TrimSpace(string(output)),"%d",&major)
-   if major<22 {fmt.Printf("[INCOMPATIBLE] Node.js %d; Playwright needs 22+\\n",major);missing=true}
+  nodeVersion, nodeErr := exec.Command("node","-p","process.versions.node.split('.')[0]").Output()
+  major, parseErr := strconv.Atoi(strings.TrimSpace(string(nodeVersion)))
+  if nodeErr!=nil || parseErr!=nil || major<22 {
+   fmt.Printf("[INCOMPATIBLE] Node.js 22+ is required by Playwright (detected: %s)\n",strings.TrimSpace(string(nodeVersion)))
+   missing=true
   }
   if _,err:=os.Stat(filepath.Join(installationRoot(),"source","node_modules","playwright"));err!=nil {
    fmt.Println("[MISSING] local Playwright package (source/node_modules/playwright)");missing=true
