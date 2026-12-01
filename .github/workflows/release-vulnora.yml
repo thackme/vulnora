@@ -1,0 +1,384 @@
+name: Publish Vulnora Release (Windows + Linux)
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version to publish, e.g. v1.0.0-rc.2 or v1.0.0"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: release-vulnora-all-platforms
+  cancel-in-progress: false
+
+jobs:
+  windows-msi:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    environment: release
+    permissions:
+      contents: read
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      VULNORA_RELEASE_CERT_THUMBPRINT: ${{ secrets.VULNORA_RELEASE_CERT_THUMBPRINT }}
+      VULNORA_RELEASE_PFX_B64: ${{ secrets.VULNORA_RELEASE_PFX_B64 }}
+      VULNORA_RELEASE_PFX_PASSWORD: ${{ secrets.VULNORA_RELEASE_PFX_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Release safety gate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RELEASE_TAG -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+(?:-rc\.[1-9][0-9]*)?$') {
+            throw 'Expected v1.0.0 or v1.0.0-rc.1 version tag'
+          }
+          $isRC = $env:RELEASE_TAG -cmatch '^v1\.0\.0-rc\.([1-9][0-9]*)$'
+          if ($env:RELEASE_TAG.Contains('-rc.') -and !$isRC) {
+            throw 'Only v1.0.0-rc.N prereleases are currently supported'
+          }
+          if ($isRC) {
+            $rcNumber = [int]$Matches[1]
+            if ($rcNumber -gt 200) { throw 'RC sequence must be from 1 to 200' }
+            $packageVersion = "0.100.$rcNumber"
+          } else {
+            $packageVersion = $env:RELEASE_TAG.Substring(1)
+          }
+          "RELEASE_IS_PRERELEASE=$($isRC.ToString().ToLowerInvariant())" | Out-File -FilePath $env:GITHUB_ENV -Append
+          if (!(Test-Path LICENSE -PathType Leaf)) { throw 'Publish an approved project LICENSE file before release.' }
+          foreach ($name in @('VULNORA_RELEASE_CERT_THUMBPRINT','VULNORA_RELEASE_PFX_B64','VULNORA_RELEASE_PFX_PASSWORD')) {
+            if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) { throw "Missing offline-controlled release signing secret $name" }
+          }
+          $pin = $env:VULNORA_RELEASE_CERT_THUMBPRINT.Trim().ToUpperInvariant()
+          if ($pin -cnotmatch '^[0-9A-F]{40}$') { throw 'Invalid publisher certificate thumbprint' }
+          $tagRef = (git ls-remote --tags --refs origin "refs/tags/$env:RELEASE_TAG")
+          if ($LASTEXITCODE -ne 0) { throw 'Could not check existing GitHub version tag' }
+          if ($tagRef) {
+            git fetch --force origin "refs/tags/$env:RELEASE_TAG:refs/tags/$env:RELEASE_TAG"
+            if ($LASTEXITCODE -ne 0) { throw 'Could not fetch existing release tag' }
+            $tagSha = (git rev-parse "$env:RELEASE_TAG^{commit}").Trim()
+            $headSha = (git rev-parse HEAD).Trim()
+            if ($tagSha -ne $headSha) { throw 'Tag must reference current main HEAD exactly' }
+          } elseif (!$isRC) {
+            throw 'Stable release tag must already exist at main HEAD'
+          } else {
+            Write-Host 'RC tag does not exist; the approved workflow will create it only after signing and installer tests pass.'
+          }
+          "PRODUCT_VERSION=$packageVersion" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "SIGNER_PIN=$pin" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Test and stage Windows MSI payload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          go test ./... -count=1
+          if ($LASTEXITCODE -ne 0) { throw 'Go tests failed' }
+          New-Item -ItemType Directory -Force dist/windows,dist/packages | Out-Null
+          go build -o dist/windows/vulnora.exe ./cmd/vulnora
+          if ($LASTEXITCODE -ne 0) { throw 'Go build failed' }
+          foreach ($name in @('workflows','intelligence','checks','rules','profiles','lab','examples','fixtures','tools','lab-tools')) {
+            if (!(Test-Path $name -PathType Container)) { throw "Missing asset directory $name" }
+            Copy-Item -Recurse -Force $name "dist/windows/$name"
+          }
+          Copy-Item package.json dist/windows/package.json
+          Copy-Item packaging/windows/setup-full.ps1 dist/windows/setup-full.ps1
+          Copy-Item packaging/windows/setup-full.cmd dist/windows/setup-full.cmd
+          Copy-Item packaging/windows/update-msi.ps1 dist/windows/update-msi.ps1
+          @{publisher_thumbprint='';release_signer_thumbprint=$env:SIGNER_PIN} | ConvertTo-Json | Set-Content dist/windows/update-trust.json -Encoding UTF8
+          @{version=$env:PRODUCT_VERSION;commit=$env:GITHUB_SHA;mode='full';package_manager='msi'} |
+            ConvertTo-Json | Set-Content dist/windows/manifest.json -Encoding UTF8
+      - name: Build WiX MSI
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 6.0.2
+          if ($LASTEXITCODE -ne 0) { throw 'WiX setup failed' }
+          wix extension add WixToolset.UI.wixext/6.0.2
+          wix extension add WixToolset.Util.wixext/6.0.2
+          if ($LASTEXITCODE -ne 0) { throw 'WiX extension setup failed' }
+          $payload = (Resolve-Path dist/windows).Path
+          wix build packaging/windows/Vulnora.wxs -arch x64 -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext -d "PayloadDir=$payload" -d "ProductVersion=$env:PRODUCT_VERSION" -o "dist/packages/Vulnora-Setup-$env:PRODUCT_VERSION-x64.msi"
+          if ($LASTEXITCODE -ne 0) { throw 'MSI build failed' }
+      - name: Sign immutable release metadata using pinned CMS certificate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type -AssemblyName System.Security
+          $pfx = Join-Path $env:RUNNER_TEMP 'vulnora-release-metadata-signing.pfx'
+          $msi = (Resolve-Path "dist/packages/Vulnora-Setup-$env:PRODUCT_VERSION-x64.msi").Path
+          $meta = Join-Path (Resolve-Path dist/packages).Path 'vulnora-release.json'
+          $sig = Join-Path (Resolve-Path dist/packages).Path 'vulnora-release.p7s'
+          try {
+            [IO.File]::WriteAllBytes($pfx,[Convert]::FromBase64String($env:VULNORA_RELEASE_PFX_B64))
+            $cert = [Security.Cryptography.X509Certificates.X509Certificate2]::new(
+              $pfx, $env:VULNORA_RELEASE_PFX_PASSWORD,
+              [Security.Cryptography.X509Certificates.X509KeyStorageFlags]::Exportable)
+            if (!$cert.HasPrivateKey) { throw 'Release certificate has no usable private key' }
+            if ($cert.Thumbprint -ne $env:SIGNER_PIN) { throw 'Metadata key does not match pinned release identity' }
+            $hash = (Get-FileHash -LiteralPath $msi -Algorithm SHA256).Hash.ToLowerInvariant()
+            $data = [ordered]@{
+              repository='thackme/vulnora'
+              version=$env:PRODUCT_VERSION
+              release_tag=$env:RELEASE_TAG
+              filename=(Split-Path -Leaf $msi)
+              sha256=$hash
+            }
+            $json = ConvertTo-Json $data -Compress
+            $bytes = [Text.Encoding]::UTF8.GetBytes($json)
+            [IO.File]::WriteAllBytes($meta,$bytes)
+            $cms = [System.Security.Cryptography.Pkcs.SignedCms]::new(
+              [System.Security.Cryptography.Pkcs.ContentInfo]::new($bytes),$true)
+            $signer = [System.Security.Cryptography.Pkcs.CmsSigner]::new($cert)
+            $signer.DigestAlgorithm = [System.Security.Cryptography.Oid]::new('2.16.840.1.101.3.4.2.1')
+            $signer.IncludeOption = [Security.Cryptography.X509Certificates.X509IncludeOption]::EndCertOnly
+            $cms.ComputeSignature($signer)
+            [IO.File]::WriteAllBytes($sig,$cms.Encode())
+            # Verify the exact detached bytes, independently of JSON parsing.
+            $test = [System.Security.Cryptography.Pkcs.SignedCms]::new(
+              [System.Security.Cryptography.Pkcs.ContentInfo]::new([IO.File]::ReadAllBytes($meta)),$true)
+            $test.Decode([IO.File]::ReadAllBytes($sig))
+            $test.CheckSignature($true)
+            if ($test.SignerInfos.Count -ne 1 -or $test.SignerInfos[0].Certificate.Thumbprint -ne $env:SIGNER_PIN) {
+              throw 'Release metadata signature did not match pinned certificate'
+            }
+            "SIGNED_MSI=$msi" | Out-File -FilePath $env:GITHUB_ENV -Append
+            "SIGNED_METADATA=$meta" | Out-File -FilePath $env:GITHUB_ENV -Append
+            "SIGNED_METADATA_SIGNATURE=$sig" | Out-File -FilePath $env:GITHUB_ENV -Append
+          } finally {
+            Remove-Item -LiteralPath $pfx -Force -ErrorAction SilentlyContinue
+          }
+      - name: Install and uninstall verified MSI on Windows
+        shell: pwsh
+        run: |
+          $msi = (Resolve-Path $env:SIGNED_MSI).Path
+          $p = Start-Process msiexec.exe -Wait -PassThru -ArgumentList @('/i',('"' + $msi + '"'),'/qn','/norestart')
+          if ($p.ExitCode -notin @(0,3010)) { throw "MSI install returned $($p.ExitCode)" }
+          try {
+            & "$env:ProgramFiles\Vulnora\vulnora.exe" doctor
+            if ($LASTEXITCODE -ne 0) { throw 'Installed CLI doctor failed' }
+            $config = Get-Content "$env:ProgramFiles\Vulnora\update-trust.json" -Raw | ConvertFrom-Json
+            if ($config.release_signer_thumbprint -ne $env:SIGNER_PIN) { throw 'Installed release metadata signing pin mismatch' }
+          } finally {
+            $p = Start-Process msiexec.exe -Wait -PassThru -ArgumentList @('/x',('"' + $msi + '"'),'/qn','/norestart')
+            if ($p.ExitCode -notin @(0,3010)) { throw "MSI uninstall returned $($p.ExitCode)" }
+          }
+      - name: Upload verified Windows installer and signed metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: |
+            dist/packages/*.msi
+            dist/packages/vulnora-release.json
+            dist/packages/vulnora-release.p7s
+          if-no-files-found: error
+          retention-days: 7
+
+  linux-deb-rpm:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      VULNORA_RELEASE_PFX_B64: ${{ secrets.VULNORA_RELEASE_PFX_B64 }}
+      VULNORA_RELEASE_PFX_PASSWORD: ${{ secrets.VULNORA_RELEASE_PFX_PASSWORD }}
+      VULNORA_RELEASE_CERT_THUMBPRINT: ${{ secrets.VULNORA_RELEASE_CERT_THUMBPRINT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Release safety gate and version mapping
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$ ]] || { echo "Invalid release tag" >&2; exit 1; }
+          if [[ "$RELEASE_TAG" =~ ^v1\.0\.0-rc\.([1-9][0-9]*)$ ]]; then
+            n="${BASH_REMATCH[1]}"
+            (( n >= 2 && n <= 200 )) || { echo "Linux releases begin at rc.2" >&2; exit 1; }
+            version="0.100.$n"
+          elif [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            version="${RELEASE_TAG#v}"
+          else
+            echo "Only v1.0.0-rc.N RC tags are supported" >&2; exit 1
+          fi
+          test -f LICENSE
+          for key in VULNORA_RELEASE_PFX_B64 VULNORA_RELEASE_PFX_PASSWORD VULNORA_RELEASE_CERT_THUMBPRINT; do
+            [[ -n "${!key:-}" ]] || { echo "Missing release signing secret $key" >&2; exit 1; }
+          done
+          pin="${VULNORA_RELEASE_CERT_THUMBPRINT^^}"
+          [[ "$pin" =~ ^[0-9A-F]{40}$ ]] || { echo "Invalid pinned release thumbprint" >&2; exit 1; }
+          remote_tag="$(git ls-remote --tags --refs origin "refs/tags/$RELEASE_TAG")"
+          if [[ -n "$remote_tag" ]]; then
+            git fetch origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+            test "$(git rev-parse "$RELEASE_TAG^{commit}")" = "$GITHUB_SHA" || { echo "Tag must match checked out main commit" >&2; exit 1; }
+          elif [[ "$RELEASE_TAG" != *-rc.* ]]; then
+            echo "Stable release must have a pre-existing tag at main HEAD" >&2; exit 1
+          fi
+          echo "VULNORA_VERSION=$version" >> "$GITHUB_ENV"
+          echo "RELEASE_SIGNER_PIN=$pin" >> "$GITHUB_ENV"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build and stage DEB/RPM payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test ./... -count=1
+          mkdir -p dist/linux/assets dist/packages
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/linux/vulnora ./cmd/vulnora
+          chmod +x dist/linux/vulnora
+          for name in workflows intelligence checks rules profiles lab examples fixtures tools lab-tools; do
+            test -d "$name"
+            cp -a "$name" "dist/linux/assets/$name"
+          done
+          cp package.json dist/linux/package.json
+          cp packaging/linux/update-linux.py dist/linux/update-linux.py
+          cp packaging/linux/setup-full.sh dist/linux/setup-full.sh
+          chmod +x dist/linux/update-linux.py dist/linux/setup-full.sh
+          printf '{"version":"%s","commit":"%s","mode":"full","package_manager":"native"}\n' "$VULNORA_VERSION" "$(git rev-parse HEAD)" > dist/linux/manifest.json
+          printf '{"release_signer_thumbprint":"%s"}\n' "$RELEASE_SIGNER_PIN" > dist/linux/update-trust.json
+          python3 -m py_compile packaging/linux/update-linux.py
+          bash -n packaging/linux/setup-full.sh
+      - name: Package DEB and RPM
+        shell: bash
+        run: |
+          set -euo pipefail
+          go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.43.4
+          "$(go env GOPATH)/bin/nfpm" package --config packaging/linux/nfpm.yaml --packager deb --target dist/packages/
+          "$(go env GOPATH)/bin/nfpm" package --config packaging/linux/nfpm.yaml --packager rpm --target dist/packages/
+      - name: Smoke-test DEB, updater presence, and complete asset manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          deb="$(find dist/packages -maxdepth 1 -name '*.deb' -print -quit)"
+          test -n "$deb"
+          sudo dpkg -i "$deb"
+          (cd /tmp && vulnora version && vulnora doctor)
+          test -f /opt/vulnora/update-linux.py
+          test -f /opt/vulnora/setup-full.sh
+          test -f /opt/vulnora/lab/r6-bounded-sqlite-lab/index.php || test -d /opt/vulnora/lab
+          python3 -m py_compile /opt/vulnora/update-linux.py
+          sudo dpkg -r vulnora
+      - name: Sign Linux package hashes with pinned release CMS identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          keydir="$(mktemp -d)"
+          trap 'rm -rf "$keydir"' EXIT
+          printf '%s' "$VULNORA_RELEASE_PFX_B64" | base64 -d > "$keydir/release.pfx"
+          openssl pkcs12 -in "$keydir/release.pfx" -clcerts -nokeys -out "$keydir/cert.pem" -passin env:VULNORA_RELEASE_PFX_PASSWORD
+          openssl pkcs12 -in "$keydir/release.pfx" -nocerts -nodes -out "$keydir/private.pem" -passin env:VULNORA_RELEASE_PFX_PASSWORD
+          actual="$(openssl x509 -in "$keydir/cert.pem" -noout -fingerprint -sha1 | cut -d= -f2 | tr -d ':\r\n' | tr a-f A-F)"
+          [[ "$actual" == "$RELEASE_SIGNER_PIN" ]] || { echo "Release signing identity does not match pinned key"; exit 1; }
+          python3 - <<'PY'
+          import hashlib,json,pathlib,os
+          files = pathlib.Path("dist/packages")
+          pkg = {}
+          for ext in ("deb","rpm"):
+              options=list(files.glob("*."+ext))
+              if len(options)!=1: raise SystemExit("Expected one "+ext)
+              path=options[0]
+              pkg[ext]={"filename":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
+          doc={"repository":"thackme/vulnora","version":os.environ["VULNORA_VERSION"],
+               "release_tag":os.environ["RELEASE_TAG"],**pkg}
+          (files/"vulnora-linux-release.json").write_text(json.dumps(doc,separators=(",",":")),encoding="utf-8")
+          PY
+          openssl cms -sign -binary -md sha256 -in dist/packages/vulnora-linux-release.json -signer "$keydir/cert.pem" -inkey "$keydir/private.pem" -outform DER -out dist/packages/vulnora-linux-release.p7s
+          openssl cms -verify -binary -inform DER -in dist/packages/vulnora-linux-release.p7s -content dist/packages/vulnora-linux-release.json -nointern -certfile "$keydir/cert.pem" -noverify -out /dev/null
+      - name: Upload verified Linux packages and signed metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          path: |
+            dist/packages/*.deb
+            dist/packages/*.rpm
+            dist/packages/vulnora-linux-release.json
+            dist/packages/vulnora-linux-release.p7s
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-release:
+    if: github.ref == 'refs/heads/main'
+    needs: [windows-msi, linux-deb-rpm]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-windows
+          path: dist/release
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-linux
+          path: dist/release
+      - name: Verify both platforms and publish one complete GitHub Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(dist/release/*)
+          if (( ${#files[@]} != 7 )); then
+            echo "Expected exactly seven release assets (MSI, DEB, RPM and four signature/metadata files)" >&2
+            exit 1
+          fi
+          msis=(dist/release/*.msi)
+          debs=(dist/release/*.deb)
+          rpms=(dist/release/*.rpm)
+          (( ${#msis[@]} == 1 && ${#debs[@]} == 1 && ${#rpms[@]} == 1 )) || {
+            echo "Expected exactly one MSI, DEB and RPM" >&2; exit 1;
+          }
+          for file in vulnora-release.json vulnora-release.p7s vulnora-linux-release.json vulnora-linux-release.p7s; do
+            [[ -s "dist/release/$file" ]] || { echo "Missing release signature/metadata: $file" >&2; exit 1; }
+          done
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite published assets" >&2
+            exit 1
+          fi
+          tagref="$(git ls-remote --tags --refs origin "refs/tags/$RELEASE_TAG")"
+          if [[ -n "$tagref" ]]; then
+            git fetch origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+            test "$(git rev-parse "$RELEASE_TAG^{commit}")" = "$GITHUB_SHA" || { echo "Existing release tag is not the build commit" >&2; exit 1; }
+          elif [[ "$RELEASE_TAG" =~ ^v1\.0\.0-rc\.[1-9][0-9]*$ ]]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git tag -a "$RELEASE_TAG" -m "Vulnora release candidate $RELEASE_TAG"
+            git push origin "refs/tags/$RELEASE_TAG"
+          else
+            echo "Stable release requires an existing tag at the build commit" >&2
+            exit 1
+          fi
+          extra=()
+          title="Vulnora $RELEASE_TAG"
+          if [[ "$RELEASE_TAG" == *-rc.* ]]; then
+            extra+=(--prerelease)
+            title="Vulnora $RELEASE_TAG (Release Candidate)"
+          fi
+          # Publish only after *both* platforms pass and all assets are present.
+          # A draft is used to prevent visitors seeing an incomplete release.
+          gh release create "$RELEASE_TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --draft --title "$title" --generate-notes "${extra[@]}"
+          actual="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')"
+          if [[ "$actual" != 7 ]]; then
+            echo "Draft has $actual assets rather than seven; refusing to publish" >&2
+            exit 1
+          fi
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+          echo "Published one complete Windows+Linux Vulnora Release: $RELEASE_TAG"

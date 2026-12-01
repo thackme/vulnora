@@ -57,14 +57,15 @@ Do not run `apt autoremove` as a dependency repair shortcut.
 ## Publishing Linux RC packages
 
 1. Merge and verify the Linux updater + packaging changes.
-2. Publish the next Windows RC with the protected free MSI workflow
-   (for example v1.0.0-rc.2, which maps to numeric package version 0.100.2).
-3. Run the protected **Publish verified Vulnora Linux packages** GitHub
-   Actions workflow from main with that exact existing tag.
-4. This Linux workflow checks out the immutable tag source, runs Go tests,
-   builds DEB/RPM, tests a DEB install, signs the SHA256 metadata with the
-   protected release certificate, and attaches assets to the existing Release.
-5. Do not reuse or overwrite RC assets. Publish rc.3 for subsequent changes.
+2. Run **Publish Vulnora Release (Windows + Linux)** from `main` with
+   `v1.0.0-rc.2` (which maps to numeric package version `0.100.2`).
+3. The unified workflow builds/tests MSI and DEB/RPM, signs their release
+   metadata, and collects all seven release assets before publishing.
+4. If either platform fails, **no GitHub Release is published**.
+5. The approved workflow creates a missing RC tag after both builds pass,
+   then publishes a draft with all assets and makes it public after checking
+   that all seven uploaded correctly. Never overwrite a published release:
+   use `rc.3` for further fixes.
 
 v1.0.0-rc.1 was published before Linux release support and remains
 Windows-only. The Linux workflow refuses to backfill it with a different source.
