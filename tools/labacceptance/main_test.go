@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"net"
@@ -47,27 +48,39 @@ func TestLocalPHPAllFiveAreas(t *testing.T) {
 	}
 	port := ln.Addr().(*net.TCPAddr).Port
 	ln.Close()
-	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, php, "-S", "127.0.0.1:"+strconvI(port), "-t", fixture)
-	cmd.Env = append(os.Environ(), "PHP_CLI_SERVER_WORKERS=1")
+	// PHP_CLI_SERVER_WORKERS is not supported on Windows. For this local
+	// single-client test a worker setting is not needed on any platform.
+	// Preserve the environment but strip a caller-supplied workers setting.
+	for _, item := range os.Environ() {
+		if !strings.HasPrefix(strings.ToUpper(item), "PHP_CLI_SERVER_WORKERS=") {
+			cmd.Env = append(cmd.Env, item)
+		}
+	}
+	var phpOutput bytes.Buffer
+	cmd.Stdout = &phpOutput
+	cmd.Stderr = &phpOutput
 	if err = cmd.Start(); err != nil {
 		t.Fatal(err)
 	}
 	defer func() { _ = cmd.Process.Kill(); _ = cmd.Wait() }()
 	base := "http://127.0.0.1:" + strconvI(port)
 	ready := false
-	for i := 0; i < 60; i++ {
-		time.Sleep(75 * time.Millisecond)
-		res, e := http.Get(base + "/index.php?area=runtime")
+	client := &http.Client{Timeout: 500 * time.Millisecond}
+	deadline := time.Now().Add(12 * time.Second)
+	for time.Now().Before(deadline) {
+		res, e := client.Get(base + "/index.php?area=runtime")
 		if e == nil {
 			res.Body.Close()
 			ready = true
 			break
 		}
+		time.Sleep(100 * time.Millisecond)
 	}
 	if !ready {
-		t.Fatal("PHP fixture did not start")
+		t.Fatalf("PHP fixture did not start (%s): %s", php, phpOutput.String())
 	}
 	jar, _ := cookiejar.New(nil)
 	r := &runner{base: base, client: &http.Client{Timeout: 3 * time.Second, Jar: jar}, limit: 22}
