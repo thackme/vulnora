@@ -23,6 +23,9 @@ try {
  $script = Join-Path $folder 'update-msi.ps1'
  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script -Action VerifyMetadata -MetadataFile $metadata -SignatureFile $signature
  if ($LASTEXITCODE -ne 0) { throw 'Valid signed metadata was rejected' }
+ # Expected subprocess failures write to stderr; prevent PowerShell 5.1
+ # ErrorActionPreference=Stop from converting that output into a terminating error.
+ $ErrorActionPreference = 'Continue'
  # Modifying one byte after signing MUST fail.
  [IO.File]::WriteAllBytes($metadata,[Text.Encoding]::UTF8.GetBytes($json.Replace('"version":"1.0.1"','"version":"1.0.2"')))
  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script -Action VerifyMetadata -MetadataFile $metadata -SignatureFile $signature 2>$null
@@ -32,6 +35,7 @@ try {
  @{release_signer_thumbprint=('0'*40);publisher_thumbprint=''} | ConvertTo-Json | Set-Content (Join-Path $folder 'update-trust.json') -Encoding UTF8
  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script -Action VerifyMetadata -MetadataFile $metadata -SignatureFile $signature 2>$null
  if ($LASTEXITCODE -eq 0) { throw 'Signature signed by an unpinned key was accepted' }
+ $ErrorActionPreference = 'Stop'
  Write-Host 'PASS: valid signed metadata accepted; tampering and untrusted signer rejected.'
 } finally {
  if ($cert) { Remove-Item -LiteralPath ("Cert:\CurrentUser\My\" + $cert.Thumbprint) -ErrorAction SilentlyContinue }
