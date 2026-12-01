@@ -65,9 +65,6 @@ contents:
   - src: ./dist/linux/assets/fixtures/
     dst: /opt/vulnora/fixtures/
     type: tree
-  - src: ./dist/linux/assets/lab-tools/
-    dst: /opt/vulnora/lab-tools/
-    type: tree
   - src: ./dist/linux/assets/tools/
     dst: /opt/vulnora/tools/
     type: tree
