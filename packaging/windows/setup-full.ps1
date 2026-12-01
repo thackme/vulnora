@@ -13,7 +13,19 @@ if (-not (Assert-Administrator)) {
     if ($NoElevation) { throw 'Administrator rights are required for system-level dependencies.' }
     $args = '-NoProfile -ExecutionPolicy Bypass -File "' + $PSCommandPath + '" -NoElevation'
     $process = Start-Process powershell.exe -Verb RunAs -Wait -PassThru -ArgumentList $args
-    if ($process.ExitCode -ne 0) { throw "Elevated dependency installation failed (exit $($process.ExitCode))." }
+    if ($process.ExitCode -ne 0) {
+        $logRoot = Join-Path $env:ProgramData 'Vulnora\logs'
+        $latestLog = Get-ChildItem -LiteralPath $logRoot -Filter 'full-setup-*.log' -File -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        if ($latestLog) {
+            Write-Host ('[FAILED] Full dependency setup log: ' + $latestLog.FullName)
+            Write-Host '--- Last 60 lines of the elevated setup ---'
+            Get-Content -LiteralPath $latestLog.FullName -Tail 60
+        } else {
+            Write-Warning ('No full-setup log found under ' + $logRoot + '. The elevated process may have failed before initialization.')
+        }
+        throw "Elevated dependency installation failed (exit $($process.ExitCode)); see the log and error above."
+    }
     exit 0
 }
 
