@@ -214,6 +214,8 @@ jobs:
           sudo apt-get install -y ./dist/packages/*.deb
           (cd /tmp && vulnora version && vulnora doctor)
           test -f /opt/vulnora/workflows/r6-bounded-sqlite-lab.json
+          test -f /opt/vulnora/config/r3/loopback-8080.json
+          (cd /tmp && vulnora plan > /dev/null)
           sudo dpkg -r vulnora
           test ! -e /usr/bin/vulnora
       - name: Upload Linux packages
