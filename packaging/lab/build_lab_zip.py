@@ -6,14 +6,14 @@ import subprocess
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-INCLUDED = ("lab/", "lab-tools/", "start_lab.bat", "start_lab.sh")
+INCLUDED = ("lab/", "lab-tools/Reset-R3Lab.ps1", "start_lab.bat", "start_lab.sh")
 EXCLUDED = ("/__pycache__/", "/.pytest_cache/",)
 
 def build(output: pathlib.Path) -> None:
     names = subprocess.check_output(
-        ["git", "-C", str(ROOT), "ls-files", "-z", "--", "lab", "lab-tools", "start_lab.bat", "start_lab.sh"]
+        ["git", "-C", str(ROOT), "ls-files", "-z", "--", "lab", "lab-tools/Reset-R3Lab.ps1", "start_lab.bat", "start_lab.sh"]
     ).decode("utf-8").split("\0")
-    entries = sorted({name for name in names if name and (name.startswith(INCLUDED[:2]) or name in INCLUDED[2:])})
+    entries = sorted({name for name in names if name and (name.startswith("lab/") or name in INCLUDED[1:])})
     if not entries or not {"lab/index.php", "start_lab.bat", "start_lab.sh"}.issubset(entries):
         raise SystemExit("Required lab source files missing")
     output.parent.mkdir(parents=True, exist_ok=True)
