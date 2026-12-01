@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/operations/contract"
 )
 
 // ContextForMarker is a conservative, non-executing lexical classification of
