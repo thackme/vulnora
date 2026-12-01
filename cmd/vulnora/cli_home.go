@@ -2,33 +2,52 @@ package main
 
 import (
 	"bufio"
+	"crypto/rand"
 	"fmt"
 	"io"
+	"math/big"
 	"net/url"
 	"os"
+	"path/filepath"
+	"strconv"
 	"strings"
+	"time"
 )
 
-// cliHelp prints concise guidance without altering any existing command flags.
+var cliBanners = []string{
+	" __     __ _   _ _     _   _  ___  ____      _\n \\ \\   / /| | | | |   | \\ | |/ _ \\|  _ \\    / \\\n  \\ \\ / / | | | | |   |  \\| | | | | |_) |  / _ \\\n   \\ V /  | |_| | |___| |\\  | |_| |  _ <  / ___ \\\n    \\_/    \\___/|_____|_| \\_|\\___/|_| \\_\\/_/   \\_\\",
+	"╦  ╦╦ ╦╦  ╔╗╔╔═╗╦═╗╔═╗\n╚╗╔╝║ ║║  ║║║║ ║╠╦╝╠═╣\n ╚╝ ╚═╝╩═╝╝╚╝╚═╝╩╚═╩ ╩",
+	" _    _  _  _     _  _   __   ___    __\n| |  | || || |   | \\| | /  \\ | _ \\  /  \\\n \\ \\/ /| || || |__ | .  || () ||   / | () |\n  \\__/  \\__/ |____||_|\\_| \\__/ |_|_\\  \\__/",
+	"+--------------------------------------------------+\n|     V  U  L  N  O  R  A                         |\n|    PHP VULNERABILITY & EXPLOITABILITY SCANNER     |\n+--------------------------------------------------+",
+}
+
+// cliBannerIndex uses an OS-provided random value once per interactive launch.
+// Never output the banner to scripted commands, reports or redirected streams.
+func cliBannerIndex() int {
+	n, err := rand.Int(rand.Reader, big.NewInt(int64(len(cliBanners))))
+	if err != nil {
+		return 0
+	}
+	return int(n.Int64())
+}
+
 func cliHelp(out io.Writer) {
 	fmt.Fprintln(out, "VULNORA | PHP vulnerability and exploitability assessment")
 	fmt.Fprintln(out, "")
 	fmt.Fprintln(out, "USAGE")
 	fmt.Fprintln(out, "  vulnora                         Interactive menu when run in a terminal")
 	fmt.Fprintln(out, "  vulnora scan -u URL             Scope-limited passive scan")
-	fmt.Fprintln(out, "  vulnora scan -u URL -active -authorize-lab   Approved, bounded active lab scan")
-	fmt.Fprintln(out, "  vulnora doctor [-full]          Validate installation and optional toolchain")
-	fmt.Fprintln(out, "  vulnora version                 Installed version and platform")
-	fmt.Fprintln(out, "  vulnora check-update [--prerelease]  Check verified package updates")
-	fmt.Fprintln(out, "  vulnora update [--prerelease]   Update using the verified native package manager")
-	fmt.Fprintln(out, "  vulnora evidence-report ...     Offline evidence summary")
-	fmt.Fprintln(out, "  vulnora list                    List installed definitions")
-	fmt.Fprintln(out, "  vulnora plan                    Plan applicable checks")
-	fmt.Fprintln(out, "  vulnora help advanced           Detailed legacy command reference")
+	fmt.Fprintln(out, "  vulnora scan -u URL -active -authorize-lab   Approved, bounded lab scan")
+	fmt.Fprintln(out, "  vulnora doctor [-full]          Validate installed assets and dependencies")
+	fmt.Fprintln(out, "  vulnora version                 Version, build and platform")
+	fmt.Fprintln(out, "  vulnora check-update            Check signed updates")
+	fmt.Fprintln(out, "  vulnora update                  Install a verified release using package manager")
+	fmt.Fprintln(out, "  vulnora evidence-report ...     Offline JSON, Markdown and HTML reporting")
+	fmt.Fprintln(out, "  vulnora list                    List legacy checks")
+	fmt.Fprintln(out, "  vulnora plan -workflows DIR     Inspect auto-discovered workflows")
+	fmt.Fprintln(out, "  vulnora help advanced           Full command reference")
 	fmt.Fprintln(out, "")
-	fmt.Fprintln(out, "NOTES")
-	fmt.Fprintln(out, "  MSI updates use the verified Windows installer; Linux DEB/RPM updates use APT/DNF.")
-	fmt.Fprintln(out, "  Active checks require explicit authorization. Reports do not export cookies or response bodies.")
+	fmt.Fprintln(out, "Active checks require explicit authorization. Reports redact sensitive evidence.")
 }
 
 func cliTTY() bool {
@@ -42,65 +61,334 @@ func cliScanTarget(raw string) (string, error) {
 		return "", fmt.Errorf("target URL is required")
 	}
 	parsed, err := url.Parse(target)
-	if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") || parsed.Host == "" || parsed.User != nil {
-		return "", fmt.Errorf("enter an http:// or https:// URL with a hostname and no embedded credentials")
+	if err != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") ||
+		parsed.Host == "" || parsed.User != nil || parsed.Fragment != "" {
+		return "", fmt.Errorf("enter an http:// or https:// URL with a hostname and no embedded credentials or fragment")
 	}
 	return target, nil
 }
 
-// cliHome has no hidden network requests, does not collect secrets, and only
-// dispatches the same existing commands used by scripted invocations.
-func cliHome(in io.Reader, out io.Writer, interactive bool, dispatch func([]string) error) error {
-	cliHelp(out)
-	if !interactive {
-		return nil
+type cliSession struct {
+	scope      string
+	maxPages   int
+	maxRequests int
+	maxActive  int
+	timeout    string
+	sessionEnv string
+	outputDir  string
+}
+
+func cliDefaults() cliSession {
+	return cliSession{scope: "path", maxPages: 20, maxRequests: 120, maxActive: 20, timeout: "10s", outputDir: "."}
+}
+
+type cliMenu struct {
+	reader   *bufio.Reader
+	out      io.Writer
+	keys     bool
+	banner   string
+	dispatch func([]string) error
+	cfg      cliSession
+}
+
+func (m *cliMenu) line(prompt string) (string, error) {
+	fmt.Fprint(m.out, prompt)
+	value, err := m.reader.ReadString('\n')
+	if err == io.EOF && value != "" {
+		return strings.TrimSpace(value), nil
 	}
-	reader := bufio.NewScanner(in)
+	return strings.TrimSpace(value), err
+}
+
+func (m *cliMenu) ask(prompt, defaultValue string) (string, error) {
+	if defaultValue != "" {
+		prompt += " [" + defaultValue + "]"
+	}
+	v, err := m.line(prompt + ": ")
+	if err != nil {
+		return "", err
+	}
+	if v == "" {
+		return defaultValue, nil
+	}
+	return v, nil
+}
+
+func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error) {
+	selected := 0
 	for {
-		fmt.Fprintln(out, "")
-		fmt.Fprintln(out, "QUICK ACTIONS")
-		fmt.Fprintln(out, "  [1] Scan target (passive)")
-		fmt.Fprintln(out, "  [2] Check installation")
-		fmt.Fprintln(out, "  [3] Full dependency check")
-		fmt.Fprintln(out, "  [4] Version")
-		fmt.Fprintln(out, "  [5] Check for updates")
-		fmt.Fprintln(out, "  [6] Detailed command reference")
-		fmt.Fprintln(out, "  [0] Exit")
-		fmt.Fprint(out, "Choose: ")
-		if !reader.Scan() {
-			return reader.Err()
+		if m.keys {
+			// In TTY mode, arrow movement redraws the selected menu. Never use
+			// terminal control sequences for redirected/noninteractive output.
+			fmt.Fprint(m.out, "\x1b[2J\x1b[H")
 		}
-		choice := strings.TrimSpace(reader.Text())
-		var args []string
-		switch choice {
-		case "0", "q", "quit", "exit":
-			return nil
-		case "1":
-			fmt.Fprint(out, "Authorized target URL: ")
-			if !reader.Scan() { return reader.Err() }
-			target, err := cliScanTarget(reader.Text())
-			if err != nil {
-				fmt.Fprintf(out, "Input error: %v\n", err)
-				continue
+		if banner {
+			fmt.Fprintln(m.out, m.banner)
+			fmt.Fprintln(m.out, "PHP vulnerability & exploitability assessment")
+			fmt.Fprintln(m.out)
+		}
+		fmt.Fprintln(m.out, title)
+		for i, entry := range entries {
+			prefix := "  "
+			if m.keys && i == selected {
+				prefix = "> "
 			}
-			args = []string{"scan", "-u", target}
-			fmt.Fprintln(out, "Starting passive scan; active probes are not enabled.")
-		case "2":
-			args = []string{"doctor"}
-		case "3":
-			args = []string{"doctor", "-full"}
-		case "4":
-			args = []string{"version"}
-		case "5":
-			args = []string{"check-update"}
-		case "6":
-			args = []string{"help", "advanced"}
+			fmt.Fprintf(m.out, "%s%d. %s\n", prefix, i+1, entry)
+		}
+		fmt.Fprintln(m.out, "  0. Back / Exit")
+		fmt.Fprintln(m.out, "Arrow keys + Enter, or number shortcut. Esc = back.")
+		var key string
+		var err error
+		if m.keys {
+			key, err = cliConsoleKey()
+		} else {
+			key, err = m.line("Choose: ")
+		}
+		if err != nil {
+			return -1, err
+		}
+		key = strings.TrimSpace(key)
+		switch key {
+		case "up", "\x1b[A", "k":
+			selected = (selected + len(entries) - 1) % len(entries)
+		case "down", "\x1b[B", "j":
+			selected = (selected + 1) % len(entries)
+		case "enter", "":
+			return selected + 1, nil
+		case "esc", "\x1b", "0", "q":
+			return 0, nil
 		default:
-			fmt.Fprintln(out, "Invalid selection. Enter 0 through 6.")
-			continue
+			if n, e := strconv.Atoi(key); e == nil && n >= 1 && n <= len(entries) {
+				return n, nil
+			}
+			fmt.Fprintln(m.out, "Invalid selection.")
 		}
-		if err := dispatch(args); err != nil {
-			fmt.Fprintf(out, "Error: %v\n", err)
+	}
+}
+
+func (m *cliMenu) run(args []string) {
+	if len(args) == 0 {
+		return
+	}
+	if err := m.dispatch(args); err != nil {
+		fmt.Fprintf(m.out, "Error: %v\n", err)
+	}
+}
+
+func cliBoundedNumber(s string, fallback, min, max int) (int, error) {
+	if strings.TrimSpace(s) == "" {
+		return fallback, nil
+	}
+	n, err := strconv.Atoi(s)
+	if err != nil || n < min || n > max {
+		return 0, fmt.Errorf("expected integer from %d to %d", min, max)
+	}
+	return n, nil
+}
+
+func (m *cliMenu) askNumber(name string, fallback, min, max int) (int, error) {
+	raw, err := m.ask(name, strconv.Itoa(fallback))
+	if err != nil { return 0, err }
+	return cliBoundedNumber(raw, fallback, min, max)
+}
+
+func (m *cliMenu) promptTarget() (string, error) {
+	raw, err := m.ask("Authorized target URL", "")
+	if err != nil { return "", err }
+	return cliScanTarget(raw)
+}
+
+func (m *cliMenu) outputName() string {
+	dir := m.cfg.outputDir
+	if dir == "" { dir = "." }
+	// Explicit output enables the existing automatic JSON/MD/HTML reporting.
+	return filepath.Join(dir, "vulnora-scan-"+time.Now().Format("20060102-150405")+".json")
+}
+
+func (m *cliMenu) scan(quick bool) error {
+	target, err := m.promptTarget()
+	if err != nil { return err }
+	cfg := m.cfg
+	if quick {
+		cfg = cliDefaults()
+	}
+	args := []string{"scan", "-u", target, "-scope", cfg.scope,
+		"-max-pages", strconv.Itoa(cfg.maxPages),
+		"-max-requests", strconv.Itoa(cfg.maxRequests),
+		"-max-active-requests", strconv.Itoa(cfg.maxActive),
+		"-timeout", cfg.timeout}
+	if !quick {
+		mode, err := m.menu("Scan mode", []string{"Passive scan (default)", "Bounded active scan on an explicitly authorized target"}, false)
+		if err != nil { return err }
+		if mode == 0 { return nil }
+		if mode == 2 {
+			fmt.Fprintln(m.out, "Active probes may alter lab state. Only use on targets you own or are explicitly authorized to test.")
+			approval, err := m.ask("Type AUTHORIZE to approve the active assessment", "")
+			if err != nil { return err }
+			if approval != "AUTHORIZE" { return fmt.Errorf("active authorization not granted; no requests sent") }
+			args = append(args, "-active", "-authorize-lab")
 		}
+		if cfg.sessionEnv != "" {
+			args = append(args, "-session-cookie-env", cfg.sessionEnv)
+		}
+	}
+	output, err := m.ask("Save JSON report (HTML/Markdown generated automatically)", m.outputName())
+	if err != nil { return err }
+	if output == "" { return fmt.Errorf("report path is required") }
+	args = append(args, "-output", output)
+	fmt.Fprintf(m.out, "\nScan preview: %s | scope=%s | pages=%d | requests=%d | timeout=%s\n", target, cfg.scope, cfg.maxPages, cfg.maxRequests, cfg.timeout)
+	if strings.Contains(strings.Join(args, " "), "-active") { fmt.Fprintln(m.out, "Mode: authorized active") } else { fmt.Fprintln(m.out, "Mode: passive") }
+	fmt.Fprintln(m.out, "All installed workflow definitions are discovered automatically. Existing safety controls apply.")
+	confirm, err := m.ask("Start this scan? (yes/no)", "no")
+	if err != nil { return err }
+	if !strings.EqualFold(confirm, "yes") { fmt.Fprintln(m.out, "Scan cancelled. No requests sent."); return nil }
+	m.run(args)
+	return nil
+}
+
+func (m *cliMenu) scanMenu() error {
+	for {
+		n, err := m.menu("NEW VULNERABILITY SCAN", []string{"Quick Scan (bounded passive)", "Custom Scan (scope, budgets, authentication, active authorization)"}, false)
+		if err != nil || n == 0 { return err }
+		if err = m.scan(n == 1); err != nil { fmt.Fprintln(m.out, "Scan setup:", err) }
+	}
+}
+
+func (m *cliMenu) settings() error {
+	for {
+		n, err := m.menu("SCAN PROFILES & SETTINGS (session only)", []string{
+			"Set scope (host/path)", "Set request and page budgets",
+			"Set timeout and active-request cap", "Set session cookie environment-variable name",
+			"Set report directory", "Restore bounded defaults"}, false)
+		if err != nil || n == 0 { return err }
+		switch n {
+		case 1:
+			v, e := m.ask("Scope: host or path", m.cfg.scope); if e != nil {return e}
+			if v == "host" || v == "path" {m.cfg.scope = v} else {fmt.Fprintln(m.out, "Invalid scope")}
+		case 2:
+			pages,e := m.askNumber("Maximum pages",m.cfg.maxPages,1,500);if e!=nil {fmt.Fprintln(m.out,e);continue}
+			req,e := m.askNumber("Maximum HTTP requests",m.cfg.maxRequests,1,5000);if e!=nil {fmt.Fprintln(m.out,e);continue}
+			m.cfg.maxPages,m.cfg.maxRequests=pages,req
+		case 3:
+			v,e:=m.ask("HTTP timeout (e.g. 10s)",m.cfg.timeout);if e!=nil{return e}
+			t,e:=time.ParseDuration(v);if e!=nil||t<=0||t>time.Minute {fmt.Fprintln(m.out,"Timeout must be between 1ns and 1m");continue}
+			c,e:=m.askNumber("Maximum active requests (<=32; loopback advanced flags available in command mode)",m.cfg.maxActive,1,32);if e!=nil {fmt.Fprintln(m.out,e);continue}
+			m.cfg.timeout,m.cfg.maxActive=v,c
+		case 4:
+			v,e:=m.ask("Session-cookie environment variable (blank disables)",m.cfg.sessionEnv);if e!=nil{return e}
+			if v!=""&&!cliEnvName(v) {fmt.Fprintln(m.out,"Invalid environment-variable name");continue}
+			m.cfg.sessionEnv=v
+		case 5:
+			v,e:=m.ask("Existing report directory",m.cfg.outputDir);if e!=nil{return e}
+			fi,e:=os.Stat(v);if e!=nil||!fi.IsDir() {fmt.Fprintln(m.out,"Directory does not exist");continue}
+			m.cfg.outputDir=v
+		case 6:
+			m.cfg=cliDefaults()
+			fmt.Fprintln(m.out,"Safe session defaults restored.")
+		}
+	}
+}
+
+func cliEnvName(s string) bool {
+	if s=="" {return false}
+	for i,r:=range s {
+		if !((r>='A'&&r<='Z')||(r>='a'&&r<='z')||r=='_'||(i>0&&r>='0'&&r<='9')) {return false}
+	}
+	return true
+}
+
+func (m *cliMenu) reports() error {
+	for {
+		n,err:=m.menu("REPORTS & FINDINGS",[]string{"List local JSON reports","Generate offline evidence summary (JSON, Markdown, HTML)"},false)
+		if err!=nil||n==0{return err}
+		switch n {
+		case 1:
+			files,e:=os.ReadDir(m.cfg.outputDir)
+			if e!=nil {fmt.Fprintln(m.out,e);continue}
+			count:=0
+			for _,f:=range files {
+				if !f.IsDir()&&strings.HasSuffix(strings.ToLower(f.Name()),".json"){
+					fmt.Fprintln(m.out," ",filepath.Join(m.cfg.outputDir,f.Name()));count++
+					if count>=40{fmt.Fprintln(m.out,"  (showing first 40)");break}
+				}
+			}
+			if count==0{fmt.Fprintln(m.out,"No JSON reports found.")}
+		case 2:
+			input,e:=m.ask("Existing scan report JSON path","");if e!=nil{return e}
+			if !strings.HasSuffix(strings.ToLower(input),".json"){fmt.Fprintln(m.out,"A JSON input report is required.");continue}
+			if fi,e:=os.Stat(input);e!=nil||fi.IsDir(){fmt.Fprintln(m.out,"Input file does not exist.");continue}
+			base:=strings.TrimSuffix(input,filepath.Ext(input))+"-summary"
+			m.run([]string{"evidence-report","-inputs",input,"-output",base+".json","-markdown",base+".md","-html",base+".html"})
+		}
+	}
+}
+
+func (m *cliMenu) workflows() error {
+	for {
+		n,err:=m.menu("WORKFLOWS & VULNERABILITY COVERAGE",[]string{
+			"Inspect auto-discovered YAML/JSON workflows (offline)",
+			"List installed legacy rules","Help: automatic workflow selection and prerequisites"},false)
+		if err!=nil||n==0{return err}
+		switch n {
+		case 1: m.run([]string{"plan","-workflows",installedAsset("workflows")})
+		case 2: m.run([]string{"list"})
+		case 3: fmt.Fprintln(m.out,"A scan automatically loads installed workflow definitions, validates operators/prerequisites, enforces scope and request budgets, and reports executed/skipped/inconclusive outcomes. Explicit workflow selection remains an advanced CLI option.")
+		}
+	}
+}
+
+func (m *cliMenu) management() error {
+	for {
+		n,err:=m.menu("INSTALLATION & UPDATES",[]string{"Installation doctor","Full toolchain doctor (read-only)","Version","Check stable updates","Check release candidates","Install verified update"},false)
+		if err!=nil||n==0{return err}
+		switch n {
+		case 1:m.run([]string{"doctor"})
+		case 2:m.run([]string{"doctor","-full"})
+		case 3:m.run([]string{"version"})
+		case 4:m.run([]string{"check-update"})
+		case 5:m.run([]string{"check-update","-prerelease"})
+		case 6:
+			fmt.Fprintln(m.out,"An update changes installed package files. Native package-manager privileges may be required.")
+			approve,e:=m.ask("Run verified update? (yes/no)","no")
+			if e!=nil{return e}
+			if strings.EqualFold(approve,"yes"){m.run([]string{"update"})}
+		}
+	}
+}
+
+func (m *cliMenu) help() error {
+	for {
+		n,err:=m.menu("HELP & ABOUT",[]string{"Quick command reference","Full advanced command reference","Version and platform"},false)
+		if err!=nil||n==0{return err}
+		switch n {
+		case 1:cliHelp(m.out)
+		case 2:m.run([]string{"help","advanced"})
+		case 3:m.run([]string{"version"})
+		}
+	}
+}
+
+func cliHome(in io.Reader, out io.Writer, interactive bool, dispatch func([]string) error) error {
+	if !interactive { cliHelp(out); return nil }
+	m:=cliMenu{reader:bufio.NewReader(in),out:out,dispatch:dispatch,cfg:cliDefaults(),banner:cliBanners[cliBannerIndex()]}
+	m.keys = in==os.Stdin && out==os.Stdout && cliTTY()
+	for {
+		n,err:=m.menu("VULNORA — MAIN MENU",[]string{
+			"New Vulnerability Scan","Scan Profiles & Settings",
+			"Reports & Findings","Workflows & Vulnerability Coverage",
+			"Installation & Updates","Help & About"},true)
+		if err==io.EOF{return nil}
+		if err!=nil{return err}
+		switch n {
+		case 0:return nil
+		case 1:err=m.scanMenu()
+		case 2:err=m.settings()
+		case 3:err=m.reports()
+		case 4:err=m.workflows()
+		case 5:err=m.management()
+		case 6:err=m.help()
+		}
+		if err==io.EOF{return nil}
+		if err!=nil {fmt.Fprintf(out,"Menu error: %v\n",err)}
 	}
 }
