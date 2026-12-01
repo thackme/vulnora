@@ -1,0 +1,53 @@
+name: One-time Go module migration
+on:
+  push:
+    branches:
+      - feature/separate-lab-distribution-20261202
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Rename module and internal imports consistently
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          old = 'github.com/YOUR_USERNAME/php-assessment'
+          new = 'github.com/thackme/vulnora'
+          root = Path.cwd()
+          modified = 0
+          for path in list(root.rglob('*.go')) + [root / 'go.mod']:
+              if '.git' in path.parts or 'vendor' in path.parts:
+                  continue
+              contents = path.read_text(encoding='utf-8')
+              if old in contents:
+                  path.write_text(contents.replace(old, new), encoding='utf-8')
+                  modified += 1
+          if old in (root / 'go.mod').read_text(encoding='utf-8'):
+              raise SystemExit('Module rename failed')
+          for path in root.rglob('*.go'):
+              if old in path.read_text(encoding='utf-8'):
+                  raise SystemExit('Legacy Go import remains: ' + str(path))
+          print('Migrated', modified, 'Go/module files')
+          PY
+      - name: Verify Go packages
+        run: |
+          go test ./cmd/vulnora ./internal/... -count=1
+          go build ./cmd/vulnora
+      - name: Commit migration and remove one-time workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm .github/workflows/module-migration-once.yml
+          git add -u -- '*.go' go.mod
+          git diff --cached --quiet && { echo 'No module changes'; exit 1; }
+          git commit -m 'refactor(go): use github.com/thackme/vulnora module consistently'
+          git push origin HEAD:feature/separate-lab-distribution-20261202
