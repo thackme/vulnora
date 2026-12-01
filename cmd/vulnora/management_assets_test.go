@@ -29,7 +29,7 @@ func TestResolvePackagedScanPathRecognizedBundledResources(t *testing.T) {
  files:=[]string{
   "manifest.json",
   filepath.FromSlash("intelligence/php-advisories.json"),
-  filepath.FromSlash("lab-tools/r3-approval-8080.json"),
+  filepath.FromSlash("config/r3/loopback-8080.json"),
  }
  for _,name:=range files {
   path:=filepath.Join(root,name)
@@ -37,7 +37,7 @@ func TestResolvePackagedScanPathRecognizedBundledResources(t *testing.T) {
   if err:=os.WriteFile(path,[]byte("{}"),0600);err!=nil {t.Fatal(err)}
  }
  if err:=os.Mkdir(filepath.Join(root,"workflows"),0755);err!=nil {t.Fatal(err)}
- for _,relative:=range []string{"workflows",filepath.FromSlash("intelligence/php-advisories.json"),filepath.FromSlash("lab-tools/r3-approval-8080.json")} {
+ for _,relative:=range []string{"workflows",filepath.FromSlash("intelligence/php-advisories.json"),filepath.FromSlash("config/r3/loopback-8080.json")} {
   want:=filepath.Join(root,relative)
   if got:=resolvePackagedScanPathAt(relative,root);got!=want {
    t.Errorf("relative %q: got %q want %q",relative,got,want)
