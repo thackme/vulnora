@@ -242,12 +242,11 @@ jobs:
           done
           cp package.json dist/linux/package.json
           cp packaging/linux/update-linux.py dist/linux/update-linux.py
-          cp packaging/linux/setup-full.sh dist/linux/setup-full.sh
-          chmod +x dist/linux/update-linux.py dist/linux/setup-full.sh
+          chmod +x dist/linux/update-linux.py
           printf '{"version":"%s","commit":"%s","mode":"full","package_manager":"native"}\n' "$VULNORA_VERSION" "$(git rev-parse HEAD)" > dist/linux/manifest.json
           printf '{"release_signer_thumbprint":"%s"}\n' "$RELEASE_SIGNER_PIN" > dist/linux/update-trust.json
           python3 -m py_compile packaging/linux/update-linux.py
-          bash -n packaging/linux/setup-full.sh
+          bash -n packaging/linux/postinstall.sh
       - name: Package DEB and RPM
         shell: bash
         run: |
@@ -264,7 +263,6 @@ jobs:
           sudo dpkg -i "$deb"
           (cd /tmp && vulnora version && vulnora doctor)
           test -f /opt/vulnora/update-linux.py
-          test -f /opt/vulnora/setup-full.sh
           test -f /opt/vulnora/lab/r6-bounded-sqlite-lab/index.php || test -d /opt/vulnora/lab
           # /opt/vulnora is root-owned. Validate installed script syntax
           # without creating __pycache__ in the package-managed directory.
