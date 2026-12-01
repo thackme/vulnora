@@ -28,6 +28,7 @@ jobs:
         shell: pwsh
         env:
           VULNORA_SIGNER_THUMBPRINT: ${{ secrets.VULNORA_SIGNER_THUMBPRINT }}
+          VULNORA_RELEASE_CERT_THUMBPRINT: ${{ secrets.VULNORA_RELEASE_CERT_THUMBPRINT }}
         run: |
           New-Item -ItemType Directory -Force dist/windows | Out-Null
           go test ./cmd/vulnora ./internal/workflow
@@ -46,7 +47,9 @@ jobs:
           if ($pin -and ($pin.Length -ne 40 -or ($pin -replace '[0-9A-F]', '').Length -ne 0)) {
             throw 'Invalid pinned release-signing certificate SHA-1 thumbprint'
           }
-          @{ publisher_thumbprint = $pin } | ConvertTo-Json | Set-Content -Path dist/windows/update-trust.json -Encoding UTF8
+          $releasePin = "$env:VULNORA_RELEASE_CERT_THUMBPRINT".Trim().ToUpperInvariant()
+          if ($releasePin -and $releasePin -cnotmatch '^[0-9A-F]{40}$') { throw 'Invalid pinned free release metadata thumbprint' }
+          @{ publisher_thumbprint = $pin; release_signer_thumbprint = $releasePin } | ConvertTo-Json | Set-Content -Path dist/windows/update-trust.json -Encoding UTF8
           if (!$pin) { Write-Host 'Development installer: MSI automatic update is disabled until publisher signing is configured.' }
           $tokens = $null
           $parseErrors = $null
