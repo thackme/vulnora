@@ -39,6 +39,10 @@ jobs:
           Copy-Item package.json dist/windows/package.json
           Copy-Item packaging/windows/setup-full.ps1 dist/windows/setup-full.ps1
           Copy-Item packaging/windows/setup-full.cmd dist/windows/setup-full.cmd
+          $tokens = $null
+          $parseErrors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path packaging/windows/setup-full.ps1).Path, [ref]$tokens, [ref]$parseErrors) | Out-Null
+          if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; throw 'Full dependency setup PowerShell syntax is invalid' }
           $version = if ("$env:GITHUB_REF_TYPE" -eq "tag") { "$env:GITHUB_REF_NAME".TrimStart("v") } else { "0.99.0" }
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Version must be numeric: $version" }
           $manifest = @{version=$version;commit="$env:GITHUB_SHA";mode="full";package_manager="msi"} | ConvertTo-Json
@@ -123,6 +127,15 @@ jobs:
         run: |
           nfpm package --config packaging/linux/nfpm.yaml --packager deb --target dist/packages/
           nfpm package --config packaging/linux/nfpm.yaml --packager rpm --target dist/packages/
+      - name: Smoke-test DEB installation, doctor, and removal
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo dpkg -i dist/packages/*.deb
+          (cd /tmp && vulnora version && vulnora doctor)
+          test -f /opt/vulnora/workflows/r6-bounded-sqlite-lab.json
+          sudo dpkg -r vulnora
+          test ! -e /usr/bin/vulnora
       - name: Upload Linux packages
         uses: actions/upload-artifact@v4
         with:
