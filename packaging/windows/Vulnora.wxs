@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <!-- Native MSI: Full feature is selected by default. Third-party SDKs require
+       approved external installation; MSI does not silently change system tools. -->
+  <Package Name="Vulnora" Manufacturer="Vulnora" Version="$(var.ProductVersion)"
+           UpgradeCode="EAFB47CB-13B7-4B33-944D-0BC55C7B1852"
+           Scope="perMachine" Language="1033">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Vulnora is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Vulnora"/>
+    </StandardDirectory>
+    <ComponentGroup Id="ExecutableFiles" Directory="INSTALLFOLDER">
+      <Component Id="VulnoraExe" Guid="*">
+        <File Id="VulnoraBinary" Source="$(var.PayloadDir)\vulnora.exe" KeyPath="yes" />
+        <Environment Id="VulnoraPath" Name="PATH" Value="[INSTALLFOLDER]"
+                     Permanent="no" Part="last" Action="set" System="yes" />
+      </Component>
+      <Component Id="VulnoraManifest" Guid="*">
+        <File Id="ManifestFile" Source="$(var.PayloadDir)\manifest.json" KeyPath="yes"/>
+      </Component>
+    </ComponentGroup>
+    <ComponentGroup Id="CoreAssets" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PayloadDir)\workflows\**" />
+      <Files Include="$(var.PayloadDir)\intelligence\**" />
+      <Files Include="$(var.PayloadDir)\checks\**" />
+      <Files Include="$(var.PayloadDir)\rules\**" />
+      <Files Include="$(var.PayloadDir)\profiles\**" />
+    </ComponentGroup>
+    <ComponentGroup Id="FullAssets" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PayloadDir)\lab\**" />
+      <Files Include="$(var.PayloadDir)\examples\**" />
+      <Files Include="$(var.PayloadDir)\fixtures\**" />
+      <Files Include="$(var.PayloadDir)\tools\**" />
+      <Files Include="$(var.PayloadDir)\lab-tools\**" />
+      <Component Id="BrowserPackageConfig" Guid="*">
+        <File Id="PackageJson" Source="$(var.PayloadDir)\package.json" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+    <Feature Id="Core" Title="Vulnora Scanner" Description="Scanner and R1-R9 assessment definitions"
+             Level="1" Absent="disallow" ConfigurableDirectory="INSTALLFOLDER">
+      <ComponentGroupRef Id="ExecutableFiles" />
+      <ComponentGroupRef Id="CoreAssets" />
+      <Feature Id="Full" Title="Full Developer and Test Resources"
+               Description="Local labs and browser test source assets (external toolchains are provisioned separately)"
+               Level="1">
+        <ComponentGroupRef Id="FullAssets" />
+      </Feature>
+    </Feature>
+    <ui:WixUI Id="WixUI_FeatureTree" />
+  </Package>
+</Wix>
