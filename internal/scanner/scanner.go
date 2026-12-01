@@ -294,6 +294,7 @@ type Config struct {
 	Target                  string
 	RulesDir                string
 	WorkflowsDir            string
+	R6LegacyProof           bool // explicit CLI compatibility proof; avoid duplicated R6 workflow
 	RequireWorkflows        bool                       // set only for explicitly supplied -workflows CLI flag
 	WorkflowDefinitions     []workflow.Definition      // prevalidated definitions selected by a local profile
 	DiscoveryFilters        map[string]DiscoveryFilter // optional per-workflow discovery policy
@@ -1148,6 +1149,11 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			continue
 		}
 		if len(def.Steps) == 1 && def.Steps[0].Use == "verify.r6_sqlite_lab" {
+            if cfg.R6LegacyProof {
+                report.Stats.WorkflowsSkipped++
+                report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: "explicit legacy R6 proof selected; avoid duplicate verification"})
+                continue
+            }
             // The declarative definition, not the CLI, selects this verifier.
             // It only runs for an unauthenticated, expressly approved loopback
             // site that has sufficient remaining request capacity.
