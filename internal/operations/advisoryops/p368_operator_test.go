@@ -2,8 +2,8 @@ package advisoryops
 
 import (
 	"context"
-	"github.com/YOUR_USERNAME/php-assessment/internal/advisory"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/advisory"
+	"github.com/thackme/vulnora/internal/operations/contract"
 	"testing"
 )
 
