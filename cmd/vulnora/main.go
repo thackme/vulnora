@@ -1183,7 +1183,7 @@ func main() {
 				fail(fmt.Errorf("-workflow-ids requires explicit -workflows directory"))
 			}
 		}
-		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, RequireWorkflows: workflowsExplicit, MaxPages: *maxPages, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker}
+		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: installedAsset("lab"), RequireWorkflows: workflowsExplicit, MaxPages: *maxPages, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker}
 		provided := 0
 
 		for _, value := range []string{
@@ -1421,7 +1421,7 @@ func main() {
 					ev.Reason = "R7 working directory unavailable"
 				} else {
 					var proofErr error
-					ev, proofErr = runR7TraversalLab(context.Background(), *target, filepath.Join(workingDir, "lab"), *timeout)
+					ev, proofErr = runR7TraversalLab(context.Background(), *target, installedAsset("lab"), *timeout)
 					report.Stats.RequestsTotal += ev.Requests
 					report.Stats.ActiveRequests += ev.Requests
 					report.Stats.WorkflowRequests += ev.Requests
