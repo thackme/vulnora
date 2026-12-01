@@ -79,7 +79,7 @@ func resolvePackagedScanPathAt(raw, root string) string {
  allowed:=false
  switch normalized {
  case "workflows", "checks", "rules", "profiles",
-      "intelligence/php-advisories.json", "lab-tools/r3-approval-8080.json":
+      "intelligence/php-advisories.json", "config/r3/loopback-8080.json":
   allowed=true
  }
  if !allowed || root=="" {return raw}
