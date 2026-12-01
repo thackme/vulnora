@@ -390,8 +390,17 @@ jobs:
           gh release create "$RELEASE_TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" \
             --verify-tag --draft --title "$title" --generate-notes "${extra[@]}"
           actual="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')"
-          if [[ "$actual" != 7 ]]; then
-            echo "Draft has $actual assets rather than seven; refusing to publish" >&2
+          if [[ "$actual" != 8 ]]; then
+            echo "Draft has $actual assets rather than eight; refusing to publish" >&2
+            exit 1
+          fi
+          # Verify exact uploaded asset names, not just the count.
+          # This catches a missing file even when an unexpected asset takes its place.
+          printf '%s\n' "${files[@]##*/}" | LC_ALL=C sort > expected-assets.txt
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '.assets[].name' | LC_ALL=C sort > uploaded-assets.txt
+          if ! diff -u expected-assets.txt uploaded-assets.txt; then
+            echo "Draft release asset names do not match verified packages; refusing to publish" >&2
             exit 1
           fi
           gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false
