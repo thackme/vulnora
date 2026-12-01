@@ -127,17 +127,23 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 			fmt.Fprint(m.out, "\x1b[2J\x1b[H")
 		}
 		if banner {
-			fmt.Fprintln(m.out, m.banner)
+			fmt.Fprintln(m.out, cliStyledBanner(m.banner, m.keys))
 			fmt.Fprintln(m.out, "PHP vulnerability & exploitability assessment")
 			fmt.Fprintln(m.out)
 		}
-		fmt.Fprintln(m.out, title)
+		fmt.Fprintln(m.out, cliMenuTitle(title, m.keys))
 		for i, entry := range entries {
 			prefix := "  "
 			if m.keys && i == selected {
 				prefix = "> "
 			}
-			fmt.Fprintf(m.out, "%s%d. %s\n", prefix, i+1, entry)
+			if m.keys && i == selected {
+                fmt.Fprintf(m.out, "\x1b[48;5;24m\x1b[97;1m%s%d. %s\x1b[0m\n", prefix, i+1, entry)
+            } else if m.keys {
+                fmt.Fprintf(m.out, "\x1b[38;5;252m%s%d. %s\x1b[0m\n", prefix, i+1, entry)
+            } else {
+                fmt.Fprintf(m.out, "%s%d. %s\n", prefix, i+1, entry)
+            }
 		}
 		fmt.Fprintln(m.out, "  0. Back / Exit")
 		fmt.Fprintln(m.out, "Arrow keys + Enter, or number shortcut. Esc = back.")
@@ -255,9 +261,11 @@ func (m *cliMenu) scan(quick bool) error {
 
 func (m *cliMenu) scanMenu() error {
 	for {
-		n, err := m.menu("NEW VULNERABILITY SCAN", []string{"Quick Scan (bounded passive)", "Custom Scan (scope, budgets, authentication, active authorization)"}, false)
+		n, err := m.menu("NEW VULNERABILITY SCAN", []string{"Quick Scan (bounded passive)", "Custom Scan (scope, budgets, authentication, active authorization)", "Guided Scan (Generic / DVWA / Mutillidae / Vulnora Lab)"}, false)
 		if err != nil || n == 0 { return err }
-		if err = m.scan(n == 1); err != nil { fmt.Fprintln(m.out, "Scan setup:", err) }
+		if n==3 {
+            if err=m.guidedScan();err!=nil{fmt.Fprintln(m.out,"Scan setup:",err)}
+        } else if err=m.scan(n==1);err!=nil{fmt.Fprintln(m.out,"Scan setup:",err)}
 	}
 }
 
@@ -393,6 +401,7 @@ func cliHome(in io.Reader, out io.Writer, interactive bool, dispatch func([]stri
 	if !interactive { cliHelp(out); return nil }
 	m:=cliMenu{reader:bufio.NewReader(in),out:out,dispatch:dispatch,cfg:cliDefaults(),banner:cliBanners[cliBannerIndex()]}
 	m.keys = in==os.Stdin && out==os.Stdout && cliTTY()
+	if m.keys { cliAnimateBanner(out) }
 	for {
 		n,err:=m.menu("VULNORA — MAIN MENU",[]string{
 			"New Vulnerability Scan","Scan Profiles & Settings",
