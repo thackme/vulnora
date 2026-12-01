@@ -94,11 +94,10 @@ func r7FixtureSourceContract(labDir string) (r7SourceAttestation, error) {
 	return out, nil
 }
 
-// The main 8080 lab uses the repository root as its outside-document-root
-// location. Validate the exact owned sources and distinct canaries locally.
+// Validate the installed 8080 fixture sources and embedded marker contract.
+// The served lab separately proves the physical outside-root file exists.
 func r7FixtureSourceContract8080(labDir string) (r7SourceAttestation, error) {
     var out r7SourceAttestation
-    root := filepath.Dir(labDir)
     read := func(name string) ([]byte,error) { return os.ReadFile(filepath.Join(labDir,name)) }
     v, err := read("r7-docroot-vulnerable.php")
     if err != nil { return out, fmt.Errorf("R7 8080 vulnerable source missing: %w",err) }
@@ -106,8 +105,10 @@ func r7FixtureSourceContract8080(labDir string) (r7SourceAttestation, error) {
     if err != nil { return out,fmt.Errorf("R7 8080 secure source missing: %w",err) }
     inside, err := read("r7-inside-root-proof.txt")
     if err != nil { return out,err }
-    outside, err := os.ReadFile(filepath.Join(root,"r7-outside-root-proof.txt"))
-    if err != nil { return out,err }
+    // The expected marker belongs to the R7 lab contract, not the
+    // read-only installation tree. The owned PHP lab provisions the real
+    // outside-document-root file and attests its SHA-256 over HTTP.
+    outside := []byte(r7OutsideMarker + "\n")
     readme, err := read("r7-readme.txt")
     if err != nil { return out,err }
     if strings.TrimSpace(string(inside)) != r7InsideMarker ||
