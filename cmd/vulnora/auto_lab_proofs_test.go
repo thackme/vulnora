@@ -8,6 +8,9 @@ func TestAutomaticLabProofsExactAuthorizedFixtures(t *testing.T) {
 	if !r6 || r7 {
 		t.Fatalf("R6 fixture selection: %v,%v", r6, r7)
 	}
+	base.Target = "http://127.0.0.1:8080/"
+	r6, r7 = selectAutomaticLabProofs(base)
+	if !r6 || r7 { t.Fatalf("R6 any-port selection: %v,%v", r6, r7) }
 	base.Target = "http://127.0.0.1:18141/"
 	r6, r7 = selectAutomaticLabProofs(base)
 	if r6 || !r7 {
@@ -22,7 +25,7 @@ func TestAutomaticLabProofsFailClosed(t *testing.T) {
 		modify func(*automaticLabProofOptions)
 	}{
 		{"real application", func(o *automaticLabProofOptions) { o.Target = "https://example.org/app/" }},
-		{"wrong port", func(o *automaticLabProofOptions) { o.Target = "http://127.0.0.1:18139/" }},
+		{"invalid port", func(o *automaticLabProofOptions) { o.Target = "http://127.0.0.1:0/" }},
 		{"target query", func(o *automaticLabProofOptions) { o.Target += "?file=default" }},
 		{"wrong scope", func(o *automaticLabProofOptions) { o.Scope = "host" }},
 		{"missing output", func(o *automaticLabProofOptions) { o.Output = "" }},
