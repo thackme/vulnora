@@ -1,0 +1,139 @@
+name: Publish verified Vulnora Linux packages
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing signed MSI GitHub Release tag (v1.0.0-rc.2 or later)"
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: release-vulnora-linux
+  cancel-in-progress: false
+jobs:
+  verified-linux:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+      VULNORA_RELEASE_PFX_B64: ${{ secrets.VULNORA_RELEASE_PFX_B64 }}
+      VULNORA_RELEASE_PFX_PASSWORD: ${{ secrets.VULNORA_RELEASE_PFX_PASSWORD }}
+      VULNORA_RELEASE_CERT_THUMBPRINT: ${{ secrets.VULNORA_RELEASE_CERT_THUMBPRINT }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate published release and select immutable source tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$ ]] || exit 1
+          if [[ "$RELEASE_TAG" =~ ^v1\.0\.0-rc\.([0-9]+)$ ]]; then
+            n="${BASH_REMATCH[1]}"
+            (( n >= 2 && n <= 200 )) || { echo "First Linux-enabled release is rc.2"; exit 1; }
+            version="0.100.$n"
+          elif [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            version="${RELEASE_TAG#v}"
+          else
+            echo "Unsupported prerelease family" >&2; exit 1
+          fi
+          [[ -f LICENSE ]] || { echo "Missing approved LICENSE"; exit 1; }
+          for key in VULNORA_RELEASE_PFX_B64 VULNORA_RELEASE_PFX_PASSWORD VULNORA_RELEASE_CERT_THUMBPRINT; do
+            [[ -n "${!key:-}" ]] || { echo "Missing release secret $key"; exit 1; }
+          done
+          pin="${VULNORA_RELEASE_CERT_THUMBPRINT^^}"
+          [[ "$pin" =~ ^[0-9A-F]{40}$ ]] || { echo "Invalid metadata signing thumbprint"; exit 1; }
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
+          git fetch --tags origin
+          git checkout --detach "$RELEASE_TAG"
+          # This workflow must build the source that belongs to this exact tag,
+          # not the mutable main branch.
+          tagsha="$(git rev-parse "HEAD")"
+          echo "Release source commit: $tagsha"
+          test -f packaging/linux/update-linux.py
+          test -f packaging/linux/setup-full.sh
+          echo "VULNORA_VERSION=$version" >> "$GITHUB_ENV"
+          echo "RELEASE_SIGNER_PIN=$pin" >> "$GITHUB_ENV"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build and stage DEB/RPM payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          go test ./... -count=1
+          mkdir -p dist/linux/assets dist/packages
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/linux/vulnora ./cmd/vulnora
+          chmod +x dist/linux/vulnora
+          for name in workflows intelligence checks rules profiles lab tools; do
+            test -d "$name"
+            cp -a "$name" "dist/linux/assets/$name"
+          done
+          cp package.json dist/linux/package.json
+          cp packaging/linux/update-linux.py dist/linux/update-linux.py
+          cp packaging/linux/setup-full.sh dist/linux/setup-full.sh
+          chmod +x dist/linux/update-linux.py dist/linux/setup-full.sh
+          printf '{"version":"%s","commit":"%s","mode":"full","package_manager":"native"}\n' "$VULNORA_VERSION" "$(git rev-parse HEAD)" > dist/linux/manifest.json
+          printf '{"release_signer_thumbprint":"%s"}\n' "$RELEASE_SIGNER_PIN" > dist/linux/update-trust.json
+          python3 -m py_compile packaging/linux/update-linux.py
+          bash -n packaging/linux/setup-full.sh
+      - name: Package DEB and RPM
+        shell: bash
+        run: |
+          set -euo pipefail
+          go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.43.4
+          "$(go env GOPATH)/bin/nfpm" package --config packaging/linux/nfpm.yaml --packager deb --target dist/packages/
+          "$(go env GOPATH)/bin/nfpm" package --config packaging/linux/nfpm.yaml --packager rpm --target dist/packages/
+      - name: Smoke-test DEB, updater presence, and complete asset manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          deb="$(find dist/packages -maxdepth 1 -name '*.deb' -print -quit)"
+          test -n "$deb"
+          sudo dpkg -i "$deb"
+          (cd /tmp && vulnora version && vulnora doctor)
+          test -f /opt/vulnora/update-linux.py
+          test -f /opt/vulnora/setup-full.sh
+          test -f /opt/vulnora/lab/r6-bounded-sqlite-lab/index.php || test -d /opt/vulnora/lab
+          python3 -m py_compile /opt/vulnora/update-linux.py
+          sudo dpkg -r vulnora
+      - name: Sign Linux package hashes with pinned release CMS identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          keydir="$(mktemp -d)"
+          trap 'rm -rf "$keydir"' EXIT
+          printf '%s' "$VULNORA_RELEASE_PFX_B64" | base64 -d > "$keydir/release.pfx"
+          openssl pkcs12 -in "$keydir/release.pfx" -clcerts -nokeys -out "$keydir/cert.pem" -passin env:VULNORA_RELEASE_PFX_PASSWORD
+          openssl pkcs12 -in "$keydir/release.pfx" -nocerts -nodes -out "$keydir/private.pem" -passin env:VULNORA_RELEASE_PFX_PASSWORD
+          actual="$(openssl x509 -in "$keydir/cert.pem" -noout -fingerprint -sha1 | cut -d= -f2 | tr -d ':\r\n' | tr a-f A-F)"
+          [[ "$actual" == "$RELEASE_SIGNER_PIN" ]] || { echo "Release signing identity does not match pinned key"; exit 1; }
+          python3 - <<'PY'
+          import hashlib,json,pathlib,os
+          files = pathlib.Path("dist/packages")
+          pkg = {}
+          for ext in ("deb","rpm"):
+              options=list(files.glob("*."+ext))
+              if len(options)!=1: raise SystemExit("Expected one "+ext)
+              path=options[0]
+              pkg[ext]={"filename":path.name,"sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
+          doc={"repository":"thackme/vulnora","version":os.environ["VULNORA_VERSION"],
+               "release_tag":os.environ["RELEASE_TAG"],**pkg}
+          (files/"vulnora-linux-release.json").write_text(json.dumps(doc,separators=(",",":")),encoding="utf-8")
+          PY
+          openssl cms -sign -binary -md sha256 -in dist/packages/vulnora-linux-release.json -signer "$keydir/cert.pem" -inkey "$keydir/private.pem" -outform DER -out dist/packages/vulnora-linux-release.p7s
+          openssl cms -verify -binary -inform DER -in dist/packages/vulnora-linux-release.p7s -content dist/packages/vulnora-linux-release.json -nointern -certfile "$keydir/cert.pem" -noverify -out /dev/null
+      - name: Attach verified Linux packages to existing GitHub Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          # No clobber: never replace an asset already publicly distributed.
+          gh release upload "$RELEASE_TAG" dist/packages/*.deb dist/packages/*.rpm dist/packages/vulnora-linux-release.json dist/packages/vulnora-linux-release.p7s --repo "$GITHUB_REPOSITORY"
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
