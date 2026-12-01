@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 // These are independent local test applications, not public-world compatibility evidence.

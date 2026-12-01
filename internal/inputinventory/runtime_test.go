@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YOUR_USERNAME/php-assessment/internal/scanner"
+	"github.com/thackme/vulnora/internal/scanner"
 )
 
 func TestV073RuntimeFormValidation(t *testing.T) {
