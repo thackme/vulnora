@@ -1,0 +1,153 @@
+package main
+
+import (
+ "encoding/json"
+ "errors"
+ "flag"
+ "fmt"
+ "net/http"
+ "os"
+ "os/exec"
+ "path/filepath"
+ "runtime"
+ "strings"
+ "time"
+)
+
+// Set at build time with -ldflags "-X main.buildVersion=v1.0.0 -X main.buildCommit=<sha>".
+// The installed manifest is used for source-built development installations.
+var buildVersion = "dev"
+var buildCommit = "unknown"
+
+type installManifest struct {
+ Version string `json:"version"`
+ Commit string `json:"commit"`
+ Branch string `json:"branch"`
+ Mode string `json:"mode"`
+}
+
+func installationRoot() string {
+ exe,err:=os.Executable(); if err!=nil {return ""}
+ return filepath.Dir(exe)
+}
+func installedManifest() (installManifest,error) {
+ b,err:=os.ReadFile(filepath.Join(installationRoot(),"manifest.json"))
+ if err!=nil{return installManifest{},err}
+ var m installManifest
+ err=json.Unmarshal(b,&m)
+ return m,err
+}
+func installedAsset(name string) string {
+ // Preserve repository-relative behavior while running from source.
+ if _,err:=os.Stat(name);err==nil{return name}
+ root:=installationRoot()
+ if root!="" {p:=filepath.Join(root,name);if _,err:=os.Stat(p);err==nil{return p}}
+ return name
+}
+func managementVersion() {
+ m,_:=installedManifest()
+ version,commit:=buildVersion,buildCommit
+ if version=="dev" && m.Version!="" {version=m.Version}
+ if commit=="unknown" && m.Commit!="" {commit=m.Commit}
+ fmt.Printf("Vulnora %s\nPlatform: %s/%s\nCommit: %s\nInstallation: %s\n",version,runtime.GOOS,runtime.GOARCH,commit,installationRoot())
+}
+func dependencyStatus(name string) bool {
+ path,err:=exec.LookPath(name)
+ if err!=nil {fmt.Printf("[MISSING] %s\n",name);return false}
+ fmt.Printf("[OK] %-10s %s\n",name,path);return true
+}
+func managementDoctor(full bool) error {
+ missing:=false
+ for _,folder:=range []string{"workflows","intelligence","checks","rules","profiles"} {
+  p:=installedAsset(folder)
+  fi,err:=os.Stat(p)
+  if err!=nil||!fi.IsDir(){fmt.Printf("[MISSING] assets/%s\n",folder);missing=true
+  } else {fmt.Printf("[OK] assets/%s (%s)\n",folder,p)}
+ }
+ for _,name:=range []string{"workflows/r6-bounded-sqlite-lab.json","intelligence/php-advisories.json"} {
+  p:=installedAsset(filepath.FromSlash(name))
+  if _,err:=os.Stat(p);err!=nil {fmt.Printf("[MISSING] %s\n",name);missing=true}
+ }
+ if full {
+  for _,name:=range []string{"git","go","node","npm","npx","python","php"} {
+   if name=="python" && runtime.GOOS=="windows" {
+    if _,err:=exec.LookPath("py");err==nil {fmt.Println("[OK] Python launcher py");continue}
+   }
+   if !dependencyStatus(name){missing=true}
+  }
+  if _,err:=os.Stat(filepath.Join(installationRoot(),"source","node_modules","playwright"));err!=nil {
+   fmt.Println("[MISSING] local Playwright package (source/node_modules/playwright)");missing=true
+  }
+  if _,err:=os.Stat(filepath.Join(installationRoot(),"source","node_modules","playwright","cli.js"));err!=nil {
+   fmt.Println("[MISSING] Playwright CLI");missing=true
+  }
+  if _,err:=os.Stat(filepath.Join(installationRoot(),"source","lab"));err!=nil {
+   fmt.Println("[MISSING] development PHP lab");missing=true
+  }
+ }
+ if missing{return errors.New("installation verification failed; run the installer to repair missing items")}
+ return nil
+}
+
+func sourceCheckout() (string,error) {
+ root:=installationRoot()
+ p:=filepath.Join(root,"source")
+ if _,err:=os.Stat(filepath.Join(p,".git"));err!=nil{
+  return "",errors.New("no managed source checkout: install with install.ps1 or install.sh first")
+ }
+ return p,nil
+}
+func localSourceCommit(src string) (string,error) {
+ out,err:=exec.Command("git","-C",src,"rev-parse","HEAD").Output()
+ return strings.TrimSpace(string(out)),err
+}
+func remoteSourceCommit(src string) (string,error) {
+ cmd:=exec.Command("git","-C",src,"ls-remote","origin","refs/heads/main")
+ out,err:=cmd.Output()
+ if err!=nil{return "",fmt.Errorf("could not check GitHub origin/main (network or authentication): %w",err)}
+ fields:=strings.Fields(string(out))
+ if len(fields)<2 || fields[1]!="refs/heads/main" {return "",errors.New("GitHub origin/main not available")}
+ return fields[0],nil
+}
+func managementCheckUpdate() (bool,error) {
+ src,err:=sourceCheckout();if err!=nil{return false,err}
+ local,err:=localSourceCommit(src);if err!=nil{return false,err}
+ remote,err:=remoteSourceCommit(src);if err!=nil{return false,err}
+ fmt.Printf("Installed source: %.12s\nGitHub main:      %.12s\n",local,remote)
+ if local==remote {fmt.Println("Vulnora is current with origin/main.");return false,nil}
+ fmt.Println("New source changes are available. Run: vulnora update")
+ fmt.Println("Note: main is a development branch; updates are not equivalent to a tagged release.")
+ return true,nil
+}
+func managementUpdate() error {
+ if _,err:=managementCheckUpdate();err!=nil{return err}
+ root:=installationRoot()
+ var cmd *exec.Cmd
+ if runtime.GOOS=="windows" {
+  ps,err:=exec.LookPath("powershell.exe");if err!=nil{return err}
+  cmd=exec.Command(ps,"-NoProfile","-ExecutionPolicy","Bypass","-File",filepath.Join(root,"install.ps1"),"-Mode","Full","-Update","-InstallDir",root)
+ }else{
+  cmd=exec.Command("sh",filepath.Join(root,"install.sh"),"--mode","full","--update","--install-dir",root)
+ }
+ cmd.Stdin=os.Stdin;cmd.Stdout=os.Stdout;cmd.Stderr=os.Stderr
+ return cmd.Run()
+}
+func managementCommand(command string,args []string) error {
+ fs:=flag.NewFlagSet(command,flag.ContinueOnError)
+ full:=fs.Bool("full",false,"also validate the complete developer/test toolchain")
+ if command!="doctor" && len(args)>0{return fmt.Errorf("%s does not accept arguments",command)}
+ if command=="doctor" {if err:=fs.Parse(args);err!=nil{return err}}
+ switch command {
+ case "version":managementVersion();return nil
+ case "doctor":return managementDoctor(*full)
+ case "check-update":_,err:=managementCheckUpdate();return err
+ case "update":return managementUpdate()
+ }
+ return errors.New("unknown management command")
+}
+
+// Version checks intentionally use the authenticated git origin of the managed
+// source checkout rather than blindly installing unsigned binaries or every
+// arbitrary GitHub API response. Explicit release channels can be added later.
+var _ = http.MethodGet
+var _ = time.Second
