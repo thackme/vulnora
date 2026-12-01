@@ -135,7 +135,10 @@ func managementDoctor(full bool) error {
    fmt.Println("[MISSING] development PHP lab");missing=true
   }
  }
- if missing{return errors.New("installation verification failed; run the installer to repair missing items")}
+ if missing {
+  if runtime.GOOS=="linux" {fmt.Println("[REPAIR] Missing system tools: use APT/DNF to install the packages named above; for browser resources, reinstall the verified Vulnora package once network access and Node.js 22+ are available.")}
+  return errors.New("installation verification failed; review missing dependencies above")
+ }
  return nil
 }
 
@@ -199,16 +202,6 @@ func managementLinuxAction(action string, prerelease,yes bool) error {
  cmd.Stdin=os.Stdin;cmd.Stdout=os.Stdout;cmd.Stderr=os.Stderr
  return cmd.Run()
 }
-func managementSetup(full bool) error {
- if !full {return errors.New("use vulnora setup --full")}
- if runtime.GOOS!="linux" {return errors.New("Linux native setup requires Linux")}
- m,err:=installedManifest();if err!=nil||m.PackageManager!="native" {return errors.New("setup --full is supported for Linux native packages")}
- script:=filepath.Join(installationRoot(),"setup-full.sh")
- if _,err:=os.Stat(script);err!=nil {return fmt.Errorf("full setup script missing: %w",err)}
- cmd:=exec.Command("bash",script)
- cmd.Stdin=os.Stdin;cmd.Stdout=os.Stdout;cmd.Stderr=os.Stderr
- return cmd.Run()
-}
 func managementCheckUpdate(prerelease bool) (bool,error) {
  if m,err:=installedManifest();err==nil && m.PackageManager=="native" {return false,managementLinuxAction("check",prerelease,false)}
  if prerelease {return false,errors.New("--prerelease is supported for Linux native packages")}
@@ -255,20 +248,18 @@ func managementCommand(command string,args []string) error {
  full:=fs.Bool("full",false,"also validate the complete developer/test toolchain")
  yes:=fs.Bool("yes",false,"approve a verified native package upgrade")
  prerelease:=fs.Bool("prerelease",false,"opt in to GitHub release candidates on Linux")
- if command!="doctor" && command!="update" && command!="check-update" && command!="setup" && len(args)>0{return fmt.Errorf("%s does not accept arguments",command)}
- if command=="doctor" || command=="update" || command=="check-update" || command=="setup" {
+ if command!="doctor" && command!="update" && command!="check-update" && len(args)>0{return fmt.Errorf("%s does not accept arguments",command)}
+ if command=="doctor" || command=="update" || command=="check-update" {
   if err:=fs.Parse(args);err!=nil{return err}
   if len(fs.Args())>0 {return fmt.Errorf("unexpected arguments: %s",strings.Join(fs.Args()," "))}
   if command!="update" && *yes {return errors.New("--yes is only supported for updates")}
   if command!="update" && command!="check-update" && *prerelease {return errors.New("--prerelease is only supported for update checks")}
-  if command=="setup" && *prerelease {return errors.New("--prerelease is only supported for update checks")}
  }
  switch command {
  case "version":managementVersion();return nil
  case "doctor":return managementDoctor(*full)
  case "check-update":_,err:=managementCheckUpdate(*prerelease);return err
  case "update":return managementUpdate(*yes,*prerelease)
- case "setup":return managementSetup(*full)
  }
  return errors.New("unknown management command")
 }
