@@ -3,7 +3,7 @@ name: R2 live PHP-CGI and PHP-FPM compatibility gate
 on:
   push:
     branches:
-      - validation/r2-real-cgi-fpm-20261128
+      - main
     paths:
       - '.github/workflows/r2-live-php-compatibility.yml'
       - 'lab/r2cgi/**'
