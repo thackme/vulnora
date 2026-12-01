@@ -58,6 +58,27 @@ To test development MSIs with the same release identity, configure the public
 fingerprint as a repository or environment secret accessible to that workflow.
 Never give development workflow access to the **private** signing key.
 
+## Release candidate testing (before official v1.0.0)
+
+The free MSI publishing workflow also accepts `v1.0.0-rc.N` tags
+(`N` from 1 to 200) pointing to the exact current `main` commit.
+
+For `v1.0.0-rc.1`, it builds **MSI version `0.100.1`**, below stable
+`1.0.0` but above `0.99.x` development MSIs, and publishes the installer
+and CMS metadata as a GitHub **prerelease**. The signed metadata includes
+`release_tag: "v1.0.0-rc.1"` to record the human-facing tag.
+
+Prereleases are deliberately excluded from the current `vulnora update`
+stable channel. Download the RC MSI from GitHub Releases for manual testing;
+its installed manifest and MSI product version report `0.100.1`. A later
+stable `1.0.0` can upgrade it normally. Do not retag or overwrite prereleases:
+publish `rc.2` if the first candidate needs a fix.
+
+Use the official GitHub **Publish free verified Vulnora MSI** workflow from
+`main`, with a pre-existing matching tag. The same `release` environment
+secrets are required. The first RC is a development candidate, not a
+declaration that mentor review or the 31/31 acceptance gate have passed.
+
 ## 3. Keep release acceptance and licensing gates
 
 Do not publish `v1.0.0` until Vulnora's required R1–R9, cross-platform,
