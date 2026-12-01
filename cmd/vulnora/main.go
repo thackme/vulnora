@@ -107,10 +107,35 @@ func usage() {
 }
 func main() {
 	if len(os.Args) < 2 {
-		usage()
-		os.Exit(2)
+		err := cliHome(os.Stdin, os.Stdout, cliTTY(), func(args []string) error {
+			switch args[0] {
+			case "doctor", "version", "check-update":
+				return managementCommand(args[0], args[1:])
+			case "help":
+				usage()
+				return nil
+			case "scan":
+				previous := os.Args
+				os.Args = append([]string{previous[0]}, args...)
+				defer func() { os.Args = previous }()
+				main() // Route through the existing scan command, flags and limits.
+				return nil
+			default:
+				return fmt.Errorf("unsupported menu action")
+			}
+		})
+		if err != nil {
+			fail(err)
+		}
+		return
 	}
 	switch os.Args[1] {
+	case "help", "--help", "-h":
+		if len(os.Args) > 2 && os.Args[2] == "advanced" {
+			usage()
+		} else {
+			cliHelp(os.Stdout)
+		}
 	case "version", "doctor", "check-update", "update":
 		if err := managementCommand(os.Args[1],os.Args[2:]);err!=nil {fail(err)}
 	case "advisory-update":
