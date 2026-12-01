@@ -37,6 +37,8 @@ jobs:
             Copy-Item -Recurse -Force $name "dist/windows/$name"
           }
           Copy-Item package.json dist/windows/package.json
+          Copy-Item packaging/windows/setup-full.ps1 dist/windows/setup-full.ps1
+          Copy-Item packaging/windows/setup-full.cmd dist/windows/setup-full.cmd
           $version = if ("$env:GITHUB_REF_TYPE" -eq "tag") { "$env:GITHUB_REF_NAME".TrimStart("v") } else { "0.99.0" }
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Version must be numeric: $version" }
           $manifest = @{version=$version;commit="$env:GITHUB_SHA";mode="full";package_manager="msi"} | ConvertTo-Json
@@ -47,11 +49,12 @@ jobs:
         run: |
           dotnet tool install --global wix --version 6.0.2
           wix extension add WixToolset.UI.wixext/6.0.2
+          wix extension add WixToolset.Util.wixext/6.0.2
       - name: Build MSI
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist/packages | Out-Null
-          wix build packaging/windows/Vulnora.wxs -arch x64 -ext WixToolset.UI.wixext -d PayloadDir="$((Resolve-Path dist/windows).Path)" -d ProductVersion="$env:PRODUCT_VERSION" -o "dist/packages/Vulnora-Setup-$env:PRODUCT_VERSION-x64.msi"
+          wix build packaging/windows/Vulnora.wxs -arch x64 -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext -d PayloadDir="$((Resolve-Path dist/windows).Path)" -d ProductVersion="$env:PRODUCT_VERSION" -o "dist/packages/Vulnora-Setup-$env:PRODUCT_VERSION-x64.msi"
       - name: Upload MSI artifact
         uses: actions/upload-artifact@v4
         with:
