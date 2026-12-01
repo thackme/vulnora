@@ -44,9 +44,8 @@ function Verify-ReleaseMetadata([string]$jsonPath,[string]$cmsPath) {
  if ((Get-Item -LiteralPath $cmsPath).Length -gt 65536) { throw 'Release signature exceeds limit' }
  Add-Type -AssemblyName System.Security
  $bytes = [IO.File]::ReadAllBytes($jsonPath)
- $signed = New-Object System.Security.Cryptography.Pkcs.SignedCms -ArgumentList @(
-   (New-Object System.Security.Cryptography.Pkcs.ContentInfo -ArgumentList (,$bytes)), $true
- )
+ $signed = [System.Security.Cryptography.Pkcs.SignedCms]::new(
+   [System.Security.Cryptography.Pkcs.ContentInfo]::new($bytes),$true)
  $signed.Decode([IO.File]::ReadAllBytes($cmsPath))
  if ($signed.SignerInfos.Count -ne 1) { throw 'Release metadata must have exactly one signer' }
  # true means check signature cryptographically without requiring a public CA.
