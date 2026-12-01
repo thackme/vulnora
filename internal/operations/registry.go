@@ -2,13 +2,13 @@
 package operations
 
 import (
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/advisoryops"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/authops"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/httpops"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/php"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/response"
-	"github.com/YOUR_USERNAME/php-assessment/internal/operations/verification"
+	"github.com/thackme/vulnora/internal/operations/advisoryops"
+	"github.com/thackme/vulnora/internal/operations/authops"
+	"github.com/thackme/vulnora/internal/operations/contract"
+	"github.com/thackme/vulnora/internal/operations/httpops"
+	"github.com/thackme/vulnora/internal/operations/php"
+	"github.com/thackme/vulnora/internal/operations/response"
+	"github.com/thackme/vulnora/internal/operations/verification"
 )
 
 func DefaultRegistry() contract.Registry {
