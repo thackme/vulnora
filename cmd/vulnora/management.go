@@ -37,9 +37,26 @@ func installedManifest() (installManifest,error) {
  return m,err
 }
 func installedAsset(name string) string {
- // Preserve repository-relative behavior while running from source.
- if _,err:=os.Stat(name);err==nil{return name}
+ // Explicit command-line paths are handled by callers. VULNORA_DATA_DIR
+ // allows externally managed definitions without modifying installed assets.
+ if dir:=strings.TrimSpace(os.Getenv("VULNORA_DATA_DIR"));dir!="" {
+  if filepath.IsAbs(dir) {
+   p:=filepath.Join(dir,name)
+   if _,err:=os.Stat(p);err==nil{return p}
+  }
+ }
  root:=installationRoot()
+ // Installed resources must win over coincidentally named folders in the
+ // current working directory (including folders in scan targets/projects).
+ if root!="" {
+  if _,err:=os.Stat(filepath.Join(root,"manifest.json"));err==nil {
+   p:=filepath.Join(root,name)
+   if _,err:=os.Stat(p);err==nil{return p}
+   return p // expose a clear missing-installed-asset error
+  }
+ }
+ // Source checkout development behavior is intentionally unchanged.
+ if _,err:=os.Stat(name);err==nil{return name}
  if root!="" {p:=filepath.Join(root,name);if _,err:=os.Stat(p);err==nil{return p}}
  return name
 }
