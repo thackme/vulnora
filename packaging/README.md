@@ -13,13 +13,23 @@ The **Full Developer and Test Resources** feature has `Level=1`, meaning it is
 **selected by default**. It bundles the lab source and other test definitions.
 Unselect it in the feature tree for a core-only installation.
 
-**Important:** The MSI does not silently install or upgrade Git, Go, Node/npm/npx,
-Python, PHP, Playwright or Chromium. Those are external developer dependencies.
-Use the explicit full-dependency installer procedure to provision them with
-administrator approval. The MSI never falsely reports external dependencies as
-installed. `vulnora doctor -full` checks readiness.
+After the MSI finishes, the **Full dependency setup** checkbox is selected by
+default for a Full-feature install. The separate bootstrapper prompts for UAC,
+checks/installs missing Git, Go, Node.js/npm/npx, Python and PHP through WinGet,
+then installs the pinned Playwright package and Chromium under
+`%ProgramData%\\Vulnora`. Third-party installs require an internet connection
+and acceptance of vendor terms. Failures are reported and logged, not hidden.
+Rerun `C:\\Program Files\\Vulnora\\setup-full.cmd` after fixing a missing
+system package. The MSI itself remains installed when optional setup fails.
 
-To build locally, install .NET and the matching WiX CLI + UI extension, then
+The previous placeholder license text is replaced with a development installation
+notice. **The project has no published software license in the repository**;
+an approved actual software license must be supplied before public distribution.
+
+`vulnora doctor -full` checks the final state. Custom user-defined rules are
+not overwritten by the package installer.
+
+To build locally, install .NET and the matching WiX CLI + UI and Util extensions, then
 run the packaging workflow's Windows staging and `wix build` commands.
 
 ## Linux
