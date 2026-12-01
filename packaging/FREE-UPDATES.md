@@ -75,8 +75,10 @@ stable `1.0.0` can upgrade it normally. Do not retag or overwrite prereleases:
 publish `rc.2` if the first candidate needs a fix.
 
 Use the official GitHub **Publish free verified Vulnora MSI** workflow from
-`main`, with a pre-existing matching tag. The same `release` environment
-secrets are required. The first RC is a development candidate, not a
+`main`, with the `v1.0.0-rc.1` tag input. For RC tags only, the workflow can
+create the tag automatically at the verified `main` commit, after the MSI
+signing and installation checks pass. Stable versions still require a
+pre-existing tag. The same protected `release` environment secrets are required. The first RC is a development candidate, not a
 declaration that mentor review or the 31/31 acceptance gate have passed.
 
 ## 3. Keep release acceptance and licensing gates

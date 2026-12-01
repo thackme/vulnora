@@ -46,11 +46,19 @@ jobs:
           }
           $pin = $env:VULNORA_RELEASE_CERT_THUMBPRINT.Trim().ToUpperInvariant()
           if ($pin -cnotmatch '^[0-9A-F]{40}$') { throw 'Invalid publisher certificate thumbprint' }
-          git fetch --force origin "refs/tags/$env:RELEASE_TAG:refs/tags/$env:RELEASE_TAG"
-          if ($LASTEXITCODE -ne 0) { throw 'Release tag does not exist' }
-          $tagSha = (git rev-parse "$env:RELEASE_TAG^{commit}").Trim()
-          $headSha = (git rev-parse HEAD).Trim()
-          if ($tagSha -ne $headSha) { throw 'Tag must reference current main HEAD exactly' }
+          $tagRef = (git ls-remote --tags --refs origin "refs/tags/$env:RELEASE_TAG")
+          if ($LASTEXITCODE -ne 0) { throw 'Could not check existing GitHub version tag' }
+          if ($tagRef) {
+            git fetch --force origin "refs/tags/$env:RELEASE_TAG:refs/tags/$env:RELEASE_TAG"
+            if ($LASTEXITCODE -ne 0) { throw 'Could not fetch existing release tag' }
+            $tagSha = (git rev-parse "$env:RELEASE_TAG^{commit}").Trim()
+            $headSha = (git rev-parse HEAD).Trim()
+            if ($tagSha -ne $headSha) { throw 'Tag must reference current main HEAD exactly' }
+          } elseif (!$isRC) {
+            throw 'Stable release tag must already exist at main HEAD'
+          } else {
+            Write-Host 'RC tag does not exist; the approved workflow will create it only after signing and installer tests pass.'
+          }
           "PRODUCT_VERSION=$packageVersion" | Out-File -FilePath $env:GITHUB_ENV -Append
           "SIGNER_PIN=$pin" | Out-File -FilePath $env:GITHUB_ENV -Append
       - name: Test and stage Windows MSI payload
@@ -160,6 +168,20 @@ jobs:
           if ($env:RELEASE_IS_PRERELEASE -eq 'true') {
             $extra += '--prerelease'
             $title = "Vulnora $env:RELEASE_TAG (Release Candidate)"
+          }
+          if ($env:RELEASE_IS_PRERELEASE -eq 'true') {
+            # GitHub-website-only path: create an RC tag at this reviewed main
+            # commit AFTER build, signature verification, and install tests.
+            $existingTag = (git ls-remote --tags --refs origin "refs/tags/$env:RELEASE_TAG")
+            if ($LASTEXITCODE -ne 0) { throw 'Could not check release tag before publication' }
+            if (!$existingTag) {
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git tag -a "$env:RELEASE_TAG" -m "Vulnora release candidate $env:RELEASE_TAG"
+              if ($LASTEXITCODE -ne 0) { throw 'Could not create RC tag' }
+              git push origin "refs/tags/$env:RELEASE_TAG"
+              if ($LASTEXITCODE -ne 0) { throw 'Could not push RC tag' }
+            }
           }
           gh release create "$env:RELEASE_TAG" "$env:SIGNED_MSI" "$env:SIGNED_METADATA" "$env:SIGNED_METADATA_SIGNATURE" --repo "$env:GITHUB_REPOSITORY" --verify-tag --title "$title" --generate-notes @extra
           if ($LASTEXITCODE -ne 0) { throw 'GitHub Release publication failed' }
