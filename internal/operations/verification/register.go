@@ -3,6 +3,7 @@ package verification
 import "github.com/YOUR_USERNAME/php-assessment/internal/operations/contract"
 
 func Register(reg contract.Registry) {
+	reg["verify.r6_sqlite_lab"] = R6SQLiteLab
 	reg["verify.r8_lifecycle_fixture"] = R8LifecycleFixture
 	reg["verify.r8_authorization_fixture"] = R8AuthorizationFixture
 	reg["verify.cgi_prerequisite"] = CGIPrerequisite
