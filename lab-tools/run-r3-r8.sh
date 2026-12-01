@@ -19,7 +19,7 @@ echo "Running approved loopback R3 upload and R8 authorization workflows..."
 exec "$ROOT/vulnora" scan \
   -u http://127.0.0.1:8080/ \
   -scope path \
-  -r3-control-file "$ROOT/lab-tools/r3-approval-8080.json" \
+  -r3-control-file "$ROOT/config/r3/loopback-8080.json" \
   -fi-canary r1-fi-canary.txt \
   -fi-marker VULNORA_R1_PAIRED_CANARY_2026_65 \
   -active -authorize-lab \

@@ -1087,12 +1087,16 @@ func main() {
 		}
 	case "plan":
 		fs := flag.NewFlagSet("plan", flag.ExitOnError)
-		directory := fs.String("workflows", "", "explicit YAML/JSON workflow directory")
+		directory := fs.String("workflows", installedAsset("workflows"), "YAML/JSON workflow directory (defaults to installed definitions)")
 		selected := fs.String("workflow-ids", "", "optional comma-separated exact IDs")
 		profilePath := fs.String("profile", "", "local assessment profile manifest")
 		fs.Parse(os.Args[2:])
+		workflowDirExplicit := false
+		fs.Visit(func(f *flag.Flag) {
+			if f.Name == "workflows" {workflowDirExplicit = true}
+		})
 		if *profilePath != "" {
-			if *directory != "" || *selected != "" {
+			if workflowDirExplicit || *selected != "" {
 				fail(fmt.Errorf("-profile cannot be combined with -workflows or -workflow-ids"))
 			}
 			loaded, err := profile.Load(*profilePath)
@@ -1111,9 +1115,7 @@ func main() {
 			fmt.Println("Binding validation: passed (offline); applicability and verification require a scan.")
 			return
 		}
-		if *directory == "" {
-			fail(fmt.Errorf("plan requires -workflows or -profile"))
-		}
+		*directory = resolvePackagedScanPath(*directory)
 		defs, err := workflow.Load(*directory, workflow.DefaultRegistry())
 		if err != nil {
 			fail(err)
@@ -1163,7 +1165,7 @@ func main() {
 		mutPasswordEnv := fs.String("mutillidae-password-env", "", "environment variable containing authorized Mutillidae password")
 		mutSecurity := fs.String("mutillidae-security-level", "", "opt-in private Mutillidae lab security initialization (0 vulnerable or 5 secure; requires authorized credential login)")
 		cgiURL := fs.String("cgi-check-url", "", "opt-in exact in-scope /php-cgi/php-cgi.exe endpoint; requires private IPv4, -active, -authorize-lab")
-		r3ControlFile := fs.String("r3-control-file", "", "explicitly approved R3 multipart upload JSON (fixture or generic application mode)")
+		r3ControlFile := fs.String("r3-control-file", "", "optional exact R3 approval JSON override; authorized loopback lab uses installed config/r3/loopback-8080.json")
 		r4ControlFile := fs.String("r4-control-file", "", "opt-in exact loopback POST deserialization fixture and non-secret control markers JSON")
 		r2ProgressURL := fs.String("r2-progress-url", "", "opt-in exact loopback /r2-session-progress.php fixture; requires -active -authorize-lab and bounded requests")
 		r2NativeLab := fs.Bool("r2-native-lab", false, "opt-in isolated PHP 8.3.36/8.3.37 ASan diagnostic; local loopback Docker only, requires -active -authorize-lab and -output")
@@ -1174,7 +1176,7 @@ func main() {
 		authContexts := fs.String("auth-contexts", "", "optional JSON mapping named contexts to cookie environment variable names")
 		maxActive := fs.Int("max-active-requests", 20, "shared active-request ceiling (default 20; up to 32 on private labs, up to 80 on explicitly authorized loopback HTTP labs)")
 		active := fs.Bool("active", false, "enable bounded active workflow requests and automatic probes")
-		workflowIDs := fs.String("workflow-ids", "", "comma-separated exact workflow IDs from -workflows (fail closed)")
+		workflowIDs := fs.String("workflow-ids", "", "comma-separated exact installed/custom workflow IDs (fail closed)")
 		profilePath := fs.String("profile", "", "local assessment profile (loopback only)")
 		authorizeLab := fs.Bool("authorize-lab", false, "explicit approval for the fixed first-class private DVWA lab workflow")
 		autoProbes := fs.Bool("auto-probes", true, "enable built-in automatic GET probes when -active is set; set false to run workflow probes only")
@@ -1217,11 +1219,12 @@ func main() {
 		ids := []string(nil)
 		if *workflowIDs != "" {
 			ids = strings.Split(*workflowIDs, ",")
-			if !workflowsExplicit {
-				fail(fmt.Errorf("-workflow-ids requires explicit -workflows directory"))
-			}
 		}
-		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: installedAsset("lab"), RequireWorkflows: workflowsExplicit, MaxPages: *maxPages, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker}
+		// A packaged loopback approval is a candidate only for the exact
+		// authorized lab. Every custom R3 target still requires an explicit
+		// user-supplied approval file, scope and existing scanner validation.
+		*r3ControlFile = defaultR3ApprovalFile(*r3ControlFile, *target, *scope, *active, *authorizeLab, *maxRequests)
+		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: installedAsset("lab"), RequireWorkflows: workflowsExplicit || len(ids)>0, MaxPages: *maxPages, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker}
 		provided := 0
 
 		for _, value := range []string{

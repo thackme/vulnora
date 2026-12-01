@@ -52,7 +52,7 @@ $env:VULNORA_R8_LIFECYCLE_APPROVED = "YES"
   -scope path `
   -workflows .\workflows `
   -advisories .\intelligence\php-advisories.json `
-  -r3-control-file .\lab-tools\r3-approval-8080.json `
+  -r3-control-file .\config\r3\loopback-8080.json `
   -active -authorize-lab `
   -fi-canary r1-fi-canary.txt `
   -fi-marker VULNORA_R1_PAIRED_CANARY_2026_65 `
