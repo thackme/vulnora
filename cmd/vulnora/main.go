@@ -1416,7 +1416,7 @@ func main() {
 			case report.Stats.RequestsTotal+r7LabRequestBudget > *maxRequests || report.Stats.ActiveRequests+r7LabRequestBudget > *maxActive:
 				ev.Reason = "R7 proof requires 15 remaining HTTP and active-request budget slots"
 			default:
-				workingDir, dirErr := os.Getwd()
+				_, dirErr := os.Getwd()
 				if dirErr != nil {
 					ev.Reason = "R7 working directory unavailable"
 				} else {
