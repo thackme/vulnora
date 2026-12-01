@@ -42,8 +42,10 @@ jobs:
           Copy-Item packaging/windows/setup-full.ps1 dist/windows/setup-full.ps1
           Copy-Item packaging/windows/setup-full.cmd dist/windows/setup-full.cmd
           Copy-Item packaging/windows/update-msi.ps1 dist/windows/update-msi.ps1
-          $pin = ("$env:VULNORA_SIGNER_THUMBPRINT" -replace '[^0-9A-Fa-f]', '').ToUpperInvariant()
-          if ($pin -and $pin.Length -ne 40) { throw 'Invalid pinned release-signing certificate SHA-1 thumbprint' }
+          $pin = "$env:VULNORA_SIGNER_THUMBPRINT".Trim().ToUpperInvariant()
+          if ($pin -and ($pin.Length -ne 40 -or ($pin -replace '[0-9A-F]', '').Length -ne 0)) {
+            throw 'Invalid pinned release-signing certificate SHA-1 thumbprint'
+          }
           @{ publisher_thumbprint = $pin } | ConvertTo-Json | Set-Content -Path dist/windows/update-trust.json -Encoding UTF8
           if (!$pin) { Write-Host 'Development installer: MSI automatic update is disabled until publisher signing is configured.' }
           $tokens = $null
