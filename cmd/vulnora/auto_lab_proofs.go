@@ -30,15 +30,16 @@ func selectAutomaticLabProofs(o automaticLabProofOptions) (runR6, runR7 bool) {
 		strings.TrimSpace(o.WorkflowIDs) != "" {
 		return false, false
 	}
-	// Reuse strict current mode validators: exact host/port/root, bounded
-	// request limits, authorization and no URL query/credentials.
-	if validateR6SQLLabMode(o.Target, o.Scope, o.Output,
-		o.Active, o.Authorized, o.MaxRequests, o.MaxActive) == nil {
-		return true, false
-	}
+	// Preserve the dedicated R7 fixture before checking general loopback R6.
+	// R6 is only confirmed after the server proves it hosts the exact
+	// source-attested SQLite positive and secure controls.
 	if validateR7TraversalLabMode(o.Target, o.Scope, o.Output,
 		o.Active, o.Authorized, o.MaxRequests, o.MaxActive) == nil {
 		return false, true
+	}
+	if validateR6SQLLabMode(o.Target, o.Scope, o.Output,
+		o.Active, o.Authorized, o.MaxRequests, o.MaxActive) == nil {
+		return true, false
 	}
 	return false, false
 }
