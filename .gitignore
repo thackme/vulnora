@@ -33,6 +33,8 @@ Thumbs.db
 *.pfx
 
 # Generated scan/release evidence
+/Evidence/
+/evidence/
 /demo-results/
 /release/
 /reports/
