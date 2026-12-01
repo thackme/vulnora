@@ -95,12 +95,12 @@ for asset in $ASSETS; do
 done
 COMMIT=$(git rev-parse HEAD)
 printf '{"version":"dev","commit":"%s","branch":"main","mode":"full"}\n' "$COMMIT" > "$STAGE/manifest.json"
-cp install.sh install.ps1 "$STAGE/"
+cp install.sh install.ps1 uninstall.sh uninstall.ps1 "$STAGE/"
 # Verify staged executable and data before changing the existing installation.
 "$STAGE/vulnora" version
 cd "$INSTALL_DIR"
 mkdir -p "$BACKUP"
-for asset in $ASSETS manifest.json install.sh install.ps1 vulnora; do
+for asset in $ASSETS manifest.json install.sh install.ps1 uninstall.sh uninstall.ps1 vulnora; do
  if [ -e "$asset" ]; then mv "$asset" "$BACKUP/$asset"; fi
  if [ -e "$STAGE/$asset" ]; then mv "$STAGE/$asset" "$asset"; fi
 done
