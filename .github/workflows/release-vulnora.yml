@@ -88,6 +88,7 @@ jobs:
             if (!(Test-Path $name -PathType Container)) { throw "Missing asset directory $name" }
             Copy-Item -Recurse -Force $name "dist/windows/$name"
           }
+          Copy-Item r7-outside-root-proof.txt dist/windows/r7-outside-root-proof.txt
           Copy-Item package.json dist/windows/package.json
           Copy-Item packaging/windows/setup-full.ps1 dist/windows/setup-full.ps1
           Copy-Item packaging/windows/setup-full.cmd dist/windows/setup-full.cmd
@@ -162,6 +163,7 @@ jobs:
           if ($p.ExitCode -notin @(0,3010)) { throw "MSI install returned $($p.ExitCode)" }
           try {
             if (!(Test-Path "$env:ProgramFiles\Vulnora\config\r3\loopback-8080.json")) { throw 'Signed MSI missing default R3 config' }
+            if (!(Test-Path "$env:ProgramFiles\Vulnora\r7-outside-root-proof.txt")) { throw 'Signed MSI missing outside-root R7 proof' }
             & "$env:ProgramFiles\Vulnora\vulnora.exe" doctor
             if ($LASTEXITCODE -ne 0) { throw 'Installed CLI doctor failed' }
             $config = Get-Content "$env:ProgramFiles\Vulnora\update-trust.json" -Raw | ConvertFrom-Json
@@ -237,6 +239,7 @@ jobs:
           mkdir -p dist/linux/assets dist/packages
           CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/linux/vulnora ./cmd/vulnora
           chmod +x dist/linux/vulnora
+          cp r7-outside-root-proof.txt dist/linux/assets/r7-outside-root-proof.txt
           for name in workflows intelligence checks rules profiles lab examples fixtures tools lab-tools config; do
             test -d "$name"
             cp -a "$name" "dist/linux/assets/$name"
@@ -265,6 +268,7 @@ jobs:
           (cd /tmp && vulnora version && vulnora doctor)
           test -f /opt/vulnora/update-linux.py
           test -f /opt/vulnora/config/r3/loopback-8080.json
+          grep -qx 'VULNORA_R7_OUTSIDE_ROOT_P229' /opt/vulnora/r7-outside-root-proof.txt
           (cd /tmp && vulnora plan > /dev/null)
           test -f /opt/vulnora/lab/r6-bounded-sqlite-lab/index.php || test -d /opt/vulnora/lab
           # /opt/vulnora is root-owned. Validate installed script syntax
