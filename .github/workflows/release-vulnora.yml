@@ -263,6 +263,8 @@ jobs:
           sudo apt-get install -y "./$deb"
           (cd /tmp && vulnora version && vulnora doctor)
           test -f /opt/vulnora/update-linux.py
+          test -f /opt/vulnora/config/r3/loopback-8080.json
+          (cd /tmp && vulnora plan > /dev/null)
           test -f /opt/vulnora/lab/r6-bounded-sqlite-lab/index.php || test -d /opt/vulnora/lab
           # /opt/vulnora is root-owned. Validate installed script syntax
           # without creating __pycache__ in the package-managed directory.
