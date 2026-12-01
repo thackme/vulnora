@@ -183,8 +183,7 @@ jobs:
           done
           cp package.json dist/linux/package.json
           cp packaging/linux/update-linux.py dist/linux/update-linux.py
-          cp packaging/linux/setup-full.sh dist/linux/setup-full.sh
-          chmod +x dist/linux/update-linux.py dist/linux/setup-full.sh
+          chmod +x dist/linux/update-linux.py
           if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" =~ ^v1\.0\.0-rc\.([1-9][0-9]*)$ ]]; then
             version="0.100.${BASH_REMATCH[1]}"
           elif [[ "$GITHUB_REF_TYPE" == tag ]]; then
@@ -196,7 +195,7 @@ jobs:
           printf '{"version":"%s","commit":"%s","mode":"full","package_manager":"native"}\n' "$version" "$GITHUB_SHA" > dist/linux/manifest.json
           printf '{"release_signer_thumbprint":""}\n' > dist/linux/update-trust.json
           python3 -m py_compile packaging/linux/update-linux.py
-          bash -n packaging/linux/setup-full.sh
+          bash -n packaging/linux/postinstall.sh
           echo "VULNORA_VERSION=$version" >> "$GITHUB_ENV"
       - name: Install nFPM
         shell: bash
@@ -212,7 +211,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sudo dpkg -i dist/packages/*.deb
+          sudo apt-get install -y ./dist/packages/*.deb
           (cd /tmp && vulnora version && vulnora doctor)
           test -f /opt/vulnora/workflows/r6-bounded-sqlite-lab.json
           sudo dpkg -r vulnora

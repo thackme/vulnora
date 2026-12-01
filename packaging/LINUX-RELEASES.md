@@ -41,16 +41,22 @@ Never copy a fingerprint from a package you're trying to authenticate.
 
 ## Full dependencies
 
-    sudo vulnora setup --full
+On new official DEB/RPM installations, APT/DNF resolves system tools
+(Git, Go, Node.js 22+, npm/npx, Python, PHP and SQLite support) as
+declared package dependencies. The post-install hook installs the pinned
+Playwright package and Playwright-managed Chromium under /var/lib/vulnora.
+
+The installation hook does **not** run another APT/DNF process while its
+package manager holds the lock. Browser downloads require internet access
+and compatible Linux shared libraries. If those optional resources cannot
+be obtained, the package remains installed and reports explicit warnings.
+
     vulnora doctor -full
 
-The setup script installs Git, Go, Node.js, npm, npx, Python, PHP, SQLite
-extension, Playwright, Chromium and its Linux shared-library dependencies.
-It checks Node.js >=22 and stops with an explicit error if the distro cannot
-supply an adequate version. Browser resources live outside the package-managed
-/opt/vulnora root under /var/lib/vulnora, so normal package upgrades preserve
-them. The full developer lab is included in official Linux packages.
-This step needs internet access and root permissions.
+Doctor is strictly diagnostic. Install missing system packages through
+APT/DNF based on its output; reinstall an independently verified Vulnora
+package to rerun the browser provisioning hook if necessary. No separate
+`vulnora setup --full` command is required or supported.
 
 Do not run `apt autoremove` as a dependency repair shortcut.
 

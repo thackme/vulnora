@@ -10,6 +10,32 @@ description: |
   Vulnora PHP vulnerability assessment CLI with managed workflow definitions.
 homepage: https://github.com/thackme/vulnora
 license: Apache-2.0
+# Resolve system tools before configuring the package.
+scripts:
+  postinstall: ./packaging/linux/postinstall.sh
+overrides:
+  deb:
+    depends:
+      - ca-certificates
+      - git
+      - golang-go
+      - nodejs
+      - npm
+      - python3
+      - php-cli
+      - php-sqlite3
+      - openssl
+  rpm:
+    depends:
+      - ca-certificates
+      - git
+      - golang
+      - nodejs
+      - npm
+      - python3
+      - php-cli
+      - php-pdo
+      - openssl
 contents:
   - src: ./dist/linux/vulnora
     dst: /opt/vulnora/vulnora
@@ -51,10 +77,6 @@ contents:
     dst: /opt/vulnora/update-linux.py
     file_info:
       mode: 0755
-  - src: ./dist/linux/setup-full.sh
-    dst: /opt/vulnora/setup-full.sh
-    file_info:
-      mode: 0755
   - src: ./dist/linux/update-trust.json
     dst: /opt/vulnora/update-trust.json
   - src: ./dist/linux/manifest.json
@@ -63,4 +85,4 @@ contents:
     dst: /usr/bin/vulnora
     type: symlink
 # Package manager owns installed assets. User files belong under XDG directories.
-# Developer tools, Node.js, Playwright and Chromium are installed separately by setup --full.
+# System tools are declared dependencies; Playwright/Chromium are provisioned by postinstall.\n# Network/browser compatibility failures are reported by read-only doctor -full.
