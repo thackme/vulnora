@@ -35,6 +35,10 @@
       <Files Directory="INSTALLFOLDER" Subdirectory="config" Include="$(var.PayloadDir)\config\**" />
     </ComponentGroup>
     <ComponentGroup Id="FullAssets" Directory="INSTALLFOLDER">
+      <!-- Fixed source-attested R7 control lives beside lab, not inside it. -->
+      <Component Id="R7OutsideRootCanary" Guid="*">
+        <File Id="R7OutsideRootProof" Source="$(var.PayloadDir)\r7-outside-root-proof.txt" KeyPath="yes" />
+      </Component>
       <Files Directory="INSTALLFOLDER" Subdirectory="lab" Include="$(var.PayloadDir)\lab\**" />
       <Files Directory="INSTALLFOLDER" Subdirectory="examples" Include="$(var.PayloadDir)\examples\**" />
       <Files Directory="INSTALLFOLDER" Subdirectory="fixtures" Include="$(var.PayloadDir)\fixtures\**" />
