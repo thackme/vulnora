@@ -37,6 +37,8 @@ try {
  if ($LASTEXITCODE -eq 0) { throw 'Signature signed by an unpinned key was accepted' }
  $ErrorActionPreference = 'Stop'
  Write-Host 'PASS: valid signed metadata accepted; tampering and untrusted signer rejected.'
+ # Expected rejection test left LASTEXITCODE=1; reset before returning to CI.
+ $global:LASTEXITCODE = 0
 } finally {
  if ($cert) { Remove-Item -LiteralPath ("Cert:\CurrentUser\My\" + $cert.Thumbprint) -ErrorAction SilentlyContinue }
  Remove-Item $folder -Force -Recurse -ErrorAction SilentlyContinue
