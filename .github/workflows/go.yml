@@ -36,6 +36,16 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Test PHP fixture startup on Windows release runner
+        shell: pwsh
+        run: |
+          if (!(Get-Command php -ErrorAction SilentlyContinue)) { throw 'Windows CI runner must provide PHP CLI for fixture coverage' }
+          go test ./tools/labacceptance -run '^TestLocalPHPAllFiveAreas$' -count=1 -v
+          if ($LASTEXITCODE -ne 0) { throw 'Windows PHP fixture test failed' }
       - name: Validate PowerShell installer grammar
         shell: powershell
         run: |
