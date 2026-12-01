@@ -18,7 +18,7 @@ func cliHelp(out io.Writer) {
 	fmt.Fprintln(out, "  vulnora scan -u URL             Scope-limited passive scan")
 	fmt.Fprintln(out, "  vulnora scan -u URL -active -authorize-lab   Approved, bounded active lab scan")
 	fmt.Fprintln(out, "  vulnora doctor [-full]          Validate installation and optional toolchain")
-	fmt.Fprintln(out, "  vulnora version                 Installed version and platform\n  vulnora setup --full            Install full Linux dependency toolchain")
+	fmt.Fprintln(out, "  vulnora version                 Installed version and platform")
 	fmt.Fprintln(out, "  vulnora check-update [--prerelease]  Check verified package updates")
 	fmt.Fprintln(out, "  vulnora update [--prerelease]   Update using the verified native package manager")
 	fmt.Fprintln(out, "  vulnora evidence-report ...     Offline evidence summary")
