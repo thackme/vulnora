@@ -1134,7 +1134,7 @@ func main() {
 		r4ControlFile := fs.String("r4-control-file", "", "opt-in exact loopback POST deserialization fixture and non-secret control markers JSON")
 		r2ProgressURL := fs.String("r2-progress-url", "", "opt-in exact loopback /r2-session-progress.php fixture; requires -active -authorize-lab and bounded requests")
 		r2NativeLab := fs.Bool("r2-native-lab", false, "opt-in isolated PHP 8.3.36/8.3.37 ASan diagnostic; local loopback Docker only, requires -active -authorize-lab and -output")
-		r6SQLLab := fs.Bool("r6-sql-lab", false, "opt-in source-attested bounded SQLite positive/secure proof on exact 127.0.0.1:18138 lab; requires -active -authorize-lab and -output")
+		r6SQLLab := fs.Bool("r6-sql-lab", false, "opt-in source-attested bounded SQLite proof on authorized 127.0.0.1:<port> lab; requires -active -authorize-lab and -output")
 		r7TraversalLab := fs.Bool("r7-traversal-lab", false, "opt-in source-attested 15-GET outside-document-root lab proof on exact 127.0.0.1:18141; requires -active -authorize-lab -output")
 		sessionVerifyURL := fs.String("session-verify-url", "", "in-scope protected URL for cookie-dependent authentication verification")
 		sessionVerifyMarker := fs.String("session-verify-marker", "", "non-secret response marker present only for authenticated users")
@@ -1376,7 +1376,7 @@ func main() {
 							Kind: "finding", RuleID: "r6-bounded-sqlite-lab", VulnerabilityID: "php.sql_injection_bounded_sqlite_lab",
 							Name:     "Controlled SQLite query manipulation verified in owned loopback PHP fixture",
 							Severity: "medium", Status: "confirmed",
-							URL:                  "http://127.0.0.1:18138/sql-vulnerable.php",
+							URL:                  strings.TrimSuffix(*target, "/") + "/sql-vulnerable.php",
 							Parameter:            "item",
 							Evidence:             "Server-side source SHA-256 matched both local PHP query fixtures; 12 repeated read-only baseline/true/false controls plus 2 invalid-input rejections passed across vulnerable/secure endpoints; fixed SQL data only",
 							VerifiedEffect:       "Read-only in-memory SQLite SELECT returned a row under a fixed true condition and no row under a fixed false condition in the source-attested vulnerable fixture; the prepared-statement fixture rejected both as IDs",
@@ -1386,8 +1386,8 @@ func main() {
 							Remediation:          "Use bound parameters for SQL, enforce server-side input validation and minimize database privileges",
 						})
 						report.ParameterAssessments = append(report.ParameterAssessments,
-							scanner.ParameterAssessment{Workflow: "r6-bounded-sqlite-lab", Method: "GET", URL: "http://127.0.0.1:18138/sql-vulnerable.php?item=1", Parameter: "item", Outcome: "confirmed", Reason: "source-attested, repeated SQLite true/false database row controls passed"},
-							scanner.ParameterAssessment{Workflow: "r6-bounded-sqlite-lab", Method: "GET", URL: "http://127.0.0.1:18138/sql-secure.php?item=1", Parameter: "item", Outcome: "not_observed", Reason: "prepared-statement secure negative control did not treat boolean expressions as SQL"},
+							scanner.ParameterAssessment{Workflow: "r6-bounded-sqlite-lab", Method: "GET", URL: strings.TrimSuffix(*target, "/") + "/sql-vulnerable.php?item=1", Parameter: "item", Outcome: "confirmed", Reason: "source-attested, repeated SQLite true/false database row controls passed"},
+							scanner.ParameterAssessment{Workflow: "r6-bounded-sqlite-lab", Method: "GET", URL: strings.TrimSuffix(*target, "/") + "/sql-secure.php?item=1", Parameter: "item", Outcome: "not_observed", Reason: "prepared-statement secure negative control did not treat boolean expressions as SQL"},
 						)
 					}
 				}
