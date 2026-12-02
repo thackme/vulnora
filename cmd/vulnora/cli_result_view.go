@@ -89,6 +89,25 @@ func cliPrintScanSummary(out io.Writer, data cliScanSummary) {
     fmt.Fprintln(out,"  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 }
 
+// A concise finding index stays on the results menu at all times; details
+// are one selection away, instead of returning immediately to another scan.
+func cliPrintResultHighlights(out io.Writer, data cliScanSummary) {
+    fmt.Fprintln(out,"  FINDING INDEX")
+    if len(data.Findings)==0 {
+        fmt.Fprintln(out,"  No application findings were recorded.")
+        return
+    }
+    limit:=len(data.Findings);if limit>8{limit=8}
+    for i,f:=range data.Findings[:limit] {
+        fmt.Fprintf(out,"  %02d  %-8s %-10s %s\n",i+1,
+            strings.ToUpper(cliSafeLabel(f.Severity)),strings.ToUpper(cliSafeLabel(f.Status)),cliSafeLabel(f.Name))
+    }
+    if len(data.Findings)>limit {
+        fmt.Fprintf(out,"  +%d additional findings; choose View structured findings for all.\n",len(data.Findings)-limit)
+    }
+    fmt.Fprintln(out,"")
+}
+
 func cliPrintStructuredFindings(out io.Writer, data cliScanSummary, observations bool) {
     findings:=append([]cliFinding(nil),data.Findings...)
     title:="FINDINGS"
