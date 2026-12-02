@@ -115,7 +115,7 @@ func main() {
 			case "help":
 				if len(args) > 1 && args[1] == "advanced" { usage() } else { cliHelp(os.Stdout) }
 				return nil
-			case "scan", "list", "plan", "evidence-report":
+			case "scan", "list", "plan", "evidence-report", "advisory-check", "advisory-update", "dvwa-r8-authz", "dvwa-command-post", "dvwa-xss-reflect", "dvwa-sql-confirm", "dvwa-sql-compare", "auth-workflow", "auth-discover", "auth-sql-check", "readiness", "preflight", "assessment-plan", "binding-map", "assessment-reconcile", "input-inventory", "input-plan", "request-templates", "request-prepare", "request-compose", "request-workflow", "request-header-templates", "request-operation", "request-get-compare", "request-runtime-check":
 				executable, err := os.Executable()
 				if err != nil { return err }
 				cmd := exec.Command(executable, args...)
