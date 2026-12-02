@@ -94,6 +94,7 @@ type cliMenu struct {
 	dispatch func([]string) error
 	cfg      cliSession
 	lastReport string
+	resultSummary *cliScanSummary
 }
 
 func (m *cliMenu) line(prompt string) (string, error) {
@@ -127,6 +128,9 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 			// terminal control sequences for redirected/noninteractive output.
 			fmt.Fprint(m.out, "\x1b[2J\x1b[H")
 		}
+		if strings.HasPrefix(title,"SCAN RESULTS") && m.resultSummary!=nil {
+            cliPrintScanSummary(m.out,*m.resultSummary)
+        }
 		if banner {
 			fmt.Fprintln(m.out, cliStyledBanner(m.banner, m.keys))
 			fmt.Fprintln(m.out, "PHP vulnerability & exploitability assessment")
