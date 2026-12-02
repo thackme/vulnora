@@ -60,7 +60,7 @@ func TestCLICommandArgumentsNeverInterpretShellOrRawCookies(t *testing.T) {
 
 func TestCLICompletedScanStructuredFindingsAndHTMLLocation(t *testing.T) {
     dir:=t.TempDir()
-    script:="2\n5\n"+dir+"\n0\n1\n1\nhttps://example.org/\n\nyes\n1\n\n5\n\n6\n0\n0\n"
+    script:="1\n3\nhttps://example.org/\n1\n"+filepath.Join(dir,"scan.json")+"\nyes\n1\n\n5\n\n6\n0\n0\n"
     var out bytes.Buffer
     runs:=0
     err:=cliHome(strings.NewReader(script),&out,true,func(args []string)error{
