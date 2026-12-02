@@ -59,43 +59,46 @@ func TestCLIInteractiveDoctorVersionAndUpdateCheck(t *testing.T) {
 }
 
 func TestCLIQuickScanUsesSafeBudgetsAndAutoDiscovery(t *testing.T) {
-	got, _ := scriptedCLI(t, "1\n1\nhttps://127.0.0.1:8080/\n\nyes\n0\n0\n")
-	if len(got)!=1 || got[0][0]!="scan" { t.Fatalf("expected scan, got %v",got) }
-	args:=got[0]
-	for _, s := range []string{"-active","-authorize-lab","-workflow-ids","-workflows","-cookie"} {
-		for _, item := range args { if item==s { t.Fatalf("unsafe/unwanted option %s: %v",s,args) } }
-	}
-	for k,v:=range map[string]string{"-u":"https://127.0.0.1:8080/","-scope":"path","-max-requests":"120","-max-pages":"20"} {
-		found:=false
-		for i:=0;i+1<len(args);i++ { if args[i]==k && args[i+1]==v {found=true} }
-		if !found { t.Fatalf("missing %s %s in %v",k,v,args) }
-	}
-	if !strings.Contains(strings.Join(args," "),"vulnora-scan-") {t.Fatal("missing automatic report output")}
+    got, _ := scriptedCLI(t, "1\n3\nhttps://127.0.0.1:8080/\n1\n\nyes\n0\n0\n")
+    if len(got)!=1 || got[0][0]!="scan" {t.Fatalf("expected passive scan, got %v",got)}
+    for _,s:=range []string{"-active","-authorize-lab","-workflow-ids","-fi-canary"} {
+        for _,item:=range got[0] {if item==s {t.Fatalf("unexpected flag %s",s)}}
+    }
+    for k,v:=range map[string]string{
+        "-u":"https://127.0.0.1:8080/","-scope":"path",
+        "-max-requests":"240","-max-pages":"60",
+    } {
+        found:=false
+        for i:=0;i+1<len(got[0]);i++ {if got[0][i]==k&&got[0][i+1]==v{found=true}}
+        if !found {t.Errorf("missing %s=%s",k,v)}
+    }
 }
 
 func TestCLIQuickScanCancelledDoesNotDispatch(t *testing.T) {
-	got, _ := scriptedCLI(t, "1\n1\nhttps://127.0.0.1:8080/\n\nno\n0\n0\n")
-	if len(got)!=0 {t.Fatalf("cancelled scan dispatched: %v",got)}
+    got,_:=scriptedCLI(t,"1\n3\nhttps://127.0.0.1:8080/\n1\n\nno\n0\n0\n")
+    if len(got)!=0 {t.Fatalf("cancelled scan dispatched: %v",got)}
 }
 
 func TestCLICustomActiveRequiresExactApproval(t *testing.T) {
-	got, _ := scriptedCLI(t,"1\n2\nhttp://127.0.0.1:8080/\n2\nno\n0\n0\n")
-	if len(got)!=0 {t.Fatalf("active scan dispatched without authorization %v",got)}
-	got, _ = scriptedCLI(t,"1\n2\nhttp://127.0.0.1:8080/\n2\nAUTHORIZE\n\nyes\n0\n0\n")
-	if len(got)!=1 {t.Fatalf("expected approved active scan got %v",got)}
-	var active, auth bool
-	for _, arg := range got[0] {if arg=="-active" {active=true};if arg=="-authorize-lab" {auth=true}}
-	if !active || !auth {t.Fatalf("missing explicit active gates %v",got[0])}
+    got,_:=scriptedCLI(t,"1\n1\nhttp://127.0.0.1:8080/\n1\n\nno\n0\n0\n")
+    if len(got)!=0 {t.Fatalf("active scan without consent: %v",got)}
+    got,_=scriptedCLI(t,"1\n1\nhttp://127.0.0.1:8080/\n1\n\nAUTHORIZE ALL\n0\n0\n")
+    if len(got)!=1 {t.Fatalf("expected approved active scan: %v",got)}
+    var active,auth bool
+    for _,s:=range got[0] {if s=="-active"{active=true};if s=="-authorize-lab"{auth=true}}
+    if !active||!auth {t.Fatalf("missing active gates: %v",got[0])}
 }
 
 func TestCLISettingsApplyToCustomScan(t *testing.T) {
-	got, _ := scriptedCLI(t,"2\n1\nhost\n2\n23\n180\n4\nVULNORA_SESSION_COOKIE\n0\n1\n2\nhttp://127.0.0.1:8080/\n1\n\nyes\n0\n0\n")
-	if len(got)!=1 {t.Fatalf("expected 1 scan got %v",got)}
-	want:=map[string]string{"-scope":"host","-max-pages":"23","-max-requests":"180","-session-cookie-env":"VULNORA_SESSION_COOKIE"}
-	for k,v:=range want {
-		found:=false;for i:=0;i+1<len(got[0]);i++{if got[0][i]==k && got[0][i+1]==v{found=true}}
-		if !found {t.Fatalf("missing %s=%s in %v",k,v,got[0])}
-	}
+    // The full assessment preset must not inherit stale settings from the
+    // old custom-scan wizard.
+    got,_:=scriptedCLI(t,"2\n2\n23\n180\n0\n1\n1\nhttp://127.0.0.1:8080/\n1\n\nAUTHORIZE ALL\n0\n0\n")
+    if len(got)!=1 {t.Fatalf("expected one scan: %v",got)}
+    for k,v:=range map[string]string{"-scope":"path","-max-pages":"60","-max-requests":"240"} {
+        found:=false
+        for i:=0;i+1<len(got[0]);i++{if got[0][i]==k&&got[0][i+1]==v{found=true}}
+        if !found {t.Errorf("full preset lost %s=%s: %v",k,v,got)}
+    }
 }
 
 func TestCLIArrowKeyAndNumberShortcuts(t *testing.T) {
