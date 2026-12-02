@@ -33,6 +33,7 @@ type dvwaR3Result struct {
     Outcome string
     Reason string
     Requests int
+    HTTPGets int
     Confirmed bool
 }
 
@@ -105,6 +106,7 @@ func verifyDVWAR3Upload(ctx context.Context, target, cookieEnv string, plan auto
         req.Header.Set("Cookie",rawCookie)
         if contentType!=""{req.Header.Set("Content-Type",contentType)}
         r.Requests++
+        if method=="GET" {r.HTTPGets++}
         res,err:=client.Do(req)
         if err!=nil{return 0,nil,err}
         defer res.Body.Close()
@@ -131,7 +133,7 @@ func verifyDVWAR3Upload(ctx context.Context, target, cookieEnv string, plan auto
     marker:="VULNORA_R3_PROOF_"+stamp
     php:=[]byte("<?php echo '"+marker+"'; ?>")
 
-    upload:=func(name,typ string,payload []byte)(bool,error){
+    upload:=func(name string,payload []byte)(bool,error){
         var b bytes.Buffer
         w:=multipart.NewWriter(&b)
         if err:=w.WriteField("MAX_FILE_SIZE","100000");err!=nil{return false,err}
@@ -143,7 +145,7 @@ func verifyDVWAR3Upload(ctx context.Context, target, cookieEnv string, plan auto
         status,response,err:=request("POST",formURL,w.FormDataContentType(),&b)
         return err==nil && status==200 && dvwaR3UploadAccepted(response,name),err
     }
-    accepted,err:=upload(pngName,"image/png",png)
+    accepted,err:=upload(pngName,png)
     if err!=nil || !accepted {
         r.Reason="DVWA R3 benign image positive upload was not accepted";return r
     }
@@ -154,7 +156,7 @@ func verifyDVWAR3Upload(ctx context.Context, target, cookieEnv string, plan auto
     if err!=nil || status!=200 || !bytes.Equal(imageBody,png){
         r.Reason="DVWA R3 positive image upload could not be retrieved with exact bytes";return r
     }
-    phpAccepted,err:=upload(phpName,"application/octet-stream",php)
+    phpAccepted,err:=upload(phpName,php)
     if err!=nil{
         r.Reason="DVWA R3 PHP-extension inert canary submission failed";return r
     }
@@ -202,8 +204,7 @@ func runAutomaticDVWAR3Upload(ctx context.Context,report *scanner.Report,plan au
     report.Stats.RequestsTotal+=result.Requests
     report.Stats.ActiveRequests+=result.Requests
     report.Stats.WorkflowRequests+=result.Requests
-    // The fixed sequence has up to five GETs, two POSTs. Count GETs
-    // by the known stage count only after all requests completed.
+    report.Stats.WorkflowHTTPGets+=result.HTTPGets
     // All seven requests are bounded active operations, irrespective of verb.
     if result.Requests>0{report.Stats.WorkflowsExecuted++}else{report.Stats.WorkflowsSkipped++}
     report.ParameterAssessments=append(report.ParameterAssessments,scanner.ParameterAssessment{
