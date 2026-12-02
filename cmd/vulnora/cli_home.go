@@ -93,6 +93,7 @@ type cliMenu struct {
 	banner   string
 	dispatch func([]string) error
 	cfg      cliSession
+	lastReport string
 }
 
 func (m *cliMenu) line(prompt string) (string, error) {
@@ -255,8 +256,7 @@ func (m *cliMenu) scan(quick bool) error {
 	confirm, err := m.ask("Start this scan? (yes/no)", "no")
 	if err != nil { return err }
 	if !strings.EqualFold(confirm, "yes") { fmt.Fprintln(m.out, "Scan cancelled. No requests sent."); return nil }
-	m.run(args)
-	return nil
+	return m.completedScan(args)
 }
 
 func (m *cliMenu) scanMenu() error {
@@ -320,7 +320,7 @@ func cliEnvName(s string) bool {
 
 func (m *cliMenu) reports() error {
 	for {
-		n,err:=m.menu("REPORTS & FINDINGS",[]string{"List local JSON reports","View saved report findings (offline, redacted summary)","Generate offline evidence summary (JSON, Markdown, HTML)"},false)
+		n,err:=m.menu("REPORTS & FINDINGS",[]string{"List local JSON reports","View saved report findings (offline, redacted summary)","Generate offline evidence summary (JSON, Markdown, HTML)","View last scan and open HTML"},false)
 		if err!=nil||n==0{return err}
 		switch n {
 		case 1:
@@ -337,7 +337,13 @@ func (m *cliMenu) reports() error {
 		case 2:
 			input,e:=m.ask("Existing scan report JSON path","");if e!=nil{return e}
 			if e=cliPreviewReport(m.out,input);e!=nil {fmt.Fprintln(m.out,"Report preview:",e)}
-		case 3:
+		case 4:
+            if m.lastReport=="" {fmt.Fprintln(m.out,"No completed scan in this interactive session.");continue}
+            summary,e:=cliLoadScanSummary(m.lastReport)
+            if e!=nil {fmt.Fprintf(m.out,"Unable to read last scan: %v\n",e);continue}
+            cliPrintScanSummary(m.out,summary)
+            if e=m.scanResultsMenu(m.lastReport,summary);e!=nil{return e}
+        case 3:
 			input,e:=m.ask("Existing scan report JSON path","");if e!=nil{return e}
 			if !strings.HasSuffix(strings.ToLower(input),".json"){fmt.Fprintln(m.out,"A JSON input report is required.");continue}
 			if fi,e:=os.Stat(input);e!=nil||fi.IsDir(){fmt.Fprintln(m.out,"Input file does not exist.");continue}
@@ -406,7 +412,7 @@ func cliHome(in io.Reader, out io.Writer, interactive bool, dispatch func([]stri
 		n,err:=m.menu("VULNORA — MAIN MENU",[]string{
 			"New Vulnerability Scan","Scan Profiles & Settings",
 			"Reports & Findings","Workflows & Vulnerability Coverage",
-			"Installation & Updates","Help & About"},true)
+			"Installation & Updates","Command Center","Help & About"},true)
 		if err==io.EOF{return nil}
 		if err!=nil{return err}
 		switch n {
@@ -416,7 +422,8 @@ func cliHome(in io.Reader, out io.Writer, interactive bool, dispatch func([]stri
 		case 3:err=m.reports()
 		case 4:err=m.workflows()
 		case 5:err=m.management()
-		case 6:err=m.help()
+		case 6:err=m.commandCenter()
+		case 7:err=m.help()
 		}
 		if err==io.EOF{return nil}
 		if err!=nil {fmt.Fprintf(out,"Menu error: %v\n",err)}
