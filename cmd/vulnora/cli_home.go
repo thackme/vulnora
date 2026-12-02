@@ -15,20 +15,37 @@ import (
 )
 
 var cliBanners = []string{
-	" __     __ _   _ _     _   _  ___  ____      _\n \\ \\   / /| | | | |   | \\ | |/ _ \\|  _ \\    / \\\n  \\ \\ / / | | | | |   |  \\| | | | | |_) |  / _ \\\n   \\ V /  | |_| | |___| |\\  | |_| |  _ <  / ___ \\\n    \\_/    \\___/|_____|_| \\_|\\___/|_| \\_\\/_/   \\_\\",
-	"+-----------------------------------------------+\n| V  U  L  N  O  R  A                          |\n| [ DISCOVER ] [ ASSESS ] [ VERIFY ] [ REPORT ] |\n+-----------------------------------------------+",
-	" _    _  _  _     _  _   __   ___    __\n| |  | || || |   | \\| | /  \\ | _ \\  /  \\\n \\ \\/ /| || || |__ | .  || () ||   / | () |\n  \\__/  \\__/ |____||_|\\_| \\__/ |_|_\\  \\__/",
-	"+--------------------------------------------------+\n|     V  U  L  N  O  R  A                         |\n|    PHP VULNERABILITY & EXPLOITABILITY SCANNER     |\n+--------------------------------------------------+",
+  "  ██╗   ██╗██╗   ██╗██╗     ███╗   ██╗ ██████╗ ██████╗  █████╗\n  ██║   ██║██║   ██║██║     ████╗  ██║██╔═══██╗██╔══██╗██╔══██╗\n  ██║   ██║██║   ██║██║     ██╔██╗ ██║██║   ██║██████╔╝███████║\n  ╚██╗ ██╔╝██║   ██║██║     ██║╚██╗██║██║   ██║██╔══██╗██╔══██║\n   ╚████╔╝ ╚██████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║██║  ██║\n    ╚═══╝   ╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝",
+  " __     __ _   _  _     _   _   ___   ____       _\n \\ \\   / /| | | || |   | \\ | | / _ \\ |  _ \\     / \\\n  \\ \\ / / | | | || |   |  \\| || | | || |_) |   / _ \\\n   \\ V /  | |_| || |___| |\\  || |_| ||  _ <   / ___ \\\n    \\_/    \\___/ |_____|_| \\_| \\___/ |_| \\_\\ /_/   \\_\\",
+  "╔══════════════════════════════════════════════════════╗\n║   V  U  L  N  O  R  A                               ║\n║   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    ║\n║   PHP SECURITY  /  INTELLIGENT ASSESSMENT ENGINE     ║\n╚══════════════════════════════════════════════════════╝",
+  "  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n  ┃   ██ VULNORA ██                                 ┃\n  ┃                                                 ┃\n  ┃   Discover   →   Assess   →   Verify   →   Report┃\n  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛",
+  "      ╭─────────────────────────────────────────╮\n      │                VULNORA                  │\n      │     VULNERABILITY ASSESSMENT ENGINE     │\n      │                                         │\n      │      [ SOURCE ]  [ SIGNAL ]  [ PROOF ]  │\n      ╰─────────────────────────────────────────╯",
 }
 
 // cliBannerIndex uses an OS-provided random value once per interactive launch.
 // Never output the banner to scripted commands, reports or redirected streams.
 func cliBannerIndex() int {
-	n, err := rand.Int(rand.Reader, big.NewInt(int64(len(cliBanners))))
-	if err != nil {
-		return 0
-	}
-	return int(n.Int64())
+    count:=len(cliBanners)
+    if count<=1{return 0}
+    random:=func(limit int) int {
+        n,err:=rand.Int(rand.Reader,big.NewInt(int64(limit)))
+        if err!=nil {return int(time.Now().UnixNano()%int64(limit))}
+        return int(n.Int64())
+    }
+    index:=random(count)
+    // Persist only the previous *style number*, never user data. Each new
+    // terminal launch chooses a different style from the last one.
+    cache,err:=os.UserCacheDir()
+    if err!=nil{return index}
+    dir:=filepath.Join(cache,"vulnora")
+    if err=os.MkdirAll(dir,0700);err!=nil{return index}
+    file:=filepath.Join(dir,"last-banner-style")
+    if raw,e:=os.ReadFile(file);e==nil {
+        last,e:=strconv.Atoi(strings.TrimSpace(string(raw)))
+        if e==nil&&last>=0&&last<count {index=(last+1+random(count-1))%count}
+    }
+    _=os.WriteFile(file,[]byte(strconv.Itoa(index)+"\n"),0600)
+    return index
 }
 
 func cliHelp(out io.Writer) {
@@ -93,6 +110,8 @@ type cliMenu struct {
 	banner   string
 	dispatch func([]string) error
 	cfg      cliSession
+	lastReport string
+	resultSummary *cliScanSummary
 }
 
 func (m *cliMenu) line(prompt string) (string, error) {
@@ -126,6 +145,10 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 			// terminal control sequences for redirected/noninteractive output.
 			fmt.Fprint(m.out, "\x1b[2J\x1b[H")
 		}
+		if strings.HasPrefix(title,"SCAN RESULTS") && m.resultSummary!=nil {
+            cliPrintScanSummary(m.out,*m.resultSummary)
+            cliPrintResultHighlights(m.out,*m.resultSummary)
+        }
 		if banner {
 			fmt.Fprintln(m.out, cliStyledBanner(m.banner, m.keys))
 			fmt.Fprintln(m.out, "PHP vulnerability & exploitability assessment")
@@ -255,8 +278,7 @@ func (m *cliMenu) scan(quick bool) error {
 	confirm, err := m.ask("Start this scan? (yes/no)", "no")
 	if err != nil { return err }
 	if !strings.EqualFold(confirm, "yes") { fmt.Fprintln(m.out, "Scan cancelled. No requests sent."); return nil }
-	m.run(args)
-	return nil
+	return m.completedScan(args)
 }
 
 func (m *cliMenu) scanMenu() error {
@@ -320,9 +342,13 @@ func cliEnvName(s string) bool {
 
 func (m *cliMenu) reports() error {
 	for {
-		n,err:=m.menu("REPORTS & FINDINGS",[]string{"List local JSON reports","View saved report findings (offline, redacted summary)","Generate offline evidence summary (JSON, Markdown, HTML)"},false)
+		n,err:=m.menu("REPORTS & FINDINGS",[]string{"List local JSON reports","View saved report findings (offline, redacted summary)","Generate offline evidence summary (JSON, Markdown, HTML)","View last scan and open HTML","Open saved HTML report"},false)
 		if err!=nil||n==0{return err}
 		switch n {
+        case 5:
+            html,e:=m.ask("Existing HTML evidence report file","")
+            if e!=nil{return e}
+            if e=cliOpenLocalHTML(html);e!=nil{fmt.Fprintln(m.out,"Cannot open HTML report:",e)}
 		case 1:
 			files,e:=os.ReadDir(m.cfg.outputDir)
 			if e!=nil {fmt.Fprintln(m.out,e);continue}
@@ -337,7 +363,13 @@ func (m *cliMenu) reports() error {
 		case 2:
 			input,e:=m.ask("Existing scan report JSON path","");if e!=nil{return e}
 			if e=cliPreviewReport(m.out,input);e!=nil {fmt.Fprintln(m.out,"Report preview:",e)}
-		case 3:
+		case 4:
+            if m.lastReport=="" {fmt.Fprintln(m.out,"No completed scan in this interactive session.");continue}
+            summary,e:=cliLoadScanSummary(m.lastReport)
+            if e!=nil {fmt.Fprintf(m.out,"Unable to read last scan: %v\n",e);continue}
+            cliPrintScanSummary(m.out,summary)
+            if e=m.scanResultsMenu(m.lastReport,summary);e!=nil{return e}
+        case 3:
 			input,e:=m.ask("Existing scan report JSON path","");if e!=nil{return e}
 			if !strings.HasSuffix(strings.ToLower(input),".json"){fmt.Fprintln(m.out,"A JSON input report is required.");continue}
 			if fi,e:=os.Stat(input);e!=nil||fi.IsDir(){fmt.Fprintln(m.out,"Input file does not exist.");continue}
@@ -401,12 +433,12 @@ func cliHome(in io.Reader, out io.Writer, interactive bool, dispatch func([]stri
 	if !interactive { cliHelp(out); return nil }
 	m:=cliMenu{reader:bufio.NewReader(in),out:out,dispatch:dispatch,cfg:cliDefaults(),banner:cliBanners[cliBannerIndex()]}
 	m.keys = in==os.Stdin && out==os.Stdout && cliTTY()
-	if m.keys { cliAnimateBanner(out) }
+	if m.keys { cliAnimateBanner(out,m.banner) }
 	for {
 		n,err:=m.menu("VULNORA — MAIN MENU",[]string{
 			"New Vulnerability Scan","Scan Profiles & Settings",
 			"Reports & Findings","Workflows & Vulnerability Coverage",
-			"Installation & Updates","Help & About"},true)
+			"Installation & Updates","Command Center","Help & About"},true)
 		if err==io.EOF{return nil}
 		if err!=nil{return err}
 		switch n {
@@ -416,7 +448,8 @@ func cliHome(in io.Reader, out io.Writer, interactive bool, dispatch func([]stri
 		case 3:err=m.reports()
 		case 4:err=m.workflows()
 		case 5:err=m.management()
-		case 6:err=m.help()
+		case 6:err=m.commandCenter()
+		case 7:err=m.help()
 		}
 		if err==io.EOF{return nil}
 		if err!=nil {fmt.Fprintf(out,"Menu error: %v\n",err)}
