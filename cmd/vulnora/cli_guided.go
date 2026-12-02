@@ -231,5 +231,5 @@ func (m *cliMenu) guidedScan() error {
         fmt.Fprintln(m.out,"Scan cancelled. No requests sent.")
         return nil
     }
-    return cliWithApprovalEnv(approvals,func()error{return m.dispatch(args)})
+    return cliWithApprovalEnv(approvals,func()error{return m.completedScan(args)})
 }
