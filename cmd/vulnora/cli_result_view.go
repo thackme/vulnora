@@ -23,6 +23,7 @@ type cliFinding struct {
     URL string `json:"url"`
     Parameter string `json:"parameter"`
     Exploitability string `json:"exploitability_status"`
+    CVSS *struct { Score float64 `json:"score"`; Version string `json:"version"` } `json:"cvss"`
 }
 type cliScanStats struct {
     Pages int `json:"pages_crawled"`
@@ -92,6 +93,7 @@ func cliPrintStructuredFindings(out io.Writer, data cliScanSummary, observations
         fmt.Fprintf(out,"      Status: %s   Rule: %s\n",cliSafeLabel(f.Status),cliSafeLabel(f.RuleID))
         fmt.Fprintf(out,"      CWE: %s   OWASP: %s   Exploitability: %s\n",
             cliSafeLabel(f.CWE),cliSafeLabel(f.OWASP),cliSafeLabel(f.Exploitability))
+        if f.CVSS!=nil {fmt.Fprintf(out,"      CVSS %s: %.1f (source-rated)\n",cliSafeLabel(f.CVSS.Version),f.CVSS.Score)}
         fmt.Fprintf(out,"      Location: %s\n",cliSafeLabel(f.URL))
         if f.Parameter!=""{fmt.Fprintf(out,"      Parameter: %s\n",cliSafeLabel(f.Parameter))}
     }
