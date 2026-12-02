@@ -382,12 +382,15 @@ func (m *cliMenu) reports() error {
 func (m *cliMenu) workflows() error {
 	for {
 		n,err:=m.menu("WORKFLOWS & VULNERABILITY COVERAGE",[]string{
-			"Inspect auto-discovered YAML/JSON workflows (offline)",
-			"List installed legacy rules","Help: automatic workflow selection and prerequisites"},false)
+			"Inspect structured workflow execution plan (offline)",
+            "Browse full vulnerability catalog (copy workflow IDs)",
+            "Help: automatic workflow selection and prerequisites",
+            "List legacy check definitions only"},false)
 		if err!=nil||n==0{return err}
 		switch n {
 		case 1: m.run([]string{"plan","-workflows",installedAsset("workflows")})
 		case 2: m.run([]string{"list"})
+        case 4: m.run([]string{"list","-legacy-only"})
 		case 3: fmt.Fprintln(m.out,"A scan automatically loads installed workflow definitions, validates operators/prerequisites, enforces scope and request budgets, and reports executed/skipped/inconclusive outcomes. Explicit workflow selection remains an advanced CLI option.")
 		}
 	}

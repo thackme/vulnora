@@ -15,8 +15,8 @@ func cliCommandGroups() []cliCommandGroup {
     return []cliCommandGroup{
         {"SCANNING & DISCOVERY", []cliCommand{
             {"scan","Automatic PHP crawl and active workflow assessment","scan -u URL -scope path [-active -authorize-lab] -max-requests 120 -output report.json"},
-            {"list","Legacy available checks and rules","list"},
-            {"plan","Inspect validated, auto-discovered workflows (offline)","plan"},
+            {"list","Browse categorized vulnerability workflows with exact IDs and legacy checks","list [-details] [-legacy-only]"},
+            {"plan","Inspect validated workflow IDs, operators and prerequisites (offline)","plan [-workflow-ids ID]"},
             {"readiness","Check profile readiness (offline)","readiness -profile FILE"},
             {"preflight","Validate bounded profile and target prerequisites","preflight -profile FILE -u URL -active"},
             {"assessment-plan","Generate a profile-based assessment plan","assessment-plan -profile FILE -u URL"},
