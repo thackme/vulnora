@@ -380,11 +380,12 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	if cfg.MaxActiveRequests == 0 {
 		cfg.MaxActiveRequests = 20
 	}
-	if cfg.MaxActiveRequests < 1 || cfg.MaxActiveRequests > 80 {
-		return Report{}, errors.New("-max-active-requests must be between 1 and 80")
+	if cfg.MaxActiveRequests < 1 || cfg.MaxActiveRequests > 90 {
+		return Report{}, errors.New("-max-active-requests must be between 1 and 90")
 	}
-	// Default remains 20. Higher budgets up to 80 require an explicitly
-	// authorized private IPv4 HTTP lab, path scope and a finite total budget.
+	// Default remains 20. Budgets 21..80 require an explicitly authorized
+	// private IPv4 HTTP lab; 81..90 are restricted to owned loopback.
+	// All elevated budgets require path scope and a finite total budget.
 	// Keep a finite global request ceiling, which must cover the active ceiling.
 	if cfg.MaxActiveRequests > 20 {
 		u, err := url.Parse(cfg.Target)
@@ -395,6 +396,9 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		if !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" || cfg.MaxRequests == 0 ||
 			u.Scheme != "http" || ip == nil || ip.To4() == nil || (!ip.IsPrivate() && !ip.IsLoopback()) {
 			return Report{}, errors.New("-max-active-requests above 20 requires -active -authorize-lab -scope path, finite -max-requests and private IPv4 HTTP lab")
+		}
+		if cfg.MaxActiveRequests > 80 && !ip.IsLoopback() {
+			return Report{}, errors.New("-max-active-requests above 80 requires an explicitly authorized loopback HTTP lab")
 		}
 		if cfg.MaxActiveRequests > cfg.MaxRequests {
 			return Report{}, errors.New("-max-active-requests cannot exceed finite -max-requests")
