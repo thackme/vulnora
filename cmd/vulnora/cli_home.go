@@ -147,6 +147,7 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 		}
 		if strings.HasPrefix(title,"SCAN RESULTS") && m.resultSummary!=nil {
             cliPrintScanSummary(m.out,*m.resultSummary)
+            cliPrintResultHighlights(m.out,*m.resultSummary)
         }
 		if banner {
 			fmt.Fprintln(m.out, cliStyledBanner(m.banner, m.keys))
