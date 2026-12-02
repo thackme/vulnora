@@ -25,7 +25,7 @@ func cliColorsEnabled() bool {
 func cliStyledBanner(fallback string, tty bool) string {
     if !tty || !cliColorsEnabled() {return fallback}
     shades:=[]string{"\x1b[38;5;51m","\x1b[38;5;45m","\x1b[38;5;39m","\x1b[38;5;75m","\x1b[38;5;135m","\x1b[38;5;171m"}
-    lines:=strings.Split(cliLogo,"\n")
+    lines:=strings.Split(fallback,"\n")
     for i:=range lines {lines[i]=shades[i%len(shades)]+lines[i]+"\x1b[0m"}
     return strings.Join(lines,"\n")+"\n\x1b[38;5;250m     DISCOVER  •  ASSESS  •  VERIFY  •  REPORT\x1b[0m"
 }
