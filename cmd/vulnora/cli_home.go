@@ -283,11 +283,15 @@ func (m *cliMenu) scan(quick bool) error {
 
 func (m *cliMenu) scanMenu() error {
 	for {
-		n, err := m.menu("NEW VULNERABILITY SCAN", []string{"Quick Scan (bounded passive)", "Custom Scan (scope, budgets, authentication, active authorization)", "Guided Scan (Generic / DVWA / Mutillidae / Vulnora Lab)"}, false)
+		n, err := m.menu("NEW SECURITY ASSESSMENT", []string{
+			"Full automatic scan  |  All applicable workflows",
+			"Vulnerability scan   |  Select one or more categories",
+			"Passive scan         |  Discovery and observations",
+		}, false)
 		if err != nil || n == 0 { return err }
-		if n==3 {
-            if err=m.guidedScan();err!=nil{fmt.Fprintln(m.out,"Scan setup:",err)}
-        } else if err=m.scan(n==1);err!=nil{fmt.Fprintln(m.out,"Scan setup:",err)}
+		if err = m.newAssessment(n); err != nil {
+			fmt.Fprintln(m.out, "Scan setup:", err)
+		}
 	}
 }
 
