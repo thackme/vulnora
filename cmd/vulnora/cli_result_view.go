@@ -7,6 +7,7 @@ import (
     "io"
     "os"
     "os/exec"
+    "net/url"
     "path/filepath"
     "runtime"
     "sort"
@@ -61,6 +62,18 @@ func cliSafeLabel(v string) string {
     return s
 }
 
+// Finding URLs are shown without userinfo, queries or fragments. The full
+// redacted evidence report remains available separately.
+func cliSafeFindingURL(raw string) string {
+    parsed,err:=url.Parse(raw)
+    if err!=nil {return "-"}
+    parsed.User=nil
+    parsed.RawQuery=""
+    parsed.ForceQuery=false
+    parsed.Fragment=""
+    return cliSafeLabel(parsed.String())
+}
+
 func cliPrintScanSummary(out io.Writer, data cliScanSummary) {
     fmt.Fprintln(out,"")
     fmt.Fprintln(out,"  ━━━━━━━━━━━━━━ ASSESSMENT RESULTS ━━━━━━━━━━━━━━")
@@ -94,7 +107,7 @@ func cliPrintStructuredFindings(out io.Writer, data cliScanSummary, observations
         fmt.Fprintf(out,"      CWE: %s   OWASP: %s   Exploitability: %s\n",
             cliSafeLabel(f.CWE),cliSafeLabel(f.OWASP),cliSafeLabel(f.Exploitability))
         if f.CVSS!=nil {fmt.Fprintf(out,"      CVSS %s: %.1f (source-rated)\n",cliSafeLabel(f.CVSS.Version),f.CVSS.Score)}
-        fmt.Fprintf(out,"      Location: %s\n",cliSafeLabel(f.URL))
+        fmt.Fprintf(out,"      Location: %s\n",cliSafeFindingURL(f.URL))
         if f.Parameter!=""{fmt.Fprintf(out,"      Parameter: %s\n",cliSafeLabel(f.Parameter))}
     }
     fmt.Fprintln(out,"  Full evidence, remediation and CVSS details: HTML report.")
