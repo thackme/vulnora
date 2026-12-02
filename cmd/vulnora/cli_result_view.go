@@ -141,6 +141,8 @@ func (m *cliMenu) completedScan(args []string) error {
 }
 
 func (m *cliMenu) scanResultsMenu(path string, report cliScanSummary) error {
+    m.resultSummary=&report
+    defer func(){m.resultSummary=nil}()
     for {
         // Print actionable results *before* the menu; avoid repainting them
         // away when returning from a scan.
@@ -161,8 +163,7 @@ func (m *cliMenu) scanResultsMenu(path string, report cliScanSummary) error {
         case 3:cliPrintScanSummary(m.out,report)
         case 4:
             html:=cliDerivedHTMLPath(path)
-            if e:=cliOpenLocalHTML(html);e!=nil {fmt.Fprintf(m.out,"Could not open HTML report: %v\n",e)}
-            else {fmt.Fprintf(m.out,"Opened HTML report: %s\n",html)}
+            if e:=cliOpenLocalHTML(html);e!=nil {fmt.Fprintf(m.out,"Could not open HTML report: %v\n",e)} else {fmt.Fprintf(m.out,"Opened HTML report: %s\n",html)}
         case 5:
             base:=strings.TrimSuffix(path,filepath.Ext(path))
             fmt.Fprintf(m.out,"  Scan JSON  : %s\n  Summary    : %s-summary.json\n  Markdown   : %s-summary.md\n  HTML       : %s-summary.html\n",path,base,base,base)
