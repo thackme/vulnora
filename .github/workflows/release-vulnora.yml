@@ -60,14 +60,19 @@ jobs:
           }
           $pin = $env:VULNORA_RELEASE_CERT_THUMBPRINT.Trim().ToUpperInvariant()
           if ($pin -cnotmatch '^[0-9A-F]{40}$') { throw 'Invalid publisher certificate thumbprint' }
-          $tagRef = (git ls-remote --tags --refs origin "refs/tags/$env:RELEASE_TAG")
+          $tagName = $env:RELEASE_TAG
+          $tagRef = (git ls-remote --tags --refs origin "refs/tags/$tagName")
           if ($LASTEXITCODE -ne 0) { throw 'Could not check existing GitHub version tag' }
           if ($tagRef) {
-            git fetch --force origin "refs/tags/$env:RELEASE_TAG:refs/tags/$env:RELEASE_TAG"
-            if ($LASTEXITCODE -ne 0) { throw 'Could not fetch existing release tag' }
-            $tagSha = (git rev-parse "$env:RELEASE_TAG^{commit}").Trim()
+            # checkout fetch-depth: 0 includes remote tags. Do not interpolate
+            # `$env:RELEASE_TAG:refs/...` in PowerShell: the colon is parsed
+            # as part of the environment variable / drive reference.
+            $tagSha = (git rev-parse "refs/tags/$tagName^" + "{commit}").Trim()
+            if ($LASTEXITCODE -ne 0) { throw 'Could not resolve existing release tag' }
             $headSha = (git rev-parse HEAD).Trim()
-            if ($tagSha -ne $headSha) { throw 'Tag must reference current main HEAD exactly' }
+            if ($tagSha -ne $headSha) {
+              throw "Release tag $tagName already points to $tagSha, but this main checkout is $headSha. Tags are immutable: choose a new RC number."
+            }
           } elseif (!$isRC) {
             throw 'Stable release tag must already exist at main HEAD'
           } else {
@@ -218,8 +223,11 @@ jobs:
           [[ "$pin" =~ ^[0-9A-F]{40}$ ]] || { echo "Invalid pinned release thumbprint" >&2; exit 1; }
           remote_tag="$(git ls-remote --tags --refs origin "refs/tags/$RELEASE_TAG")"
           if [[ -n "$remote_tag" ]]; then
-            git fetch origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
-            test "$(git rev-parse "$RELEASE_TAG^{commit}")" = "$GITHUB_SHA" || { echo "Tag must match checked out main commit" >&2; exit 1; }
+            tag_commit="$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
+            if [[ "$tag_commit" != "$GITHUB_SHA" ]]; then
+              echo "Release tag $RELEASE_TAG already points to $tag_commit, not current main $GITHUB_SHA. Choose a new RC number; existing tags are immutable." >&2
+              exit 1
+            fi
           elif [[ "$RELEASE_TAG" != *-rc.* ]]; then
             echo "Stable release must have a pre-existing tag at main HEAD" >&2; exit 1
           fi
@@ -365,8 +373,11 @@ jobs:
           fi
           tagref="$(git ls-remote --tags --refs origin "refs/tags/$RELEASE_TAG")"
           if [[ -n "$tagref" ]]; then
-            git fetch origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
-            test "$(git rev-parse "$RELEASE_TAG^{commit}")" = "$GITHUB_SHA" || { echo "Existing release tag is not the build commit" >&2; exit 1; }
+            tag_commit="$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
+            if [[ "$tag_commit" != "$GITHUB_SHA" ]]; then
+              echo "Existing release tag $RELEASE_TAG points to $tag_commit, not build $GITHUB_SHA. Refusing to move or overwrite it." >&2
+              exit 1
+            fi
           elif [[ "$RELEASE_TAG" =~ ^v1\.0\.0-rc\.[1-9][0-9]*$ ]]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
