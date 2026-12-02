@@ -432,7 +432,7 @@ func cliHome(in io.Reader, out io.Writer, interactive bool, dispatch func([]stri
 	if !interactive { cliHelp(out); return nil }
 	m:=cliMenu{reader:bufio.NewReader(in),out:out,dispatch:dispatch,cfg:cliDefaults(),banner:cliBanners[cliBannerIndex()]}
 	m.keys = in==os.Stdin && out==os.Stdout && cliTTY()
-	if m.keys { cliAnimateBanner(out) }
+	if m.keys { cliAnimateBanner(out,m.banner) }
 	for {
 		n,err:=m.menu("VULNORA — MAIN MENU",[]string{
 			"New Vulnerability Scan","Scan Profiles & Settings",
