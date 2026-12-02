@@ -209,16 +209,25 @@ func main() {
 			fmt.Println("Report:", *output)
 		}
 	case "list":
-		fs := flag.NewFlagSet("list", flag.ExitOnError)
-		dir := fs.String("rules", installedAsset("checks"), "rule directory")
-		fs.Parse(os.Args[2:])
-		rules, err := scanner.LoadRules(*dir)
-		if err != nil {
-			fail(err)
-		}
-		for _, r := range rules {
-			fmt.Printf("%-28s %-8s %s\n", r.ID, r.Severity, r.Name)
-		}
+        fs := flag.NewFlagSet("list", flag.ExitOnError)
+        dir := fs.String("rules", installedAsset("checks"), "legacy check directory")
+        workflowsDir := fs.String("workflows", installedAsset("workflows"), "installed YAML/JSON workflow directory")
+        legacyOnly := fs.Bool("legacy-only", false, "show only legacy checks (compatible with the former list command)")
+        details := fs.Bool("details", false, "include workflow operator and prerequisite details")
+        fs.Parse(os.Args[2:])
+        *dir = resolvePackagedScanPath(*dir)
+        rules, err := scanner.LoadRules(*dir)
+        if err != nil { fail(err) }
+        if *legacyOnly {
+            writeLegacyRuleCatalog(os.Stdout,rules)
+            break
+        }
+        *workflowsDir = resolvePackagedScanPath(*workflowsDir)
+        defs, err := workflow.Load(*workflowsDir,workflow.DefaultRegistry())
+        if err != nil { fail(err) }
+        if len(defs)==0 {fail(fmt.Errorf("no workflows found in %q",*workflowsDir))}
+        writeWorkflowCatalog(os.Stdout,defs,"VULNERABILITY & WORKFLOW CATALOG",*details)
+        writeLegacyRuleCatalog(os.Stdout,rules)
 	case "auth-workflow":
 		fs := flag.NewFlagSet("auth-workflow", flag.ExitOnError)
 		path := fs.String("config", "", "strict declarative authenticated SQL observation JSON")
@@ -1103,16 +1112,17 @@ func main() {
 			if err != nil {
 				fail(err)
 			}
-			fmt.Printf("Profile plan: %s | %s (no network requests)\n", loaded.Manifest.ID, loaded.Manifest.Name)
-			for _, c := range loaded.Manifest.Checks {
-				fmt.Printf("  %s | mode=%s | directory=%s", c.WorkflowID, c.Mode, c.Directory)
-				if c.Discovery != nil && c.Discovery.Category != "" {
-					fmt.Printf(" | maps=%s | confidence=%s | reason=%s", c.Discovery.Category, c.Discovery.Confidence, c.Discovery.Reason)
-				}
-				fmt.Println()
-			}
-			fmt.Println("Active checks require -active; profile targets are loopback-only.")
-			fmt.Println("Binding validation: passed (offline); applicability and verification require a scan.")
+            checks:=make([]catalogProfileCheck,0,len(loaded.Manifest.Checks))
+            for _,c:=range loaded.Manifest.Checks {
+                item:=catalogProfileCheck{id:c.WorkflowID,mode:c.Mode,directory:c.Directory}
+                if c.Discovery!=nil {
+                    item.maps=c.Discovery.Category
+                    item.confidence=c.Discovery.Confidence
+                    item.reason=c.Discovery.Reason
+                }
+                checks=append(checks,item)
+            }
+            writeProfileCatalog(os.Stdout,loaded.Manifest.ID,loaded.Manifest.Name,checks)
 			return
 		}
 		*directory = resolvePackagedScanPath(*directory)
@@ -1129,19 +1139,8 @@ func main() {
 				fail(err)
 			}
 		}
-		fmt.Println("Assessment plan (no network requests):")
-		for _, d := range defs {
-			kind := d.Kind
-			if kind == "" {
-				kind = "vulnerability_or_observation"
-			}
-			fmt.Printf("  %s | %s | steps=%d | kind=%s", d.ID, d.Name, len(d.Steps), kind)
-			if d.Requires != "" {
-				fmt.Printf(" | requires=%s", d.Requires)
-			}
-			fmt.Println()
-		}
-		fmt.Println("No requests sent. Active workflows require explicit -active at scan time; review targets and side effects before approval.")
+        writeWorkflowCatalog(os.Stdout,defs,"WORKFLOW EXECUTION PLAN",true)
+        fmt.Println("No requests sent. Active workflows require explicit -active at scan time; review targets and side effects before approval.")
 	case "scan":
 		fs := flag.NewFlagSet("scan", flag.ExitOnError)
 		target := fs.String("u", "", "authorized target URL")
