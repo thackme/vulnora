@@ -67,7 +67,7 @@ jobs:
             # checkout fetch-depth: 0 includes remote tags. Do not interpolate
             # `$env:RELEASE_TAG:refs/...` in PowerShell: the colon is parsed
             # as part of the environment variable / drive reference.
-            $tagSha = (git rev-parse "refs/tags/$tagName^" + "{commit}").Trim()
+            $tagSha = (git rev-parse "refs/tags/${tagName}^{commit}").Trim()
             if ($LASTEXITCODE -ne 0) { throw 'Could not resolve existing release tag' }
             $headSha = (git rev-parse HEAD).Trim()
             if ($tagSha -ne $headSha) {
