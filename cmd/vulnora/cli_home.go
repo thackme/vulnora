@@ -15,20 +15,37 @@ import (
 )
 
 var cliBanners = []string{
-	" __     __ _   _ _     _   _  ___  ____      _\n \\ \\   / /| | | | |   | \\ | |/ _ \\|  _ \\    / \\\n  \\ \\ / / | | | | |   |  \\| | | | | |_) |  / _ \\\n   \\ V /  | |_| | |___| |\\  | |_| |  _ <  / ___ \\\n    \\_/    \\___/|_____|_| \\_|\\___/|_| \\_\\/_/   \\_\\",
-	"+-----------------------------------------------+\n| V  U  L  N  O  R  A                          |\n| [ DISCOVER ] [ ASSESS ] [ VERIFY ] [ REPORT ] |\n+-----------------------------------------------+",
-	" _    _  _  _     _  _   __   ___    __\n| |  | || || |   | \\| | /  \\ | _ \\  /  \\\n \\ \\/ /| || || |__ | .  || () ||   / | () |\n  \\__/  \\__/ |____||_|\\_| \\__/ |_|_\\  \\__/",
-	"+--------------------------------------------------+\n|     V  U  L  N  O  R  A                         |\n|    PHP VULNERABILITY & EXPLOITABILITY SCANNER     |\n+--------------------------------------------------+",
+  "  ██╗   ██╗██╗   ██╗██╗     ███╗   ██╗ ██████╗ ██████╗  █████╗\n  ██║   ██║██║   ██║██║     ████╗  ██║██╔═══██╗██╔══██╗██╔══██╗\n  ██║   ██║██║   ██║██║     ██╔██╗ ██║██║   ██║██████╔╝███████║\n  ╚██╗ ██╔╝██║   ██║██║     ██║╚██╗██║██║   ██║██╔══██╗██╔══██║\n   ╚████╔╝ ╚██████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║██║  ██║\n    ╚═══╝   ╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝",
+  " __     __ _   _  _     _   _   ___   ____       _\n \\ \\   / /| | | || |   | \\ | | / _ \\ |  _ \\     / \\\n  \\ \\ / / | | | || |   |  \\| || | | || |_) |   / _ \\\n   \\ V /  | |_| || |___| |\\  || |_| ||  _ <   / ___ \\\n    \\_/    \\___/ |_____|_| \\_| \\___/ |_| \\_\\ /_/   \\_\\",
+  "╔══════════════════════════════════════════════════════╗\n║   V  U  L  N  O  R  A                               ║\n║   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    ║\n║   PHP SECURITY  /  INTELLIGENT ASSESSMENT ENGINE     ║\n╚══════════════════════════════════════════════════════╝",
+  "  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n  ┃   ██ VULNORA ██                                 ┃\n  ┃                                                 ┃\n  ┃   Discover   →   Assess   →   Verify   →   Report┃\n  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛",
+  "      ╭─────────────────────────────────────────╮\n      │                VULNORA                  │\n      │     VULNERABILITY ASSESSMENT ENGINE     │\n      │                                         │\n      │      [ SOURCE ]  [ SIGNAL ]  [ PROOF ]  │\n      ╰─────────────────────────────────────────╯",
 }
 
 // cliBannerIndex uses an OS-provided random value once per interactive launch.
 // Never output the banner to scripted commands, reports or redirected streams.
 func cliBannerIndex() int {
-	n, err := rand.Int(rand.Reader, big.NewInt(int64(len(cliBanners))))
-	if err != nil {
-		return 0
-	}
-	return int(n.Int64())
+    count:=len(cliBanners)
+    if count<=1{return 0}
+    random:=func(limit int) int {
+        n,err:=rand.Int(rand.Reader,big.NewInt(int64(limit)))
+        if err!=nil {return int(time.Now().UnixNano()%int64(limit))}
+        return int(n.Int64())
+    }
+    index:=random(count)
+    // Persist only the previous *style number*, never user data. Each new
+    // terminal launch chooses a different style from the last one.
+    cache,err:=os.UserCacheDir()
+    if err!=nil{return index}
+    dir:=filepath.Join(cache,"vulnora")
+    if err=os.MkdirAll(dir,0700);err!=nil{return index}
+    file:=filepath.Join(dir,"last-banner-style")
+    if raw,e:=os.ReadFile(file);e==nil {
+        last,e:=strconv.Atoi(strings.TrimSpace(string(raw)))
+        if e==nil&&last>=0&&last<count {index=(last+1+random(count-1))%count}
+    }
+    _=os.WriteFile(file,[]byte(strconv.Itoa(index)+"\n"),0600)
+    return index
 }
 
 func cliHelp(out io.Writer) {
