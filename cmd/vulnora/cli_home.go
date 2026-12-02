@@ -341,9 +341,13 @@ func cliEnvName(s string) bool {
 
 func (m *cliMenu) reports() error {
 	for {
-		n,err:=m.menu("REPORTS & FINDINGS",[]string{"List local JSON reports","View saved report findings (offline, redacted summary)","Generate offline evidence summary (JSON, Markdown, HTML)","View last scan and open HTML"},false)
+		n,err:=m.menu("REPORTS & FINDINGS",[]string{"List local JSON reports","View saved report findings (offline, redacted summary)","Generate offline evidence summary (JSON, Markdown, HTML)","View last scan and open HTML","Open saved HTML report"},false)
 		if err!=nil||n==0{return err}
 		switch n {
+        case 5:
+            html,e:=m.ask("Existing HTML evidence report file","")
+            if e!=nil{return e}
+            if e=cliOpenLocalHTML(html);e!=nil{fmt.Fprintln(m.out,"Cannot open HTML report:",e)}
 		case 1:
 			files,e:=os.ReadDir(m.cfg.outputDir)
 			if e!=nil {fmt.Fprintln(m.out,e);continue}
