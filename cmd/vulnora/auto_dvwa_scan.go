@@ -1,8 +1,8 @@
 package main
 
 // Private-lab automatic verification reuses existing vetted DVWA checks.
-// The 18-request reservation is deducted from the ordinary scan budget before
-// any network operation, so the combined run remains inside caller limits.
+// Dedicated verifier reservations are deducted from the ordinary scan budget
+// before any network operation, so combined DVWA proofs stay inside user limits.
 // Raw HTML reflection is deliberately NOT labelled browser-confirmed XSS.
 import (
 	"context"
@@ -36,16 +36,19 @@ type autoDVWAPlan struct {
 }
 
 func (p autoDVWAPlan) ReservedRequests() int {
-	if p.BrowserXSS {
-		return autoDVWAReservedBrowserRequests + autoDVWAFIReservedRequests
-	}
-	if p.R8WeakID {
-		// At Low, prioritize six bounded R8 requests instead of the
-		// seven-request redundant HTML-reflection observation. Browser
-		// XSS remains selectable separately with -browser-xss.
-		return autoDVWAReservedRequests - 7 + autoDVWAFIReservedRequests + autoDVWAR8WeakReservedRequests
-	}
-	return autoDVWAReservedRequests + autoDVWAFIReservedRequests
+    if p.BrowserXSS {
+        reserved := autoDVWAReservedBrowserRequests + autoDVWAFIReservedRequests
+        if p.R8WeakID {
+            reserved += autoDVWAR8WeakReservedRequests
+        }
+        return reserved
+    }
+    if p.R8WeakID {
+        // Low without browser proof substitutes the six-request R8 proof
+        // for the seven-request redundant raw HTML reflection observation.
+        return autoDVWAReservedRequests - 7 + autoDVWAFIReservedRequests + autoDVWAR8WeakReservedRequests
+    }
+    return autoDVWAReservedRequests + autoDVWAFIReservedRequests
 }
 
 func parseDVWASecurityCookie(raw string) (string, bool) {
@@ -81,7 +84,14 @@ func selectAutomaticDVWA(o autoDVWAOptions) autoDVWAPlan {
 	}
 	p.Security, p.Enabled = parseDVWASecurityCookie(os.Getenv(o.CookieEnv))
 	p.BrowserXSS = o.BrowserXSS
-	p.R8WeakID = !o.BrowserXSS && p.Security == "low"
+	// When the approved budget allows it, run both browser-confirmed XSS and
+    // the independent Low-security R8 auxiliary-cookie proof. Never
+    // reserve a verifier unless its complete fixed request budget fits
+    // alongside the ordinary-scan minimum.
+    p.R8WeakID = p.Security == "low" &&
+        (!o.BrowserXSS ||
+            (o.MaxRequests >= autoDVWAReservedBrowserRequests+autoDVWAFIReservedRequests+autoDVWAR8WeakReservedRequests+20 &&
+                o.MaxActiveRequests >= autoDVWAReservedBrowserRequests+autoDVWAFIReservedRequests+autoDVWAR8WeakReservedRequests+7))
 	if !p.Enabled {
 		p.Reason = "DVWA session-cookie-env must contain PHPSESSID and security=low|high; effective level will also be checked on the server"
 		return p
@@ -99,7 +109,7 @@ func selectAutomaticDVWA(o autoDVWAOptions) autoDVWAPlan {
 		p.Reason = "DVWA automatic SQL, XSS and FI checks require room for 20 ordinary HTTP requests and seven ordinary active requests after verifier reservation"
 		return p
 	}
-	p.Reason = "approved bounded DVWA SQL/R1/R7 verification with browser XSS or Low-level R8 depending on shared request budget"
+	p.Reason = "approved bounded DVWA SQL/R1/R7 verification; browser XSS and Low-level R8 both run when their combined reservation fits"
 	return p
 }
 
@@ -132,7 +142,11 @@ func runAutomaticDVWA(ctx context.Context, report *scanner.Report, plan autoDVWA
 	if plan.R8WeakID {
 		defer runAutomaticDVWAR8WeakID(ctx, report, plan, cookieEnv, timeout)
 	} else {
-		appendAutoDVWAR8NotAssessed(report, "DVWA R8 Low auxiliary-cookie proof not reserved: select Low security without -browser-xss to stay within private lab active-request limit")
+		reason := "DVWA R8 auxiliary-cookie proof requires Low security"
+        if plan.Security == "low" {
+            reason = "DVWA R8 Low proof not reserved: the combined browser XSS and R8 request budget leaves insufficient ordinary-scan allowance"
+        }
+        appendAutoDVWAR8NotAssessed(report, reason)
 	}
 	// The Low security blind SQL module receives the same 11-request
 	// reservation as the previously validated ordinary SQL module. The
