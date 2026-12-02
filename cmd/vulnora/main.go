@@ -101,7 +101,7 @@ func writePlanJSON(path string, plan profile.AssessmentPlan) error {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr,"  vulnora version | doctor [-full] | check-update [--prerelease] | update [--prerelease] (managed installation)")
+	fmt.Fprintln(os.Stderr, "  vulnora version | doctor [-full] | check-update [--prerelease] | update [--prerelease] (managed installation)")
 	fmt.Fprintln(os.Stderr, "  vulnora advisory-update [-advisories FILE] [-force] (NVD metadata refresh; no target requests)")
 	fmt.Fprintln(os.Stderr, "  vulnora dvwa-r8-authz -u HTTP_PRIVATE_DVWA_ROOT -nonadmin-cookie-env VULNORA_DVWA_NONADMIN_COOKIE -active -authorize-lab [-output r8-authz.json] (6 read-only GET requests)")
 	fmt.Fprintln(os.Stderr, "Usage:\n  vulnora evidence-report -inputs REPORT1.json,REPORT2.json [-manual-xss MANUAL.json] [-output summary.json] [-markdown summary.md] (offline, no HTTP)\n  vulnora list [-rules checks]\n  vulnora dvwa-command-post -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (7 bounded GET/POST requests)\n  vulnora dvwa-xss-reflect -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (7 requests; raw markup only, not browser-executed XSS)\n  vulnora dvwa-sql-confirm -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (11 request bounded confirmation)\n  vulnora dvwa-sql-compare -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE]\n  vulnora auth-workflow -config FILE -authorize-lab -active [-output FILE]\n  vulnora auth-sql-check -u HTTP_PRIVATE_LAB_URL -login-url URL -verify-url URL -sql-endpoint URL -authorize-lab -active [-security-level low] [-output FILE]\n  vulnora auth-discover -u HTTP_PRIVATE_LAB_URL -login-url URL -verify-url URL -authorize-lab [-output FILE]\n  vulnora readiness -profile FILE [-u URL] [-active] [-fi-canary FILE -fi-marker MARKER]\n  vulnora preflight -profile FILE -u URL -active [-fi-canary FILE -fi-marker MARKER] [-timeout 5s]\n  vulnora binding-map -profile FILE -report REPORT.json [-output CANDIDATES.json] [-selections SELECT.json -output-profile PROFILE.json]\n  vulnora input-inventory -report SCAN.json [-output INVENTORY.json] (offline, no probes)\n  vulnora input-plan -inventory INVENTORY.json [-output PLAN.json] (offline, non-executable)\n  vulnora request-templates -inventory INVENTORY.json -plan PLAN.json [-output TEMPLATES.json] (offline, non-executable)\n  vulnora request-templates -validate TEMPLATES.json (offline only)\n  vulnora request-prepare -templates TEMPLATES.json [-output REVIEW.json] (offline only)\n  vulnora request-compose -inventory INVENTORY.json -templates TEMPLATES.json -baseline hello -changed world -out-dir DIR [-max-forms 2] [-conditional-candidates] [-report-only] (offline candidates)\n  vulnora request-workflow -config WORKFLOW.json|WORKFLOW.yaml [-plan | -authorize-lab -active] [-conditional] [-output RESULT.json] (bounded reviewed multi-operation workflow)\n  vulnora request-header-templates -templates TEMPLATES.json -form-id FORM_ID -output HEADER_TEMPLATES.json (offline)\n  vulnora request-operation -templates TEMPLATES.json -form-id FORM_ID -operation response.compare -baseline hello -changed world -authorize-lab -active [-output RESULT.json] (registered operation dispatcher)\n  vulnora request-get-compare -templates TEMPLATES.json -form-id FORM_ID -baseline hello -changed world -authorize-lab -active [-output COMPARE.json] (private lab repeatable GET comparison)\n  vulnora request-runtime-check -templates TEMPLATES.json -authorize-lab [-output RUNTIME.json] (read-only private lab GETs)\n  vulnora assessment-reconcile -plan PLAN.json -report REPORT.json [-output TRACE.json]\n  vulnora assessment-plan -profile FILE [-u URL] [-active -preflight] [-fi-canary FILE -fi-marker MARKER] [-output plan.json]\n  vulnora plan -workflows DIR [-workflow-ids id1,id2] | -profile profiles/lab-basic.json\n  vulnora advisory-check -php-version 8.2.12 [-advisories FILE] [-output results.json] (offline, no HTTP)\n  vulnora scan -u URL [-profile profiles/lab-basic.json] [-rules checks] [-workflows workflows] [-max-pages 10] [-max-requests 0] [-advisories intelligence/php-advisories.json] [-timeout 5s] [-scope host|path] [-cookie SESSION_COOKIE | -session-cookie-env ENV_NAME] [-session-verify-url URL -session-verify-marker TEXT] [-active] [-authorize-lab] [-auto-probes=true|false] [-fi-canary relative.txt -fi-marker UNIQUE_MARKER] [-output report.json] [-report=true|false]")
@@ -113,11 +113,17 @@ func main() {
 			case "doctor", "version", "check-update", "update":
 				return managementCommand(args[0], args[1:])
 			case "help":
-				if len(args) > 1 && args[1] == "advanced" { usage() } else { cliHelp(os.Stdout) }
+				if len(args) > 1 && args[1] == "advanced" {
+					usage()
+				} else {
+					cliHelp(os.Stdout)
+				}
 				return nil
 			case "scan", "list", "plan", "evidence-report", "advisory-check", "advisory-update", "dvwa-r8-authz", "dvwa-command-post", "dvwa-xss-reflect", "dvwa-sql-confirm", "dvwa-sql-compare", "auth-workflow", "auth-discover", "auth-sql-check", "readiness", "preflight", "assessment-plan", "binding-map", "assessment-reconcile", "input-inventory", "input-plan", "request-templates", "request-prepare", "request-compose", "request-workflow", "request-header-templates", "request-operation", "request-get-compare", "request-runtime-check":
 				executable, err := os.Executable()
-				if err != nil { return err }
+				if err != nil {
+					return err
+				}
 				cmd := exec.Command(executable, args...)
 				cmd.Stdin = os.Stdin
 				cmd.Stdout = os.Stdout
@@ -142,7 +148,9 @@ func main() {
 			cliHelp(os.Stdout)
 		}
 	case "version", "doctor", "check-update", "update":
-		if err := managementCommand(os.Args[1],os.Args[2:]);err!=nil {fail(err)}
+		if err := managementCommand(os.Args[1], os.Args[2:]); err != nil {
+			fail(err)
+		}
 	case "advisory-update":
 		fs := flag.NewFlagSet("advisory-update", flag.ExitOnError)
 		path := fs.String("advisories", installedAsset(filepath.FromSlash("intelligence/php-advisories.json")), "existing advisory database")
@@ -209,25 +217,31 @@ func main() {
 			fmt.Println("Report:", *output)
 		}
 	case "list":
-        fs := flag.NewFlagSet("list", flag.ExitOnError)
-        dir := fs.String("rules", installedAsset("checks"), "legacy check directory")
-        workflowsDir := fs.String("workflows", installedAsset("workflows"), "installed YAML/JSON workflow directory")
-        legacyOnly := fs.Bool("legacy-only", false, "show only legacy checks (compatible with the former list command)")
-        details := fs.Bool("details", false, "include workflow operator and prerequisite details")
-        fs.Parse(os.Args[2:])
-        *dir = resolvePackagedScanPath(*dir)
-        rules, err := scanner.LoadRules(*dir)
-        if err != nil { fail(err) }
-        if *legacyOnly {
-            writeLegacyRuleCatalog(os.Stdout,rules)
-            break
-        }
-        *workflowsDir = resolvePackagedScanPath(*workflowsDir)
-        defs, err := workflow.Load(*workflowsDir,workflow.DefaultRegistry())
-        if err != nil { fail(err) }
-        if len(defs)==0 {fail(fmt.Errorf("no workflows found in %q",*workflowsDir))}
-        writeWorkflowCatalog(os.Stdout,defs,"VULNERABILITY & WORKFLOW CATALOG",*details)
-        writeLegacyRuleCatalog(os.Stdout,rules)
+		fs := flag.NewFlagSet("list", flag.ExitOnError)
+		dir := fs.String("rules", installedAsset("checks"), "legacy check directory")
+		workflowsDir := fs.String("workflows", installedAsset("workflows"), "installed YAML/JSON workflow directory")
+		legacyOnly := fs.Bool("legacy-only", false, "show only legacy checks (compatible with the former list command)")
+		details := fs.Bool("details", false, "include workflow operator and prerequisite details")
+		fs.Parse(os.Args[2:])
+		*dir = resolvePackagedScanPath(*dir)
+		rules, err := scanner.LoadRules(*dir)
+		if err != nil {
+			fail(err)
+		}
+		if *legacyOnly {
+			writeLegacyRuleCatalog(os.Stdout, rules)
+			break
+		}
+		*workflowsDir = resolvePackagedScanPath(*workflowsDir)
+		defs, err := workflow.Load(*workflowsDir, workflow.DefaultRegistry())
+		if err != nil {
+			fail(err)
+		}
+		if len(defs) == 0 {
+			fail(fmt.Errorf("no workflows found in %q", *workflowsDir))
+		}
+		writeWorkflowCatalog(os.Stdout, defs, "VULNERABILITY & WORKFLOW CATALOG", *details)
+		writeLegacyRuleCatalog(os.Stdout, rules)
 	case "auth-workflow":
 		fs := flag.NewFlagSet("auth-workflow", flag.ExitOnError)
 		path := fs.String("config", "", "strict declarative authenticated SQL observation JSON")
@@ -1102,7 +1116,9 @@ func main() {
 		fs.Parse(os.Args[2:])
 		workflowDirExplicit := false
 		fs.Visit(func(f *flag.Flag) {
-			if f.Name == "workflows" {workflowDirExplicit = true}
+			if f.Name == "workflows" {
+				workflowDirExplicit = true
+			}
 		})
 		if *profilePath != "" {
 			if workflowDirExplicit || *selected != "" {
@@ -1112,17 +1128,17 @@ func main() {
 			if err != nil {
 				fail(err)
 			}
-            checks:=make([]catalogProfileCheck,0,len(loaded.Manifest.Checks))
-            for _,c:=range loaded.Manifest.Checks {
-                item:=catalogProfileCheck{id:c.WorkflowID,mode:c.Mode,directory:c.Directory}
-                if c.Discovery!=nil {
-                    item.maps=c.Discovery.Category
-                    item.confidence=c.Discovery.Confidence
-                    item.reason=c.Discovery.Reason
-                }
-                checks=append(checks,item)
-            }
-            writeProfileCatalog(os.Stdout,loaded.Manifest.ID,loaded.Manifest.Name,checks)
+			checks := make([]catalogProfileCheck, 0, len(loaded.Manifest.Checks))
+			for _, c := range loaded.Manifest.Checks {
+				item := catalogProfileCheck{id: c.WorkflowID, mode: c.Mode, directory: c.Directory}
+				if c.Discovery != nil {
+					item.maps = c.Discovery.Category
+					item.confidence = c.Discovery.Confidence
+					item.reason = c.Discovery.Reason
+				}
+				checks = append(checks, item)
+			}
+			writeProfileCatalog(os.Stdout, loaded.Manifest.ID, loaded.Manifest.Name, checks)
 			return
 		}
 		*directory = resolvePackagedScanPath(*directory)
@@ -1139,8 +1155,8 @@ func main() {
 				fail(err)
 			}
 		}
-        writeWorkflowCatalog(os.Stdout,defs,"WORKFLOW EXECUTION PLAN",true)
-        fmt.Println("No requests sent. Active workflows require explicit -active at scan time; review targets and side effects before approval.")
+		writeWorkflowCatalog(os.Stdout, defs, "WORKFLOW EXECUTION PLAN", true)
+		fmt.Println("No requests sent. Active workflows require explicit -active at scan time; review targets and side effects before approval.")
 	case "scan":
 		fs := flag.NewFlagSet("scan", flag.ExitOnError)
 		target := fs.String("u", "", "authorized target URL")
@@ -1157,6 +1173,7 @@ func main() {
 		timeout := fs.Duration("timeout", 5*time.Second, "HTTP timeout")
 		output := fs.String("output", "", "optional JSON output filename")
 		autoReport := fs.Bool("report", true, "automatically generate summary JSON, Markdown and HTML when -output is set")
+		openReport := fs.Bool("open-report", true, "open generated HTML report in the default browser after a completed scan")
 		scope := fs.String("scope", "host", "scope: host or path")
 		cookie := fs.String("cookie", "", "authorized HTTP session cookie (not stored in reports; avoid shell history)")
 		sessionCookieEnv := fs.String("session-cookie-env", "", "name of environment variable containing named HTTP session cookies")
@@ -1227,7 +1244,7 @@ func main() {
 		// its path; source-attested loopback diagnostics may use an optional
 		// environment-configured lab location or available source fixtures.
 		localLabDir := os.Getenv("VULNORA_LAB_DIR")
-				cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: localLabDir, RequireWorkflows: workflowsExplicit || len(ids)>0, MaxPages: *maxPages, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker}
+		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: localLabDir, RequireWorkflows: workflowsExplicit || len(ids) > 0, MaxPages: *maxPages, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker}
 		provided := 0
 
 		for _, value := range []string{
@@ -1595,6 +1612,11 @@ func main() {
 					fail(fmt.Errorf("scan JSON saved to %s but automatic evidence reporting failed: %w", *output, err))
 				}
 				fmt.Printf("Evidence summary: %s\nMarkdown: %s\nHTML: %s\n", paths.JSON, paths.Markdown, paths.HTML)
+				if *openReport {
+					if err := openScanHTMLReport(paths.HTML); err != nil {
+						fmt.Fprintf(os.Stderr, "Warning: HTML report saved but browser could not be opened: %v\n", err)
+					}
+				}
 			} else if *autoReport {
 				fmt.Fprintf(os.Stderr, "Evidence summary not generated: scan status is %q (raw scan JSON retained)\n", report.Status)
 			}
