@@ -1,8 +1,8 @@
 package main
 
 // Private-lab automatic verification reuses existing vetted DVWA checks.
-// The 18-request reservation is deducted from the ordinary scan budget before
-// any network operation, so the combined run remains inside caller limits.
+// Dedicated verifier reservations are deducted from the ordinary scan budget
+// before network operations so combined runs stay inside the caller's limits.
 // Raw HTML reflection is deliberately NOT labelled browser-confirmed XSS.
 import (
 	"context"
@@ -37,7 +37,11 @@ type autoDVWAPlan struct {
 
 func (p autoDVWAPlan) ReservedRequests() int {
 	if p.BrowserXSS {
-		return autoDVWAReservedBrowserRequests + autoDVWAFIReservedRequests
+		reserved := autoDVWAReservedBrowserRequests + autoDVWAFIReservedRequests
+		if p.R8WeakID {
+			reserved += autoDVWAR8WeakReservedRequests
+		}
+		return reserved
 	}
 	if p.R8WeakID {
 		// At Low, prioritize six bounded R8 requests instead of the
@@ -99,7 +103,15 @@ func selectAutomaticDVWA(o autoDVWAOptions) autoDVWAPlan {
 		p.Reason = "DVWA automatic SQL, XSS and FI checks require room for 20 ordinary HTTP requests and seven ordinary active requests after verifier reservation"
 		return p
 	}
-	p.Reason = "approved bounded DVWA SQL/R1/R7 verification with browser XSS or Low-level R8 depending on shared request budget"
+	// On approved DVWA Low labs, run both browser-XSS and weak-session R8
+	// when the *same* caller-supplied budgets can reserve all six extra R8
+	// requests. Keep the former browser-only behavior with smaller budgets.
+	if o.BrowserXSS && p.Security == "low" &&
+		o.MaxRequests >= reserved+autoDVWAR8WeakReservedRequests+20 &&
+		o.MaxActiveRequests >= reserved+autoDVWAR8WeakReservedRequests+7 {
+		p.R8WeakID = true
+	}
+	p.Reason = "approved bounded DVWA SQL/R1/R7 checks with budgeted browser XSS and Low-level R8 where applicable"
 	return p
 }
 
@@ -132,7 +144,7 @@ func runAutomaticDVWA(ctx context.Context, report *scanner.Report, plan autoDVWA
 	if plan.R8WeakID {
 		defer runAutomaticDVWAR8WeakID(ctx, report, plan, cookieEnv, timeout)
 	} else {
-		appendAutoDVWAR8NotAssessed(report, "DVWA R8 Low auxiliary-cookie proof not reserved: select Low security without -browser-xss to stay within private lab active-request limit")
+		appendAutoDVWAR8NotAssessed(report, "DVWA R8 weak-session proof requires Low security and six extra reserved HTTP/active requests when browser XSS is enabled; run without -browser-xss or raise the existing authorized budgets")
 	}
 	// The Low security blind SQL module receives the same 11-request
 	// reservation as the previously validated ordinary SQL module. The
