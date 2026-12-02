@@ -31,24 +31,25 @@ type autoDVWAPlan struct {
 	Enabled    bool
 	BrowserXSS bool
 	R8WeakID  bool
+    R3Upload bool
 	Security   string
 	Reason     string
 }
 
 func (p autoDVWAPlan) ReservedRequests() int {
+    var reserved int
     if p.BrowserXSS {
-        reserved := autoDVWAReservedBrowserRequests + autoDVWAFIReservedRequests
-        if p.R8WeakID {
-            reserved += autoDVWAR8WeakReservedRequests
-        }
-        return reserved
+        reserved = autoDVWAReservedBrowserRequests + autoDVWAFIReservedRequests
+        if p.R8WeakID { reserved += autoDVWAR8WeakReservedRequests }
+    } else if p.R8WeakID {
+        // Low without browser proof substitutes six R8 requests for
+        // the seven-request redundant raw HTML reflection observation.
+        reserved = autoDVWAReservedRequests - 7 + autoDVWAFIReservedRequests + autoDVWAR8WeakReservedRequests
+    } else {
+        reserved = autoDVWAReservedRequests + autoDVWAFIReservedRequests
     }
-    if p.R8WeakID {
-        // Low without browser proof substitutes the six-request R8 proof
-        // for the seven-request redundant raw HTML reflection observation.
-        return autoDVWAReservedRequests - 7 + autoDVWAFIReservedRequests + autoDVWAR8WeakReservedRequests
-    }
-    return autoDVWAReservedRequests + autoDVWAFIReservedRequests
+    if p.R3Upload {reserved += dvwaR3ReservedRequests}
+    return reserved
 }
 
 func parseDVWASecurityCookie(raw string) (string, bool) {
@@ -109,7 +110,15 @@ func selectAutomaticDVWA(o autoDVWAOptions) autoDVWAPlan {
 		p.Reason = "DVWA automatic SQL, XSS and FI checks require room for 20 ordinary HTTP requests and seven ordinary active requests after verifier reservation"
 		return p
 	}
-	p.Reason = "approved bounded DVWA SQL/R1/R7 verification; browser XSS and Low-level R8 both run when their combined reservation fits"
+	// R3 is a separately approved write/execute verification. Only add it
+    // after all prior automatic DVWA checks and the ordinary scan reserve fit.
+    // Omitting this approval never changes the default read-only scan.
+    if p.Security == "low" && dvwaR3Approval() &&
+        o.MaxRequests >= p.ReservedRequests()+dvwaR3ReservedRequests+20 &&
+        o.MaxActiveRequests >= p.ReservedRequests()+dvwaR3ReservedRequests+7 {
+        p.R3Upload = true
+    }
+    p.Reason = "approved bounded DVWA SQL/R1/R7 verification; browser XSS, Low R8 and approved R3 may run together when individually budgeted"
 	return p
 }
 
@@ -122,6 +131,7 @@ func appendAutoDVWANotAssessed(report *scanner.Report, reason string) {
 	}
 	appendAutoDVWAFINotAssessed(report, reason)
 	appendAutoDVWAR8NotAssessed(report, reason)
+    appendAutoDVWAR3NotAssessed(report,reason)
 }
 
 // runAutomaticDVWA is called only after the ordinary scan completed; the
@@ -134,11 +144,13 @@ func runAutomaticDVWA(ctx context.Context, report *scanner.Report, plan autoDVWA
 		}
 		appendAutoDVWAFINotAssessed(report, "primary scan incomplete; bounded file inclusion not attempted")
 		appendAutoDVWAR8NotAssessed(report, "primary scan incomplete; bounded R8 check not attempted")
+        appendAutoDVWAR3NotAssessed(report,"primary scan incomplete; R3 upload not attempted")
 		return
 	}
 	// R1/R7 uses its own seven-request reservation. Defer ensures it runs
 	// after either the browser-XSS path (which returns) or the HTML-only path.
 	defer runAutomaticDVWAFI(ctx, report, plan, cookieEnv, timeout)
+    defer runAutomaticDVWAR3Upload(ctx, report, plan, cookieEnv, timeout)
 	if plan.R8WeakID {
 		defer runAutomaticDVWAR8WeakID(ctx, report, plan, cookieEnv, timeout)
 	} else {
