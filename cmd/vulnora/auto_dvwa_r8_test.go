@@ -51,8 +51,12 @@ func TestAutomaticDVWAR8ReservationFitsPrivateLabCap(t *testing.T) {
 	}
 	plan.BrowserXSS = true
 	if got := plan.ReservedRequests(); got != 25 {
-		t.Fatalf("browser reservation %d", got)
+		t.Fatalf("browser-only reservation %d", got)
 	}
+    plan.R8WeakID = true
+    if got := plan.ReservedRequests(); got != 31 {
+        t.Fatalf("combined browser and R8 reservation %d",got)
+    }
 }
 
 func TestSelectAutomaticDVWAR8OnlyBudgetedLowWithoutBrowser(t *testing.T) {
@@ -65,8 +69,31 @@ func TestSelectAutomaticDVWAR8OnlyBudgetedLowWithoutBrowser(t *testing.T) {
 	o.BrowserXSS = true
 	p = selectAutomaticDVWA(o)
 	if !p.Enabled || p.R8WeakID || p.ReservedRequests() != 25 {
-		t.Fatalf("browser budget violated: %+v", p)
+		t.Fatalf("32-request browser budget violated: %+v", p)
 	}
+    o.MaxActiveRequests = 80
+    p = selectAutomaticDVWA(o)
+    if !p.Enabled || !p.R8WeakID || !p.BrowserXSS || p.ReservedRequests() != 31 {
+        t.Fatalf("combined DVWA browser and R8 plan skipped: %+v",p)
+    }
+    // Enforce a 20-request ordinary scan reserve even when active budget fits.
+    o.MaxRequests = 50
+    p = selectAutomaticDVWA(o)
+    if !p.Enabled || p.R8WeakID || p.ReservedRequests() != 25 {
+        t.Fatalf("combined plan exceeded shared HTTP budget: %+v",p)
+    }
+    o.MaxRequests = 160
+    // 37 active can still run browser only; 38 admits both.
+    o.MaxActiveRequests = 37
+    p = selectAutomaticDVWA(o)
+    if !p.Enabled || p.R8WeakID {
+        t.Fatalf("combined DVWA admitted insufficient active budget: %+v",p)
+    }
+    o.MaxActiveRequests = 38
+    p = selectAutomaticDVWA(o)
+    if !p.Enabled || !p.R8WeakID || p.ReservedRequests()!=31 {
+        t.Fatalf("combined DVWA rejected exactly sufficient active budget: %+v",p)
+    }
 	o.BrowserXSS = false
 	o.MaxActiveRequests = 30
 	if selectAutomaticDVWA(o).Enabled {
