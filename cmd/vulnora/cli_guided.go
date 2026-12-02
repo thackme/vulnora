@@ -258,7 +258,7 @@ func (m *cliMenu) newAssessment(kind int) error {
     var ids []string
     var categories []string
     if kind == 2 {
-        defs, loadErr := workflow.Load(installedAsset("workflows"), workflow.DefaultRegistry())
+        defs, loadErr := workflow.Load(cliAssessmentWorkflowDir(), workflow.DefaultRegistry())
         if loadErr != nil { return fmt.Errorf("workflow catalog: %w", loadErr) }
         group := map[string][]string{}
         for _,d := range defs {
@@ -388,4 +388,26 @@ func (m *cliMenu) newAssessment(kind int) error {
         if !strings.EqualFold(confirm,"yes") {fmt.Fprintln(m.out,"Scan cancelled.");return nil}
     }
     return cliWithApprovalEnv(approvals,func()error{return m.completedScan(args)})
+}
+
+ 
+// cliAssessmentWorkflowDir honors installed definitions and explicit data-dir
+// overrides. When go test runs from cmd/vulnora in a source checkout, the
+// workflow directory is two levels above the package directory.
+func cliAssessmentWorkflowDir() string {
+    path := installedAsset("workflows")
+    if st, err := os.Stat(path); err == nil && st.IsDir() {
+        return path
+    }
+    // Do not substitute source assets for an incomplete managed installation.
+    if root := installationRoot(); root != "" {
+        if _, err := os.Stat(filepath.Join(root,"manifest.json")); err == nil {
+            return path
+        }
+    }
+    sourcePath := filepath.Join("..","..","workflows")
+    if st, err := os.Stat(sourcePath); err == nil && st.IsDir() {
+        return sourcePath
+    }
+    return path
 }
