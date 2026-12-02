@@ -165,8 +165,10 @@ func (m *cliMenu) completedScan(args []string) error {
     if output=="" {return nil}
     report,err:=cliLoadScanSummary(output)
     if err!=nil {
-        // Don't claim completion from a leftover report when the scanner
-        // supplied no usable metadata; preserve existing scanner diagnostics.
+        // Never silently go back to New Scan when the report is missing or
+        // invalid. The underlying scanner may still have printed diagnostics.
+        fmt.Fprintf(m.out,"\nScan command ended, but the report could not be displayed: %v\n",err)
+        fmt.Fprintf(m.out,"Requested report: %s\n",output)
         return nil
     }
     m.lastReport=output
