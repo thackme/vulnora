@@ -53,6 +53,10 @@ func TestAutomaticDVWAR8ReservationFitsPrivateLabCap(t *testing.T) {
 	if got := plan.ReservedRequests(); got != 25 {
 		t.Fatalf("browser reservation %d", got)
 	}
+	plan.R8WeakID = true
+	if got := plan.ReservedRequests(); got != 31 {
+		t.Fatalf("combined browser and R8 reservation %d", got)
+	}
 }
 
 func TestSelectAutomaticDVWAR8OnlyBudgetedLowWithoutBrowser(t *testing.T) {
@@ -66,6 +70,27 @@ func TestSelectAutomaticDVWAR8OnlyBudgetedLowWithoutBrowser(t *testing.T) {
 	p = selectAutomaticDVWA(o)
 	if !p.Enabled || p.R8WeakID || p.ReservedRequests() != 25 {
 		t.Fatalf("browser budget violated: %+v", p)
+	}
+	o.MaxActiveRequests = 80
+	p = selectAutomaticDVWA(o)
+	if !p.Enabled || !p.BrowserXSS || !p.R8WeakID || p.ReservedRequests() != 31 {
+		t.Fatalf("combined browser and R8 should be reserved at 80: %+v", p)
+	}
+	o.MaxRequests = 50
+	p = selectAutomaticDVWA(o)
+	if !p.Enabled || p.R8WeakID || p.ReservedRequests() != 25 {
+		t.Fatalf("combined verifiers must honor total-request budget: %+v", p)
+	}
+	o.MaxRequests = 160
+	o.MaxActiveRequests = 37
+	p = selectAutomaticDVWA(o)
+	if !p.Enabled || p.R8WeakID || p.ReservedRequests() != 25 {
+		t.Fatalf("combined verifiers must honor active budget: %+v", p)
+	}
+	o.MaxActiveRequests = 38
+	p = selectAutomaticDVWA(o)
+	if !p.Enabled || !p.R8WeakID || p.ReservedRequests() != 31 {
+		t.Fatalf("combined verifiers should fit at exact threshold: %+v", p)
 	}
 	o.BrowserXSS = false
 	o.MaxActiveRequests = 30
