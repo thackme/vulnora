@@ -1173,7 +1173,7 @@ func main() {
 		sessionVerifyURL := fs.String("session-verify-url", "", "in-scope protected URL for cookie-dependent authentication verification")
 		sessionVerifyMarker := fs.String("session-verify-marker", "", "non-secret response marker present only for authenticated users")
 		authContexts := fs.String("auth-contexts", "", "optional JSON mapping named contexts to cookie environment variable names")
-		maxActive := fs.Int("max-active-requests", 20, "shared active-request ceiling (default 20; up to 32 on private labs, up to 80 on explicitly authorized loopback HTTP labs)")
+		maxActive := fs.Int("max-active-requests", 20, "shared active-request ceiling (default 20; up to 80 on explicitly authorized private IPv4 HTTP labs)")
 		active := fs.Bool("active", false, "enable bounded active workflow requests and automatic probes")
 		workflowIDs := fs.String("workflow-ids", "", "comma-separated exact installed/custom workflow IDs (fail closed)")
 		profilePath := fs.String("profile", "", "local assessment profile (loopback only)")
