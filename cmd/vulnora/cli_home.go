@@ -309,7 +309,7 @@ func (m *cliMenu) settings() error {
 		case 3:
 			v,e:=m.ask("HTTP timeout (e.g. 10s)",m.cfg.timeout);if e!=nil{return e}
 			t,e:=time.ParseDuration(v);if e!=nil||t<=0||t>time.Minute {fmt.Fprintln(m.out,"Timeout must be between 1ns and 1m");continue}
-			c,e:=m.askNumber("Maximum active requests (<=32; loopback advanced flags available in command mode)",m.cfg.maxActive,1,32);if e!=nil {fmt.Fprintln(m.out,e);continue}
+			c,e:=m.askNumber("Maximum active requests (<=80; values above 20 require approved private IPv4 HTTP path-scoped lab and finite total budget)",m.cfg.maxActive,1,80);if e!=nil {fmt.Fprintln(m.out,e);continue}
 			m.cfg.timeout,m.cfg.maxActive=v,c
 		case 4:
 			v,e:=m.ask("Session-cookie environment variable (blank disables)",m.cfg.sessionEnv);if e!=nil{return e}

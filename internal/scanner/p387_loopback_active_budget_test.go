@@ -19,7 +19,12 @@ func TestP387LoopbackExtendedBudgetAdmission(t *testing.T) {
     }{
         {"loopback-80", "http://127.0.0.1:1/lab/", 80, 160, true, true, "path", false},
         {"loopback-33", "http://127.0.0.1:1/lab/", 33, 160, true, true, "path", false},
-        {"private-nonloopback-33", "http://192.168.1.12/lab/", 33, 160, true, true, "path", true},
+        {"private-nonloopback-33", "http://192.168.1.12/lab/", 33, 160, true, true, "path", false},
+        {"private-nonloopback-80", "http://192.168.1.12/lab/", 80, 160, true, true, "path", false},
+        {"private-nonloopback-81", "http://192.168.1.12/lab/", 81, 160, true, true, "path", true},
+        {"private-unapproved-80", "http://192.168.1.12/lab/", 80, 160, true, false, "path", true},
+        {"private-unbounded-80", "http://192.168.1.12/lab/", 80, 0, true, true, "path", true},
+        {"private-host-scope-80", "http://192.168.1.12/lab/", 80, 160, true, true, "host", true},
         {"public-80", "http://8.8.8.8/lab/", 80, 160, true, true, "path", true},
         {"unapproved-80", "http://127.0.0.1/lab/", 80, 160, true, false, "path", true},
         {"passive-80", "http://127.0.0.1/lab/", 80, 160, false, true, "path", true},

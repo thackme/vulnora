@@ -303,7 +303,7 @@ type Config struct {
 	Timeout                 time.Duration
 	MaxPages                int
 	MaxRequests             int    // hard HTTP request ceiling; zero disables
-	MaxActiveRequests       int    // opt-in shared active-request ceiling (default 20, max 32 on private authorized labs, max 80 on loopback-only authorized labs)
+	MaxActiveRequests       int    // opt-in shared active-request ceiling (default 20, max 80 on explicitly authorized private IPv4 HTTP labs)
 	AdvisoriesFile          string // opt-in local advisory JSON; offline correlation after crawl
 	DeploymentIdentity      *advisory.DeploymentIdentity
 	DeploymentTarget        string
@@ -381,10 +381,10 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		cfg.MaxActiveRequests = 20
 	}
 	if cfg.MaxActiveRequests < 1 || cfg.MaxActiveRequests > 80 {
-		return Report{}, errors.New("-max-active-requests must be between 1 and 80 (above 32 is loopback-only)")
+		return Report{}, errors.New("-max-active-requests must be between 1 and 80")
 	}
-	// Default remains 20; private-network labs remain limited to 32.
-	// Only explicitly authorized IPv4 loopback HTTP labs can opt in to 33–80.
+	// Default remains 20. Higher budgets up to 80 require an explicitly
+	// authorized private IPv4 HTTP lab, path scope and a finite total budget.
 	// Keep a finite global request ceiling, which must cover the active ceiling.
 	if cfg.MaxActiveRequests > 20 {
 		u, err := url.Parse(cfg.Target)
@@ -395,9 +395,6 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		if !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" || cfg.MaxRequests == 0 ||
 			u.Scheme != "http" || ip == nil || ip.To4() == nil || (!ip.IsPrivate() && !ip.IsLoopback()) {
 			return Report{}, errors.New("-max-active-requests above 20 requires -active -authorize-lab -scope path, finite -max-requests and private IPv4 HTTP lab")
-		}
-		if cfg.MaxActiveRequests > 32 && !ip.IsLoopback() {
-			return Report{}, errors.New("-max-active-requests above 32 requires an explicitly authorized IPv4 loopback HTTP lab")
 		}
 		if cfg.MaxActiveRequests > cfg.MaxRequests {
 			return Report{}, errors.New("-max-active-requests cannot exceed finite -max-requests")
