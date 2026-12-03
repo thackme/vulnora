@@ -140,20 +140,35 @@ func runOne(ctx context.Context, php, fixture string, uploads, progress, cleanup
 	defer func() { _ = cmd.Process.Kill(); _ = cmd.Wait() }()
 	base := "http://127.0.0.1:" + strconv.Itoa(port)
 	c := client()
+	// PHP can announce "started" before its request handler is responsive,
+	// especially on loaded Windows CI runners. Use a bounded deadline instead
+	// of a fixed number of attempts, and retain the last HTTP error for diagnosis.
+	readinessClient := &http.Client{
+		Timeout: 750 * time.Millisecond,
+		Transport: &http.Transport{Proxy: nil},
+	}
+	defer readinessClient.CloseIdleConnections()
 	var rt runtimeInfo
+	var lastReadyErr error
 	ready := false
-	for i := 0; i < 35; i++ {
+	deadline := time.Now().Add(10 * time.Second)
+	for time.Now().Before(deadline) {
 		if err := ctx.Err(); err != nil {
 			return nil, 0, err
 		}
-		if err := getJSON(ctx, c, base+"/runtime", &rt); err == nil {
+		if lastReadyErr = getJSON(ctx, readinessClient, base+"/runtime", &rt); lastReadyErr == nil {
 			ready = true
 			break
 		}
-		time.Sleep(100 * time.Millisecond)
+		select {
+		case <-ctx.Done():
+			return nil, 0, ctx.Err()
+		case <-time.After(100 * time.Millisecond):
+		}
 	}
 	if !ready {
-		return nil, 0, fmt.Errorf("fixture server did not become ready: %s", strings.TrimSpace(stderr.String()))
+		return nil, 0, fmt.Errorf("fixture server did not become ready at %s (last probe: %v): %s",
+			base, lastReadyErr, strings.TrimSpace(stderr.String()))
 	}
 	checks := []Check{}
 	add := func(id string, pass bool, detail string) {
