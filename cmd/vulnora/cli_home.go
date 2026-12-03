@@ -15,22 +15,14 @@ import (
 )
 
 var cliBanners = []string{
-    // Bold: the largest high-contrast startup identity.
-    " ██╗   ██╗██╗   ██╗██╗     ███╗   ██╗ ██████╗ ██████╗  █████╗\n ██║   ██║██║   ██║██║     ████╗  ██║██╔═══██╗██╔══██╗██╔══██╗\n ██║   ██║██║   ██║██║     ██╔██╗ ██║██║   ██║██████╔╝███████║\n ╚██╗ ██╔╝██║   ██║██║     ██║╚██╗██║██║   ██║██╔══██╗██╔══██║\n  ╚████╔╝ ╚██████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║██║  ██║\n   ╚═══╝   ╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝\n   VULNORA / SECURITY ASSESSMENT ENGINE",
-    // Instrument panel: compact and clear on 80-column consoles.
-    "╔══════════════════════════════════════════════════════════════════╗\n║  V U L N O R A                                     [ SECURITY ] ║\n║                                                                  ║\n║  > DISCOVER  /  ASSESS  /  VERIFY  /  REPORT                     ║\n╚══════════════════════════════════════════════════════════════════╝\n VULNORA  •  PHP VULNERABILITY & EXPLOITABILITY",
-    // Minimalist terminal with a quick typing intro.
-    "┌─[ VULNORA ]──────────────────────────────────────┐\n│  PHP VULNERABILITY ASSESSMENT ENGINE             │\n│                                                 │\n│  [ DISCOVER ] [ VERIFY ] [ REPORT ]              │\n└─────────────────────────────────────────────────┘",
-    // Stacked panels: terminal dashboard look.
-    "╭───────────────── VULNORA ─────────────────╮\n│                                          │\n│  SECURITY ASSESSMENT  •  PHP             │\n│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━       │\n│  TARGET → WORKFLOWS → EVIDENCE → REPORT  │\n╰──────────────────────────────────────────╯",
-    // Clean command-line style.
-    "  $ vulnora\n  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n  ┃  VULNORA  |  PHP ASSESSMENT ENGINE          ┃\n  ┃  SCAN   •   VALIDATE   •   REPORT           ┃\n  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛",
-    // Signals: a deliberately compact instrument-grade banner.
-    "╔══════════════════════════════════════════════════════════════════╗\n║  VULNORA                                           ◆  SCANNER ║\n╠══════════════════════════════════════════════════════════════════╣\n║  [ DISCOVER ]────[ ASSESS ]────[ VERIFY ]────[ REPORT ]          ║\n║  PHP / VULNERABILITY & EXPLOITABILITY ASSESSMENT                ║\n╚══════════════════════════════════════════════════════════════════╝",
-    // Split console: a high-contrast identity with a restrained accent.
-    "┌──────────────────────────────┬────────────────────────────────┐\n│  VULNORA                       │  SECURITY ASSESSMENT         │\n│                              │                              │\n│  PHP   /   WORKFLOW ENGINE   │  DISCOVER  →  VERIFY          │\n│  EVIDENCE-DRIVEN RESULTS     │  ASSESS    →  REPORT          │\n└──────────────────────────────┴────────────────────────────────┘",
-    // Wide cyber-console frame.
-    "╔══════════════════════════════════════════════════════╗\n║     VULNORA            SECURITY  /  ASSESSMENT      ║\n╠══════════════════════════════════════════════════════╣\n║     DISCOVER        ASSESS        VERIFY      REPORT ║\n║     ─────────       ──────        ──────      ────── ║\n╚══════════════════════════════════════════════════════╝",
+    "VULNORA\nSecurity assessment engine\nDISCOVER  /  ASSESS  /  VERIFY  /  REPORT",
+    "VULNORA  //  SECURITY\nPHP vulnerability assessment\nEVIDENCE  /  WORKFLOWS  /  RESULTS",
+    "VULNORA  [ CLI ]\nPHP vulnerability and exploitability\nSCAN  /  VERIFY  /  REPORT",
+    "VULNORA  >_\nSecurity assessment workspace\nDISCOVERY  /  VALIDATION  /  EVIDENCE",
+    "VULNORA  ::  ASSESS\nPHP security analysis engine\nWORKFLOWS  /  CONFIRMATION  /  REPORTS",
+    "VULNORA  /  OPERATOR CONSOLE\nAssessment and verification\nSCOPE  /  PROBES  /  EVIDENCE",
+    "VULNORA  |  PHP SECURITY\nAutomatic vulnerability assessment\nDISCOVER  /  CLASSIFY  /  VERIFY",
+    "VULNORA  --  ASSESSMENT\nEvidence-driven PHP security\nTARGET  /  WORKFLOW  /  REPORT",
 }
 
 // cliBannerIndex uses an OS-provided random value once per interactive launch.
