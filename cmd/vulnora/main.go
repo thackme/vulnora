@@ -1200,6 +1200,9 @@ func main() {
 		fiCanary := fs.String("fi-canary", "", "optional relative non-sensitive lab canary file (requires -active and -fi-marker)")
 		fiMarker := fs.String("fi-marker", "", "expected unique content of the lab canary (requires -fi-canary)")
 		fs.Parse(os.Args[2:])
+		// Treat an empty HTTP root path and an explicit slash identically.
+		// Normalize before fixture validation and workflow selection.
+		*target = normalizeScanRootURL(*target)
 		// Installed MSI/DEB/RPM deployments own these bundled resources.
 		// Resolve only recognized relative package paths that do not exist
 		// at the caller's current working directory. Preserve explicit
