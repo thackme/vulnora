@@ -356,43 +356,9 @@ func cliEnvName(s string) bool {
 	return true
 }
 
+// reports delegates to the keyboard-driven, JSON-backed report browser.
 func (m *cliMenu) reports() error {
-	for {
-		n,err:=m.menu("REPORTS & FINDINGS",[]string{"List local JSON reports","View saved report findings (offline, redacted summary)","Generate offline evidence summary (JSON, Markdown, HTML)","View last scan and open HTML","Open saved HTML report"},false)
-		if err!=nil||n==0{return err}
-		switch n {
-        case 5:
-            html,e:=m.ask("Existing HTML evidence report file","")
-            if e!=nil{return e}
-            if e=cliOpenLocalHTML(html);e!=nil{fmt.Fprintln(m.out,"Cannot open HTML report:",e)}
-		case 1:
-			files,e:=os.ReadDir(m.cfg.outputDir)
-			if e!=nil {fmt.Fprintln(m.out,e);continue}
-			count:=0
-			for _,f:=range files {
-				if !f.IsDir()&&strings.HasSuffix(strings.ToLower(f.Name()),".json"){
-					fmt.Fprintln(m.out," ",filepath.Join(m.cfg.outputDir,f.Name()));count++
-					if count>=40{fmt.Fprintln(m.out,"  (showing first 40)");break}
-				}
-			}
-			if count==0{fmt.Fprintln(m.out,"No JSON reports found.")}
-		case 2:
-			input,e:=m.ask("Existing scan report JSON path","");if e!=nil{return e}
-			if e=cliPreviewReport(m.out,input);e!=nil {fmt.Fprintln(m.out,"Report preview:",e)}
-		case 4:
-            if m.lastReport=="" {fmt.Fprintln(m.out,"No completed scan in this interactive session.");continue}
-            summary,e:=cliLoadScanSummary(m.lastReport)
-            if e!=nil {fmt.Fprintf(m.out,"Unable to read last scan: %v\n",e);continue}
-            cliPrintScanSummary(m.out,summary)
-            if e=m.scanResultsMenu(m.lastReport,summary);e!=nil{return e}
-        case 3:
-			input,e:=m.ask("Existing scan report JSON path","");if e!=nil{return e}
-			if !strings.HasSuffix(strings.ToLower(input),".json"){fmt.Fprintln(m.out,"A JSON input report is required.");continue}
-			if fi,e:=os.Stat(input);e!=nil||fi.IsDir(){fmt.Fprintln(m.out,"Input file does not exist.");continue}
-			base:=strings.TrimSuffix(input,filepath.Ext(input))+"-summary"
-			m.run([]string{"evidence-report","-inputs",input,"-output",base+".json","-markdown",base+".md","-html",base+".html"})
-		}
-	}
+	return m.reportBrowser()
 }
 
 func (m *cliMenu) workflows() error {
