@@ -2,6 +2,9 @@ package main
 
 import (
     "fmt"
+    "io"
+    "net/url"
+    "strconv"
     "io/fs"
     "os"
     "path/filepath"
@@ -70,51 +73,130 @@ func (m *cliMenu) openSavedScan(path string) error {
     return m.scanResultsMenu(path,summary)
 }
 
+// The table uses a fixed-width, clipped target column so long URLs cannot
+// shift the status and findings columns in narrower terminals.
+func cliBrowserClip(value string, max int) string {
+    if max <= 0 { return "" }
+    value=cliSafeLabel(value)
+    chars:=[]rune(value)
+    if len(chars)<=max{return value}
+    if max<=3{return string(chars[:max])}
+    return string(chars[:max-3])+"..."
+}
+
+func cliBrowserTarget(raw string) string {
+    u,err:=url.Parse(raw)
+    if err!=nil||u.Host=="" {return cliSafeLabel(raw)}
+    u.User=nil;u.RawQuery="";u.Fragment=""
+    return cliSafeLabel(u.Host+u.EscapedPath())
+}
+
+func cliFilterReports(reports []cliSavedReport, query string) []cliSavedReport {
+    query=strings.ToLower(strings.TrimSpace(query))
+    if query=="" {return reports}
+    out:=make([]cliSavedReport,0,len(reports))
+    for _,r:=range reports {
+        searchable:=strings.ToLower(cliBrowserTarget(r.summary.Target)+" "+r.modified.Format("2006-01-02 15:04")+" "+r.summary.Status+" "+r.name)
+        if strings.Contains(searchable,query){out=append(out,r)}
+    }
+    return out
+}
+
+func cliPrintReportTable(out io.Writer,reports []cliSavedReport,page,selected int,query string,tty bool) {
+    const pageSize=10
+    pages:=(len(reports)+pageSize-1)/pageSize
+    if pages==0{pages=1}
+    if page>=pages{page=pages-1}
+    if page<0{page=0}
+    start:=page*pageSize
+    end:=start+pageSize
+    if end>len(reports){end=len(reports)}
+    if tty {fmt.Fprint(out,"\x1b[2J\x1b[H")}
+    fmt.Fprintf(out,"  VULNORA / SAVED REPORTS                         %d reports  |  page %d/%d\n",len(reports),page+1,pages)
+    if query!="" {fmt.Fprintf(out,"  Filter: %s\n",cliBrowserClip(query,60))}
+    fmt.Fprintln(out,"  "+strings.Repeat("─",88))
+    fmt.Fprintf(out,"  %-3s  %-35s  %-16s  %-10s %8s\n","#","TARGET","DATE / TIME","STATUS","FINDINGS")
+    fmt.Fprintln(out,"  "+strings.Repeat("─",88))
+    for i:=start;i<end;i++ {
+        r:=reports[i]
+        marker:=" "
+        if i==selected{marker=">"}
+        line:=fmt.Sprintf("%s %2d  %-35s  %-16s  %-10s %8d",
+            marker,i-start+1,cliBrowserClip(cliBrowserTarget(r.summary.Target),35),
+            r.modified.Format("2006-01-02 15:04"),cliBrowserClip(r.summary.Status,10),len(r.summary.Findings))
+        if tty&&i==selected {fmt.Fprintf(out,"\x1b[48;5;24m\x1b[97;1m%s\x1b[0m\n",line)}else{fmt.Fprintln(out,line)}
+    }
+    if end==start {fmt.Fprintln(out,"  No matching reports. Press / to change filter.")}
+    fmt.Fprintln(out,"  "+strings.Repeat("─",88))
+    if selected>=0&&selected<len(reports){
+        chosen:=reports[selected]
+        fmt.Fprintf(out,"  SELECTED  %s  |  %s\n",cliBrowserClip(cliBrowserTarget(chosen.summary.Target),58),cliSafeLabel(chosen.summary.Status))
+        fmt.Fprintf(out,"  Scanned: %s   Findings: %d   Observations: %d\n",
+            chosen.modified.Format("2006-01-02 15:04"),len(chosen.summary.Findings),len(chosen.summary.Observations))
+        fmt.Fprintf(out,"  Workflows: %d executed / %d skipped\n",chosen.summary.Stats.Executed,chosen.summary.Stats.Skipped)
+    }
+    fmt.Fprintln(out,"\n  ↑ ↓ Select   Enter Open   ← → Pages   / Search   R Refresh   Esc Back")
+    if !tty {fmt.Fprintln(out,"  Number shortcut (1-10), n/p pages, 0 back")}
+}
+
 func (m *cliMenu) browseSavedReports(root string) error {
     page:=0
+    selected:=0
+    query:=""
     const pageSize=10
     for {
-        reports,err:=cliDiscoverReports(root)
+        all,err:=cliDiscoverReports(root)
         if err!=nil{return err}
-        if len(reports)==0 {
+        if len(all)==0 {
             fmt.Fprintf(m.out,"No saved scan reports found in %s\n",root)
             m.pauseOutput()
             return nil
         }
+        reports:=cliFilterReports(all,query)
         pages:=(len(reports)+pageSize-1)/pageSize
-        if page>=pages{page=pages-1}
-        if page<0{page=0}
+        if pages==0{pages=1}
+        if page>=pages {page=pages-1}
+        if page<0 {page=0}
         start:=page*pageSize
         end:=start+pageSize
         if end>len(reports){end=len(reports)}
-        choices:=make([]string,0,pageSize+3)
-        for _,report:=range reports[start:end] {
-            target:=cliSafeFindingURL(report.summary.Target)
-            if len(target)>55{target=target[:55]+"..."}
-            choices=append(choices,fmt.Sprintf("%s | %s | %s | %d findings",
-                report.modified.Format("2006-01-02 15:04"),
-                target,
-                cliSafeLabel(report.summary.Status),
-                len(report.summary.Findings)))
-        }
-        // Explicit navigation entries keep ordinary arrow/number support.
-        nextIndex:=0
-        prevIndex:=0
-        refreshIndex:=0
-        if page+1<pages {nextIndex=len(choices)+1;choices=append(choices,"Next page")}
-        if page>0 {prevIndex=len(choices)+1;choices=append(choices,"Previous page")}
-        refreshIndex=len(choices)+1
-        choices=append(choices,"Refresh listing")
-        n,err:=m.menu(fmt.Sprintf("SAVED REPORTS (%d total, page %d/%d)",len(reports),page+1,pages),choices,false)
-        if err!=nil||n==0{return err}
-        switch {
-        case n==nextIndex && nextIndex!=0:page++
-        case n==prevIndex && prevIndex!=0:page--
-        case n==refreshIndex:continue
-        case n>=1&&n<=end-start:
-            if err=m.openSavedScan(reports[start+n-1].path);err!=nil {
-                fmt.Fprintf(m.out,"Cannot display saved report: %v\n",err)
-                m.pauseOutput()
+        if selected<start||selected>=end {selected=start}
+        if len(reports)==0{selected=-1}
+        cliPrintReportTable(m.out,reports,page,selected,query,m.keys)
+        var key string
+        if m.keys {key,err=cliConsoleKey()}else{key,err=m.line("Choose: ")}
+        if err!=nil{return err}
+        key=strings.TrimSpace(key)
+        switch strings.ToLower(key) {
+        case "esc","0","q":return nil
+        case "up","k":
+            if selected>start{selected--}else if page>0 {page--;selected=page*pageSize+pageSize-1;if selected>=len(reports){selected=len(reports)-1}}
+        case "down","j":
+            if selected>=0&&selected<end-1{selected++}else if page+1<pages{page++;selected=page*pageSize}
+        case "left","p":
+            if page>0 {page--;selected=page*pageSize}
+        case "right","n":
+            if page+1<pages{page++;selected=page*pageSize}
+        case "r":continue
+        case "/":
+            raw,e:=m.ask("Search by target, date, status or folder (blank for all)","")
+            if e!=nil{return e}
+            query=raw;page=0;selected=0
+        case "enter","":
+            if selected>=0&&selected<len(reports) {
+                if e:=m.openSavedScan(reports[selected].path);e!=nil {
+                    fmt.Fprintf(m.out,"Cannot display saved report: %v\n",e)
+                    m.pauseOutput()
+                }
+            }
+        default:
+            n,e:=strconv.Atoi(key)
+            if e==nil&&n>=1&&n<=end-start{
+                selected=start+n-1
+                if e=m.openSavedScan(reports[selected].path);e!=nil {
+                    fmt.Fprintf(m.out,"Cannot display saved report: %v\n",e)
+                    m.pauseOutput()
+                }
             }
         }
     }
