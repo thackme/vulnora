@@ -35,16 +35,43 @@ func cliMenuTitle(title string, tty bool) string {
     return "\x1b[1;38;5;51m╭─ "+title+" ─╮\x1b[0m"
 }
 
+// cliAnimateBanner plays one short intro for the selected rotating banner.
+// Main-menu redraws always use the static banner, so keyboard navigation
+// does not replay the effect or flicker. Never animate non-TTY output.
 func cliAnimateBanner(out io.Writer, banner string) {
-    if !cliColorsEnabled(){return}
-    // A short, TTY-only progressive banner reveal. There is no delay for
-    // commands, redirected output, pipe users or NO_COLOR.
-    fmt.Fprint(out,"\x1b[?25l")
+    if !cliColorsEnabled() {return}
+    style:=0
+    for i,candidate:=range cliBanners {
+        if candidate==banner {style=i;break}
+    }
+    fmt.Fprint(out,"\x1b[?25l\x1b[2J\x1b[H")
     defer fmt.Fprint(out,"\x1b[?25h\x1b[0m")
-    shades:=[]string{"\x1b[38;5;51m","\x1b[38;5;45m","\x1b[38;5;39m","\x1b[38;5;75m","\x1b[38;5;135m"}
-    for i,line:=range strings.Split(banner,"\n") {
-        fmt.Fprint(out,shades[i%len(shades)],line,"\x1b[0m\n")
-        time.Sleep(35*time.Millisecond)
+    colors:=[]string{"\x1b[38;5;51m","\x1b[38;5;45m","\x1b[38;5;39m","\x1b[38;5;75m","\x1b[38;5;135m"}
+    lines:=strings.Split(banner,"\n")
+    switch style%3 {
+    case 0: // scanline reveal
+        for i,line:=range lines {
+            fmt.Fprint(out,colors[i%len(colors)],line,"\x1b[0m\n")
+            time.Sleep(32*time.Millisecond)
+        }
+    case 1: // character-group type-in
+        for i,line:=range lines {
+            fmt.Fprint(out,colors[i%len(colors)])
+            chars:=[]rune(line)
+            for j:=0;j<len(chars);j+=8 {
+                end:=j+8;if end>len(chars){end=len(chars)}
+                fmt.Fprint(out,string(chars[j:end]))
+                time.Sleep(7*time.Millisecond)
+            }
+            fmt.Fprint(out,"\x1b[0m\n")
+        }
+    default: // two-tone pulse
+        for _,shade:=range []string{"\x1b[38;5;238m","\x1b[38;5;45m","\x1b[38;5;51m"} {
+            fmt.Fprint(out,"\x1b[H",shade,banner,"\x1b[0m")
+            time.Sleep(85*time.Millisecond)
+        }
+        fmt.Fprintln(out)
     }
     fmt.Fprint(out,"\x1b[38;5;250m  DISCOVER  •  ASSESS  •  VERIFY  •  REPORT\x1b[0m\n")
+    time.Sleep(220*time.Millisecond)
 }
