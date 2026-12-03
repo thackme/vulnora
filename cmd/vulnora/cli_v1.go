@@ -5,6 +5,7 @@ import (
  "bytes"
  "encoding/json"
  "errors"
+ "errors"
  "fmt"
  "io"
  "net"
@@ -230,6 +231,7 @@ func vulnoraV1Home(in io.Reader,out io.Writer,interactive bool,dispatch func([]s
   case 6:err=m.management()
   }
   if err==io.EOF{return nil}
+  if errors.Is(err,errCLIReturnMainMenu){continue}
   if err!=nil{fmt.Fprintf(m.out,"Operation: %v\n",err)}
  }
 }
