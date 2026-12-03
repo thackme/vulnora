@@ -108,7 +108,7 @@ func usage() {
 }
 func main() {
 	if len(os.Args) < 2 {
-		err := cliHome(os.Stdin, os.Stdout, cliTTY(), func(args []string) error {
+		err := vulnoraV1Home(os.Stdin, os.Stdout, cliTTY(), func(args []string) error {
 			switch args[0] {
 			case "doctor", "version", "check-update", "update":
 				return managementCommand(args[0], args[1:])
