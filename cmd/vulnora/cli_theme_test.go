@@ -42,3 +42,20 @@ func TestCLIRotatingBannersAreDistinctAndMultiline(t *testing.T) {
         if strings.Contains(banner,`\n`){t.Fatalf("banner %d has literal escaped newlines",i)}
     }
 }
+
+func TestCLIHomeUsesPlainAlignedTerminalRows(t *testing.T) {
+    t.Setenv("NO_COLOR","")
+    var out bytes.Buffer
+    entries:=[]string{"Full Automatic Scan","Vulnerability-Based Scan","Passive Scan","Reports","Workflow Library","Doctor / Update"}
+    cliRenderThemedMenu(&out,"VULNORA - MAIN MENU",entries,0,cliBanners[0],"C:/Users/test/AppData/Local/Vulnora/Reports")
+    text:=out.String()
+    if strings.ContainsAny(text,"╭╮╰╯┌┐└┘│║╔╗") {
+        t.Fatal("terminal home must not depend on unstable box-drawing frames")
+    }
+    for _,line:=range strings.Split(text,"\n") {
+        if len([]rune(line))>62 {
+            t.Fatalf("terminal home line exceeds standard layout width: %q",line)
+        }
+    }
+    if !strings.Contains(text,"> 01  Full Automatic Scan") {t.Fatal("selected operation is not obvious")}
+}
