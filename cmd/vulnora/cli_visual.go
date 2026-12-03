@@ -130,7 +130,9 @@ func cliRenderThemedMenu(out io.Writer,title string,entries []string,selected in
     if home {
         // Wordmarks are fixed-width ASCII: no full-block glyphs, nested
         // frames or box drawing characters to misalign in Windows terminals.
-        fmt.Fprintln(out,cyan(cliThemePlain(banner)))
+        for _, line := range strings.Split(banner, "\n") {
+            fmt.Fprintln(out, cyan(cliThemeClip(line, width)))
+        }
         fmt.Fprintln(out,muted("PHP vulnerability and exploitability assessment"))
         fmt.Fprintln(out)
     }
