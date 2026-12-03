@@ -2,6 +2,7 @@ package main
 
 import (
     "fmt"
+    "errors"
     "io"
     "net/url"
     "strconv"
@@ -185,6 +186,7 @@ func (m *cliMenu) browseSavedReports(root string) error {
         case "enter","":
             if selected>=0&&selected<len(reports) {
                 if e:=m.openSavedScan(reports[selected].path);e!=nil {
+                    if errors.Is(e,errCLIReturnMainMenu){return e}
                     fmt.Fprintf(m.out,"Cannot display saved report: %v\n",e)
                     m.pauseOutput()
                 }
@@ -194,6 +196,7 @@ func (m *cliMenu) browseSavedReports(root string) error {
             if e==nil&&n>=1&&n<=end-start{
                 selected=start+n-1
                 if e=m.openSavedScan(reports[selected].path);e!=nil {
+                    if errors.Is(e,errCLIReturnMainMenu){return e}
                     fmt.Fprintf(m.out,"Cannot display saved report: %v\n",e)
                     m.pauseOutput()
                 }
@@ -216,6 +219,7 @@ func (m *cliMenu) reportBrowser() error {
         switch n {
         case 1:
             if e=m.browseSavedReports(root);e!=nil {
+                if errors.Is(e,errCLIReturnMainMenu){return e}
                 fmt.Fprintf(m.out,"Report browser: %v\n",e)
                 m.pauseOutput()
             }
@@ -224,12 +228,14 @@ func (m *cliMenu) reportBrowser() error {
             if err!=nil {fmt.Fprintln(m.out,"Report discovery:",err);m.pauseOutput();continue}
             if len(reports)==0 {fmt.Fprintln(m.out,"No saved scan reports found.");m.pauseOutput();continue}
             if err=m.openSavedScan(reports[0].path);err!=nil {
+                if errors.Is(err,errCLIReturnMainMenu){return err}
                 fmt.Fprintln(m.out,"Unable to open latest report:",err);m.pauseOutput()
             }
         case 3:
             input,err:=m.ask("Existing scan JSON path","")
             if err!=nil{return err}
             if err=m.openSavedScan(input);err!=nil {
+                if errors.Is(err,errCLIReturnMainMenu){return err}
                 fmt.Fprintln(m.out,"Unable to load report:",err);m.pauseOutput()
             }
         case 4:
