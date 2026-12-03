@@ -199,6 +199,17 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 	}
 }
 
+// pauseOutput keeps command results visible until the user returns to the menu.
+// It deliberately does not consume stdin in scripted/non-TTY use.
+func (m *cliMenu) pauseOutput() {
+	if !m.keys {
+		return
+	}
+	fmt.Fprint(m.out, "\nPress any key to return to the menu...")
+	_, _ = cliConsoleKey()
+	fmt.Fprintln(m.out)
+}
+
 func (m *cliMenu) run(args []string) {
 	if len(args) == 0 {
 		return
@@ -206,6 +217,7 @@ func (m *cliMenu) run(args []string) {
 	if err := m.dispatch(args); err != nil {
 		fmt.Fprintf(m.out, "Error: %v\n", err)
 	}
+	m.pauseOutput()
 }
 
 func cliBoundedNumber(s string, fallback, min, max int) (int, error) {
