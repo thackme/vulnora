@@ -176,6 +176,10 @@ func (m *cliMenu) completedScan(args []string) error {
     return m.scanResultsMenu(output,report)
 }
 
+// errCLIReturnMainMenu signals an intentional navigation action. It is not a
+// scan/report failure and must propagate through nested report browsers.
+var errCLIReturnMainMenu = errors.New("return to main menu")
+
 func (m *cliMenu) scanResultsMenu(path string, report cliScanSummary) error {
     m.resultSummary=&report
     defer func(){m.resultSummary=nil}()
@@ -193,7 +197,8 @@ func (m *cliMenu) scanResultsMenu(path string, report cliScanSummary) error {
         },false)
         if err!=nil{return err}
         switch n {
-        case 0,6:return nil
+        case 0:return nil
+        case 6:return errCLIReturnMainMenu
         case 1:cliPrintStructuredFindings(m.out,report,false)
         case 2:cliPrintStructuredFindings(m.out,report,true)
         case 3:cliPrintScanSummary(m.out,report)
