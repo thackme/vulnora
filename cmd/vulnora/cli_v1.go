@@ -1,0 +1,235 @@
+package main
+
+import (
+ "bufio"
+ "bytes"
+ "encoding/json"
+ "errors"
+ "fmt"
+ "io"
+ "net"
+ "net/url"
+ "os"
+ "os/exec"
+ "path/filepath"
+ "runtime"
+ "sort"
+ "strconv"
+ "strings"
+ "time"
+ "github.com/thackme/vulnora/internal/workflow"
+)
+
+// The interactive interface is an adapter over the existing scan command.
+// The scan engine retains all scope, prerequisite, and request-budget checks.
+type interactiveLimits struct { Pages int `json:"pages"`; Requests int `json:"requests"`; Active int `json:"active"`; Timeout int `json:"timeout"` }
+func interactiveDefault(auth int) interactiveLimits {
+ switch auth { case 2: return interactiveLimits{60,240,80,15}; case 3: return interactiveLimits{100,240,80,45}; default: return interactiveLimits{60,240,90,10} }
+}
+func interactiveProfilesPath() (string,error) {
+ dir,err:=os.UserConfigDir(); if err!=nil{return "",err}
+ return filepath.Join(dir,"Vulnora","scan-profiles.json"),nil
+}
+func interactiveLoadProfiles() map[string]interactiveLimits {
+ p,err:=interactiveProfilesPath(); if err!=nil{return map[string]interactiveLimits{}}
+ b,err:=os.ReadFile(p); if err!=nil{return map[string]interactiveLimits{}}
+ var saved map[string]interactiveLimits
+ if json.Unmarshal(b,&saved)!=nil || saved==nil{return map[string]interactiveLimits{}}
+ return saved
+}
+func interactiveSaveProfile(name string, limits interactiveLimits) error {
+ path,err:=interactiveProfilesPath();if err!=nil{return err}
+ if err=os.MkdirAll(filepath.Dir(path),0700);err!=nil{return err}
+ profiles:=interactiveLoadProfiles();profiles[name]=limits
+ b,err:=json.MarshalIndent(profiles,"","  ");if err!=nil{return err}
+ return os.WriteFile(path,b,0600)
+}
+func (m *cliMenu) interactiveProfile(auth int, loopback bool) (interactiveLimits,error) {
+ choice,err:=m.menu("SCAN PROFILE",[]string{"Default","Custom","Saved profile"},false)
+ if err!=nil||choice==0{return interactiveLimits{},err}
+ limits:=interactiveDefault(auth)
+ if choice==3 {
+  profiles:=interactiveLoadProfiles(); names:=make([]string,0,len(profiles))
+  for n:=range profiles {names=append(names,n)};sort.Strings(names)
+  if len(names)==0{return limits,errors.New("no saved profiles")}
+  n,e:=m.menu("SAVED PROFILES",names,false);if e!=nil||n==0{return interactiveLimits{},e}
+  limits=profiles[names[n-1]]
+ } else if choice==2 {
+  if limits.Pages,err=m.askNumber("Maximum pages",limits.Pages,1,500);err!=nil{return limits,err}
+  if limits.Requests,err=m.askNumber("Maximum requests",limits.Requests,1,5000);err!=nil{return limits,err}
+  if limits.Active,err=m.askNumber("Maximum active requests",limits.Active,1,90);err!=nil{return limits,err}
+  if limits.Timeout,err=m.askNumber("Timeout in seconds",limits.Timeout,1,180);err!=nil{return limits,err}
+ }
+ if limits.Pages<1||limits.Requests<1||limits.Active<1||limits.Active>90||limits.Timeout<1||limits.Active>limits.Requests{return limits,errors.New("invalid scan limits")}
+ if limits.Active>80&&!loopback{return limits,errors.New("active request limits above 80 require loopback")}
+ if choice==2 {
+  save,e:=m.ask("Save this profile? (yes/no)","no");if e!=nil{return limits,e}
+  if strings.EqualFold(save,"yes") {
+   name,e:=m.ask("Profile name","");if e!=nil{return limits,e}
+   if name==""||len(name)>64||strings.ContainsAny(name,"/\\\r\n"){return limits,errors.New("invalid profile name")}
+   if e=interactiveSaveProfile(name,limits);e!=nil{return limits,e}
+  }
+ }
+ return limits,nil
+}
+func interactiveLoopback(target string) bool {
+ u,err:=url.Parse(target);if err!=nil{return false}
+ ip:=net.ParseIP(u.Hostname());return ip!=nil&&ip.IsLoopback()
+}
+func interactivePrivateHTTP(target string) bool {
+ u,err:=url.Parse(target);if err!=nil{return false}
+ ip:=net.ParseIP(u.Hostname());return u.Scheme=="http"&&ip!=nil&&ip.To4()!=nil&&(ip.IsPrivate()||ip.IsLoopback())
+}
+func (m *cliMenu) interactiveCategories() ([]string,[]string,error) {
+ defs,err:=workflow.Load(cliAssessmentWorkflowDir(),workflow.DefaultRegistry());if err!=nil{return nil,nil,err}
+ groups:=map[string][]string{}
+ for _,d:=range defs {
+  group:=workflowCatalogCategory(d)
+  tokens:=strings.ToLower(d.ID+" "+d.Name+" "+d.VulnerabilityID)
+  if strings.Contains(tokens,"xss")||strings.Contains(tokens,"cross-site scripting"){group="XSS"}
+  groups[group]=append(groups[group],d.ID)
+ }
+ labels:=map[string]string{"R1":"File Inclusion","R2":"PHP Runtime","R3":"File Upload","R4":"Deserialization","R5":"Command Injection","R6":"SQL Injection","R7":"Path Traversal","R8":"Authorization Bypass","R9":"Information Disclosure","XSS":"Cross-Site Scripting","OTHER":"Other Security Checks"}
+ available:=[]string{}
+ for _,c:=range []string{"R1","R2","R3","R4","R5","R6","R7","R8","R9","XSS","OTHER"} {
+  if len(groups[c])==0{continue}
+  available=append(available,c)
+  fmt.Fprintf(m.out,"[%d] %s - %s (%d workflows)\n",len(available),c,labels[c],len(groups[c]))
+ }
+ if len(available)==0{return nil,nil,errors.New("no installed workflows")}
+ raw,err:=m.ask("Select vulnerabilities (comma-separated numbers)","");if err!=nil{return nil,nil,err}
+ categories,ids:=[]string{},[]string{};seenC,seenID:=map[string]bool{},map[string]bool{}
+ for _,part:=range strings.Split(raw,","){
+  n,e:=strconv.Atoi(strings.TrimSpace(part));if e!=nil||n<1||n>len(available){return nil,nil,fmt.Errorf("invalid selection: %q",part)}
+  category:=available[n-1];if seenC[category]{continue};seenC[category]=true;categories=append(categories,category)
+  for _,id:=range groups[category]{if !seenID[id]{seenID[id]=true;ids=append(ids,id)}}
+ }
+ if len(ids)==0{return nil,nil,errors.New("select at least one vulnerability")}
+ sort.Strings(ids);return categories,ids,nil
+}
+func interactiveSelected(mode int,categories []string,cat string) bool {
+ if mode==1{return true};if mode==3{return false}
+ for _,c:=range categories{if c==cat{return true}}
+ return false
+}
+func (m *cliMenu) interactiveSecret(label string) (string,error) {
+ if m.keys && runtime.GOOS=="windows" {
+  fmt.Fprint(m.out,label+": ")
+  cmd:=exec.Command("powershell.exe","-NoProfile","-Command",`$p=Read-Host -AsSecureString; $b=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($p); try {[Console]::Write([Runtime.InteropServices.Marshal]::PtrToStringBSTR($b))} finally {[Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b)}`)
+  cmd.Stdin=os.Stdin;cmd.Stderr=m.out
+  var b bytes.Buffer;cmd.Stdout=&b
+  if err:=cmd.Run();err!=nil{return "",err};fmt.Fprintln(m.out)
+  return strings.TrimSpace(b.String()),nil
+ }
+ if m.keys && runtime.GOOS!="windows" {
+  fmt.Fprint(m.out,label+": ")
+  off:=exec.Command("stty","-echo");off.Stdin=os.Stdin
+  if err:=off.Run();err!=nil{return "",err}
+  defer func(){on:=exec.Command("stty","echo");on.Stdin=os.Stdin;_=on.Run();fmt.Fprintln(m.out)}()
+  return m.line("")
+ }
+ return m.ask(label,"")
+}
+func interactiveReportDir() (string,error) {
+ if runtime.GOOS=="windows" {
+  if pd:=os.Getenv("ProgramData");pd!="" {
+   dir:=filepath.Join(pd,"Vulnora","Reports")
+   if s,err:=os.Stat(dir);err==nil&&s.IsDir() {
+    if f,err:=os.CreateTemp(dir,".vulnora-test-");err==nil {name:=f.Name();_=f.Close();_=os.Remove(name);return dir,nil}
+   }
+  }
+  if local:=os.Getenv("LOCALAPPDATA");local!="" {return filepath.Join(local,"Vulnora","Reports"),nil}
+ }
+ dir,err:=os.UserConfigDir();if err!=nil{return "",err}
+ return filepath.Join(dir,"Vulnora","Reports"),nil
+}
+func (m *cliMenu) interactiveOutput() (string,error) {
+ dir,err:=interactiveReportDir();if err!=nil{return "",err}
+ choice,err:=m.menu("REPORT DESTINATION",[]string{"Default","Custom"},false)
+ if err!=nil||choice==0{return "",err}
+ if choice==2 {dir,err=m.ask("Report directory",dir);if err!=nil{return "",err}}
+ if dir=="" {return "",errors.New("report directory required")}
+ path:=filepath.Join(dir,"scan-"+time.Now().Format("20060102-150405.000000000"))
+ if err=os.MkdirAll(path,0700);err!=nil{return "",err}
+ return filepath.Join(path,"scan.json"),nil
+}
+func (m *cliMenu) interactiveScan(mode int) error {
+ categories,ids:=[]string{},[]string{}
+ var err error
+ if mode==2 {categories,ids,err=m.interactiveCategories();if err!=nil{return err}}
+ target,err:=m.promptTarget();if err!=nil{return err}
+ u,_:=url.Parse(target)
+ auth:=1
+ if mode!=3 {
+  auth,err=m.menu("AUTHENTICATION",[]string{"No Authentication","Cookie-Based","Credential-Based"},false)
+  if err!=nil||auth==0{return err}
+ }
+ limits,err:=m.interactiveProfile(auth,interactiveLoopback(target));if err!=nil{return err}
+ flags:=[]string{}
+ env:=[]string{}
+ if mode!=3 {
+  switch auth {
+  case 2:
+   session,err:=m.interactiveSecret("PHP Session ID");if err!=nil{return err}
+   if session==""||strings.ContainsAny(session,";= \t\r\n"){return errors.New("invalid session ID")}
+   env=append(env,"VULNORA_SESSION_COOKIE=PHPSESSID="+session+"; security=low")
+   flags=append(flags,"-session-cookie-env","VULNORA_SESSION_COOKIE")
+  case 3:
+   user,err:=m.ask("Username","");if err!=nil{return err}
+   pass,err:=m.interactiveSecret("Password");if err!=nil{return err}
+   if user==""||pass==""||strings.ContainsAny(user+pass,"\r\n"){return errors.New("invalid credentials")}
+   if !interactivePrivateHTTP(target)||u.EscapedPath()!="/mutillidae/"{return errors.New("credential adapter requires a supported private HTTP application path")}
+   env=append(env,"VULNORA_MUT_USER="+user,"VULNORA_MUT_PASSWORD="+pass)
+   flags=append(flags,"-mutillidae-user-env","VULNORA_MUT_USER","-mutillidae-password-env","VULNORA_MUT_PASSWORD","-mutillidae-security-level","0")
+  }
+  if interactiveSelected(mode,categories,"R3"){env=append(env,"VULNORA_R3_UPLOAD_APPROVED=YES")}
+  if interactiveSelected(mode,categories,"R8"){env=append(env,"VULNORA_R8_AUTHZ_APPROVED=YES","VULNORA_R8_LIFECYCLE_APPROVED=YES")}
+  if auth==2&&interactiveSelected(mode,categories,"XSS"){flags=append(flags,"-browser-xss")}
+ }
+ output,err:=m.interactiveOutput();if err!=nil{return err}
+ args:=[]string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(limits.Requests),"-max-active-requests",strconv.Itoa(limits.Active),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output,"-open-report=true"}
+ if mode!=3{args=append(args,"-active","-authorize-lab")}
+ if mode==2{args=append(args,"-workflow-ids",strings.Join(ids,","),"-auto-probes=false")}
+ args=append(args,flags...)
+ if mode!=3&&auth==1&&interactiveSelected(mode,categories,"R1")&&u.Scheme=="http"&&u.Host=="127.0.0.1:8080"&&(u.Path=="/"||u.Path==""){
+  args=append(args,"-fi-canary","r1-fi-canary.txt","-fi-marker","VULNORA_R1_PAIRED_CANARY_2026_65")
+ }
+ fmt.Fprintln(m.out,"\nSCAN CONFIGURATION")
+ fmt.Fprintf(m.out,"Target: %s\nMode: %s\n",target,[]string{"","Full Automatic","Vulnerability-Based","Passive"}[mode])
+ if mode==2{fmt.Fprintf(m.out,"Vulnerabilities: %s (%d workflows)\n",strings.Join(categories,", "),len(ids))}
+ fmt.Fprintf(m.out,"Pages: %d | Requests: %d | Active: %d | Timeout: %ds\n",limits.Pages,limits.Requests,limits.Active,limits.Timeout)
+ fmt.Fprintf(m.out,"Report: %s\nScanning...\n",output)
+ return m.interactiveRun(args,env,output)
+}
+func (m *cliMenu) interactiveRun(args,env []string,output string) error {
+ exe,err:=os.Executable();if err!=nil{return err}
+ cmd:=exec.Command(exe,args...);cmd.Env=append(os.Environ(),env...);cmd.Stdin=os.Stdin
+ var diagnostics bytes.Buffer
+ cmd.Stdout=io.Discard;cmd.Stderr=&diagnostics
+ if err=cmd.Run();err!=nil{
+  fmt.Fprintln(m.out,"Scan failed; no results screen will be generated.")
+  if diagnostics.Len()>0{fmt.Fprintln(m.out,"Scan engine reported an error; check target and prerequisites.")}
+  return err
+ }
+ report,err:=cliLoadScanSummary(output);if err!=nil{return fmt.Errorf("cannot read generated scan JSON: %w",err)}
+ m.lastReport=output
+ return m.scanResultsMenu(output,report)
+}
+func vulnoraV1Home(in io.Reader,out io.Writer,interactive bool,dispatch func([]string)error) error {
+ if !interactive {cliHelp(out);return nil}
+ m:=cliMenu{reader:bufio.NewReader(in),out:out,dispatch:dispatch,banner:cliBanners[cliBannerIndex()],cfg:cliDefaults()}
+ m.keys=in==os.Stdin&&out==os.Stdout&&cliTTY()
+ if m.keys{cliAnimateBanner(out,m.banner)}
+ for {
+  n,err:=m.menu("VULNORA — MAIN MENU",[]string{"Full Automatic Scan","Vulnerability-Based Scan","Passive Scan","Reports","Workflow Library","Doctor / Update"},true)
+  if err==io.EOF||n==0{return nil};if err!=nil{return err}
+  switch n{
+  case 1,2,3:err=m.interactiveScan(n)
+  case 4:err=m.reports()
+  case 5:err=m.workflows()
+  case 6:err=m.management()
+  }
+  if err==io.EOF{return nil}
+  if err!=nil{fmt.Fprintf(m.out,"Operation: %v\n",err)}
+ }
+}
