@@ -152,6 +152,15 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 			// terminal control sequences for redirected/noninteractive output.
 			fmt.Fprint(m.out, "\x1b[2J\x1b[H")
 		}
+		// The themed renderer is restricted to real interactive terminals. Scripts,
+		// pipes and existing text-driven tests retain the original menu format.
+		if m.keys && !strings.HasPrefix(title,"SCAN RESULTS") {
+			reportPath:=""
+			if banner {
+				if root,err:=m.reportRoot();err==nil {reportPath=root}
+			}
+			cliRenderThemedMenu(m.out,title,entries,selected,func()string{if banner{return m.banner};return ""}(),reportPath)
+		} else {
 		if strings.HasPrefix(title,"SCAN RESULTS") && m.resultSummary!=nil {
             cliPrintScanSummary(m.out,*m.resultSummary)
             cliPrintResultHighlights(m.out,*m.resultSummary)
@@ -177,6 +186,7 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 		}
 		fmt.Fprintln(m.out, "  0. Back / Exit")
 		fmt.Fprintln(m.out, "Arrow keys + Enter, or number shortcut. Esc = back.")
+		}
 		var key string
 		var err error
 		if m.keys {
