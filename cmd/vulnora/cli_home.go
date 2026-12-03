@@ -85,7 +85,7 @@ func cliScanTarget(raw string) (string, error) {
 		parsed.Host == "" || parsed.User != nil || parsed.Fragment != "" {
 		return "", fmt.Errorf("enter an http:// or https:// URL with a hostname and no embedded credentials or fragment")
 	}
-	return target, nil
+	return normalizeScanRootURL(target), nil
 }
 
 type cliSession struct {
