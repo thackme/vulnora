@@ -59,3 +59,20 @@ func TestCLIHomeUsesPlainAlignedTerminalRows(t *testing.T) {
     }
     if !strings.Contains(text,"> 01  Full Automatic Scan") {t.Fatal("selected operation is not obvious")}
 }
+
+func TestCLIRotatingWordmarkPreservesSeparateLines(t *testing.T) {
+    t.Setenv("NO_COLOR", "")
+    var out bytes.Buffer
+    banner := "VULNORA  //  SECURITY\nPHP vulnerability assessment\nEVIDENCE  /  WORKFLOWS  /  RESULTS"
+    cliRenderThemedMenu(&out, "VULNORA - MAIN MENU",
+        []string{"Full Automatic Scan"}, 0, banner, "C:/Reports")
+    result := out.String()
+    if !strings.Contains(result, "VULNORA  //  SECURITY\nPHP vulnerability assessment\nEVIDENCE  /  WORKFLOWS  /  RESULTS\n") {
+        t.Fatalf("wordmark lines were joined or changed: %q", result)
+    }
+    for _, line := range strings.Split(result, "\n") {
+        if len([]rune(line)) > 62 {
+            t.Fatalf("rendered line wider than 62 columns: %q", line)
+        }
+    }
+}
