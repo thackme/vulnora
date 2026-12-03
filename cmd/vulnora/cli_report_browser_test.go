@@ -2,6 +2,8 @@ package main
 
 import (
     "os"
+    "bytes"
+    "strings"
     "path/filepath"
     "testing"
     "time"
@@ -30,4 +32,35 @@ func TestCLIDiscoverReportsFindsTimestampFoldersAndExcludesSummaries(t *testing.
 func TestCLIDiscoverReportsEmptyDirectory(t *testing.T) {
     reports,err:=cliDiscoverReports(filepath.Join(t.TempDir(),"nonexistent"))
     if err!=nil||len(reports)!=0{t.Fatalf("reports=%v err=%v",reports,err)}
+}
+
+func TestCLIReportTableAlignedAndPreviewed(t *testing.T) {
+    reports:=[]cliSavedReport{
+        {path:"scan-1/scan.json",modified:time.Date(2026,12,3,14,3,0,0,time.UTC),summary:cliScanSummary{
+            Target:"http://127.0.0.1:8080/",Status:"completed",
+            Findings:[]cliFinding{{Name:"Finding A"}},
+            Stats:cliScanStats{Executed:8,Skipped:2},
+        }},
+        {path:"scan-2/scan.json",modified:time.Date(2026,12,3,14,2,0,0,time.UTC),summary:cliScanSummary{
+            Target:"http://192.168.28.130/mutillidae/",Status:"completed",
+        }},
+    }
+    var out bytes.Buffer
+    cliPrintReportTable(&out,reports,0,0,"",false)
+    for _,want:=range []string{"TARGET","DATE / TIME","STATUS","FINDINGS",
+        "127.0.0.1:8080/","192.168.28.130/mutillidae/","SELECTED","8 executed / 2 skipped",
+        "Number shortcut"} {
+        if !strings.Contains(out.String(),want) {t.Fatalf("missing %q in table: %s",want,out.String())}
+    }
+    if strings.Contains(out.String(),"\x1b[2J") {t.Fatal("ANSI clear emitted into a non-TTY table")}
+}
+func TestCLIReportBrowserFilteringAndClipping(t *testing.T) {
+    reports:=[]cliSavedReport{
+        {name:"scan-first",summary:cliScanSummary{Target:"http://127.0.0.1:8080/",Status:"completed"}},
+        {name:"scan-second",summary:cliScanSummary{Target:"http://192.168.28.130/mutillidae/",Status:"completed"}},
+    }
+    found:=cliFilterReports(reports,"mutillidae")
+    if len(found)!=1||found[0].name!="scan-second"{t.Fatalf("bad filtering: %+v",found)}
+    if len(cliFilterReports(reports,"no-match"))!=0{t.Fatal("filter should show no matches")}
+    if got:=cliBrowserClip("123456789",6);got!="123..." {t.Fatalf("bad clipped label: %q",got)}
 }
