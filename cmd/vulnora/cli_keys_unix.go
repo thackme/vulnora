@@ -52,6 +52,8 @@ func cliConsoleKey() (string, error) {
 		switch bytebuf[0] {
 		case 'A': return "up", nil
 		case 'B': return "down", nil
+		case 'C': return "right", nil
+		case 'D': return "left", nil
 		}
 		return "esc", nil
 	default:
