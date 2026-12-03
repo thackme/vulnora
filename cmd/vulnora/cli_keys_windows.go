@@ -43,6 +43,8 @@ func cliConsoleKey() (string, error) {
 		switch vk {
 		case 0x26: return "up", nil
 		case 0x28: return "down", nil
+		case 0x25: return "left", nil
+		case 0x27: return "right", nil
 		case 0x0d: return "enter", nil
 		case 0x1b: return "esc", nil
 		}
