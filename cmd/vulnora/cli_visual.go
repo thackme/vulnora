@@ -122,41 +122,46 @@ func cliThemeDescription(title string,selected int) string {
 // owner of keyboard parsing, scan authorization and command dispatch.
 func cliRenderThemedMenu(out io.Writer,title string,entries []string,selected int,banner,reportPath string) {
     colored:=cliColorsEnabled()
-    accent:=func(s string) string {if !colored{return s};return "\x1b[1;38;5;51m"+s+"\x1b[0m"}
-    secondary:=func(s string) string {if !colored{return s};return "\x1b[38;5;245m"+s+"\x1b[0m"}
-    if banner!="" {
-        fmt.Fprintln(out,cliStyledBanner(banner,true))
+    cyan:=func(s string) string {if !colored{return s};return "\x1b[1;36m"+s+"\x1b[0m"}
+    muted:=func(s string) string {if !colored{return s};return "\x1b[90m"+s+"\x1b[0m"}
+    const width=62
+    rule:=strings.Repeat("-",width)
+    home:=banner!=""
+    if home {
+        // Wordmarks are fixed-width ASCII: no full-block glyphs, nested
+        // frames or box drawing characters to misalign in Windows terminals.
+        fmt.Fprintln(out,cyan(cliThemePlain(banner)))
+        fmt.Fprintln(out,muted("PHP vulnerability and exploitability assessment"))
         fmt.Fprintln(out)
     }
-    fmt.Fprintln(out,accent("╭"+strings.Repeat("─",cliThemeWidth-2)+"╮"))
-    fmt.Fprintln(out,accent(cliThemePanelLine("VULNORA  /  CYBER COMMAND CENTER")))
-    fmt.Fprintln(out,accent("├"+strings.Repeat("─",cliThemeWidth-2)+"┤"))
-    fmt.Fprintln(out,cliThemePanelLine("MODE     Interactive terminal"))
-    if banner!="" {
+    fmt.Fprintln(out,cyan("VULNORA  /  CYBER COMMAND CENTER"))
+    fmt.Fprintln(out,muted(rule))
+    if home {
+        fmt.Fprintln(out,"MODE     Interactive")
         if reportPath==""{reportPath="Unavailable"}
-        fmt.Fprintln(out,cliThemePanelLine("REPORTS  "+reportPath))
-    }
-    fmt.Fprintln(out,accent("╰"+strings.Repeat("─",cliThemeWidth-2)+"╯"))
-    fmt.Fprintln(out)
-    fmt.Fprintln(out,accent("  ┌─ "+cliThemeClip(title,cliThemeWidth-9)+" "+strings.Repeat("─",cliThemeMax(0,cliThemeWidth-8-len([]rune(cliThemeClip(title,cliThemeWidth-9)))))+"┐"))
-    for i,entry:=range entries {
-        marker:=" "
-        if selected==i{marker="›"}
-        label:=fmt.Sprintf("%s %02d  %s",marker,i+1,entry)
-        line:=cliThemePanelLine(label)
-        if selected==i&&colored {
-            fmt.Fprintln(out,"\x1b[48;5;24m\x1b[97;1m"+line+"\x1b[0m")
-        }else{fmt.Fprintln(out,line)}
-    }
-    fmt.Fprintln(out,cliThemePanelLine(" 00  Back / Exit"))
-    fmt.Fprintln(out,accent("  └"+strings.Repeat("─",cliThemeWidth-3)+"┘"))
-    fmt.Fprintln(out)
-    if banner!="" {
-        fmt.Fprintln(out,accent("  SELECTED OPERATION"))
-        fmt.Fprintln(out,"  "+cliThemeClip(cliThemeDescription(title,selected),cliThemeWidth-4))
+        fmt.Fprintln(out,"REPORTS  "+cliThemeClip(reportPath,width-9))
         fmt.Fprintln(out)
     }
-    fmt.Fprintln(out,secondary("  [↑↓] Navigate    [Enter] Select    [0 / Esc] Back or Exit"))
+    fmt.Fprintln(out,cyan(cliThemeClip(title,width)))
+    fmt.Fprintln(out,muted(rule))
+    for i,entry:=range entries {
+        label:=fmt.Sprintf("  %02d  %s",i+1,cliThemePlain(entry))
+        if selected==i{
+            label=fmt.Sprintf("> %02d  %s",i+1,cliThemePlain(entry))
+            if colored {fmt.Fprintln(out,"\x1b[1;36m"+cliThemeClip(label,width)+"\x1b[0m")}else{fmt.Fprintln(out,cliThemeClip(label,width))}
+        }else{
+            fmt.Fprintln(out,cliThemeClip(label,width))
+        }
+    }
+    fmt.Fprintln(out,"  00  Back / Exit")
+    fmt.Fprintln(out,muted(rule))
+    if home {
+        fmt.Fprintln(out)
+        fmt.Fprintln(out,cyan("SELECTED OPERATION"))
+        fmt.Fprintln(out,"  "+cliThemeClip(cliThemeDescription(title,selected),width-2))
+    }
+    fmt.Fprintln(out)
+    fmt.Fprintln(out,muted("[Up/Down] Navigate    [Enter] Select    [Esc] Back    [0] Exit"))
 }
 
 func cliThemeMax(a,b int) int {if a>b{return a};return b}
