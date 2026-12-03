@@ -219,7 +219,7 @@ func vulnoraV1Home(in io.Reader,out io.Writer,interactive bool,dispatch func([]s
  if !interactive {cliHelp(out);return nil}
  m:=cliMenu{reader:bufio.NewReader(in),out:out,dispatch:dispatch,banner:cliBanners[cliBannerIndex()],cfg:cliDefaults()}
  m.keys=in==os.Stdin&&out==os.Stdout&&cliTTY()
- if m.keys{cliAnimateBanner(out,m.banner)}
+ // The selected wordmark is rendered once per menu redraw; no animated intro.
  for {
   n,err:=m.menu("VULNORA — MAIN MENU",[]string{"Full Automatic Scan","Vulnerability-Based Scan","Passive Scan","Reports","Workflow Library","Doctor / Update"},true)
   if err==io.EOF||n==0{return nil};if err!=nil{return err}
