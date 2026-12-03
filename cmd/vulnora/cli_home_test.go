@@ -118,12 +118,10 @@ func TestCLIWorkflowInspectionUsesInstalledDefinitions(t *testing.T) {
 func TestCLIReportsOfflineOnly(t *testing.T) {
 	dir:=t.TempDir()
 	source:=filepath.Join(dir,"scan.json")
-	if err:=os.WriteFile(source,[]byte("{}"),0600);err!=nil{t.Fatal(err)}
-	got,_:=scriptedCLI(t,"3\n3\n"+source+"\n0\n0\n")
-	if len(got)!=1||got[0][0]!="evidence-report" {t.Fatalf("unexpected report dispatch %v",got)}
-	for _,s:=range got[0] {
-		if s=="-active"||s=="scan" {t.Fatalf("reporting must be offline: %v",got)}
-	}
+	if err:=os.WriteFile(source,[]byte(`{"target":"http://127.0.0.1:8080/","status":"completed"}`),0600);err!=nil{t.Fatal(err)}
+	got,out:=scriptedCLI(t,"3\n3\n"+source+"\n0\n0\n0\n")
+	if len(got)!=0 {t.Fatalf("report browsing must not dispatch HTTP or other commands: %v",got)}
+	if !strings.Contains(out,"ASSESSMENT RESULTS") {t.Fatalf("JSON report was not displayed: %s",out)}
 }
 
 func TestCLIRejectsInvalidTargetsAndValues(t *testing.T) {
