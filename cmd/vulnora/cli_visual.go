@@ -75,3 +75,88 @@ func cliAnimateBanner(out io.Writer, banner string) {
     fmt.Fprint(out,"\x1b[38;5;250m  DISCOVER  •  ASSESS  •  VERIFY  •  REPORT\x1b[0m\n")
     time.Sleep(220*time.Millisecond)
 }
+
+
+const cliThemeWidth = 70
+
+func cliThemePlain(s string) string {
+    // Do not let unexpected control characters from paths or labels redraw the terminal.
+    var b strings.Builder
+    for _,r:=range s {
+        if r=='\t' {b.WriteByte(' ');continue}
+        if r<32||r==127 {continue}
+        b.WriteRune(r)
+    }
+    return b.String()
+}
+
+func cliThemeClip(s string, width int) string {
+    chars:=[]rune(cliThemePlain(s))
+    if len(chars)<=width{return string(chars)}
+    if width<=3{return string(chars[:width])}
+    return string(chars[:width-3])+"..."
+}
+
+func cliThemePanelLine(s string) string {
+    s=cliThemeClip(s,cliThemeWidth-4)
+    padding:=cliThemeWidth-4-len([]rune(s))
+    return "│ "+s+strings.Repeat(" ",padding)+" │"
+}
+
+func cliThemeDescription(title string,selected int) string {
+    if strings.Contains(title,"MAIN MENU") {
+        descriptions:=[]string{
+            "Discover and assess using all applicable installed workflows.",
+            "Select vulnerability categories and their matching workflows.",
+            "Crawl and observe without running active probes.",
+            "Browse saved findings, evidence and HTML assessments.",
+            "Explore installed workflow definitions and coverage.",
+            "Validate dependencies, assets and release updates.",
+        }
+        if selected>=0&&selected<len(descriptions){return descriptions[selected]}
+    }
+    return "Use arrow keys to select an operation and Enter to continue."
+}
+
+// cliRenderThemedMenu is presentation only: the existing menu remains the sole
+// owner of keyboard parsing, scan authorization and command dispatch.
+func cliRenderThemedMenu(out io.Writer,title string,entries []string,selected int,banner,reportPath string) {
+    colored:=cliColorsEnabled()
+    accent:=func(s string) string {if !colored{return s};return "\x1b[1;38;5;51m"+s+"\x1b[0m"}
+    secondary:=func(s string) string {if !colored{return s};return "\x1b[38;5;245m"+s+"\x1b[0m"}
+    if banner!="" {
+        fmt.Fprintln(out,cliStyledBanner(banner,true))
+        fmt.Fprintln(out)
+    }
+    fmt.Fprintln(out,accent("╭"+strings.Repeat("─",cliThemeWidth-2)+"╮"))
+    fmt.Fprintln(out,accent(cliThemePanelLine("VULNORA  /  CYBER COMMAND CENTER")))
+    fmt.Fprintln(out,accent("├"+strings.Repeat("─",cliThemeWidth-2)+"┤"))
+    fmt.Fprintln(out,cliThemePanelLine("MODE     Interactive terminal"))
+    if banner!="" {
+        if reportPath==""{reportPath="Unavailable"}
+        fmt.Fprintln(out,cliThemePanelLine("REPORTS  "+reportPath))
+    }
+    fmt.Fprintln(out,accent("╰"+strings.Repeat("─",cliThemeWidth-2)+"╯"))
+    fmt.Fprintln(out)
+    fmt.Fprintln(out,accent("  ┌─ "+cliThemeClip(title,cliThemeWidth-9)+" "+strings.Repeat("─",cliThemeMax(0,cliThemeWidth-8-len([]rune(cliThemeClip(title,cliThemeWidth-9)))))+"┐"))
+    for i,entry:=range entries {
+        marker:=" "
+        if selected==i{marker="›"}
+        label:=fmt.Sprintf("%s %02d  %s",marker,i+1,entry)
+        line:=cliThemePanelLine(label)
+        if selected==i&&colored {
+            fmt.Fprintln(out,"\x1b[48;5;24m\x1b[97;1m"+line+"\x1b[0m")
+        }else{fmt.Fprintln(out,line)}
+    }
+    fmt.Fprintln(out,cliThemePanelLine(" 00  Back / Exit"))
+    fmt.Fprintln(out,accent("  └"+strings.Repeat("─",cliThemeWidth-3)+"┘"))
+    fmt.Fprintln(out)
+    if banner!="" {
+        fmt.Fprintln(out,accent("  SELECTED OPERATION"))
+        fmt.Fprintln(out,"  "+cliThemeClip(cliThemeDescription(title,selected),cliThemeWidth-4))
+        fmt.Fprintln(out)
+    }
+    fmt.Fprintln(out,secondary("  [↑↓] Navigate    [Enter] Select    [0 / Esc] Back or Exit"))
+}
+
+func cliThemeMax(a,b int) int {if a>b{return a};return b}
