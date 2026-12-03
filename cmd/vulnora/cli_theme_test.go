@@ -28,3 +28,17 @@ func TestCLIThemeHandlesLongPathsAndNoBanner(t *testing.T) {
     if strings.Contains(out.String(),"SELECTED OPERATION"){t.Fatal("non-home menus should not show home description")}
     if got:=cliThemeClip("abcdefghi",6);got!="abc..." {t.Fatalf("clip=%q",got)}
 }
+
+func TestCLIRotatingBannersAreDistinctAndMultiline(t *testing.T) {
+    if len(cliBanners)<8 { t.Fatalf("expected at least 8 launch banners, got %d",len(cliBanners)) }
+    seen:=map[string]bool{}
+    for i,banner:=range cliBanners {
+        if seen[banner] {t.Fatalf("duplicate banner %d",i)}
+        seen[banner]=true
+        if !strings.Contains(banner,"VULNORA") && !strings.Contains(banner,"V U L N O R A"){
+            t.Fatalf("banner %d is missing tool name",i)
+        }
+        if strings.Count(banner,"\n")<2 {t.Fatalf("banner %d is not multiline",i)}
+        if strings.Contains(banner,`\n`){t.Fatalf("banner %d has literal escaped newlines",i)}
+    }
+}
