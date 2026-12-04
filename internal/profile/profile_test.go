@@ -9,7 +9,7 @@ import (
 )
 
 func TestBundledProfilePlanningAndSafeguards(t *testing.T) {
-	p, err := Load(filepath.Join("..", "..", "internal", "profile", "testdata", "basic.json"))
+	p, err := Load(filepath.Join("testdata", "php-lab-basic.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -37,7 +37,7 @@ func TestMissingWorkflowFailsClosed(t *testing.T) {
 	}
 }
 func TestCoverageDoesNotClaimSafe(t *testing.T) {
-	p, err := Load(filepath.Join("..", "..", "internal", "profile", "testdata", "basic.json"))
+	p, err := Load(filepath.Join("testdata", "php-lab-basic.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -52,7 +52,7 @@ func TestCoverageDoesNotClaimSafe(t *testing.T) {
 	}
 }
 func TestVulnerabilityProfileSelection(t *testing.T) {
-	p, err := Load(filepath.Join("..", "..", "internal", "profile", "testdata", "vulnerabilities.json"))
+	p, err := Load(filepath.Join("testdata", "php-lab-vulnerabilities.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
