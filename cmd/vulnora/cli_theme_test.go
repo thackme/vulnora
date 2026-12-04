@@ -79,3 +79,18 @@ func TestCLIRotatingWordmarkPreservesSeparateLines(t *testing.T) {
         }
     }
 }
+
+func TestCLIBlockWordmarkResponsive(t *testing.T) {
+    t.Setenv("NO_COLOR", "")
+    var wide bytes.Buffer
+    if !cliRenderBlockWordmark(&wide, 120, false) {
+        t.Fatal("block wordmark should render on a wide terminal")
+    }
+    if !strings.Contains(wide.String(), "██╗") || strings.Count(strings.TrimSuffix(wide.String(), "\n"), "\n") != 5 {
+        t.Fatalf("block wordmark malformed: %q", wide.String())
+    }
+    var narrow bytes.Buffer
+    if cliRenderBlockWordmark(&narrow, 62, false) || narrow.Len() != 0 {
+        t.Fatal("narrow terminal must use the compact fallback without partial art")
+    }
+}
