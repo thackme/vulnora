@@ -39,6 +39,10 @@ jobs:
             if (!(Test-Path $name -PathType Container)) { throw "Missing source directory: $name" }
             Copy-Item -Recurse -Force $name "dist/windows/$name"
           }
+          # Test-only sources must never enter the MSI payload.
+          foreach ($forbidden in @('lab','lab-tools','internal','testfixtures','r7-outside-root-proof.txt')) {
+            if (Test-Path (Join-Path 'dist/windows' $forbidden)) { throw "Forbidden lab/test resource in MSI staging: $forbidden" }
+          }
           Copy-Item package.json dist/windows/package.json
           Copy-Item packaging/windows/setup-full.ps1 dist/windows/setup-full.ps1
           Copy-Item packaging/windows/setup-full.cmd dist/windows/setup-full.cmd
