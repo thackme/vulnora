@@ -37,16 +37,3 @@ func TestInteractiveCredentialTargetDoesNotDependOnPublicVsPrivateIP(t *testing.
   if interactiveCredentialTarget(target) {t.Errorf("accepted unsupported or insecure adapter target %q",target)}
  }
 }
-
-func TestInteractiveCookieHeaderSupportsGenericWebApplications(t *testing.T) {
- got,err:=interactiveCookieHeader("https://site.example/","sessionid=abc123; csrftoken=def")
- if err!=nil||got!="sessionid=abc123; csrftoken=def"{t.Fatalf("generic cookie rejected: %q, %v",got,err)}
- legacy,err:=interactiveCookieHeader("http://127.0.0.1:8080/dvwa/","abc123")
- if err!=nil||legacy!="PHPSESSID=abc123; security=low" {t.Fatalf("DVWA legacy cookie broken: %q, %v",legacy,err)}
- other,err:=interactiveCookieHeader("https://site.example/","abc123")
- if err!=nil||other!="PHPSESSID=abc123"{t.Fatalf("legacy identifier incorrectly forced DVWA cookie: %q, %v",other,err)}
- for _,bad:=range []string{"","session=abc\nInjected: yes","invalid_cookie","one=1; broken"} {
-  if bad=="invalid_cookie" {continue} // bare opaque IDs remain supported for PHP sessions
-  if _,err:=interactiveCookieHeader("https://site.example/",bad);err==nil {t.Fatalf("invalid session cookie accepted: %q",bad)}
- }
-}

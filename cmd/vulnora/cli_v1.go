@@ -159,28 +159,6 @@ func (m *cliMenu) interactiveOutput() (string,error) {
  if err=os.MkdirAll(path,0700);err!=nil{return "",err}
  return filepath.Join(path,"scan.json"),nil
 }
-// Support application-defined session cookies, without assuming PHPSESSID
-// or forcing DVWA's security=low cookie onto unrelated sites.
-func interactiveCookieHeader(target,secret string) (string,error) {
- secret=strings.TrimSpace(secret)
- if secret==""||len(secret)>8192||strings.ContainsAny(secret,"\r\n") {
-  return "",errors.New("invalid session cookie header")
- }
- if !strings.Contains(secret,"=") {
-  if strings.ContainsAny(secret,"; \t") {return "",errors.New("invalid PHP session identifier")}
-  secret="PHPSESSID="+secret
-  u,err:=url.Parse(target)
-  if err==nil&&u.EscapedPath()=="/dvwa/" {secret+="; security=low"}
- }
- for _,part:=range strings.Split(secret,";") {
-  pair:=strings.SplitN(strings.TrimSpace(part),"=",2)
-  if len(pair)!=2||strings.TrimSpace(pair[0])==""||strings.ContainsAny(pair[0]," ,:\t") {
-   return "",errors.New("invalid session cookie name/value")
-  }
- }
- return secret,nil
-}
-
 func (m *cliMenu) interactiveScan(mode int) error {
  categories,ids:=[]string{},[]string{}
  var err error
@@ -200,9 +178,9 @@ func (m *cliMenu) interactiveScan(mode int) error {
  if mode!=3 {
   switch auth {
   case 2:
-   secret,err:=m.interactiveSecret("Session cookie (name=value; optional additional cookies)");if err!=nil{return err}
-   cookie,err:=interactiveCookieHeader(target,secret);if err!=nil{return err}
-   env=append(env,"VULNORA_SESSION_COOKIE="+cookie)
+   session,err:=m.interactiveSecret("PHP Session ID");if err!=nil{return err}
+   if session==""||strings.ContainsAny(session,";= \t\r\n"){return errors.New("invalid session ID")}
+   env=append(env,"VULNORA_SESSION_COOKIE=PHPSESSID="+session+"; security=low")
    flags=append(flags,"-session-cookie-env","VULNORA_SESSION_COOKIE")
   case 3:
    user,err:=m.ask("Username","");if err!=nil{return err}
