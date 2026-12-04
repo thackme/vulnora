@@ -1,0 +1,48 @@
+{
+  "id": "php-lab-unified-verification-secure",
+  "name": "Unified Target-Aware PHP Verification: verification-secure",
+  "description": "Three approved discovered-input checks: LFI canary, read-only SQL differential, and HTML-encoded reflection observation; no cross-vulnerability escalation inferred.",
+  "allowed_hosts": [
+    "127.0.0.1",
+    "localhost",
+    "[::1]"
+  ],
+  "checks": [
+    {
+      "directory": "../../../examples/approved-mapped-verification",
+      "workflow_id": "mapped-approved-fi-canary",
+      "mode": "active",
+      "discovery": {
+        "path_suffix": "/verification-secure/fi/",
+        "parameter": "page",
+        "category": "file_path_input",
+        "confidence": "high",
+        "reason": "Explicitly approved PHP lab file selector with controlled canary; confidence is applicability only"
+      }
+    },
+    {
+      "directory": "../../../examples/approved-mapped-verification",
+      "workflow_id": "mapped-approved-sql-boolean",
+      "mode": "active",
+      "discovery": {
+        "path_suffix": "/verification-secure/sql.php",
+        "parameter": "item",
+        "category": "identifier_input",
+        "confidence": "high",
+        "reason": "Explicitly approved read-only SQLite fixture with known row and negative controls"
+      }
+    },
+    {
+      "directory": "../../../examples/approved-mapped-verification",
+      "workflow_id": "mapped-approved-reflection",
+      "mode": "active",
+      "discovery": {
+        "path_suffix": "/verification-secure/reflection.php",
+        "parameter": "search",
+        "category": "reflection",
+        "confidence": "high",
+        "reason": "Approved HTML-encoded search input; reflection is diagnostic only, not proof of XSS"
+      }
+    }
+  ]
+}
