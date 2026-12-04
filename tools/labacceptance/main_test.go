@@ -41,7 +41,7 @@ func TestLocalPHPAllFiveAreas(t *testing.T) {
 		t.Skip("PHP binary unavailable; run the CLI against your PHP fixture on Windows")
 	}
 	_, file, _, _ := runtime.Caller(0)
-	fixture := filepath.Join(filepath.Dir(file), "..", "..", "lab", "acceptance-public")
+	fixture := filepath.Join(filepath.Dir(file), "..", "..", "internal", "testfixtures", "php-acceptance", "acceptance-public")
 	ln, err := net.Listen("tcp4", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)

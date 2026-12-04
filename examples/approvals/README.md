@@ -21,14 +21,7 @@ To use it, from the repository root:
 
 ### Repeating the same R3 test
 
-This fixture stores two fixed test artifacts under `lab/upload-vulnerable/received/`. Before **repeating** the test against the persistent port-8080 lab, stop the PHP server, delete **only these two known lab-generated files**, then restart the server:
-
-```powershell
-Remove-Item -LiteralPath .\lab\upload-vulnerable\received\vulnora-r3-allowed.txt -ErrorAction SilentlyContinue
-Remove-Item -LiteralPath .\lab\upload-vulnerable\received\vulnora-r3-exec.php -ErrorAction SilentlyContinue
-```
-
-Never delete other files or change this approval to target a real application. For disposable tests, use `lab/vulnora-validation/scan_lab.py`: that script creates its own port-specific R3 approval and uses an isolated temporary lab, so this fixed-port file is not suitable for its run.
+The standalone PHP training lab is no longer included in this repository. If using an externally maintained authorized lab, reset only the documented generated proof artifacts inside that environment before repeating the test. The example approval remains restricted to its exact loopback target and does not authorize other systems.
 
 ## R8 authorization and session approvals
 
