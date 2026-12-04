@@ -126,7 +126,7 @@ func cliThemeDescription(title string,selected int) string {
 // Selection and commands continue to be handled by cliMenu.menu.
 func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected int, banner, reportPath string) {
     const width = 62
-    const left = 28
+    const left = 33
     const right = width-left-3
     colored := cliColorsEnabled()
     color := func(s, code string) string {
@@ -211,8 +211,8 @@ func cliThemeSectionTitle(title string) string {
 
 func cliThemeTagline(banner string) string {
     lines:=strings.Split(banner,"\n")
-    if len(lines)>1 {
-        tag:=strings.TrimSpace(cliThemePlain(lines[1]))
+    if len(lines)>2 {
+        tag:=strings.TrimSpace(cliThemePlain(lines[2]))
         if tag!="" {return tag}
     }
     return "Discover / Assess / Verify / Report"
