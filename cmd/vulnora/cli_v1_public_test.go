@@ -17,3 +17,23 @@ func TestInteractiveScanErrorIsSafeAndUseful(t *testing.T) {
   if got:=interactiveScanError(raw);got!="" {t.Errorf("unsafe or unstructured error exposed: %q",got)}
  }
 }
+
+func TestInteractiveCredentialTargetDoesNotDependOnPublicVsPrivateIP(t *testing.T) {
+ for _,target:=range []string{
+  "https://example.org/mutillidae/",
+  "https://192.168.28.130/mutillidae/",
+  "http://192.168.28.130/mutillidae/",
+  "http://127.0.0.1:8080/mutillidae/",
+ } {
+  if !interactiveCredentialTarget(target) {t.Errorf("rejected approved Mutillidae origin %q",target)}
+ }
+ for _,target:=range []string{
+  "http://example.org/mutillidae/",
+  "https://example.org/",
+  "https://example.org/mutillidae/other",
+  "https://someone@example.org/mutillidae/",
+  "https://example.org/mutillidae/?username=visible",
+ } {
+  if interactiveCredentialTarget(target) {t.Errorf("accepted unsupported or insecure adapter target %q",target)}
+ }
+}
