@@ -12,7 +12,7 @@ import (
 )
 
 // v0.2 intentionally uses a small HTML extractor: this is not a browser or JS crawler.
-var hrefPattern = regexp.MustCompile(`(?is)\bhref\s*=\s*["']([^"'#]+)["']`)
+var hrefPattern = regexp.MustCompile(`(?is)\bhref\s*=\s*(?:"([^"'#]+)"|'([^'#]+)'|([^\s>"'#]+))`)
 var formPattern = regexp.MustCompile(`(?is)<form\b([^>]*)>(.*?)</form\s*>`)
 var inputPattern = regexp.MustCompile(`(?is)<(input|select|textarea|button)\b([^>]*)>`)
 var attrPattern = regexp.MustCompile(`(?is)([a-z][a-z0-9_-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))`)
@@ -41,7 +41,7 @@ func extractLinks(page, body string) []string {
 	var out []string
 	seen := map[string]bool{}
 	for _, m := range hrefPattern.FindAllStringSubmatch(body, -1) {
-		ref, err := url.Parse(html.UnescapeString(strings.TrimSpace(m[1])))
+		ref, err := url.Parse(html.UnescapeString(strings.TrimSpace(firstNotEmpty(m[1], m[2], m[3]))))
 		if err != nil || ref.Scheme != "" && (ref.Scheme != "http" && ref.Scheme != "https") {
 			continue
 		}
