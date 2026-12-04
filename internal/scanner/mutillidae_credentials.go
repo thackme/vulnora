@@ -155,7 +155,11 @@ func mutillidaeCredentialLogin(ctx context.Context, base string, baseClient *htt
 	client := *baseClient
 	client.Jar = jar
 	client.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
-	origin := strings.TrimSuffix(base, "/mutillidae/")
+	root, err := url.Parse(base)
+	if err != nil || root == nil || root.Host == "" || root.EscapedPath() != "/mutillidae/" || root.User != nil || (root.Scheme != "http" && root.Scheme != "https") {
+		return "", nil, errors.New("invalid Mutillidae login root")
+	}
+	origin := root.Scheme + "://" + root.Host
 	request := func(method, path, form string) (int, string, []byte, error) {
 		var reader io.Reader
 		if method == http.MethodPost {
@@ -195,8 +199,8 @@ func mutillidaeCredentialLogin(ctx context.Context, base string, baseClient *htt
 	if err != nil {
 		return "", nil, errors.New("invalid Mutillidae guest login redirect")
 	}
-	dest := (&url.URL{Scheme: "http", Host: strings.TrimPrefix(origin, "http://"), Path: "/mutillidae/index.php"}).ResolveReference(redirect)
-	if dest.Scheme != "http" || dest.Host != strings.TrimPrefix(origin, "http://") || dest.Path != "/mutillidae/index.php" || dest.Query().Get("page") != "login.php" {
+	dest := (&url.URL{Scheme: root.Scheme, Host: root.Host, Path: "/mutillidae/index.php"}).ResolveReference(redirect)
+	if dest.Scheme != root.Scheme || dest.Host != root.Host || dest.Path != "/mutillidae/index.php" || dest.Query().Get("page") != "login.php" {
 		return "", nil, errors.New("guest upload redirect did not target in-scope login")
 	}
 	status, _, page, err := request(http.MethodGet, mutLoginPage, "")
@@ -267,8 +271,8 @@ func mutillidaeCredentialLogin(ctx context.Context, base string, baseClient *htt
 			if e != nil || parsed.User != nil {
 				return "", nil, errors.New("invalid Mutillidae security toggle redirect")
 			}
-			destination := (&url.URL{Scheme: "http", Host: strings.TrimPrefix(origin, "http://"), Path: "/mutillidae/index.php"}).ResolveReference(parsed)
-			if destination.Scheme != "http" || destination.Host != strings.TrimPrefix(origin, "http://") || destination.Path != "/mutillidae/index.php" {
+			destination := (&url.URL{Scheme: root.Scheme, Host: root.Host, Path: "/mutillidae/index.php"}).ResolveReference(parsed)
+			if destination.Scheme != root.Scheme || destination.Host != root.Host || destination.Path != "/mutillidae/index.php" {
 				return "", nil, errors.New("out-of-scope security toggle redirect")
 			}
 			diagnostic.Toggles++
