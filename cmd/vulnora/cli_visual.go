@@ -120,50 +120,119 @@ func cliThemeDescription(title string,selected int) string {
 
 // cliRenderThemedMenu is presentation only: the existing menu remains the sole
 // owner of keyboard parsing, scan authorization and command dispatch.
-func cliRenderThemedMenu(out io.Writer,title string,entries []string,selected int,banner,reportPath string) {
-    colored:=cliColorsEnabled()
-    cyan:=func(s string) string {if !colored{return s};return "\x1b[1;36m"+s+"\x1b[0m"}
-    muted:=func(s string) string {if !colored{return s};return "\x1b[90m"+s+"\x1b[0m"}
-    const width=62
-    rule:=strings.Repeat("-",width)
-    home:=banner!=""
-    if home {
-        // Wordmarks are fixed-width ASCII: no full-block glyphs, nested
-        // frames or box drawing characters to misalign in Windows terminals.
-        for _, line := range strings.Split(banner, "\n") {
-            fmt.Fprintln(out, cyan(cliThemeClip(line, width)))
-        }
-        fmt.Fprintln(out,muted("PHP vulnerability and exploitability assessment"))
-        fmt.Fprintln(out)
+// cliRenderThemedMenu renders a compact, two-column operator workspace.
+// It is intentionally glyph-safe: no Unicode frames, no full-width ANSI
+// background, and no terminal-width assumptions beyond a 62-column viewport.
+// Selection and commands continue to be handled by cliMenu.menu.
+func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected int, banner, reportPath string) {
+    const width = 62
+    const left = 28
+    const right = width-left-3
+    colored := cliColorsEnabled()
+    color := func(s, code string) string {
+        if !colored {return s}
+        return "\x1b["+code+"m"+s+"\x1b[0m"
     }
-    fmt.Fprintln(out,cyan("VULNORA  /  CYBER COMMAND CENTER"))
-    fmt.Fprintln(out,muted(rule))
+    cyan := func(s string) string {return color(s,"1;36")}
+    dim := func(s string) string {return color(s,"90")}
+    strong := func(s string) string {return color(s,"1;37")}
+    rule := strings.Repeat("-",width)
+    home := banner != ""
+    // One unambiguous brand heading. The existing rotating banners supply
+    // a different short launch tagline; they are not printed as bulky ASCII art.
+    if home {
+        tag := cliThemeTagline(banner)
+        fmt.Fprintf(out,"%s  %s\n", cyan("VULNORA"), dim("PHP SECURITY ASSESSMENT"))
+        fmt.Fprintln(out,dim(cliThemeClip(tag,width)))
+    } else {
+        fmt.Fprintln(out,cyan("VULNORA")+"  "+dim("SECURITY ASSESSMENT"))
+    }
+    fmt.Fprintln(out,dim(rule))
     if home {
         fmt.Fprintln(out,"MODE     Interactive")
-        if reportPath==""{reportPath="Unavailable"}
+        if reportPath=="" {reportPath="Unavailable"}
         fmt.Fprintln(out,"REPORTS  "+cliThemeClip(reportPath,width-9))
-        fmt.Fprintln(out)
-    }
-    fmt.Fprintln(out,cyan(cliThemeClip(title,width)))
-    fmt.Fprintln(out,muted(rule))
-    for i,entry:=range entries {
-        label:=fmt.Sprintf("  %02d  %s",i+1,cliThemePlain(entry))
-        if selected==i{
-            label=fmt.Sprintf("> %02d  %s",i+1,cliThemePlain(entry))
-            if colored {fmt.Fprintln(out,"\x1b[1;36m"+cliThemeClip(label,width)+"\x1b[0m")}else{fmt.Fprintln(out,cliThemeClip(label,width))}
-        }else{
-            fmt.Fprintln(out,cliThemeClip(label,width))
-        }
-    }
-    fmt.Fprintln(out,"  00  Back / Exit")
-    fmt.Fprintln(out,muted(rule))
-    if home {
-        fmt.Fprintln(out)
-        fmt.Fprintln(out,cyan("SELECTED OPERATION"))
-        fmt.Fprintln(out,"  "+cliThemeClip(cliThemeDescription(title,selected),width-2))
+        fmt.Fprintln(out,dim(rule))
     }
     fmt.Fprintln(out)
-    fmt.Fprintln(out,muted("[Up/Down] Navigate    [Enter] Select    [Esc] Back    [0] Exit"))
+    label := cliThemeSectionTitle(title)
+    fmt.Fprintln(out,strong(cliThemeClip(label,width)))
+    fmt.Fprintln(out)
+    if home {
+        // Left menu is navigable; the right pane explains the selected action.
+        fmt.Fprintln(out,dim(cliThemeColumns("NAVIGATION","SELECTED OPERATION",left,right)))
+        fmt.Fprintln(out,dim(cliThemeColumns(strings.Repeat("-",left),strings.Repeat("-",right),left,right)))
+        detail := cliThemeDescription(title,selected)
+        detailLines := cliThemeWrap(detail,right)
+        total:=len(entries)+1
+        if len(detailLines)>total {total=len(detailLines)}
+        for i:=0;i<total;i++ {
+            item:=""
+            if i<len(entries) {
+                item=fmt.Sprintf("  %02d  %s",i+1,entries[i])
+                if i==selected {item=fmt.Sprintf("> %02d  %s",i+1,entries[i])}
+            } else if i==len(entries) {item="  00  Exit"}
+            note:=""
+            if i<len(detailLines) {note=detailLines[i]}
+            menuText:=cliThemeClip(item,left)
+            noteText:=cliThemeClip(note,right)
+            if i==selected {menuText=cyan(menuText)}
+            fmt.Fprintln(out,cliThemeColumns(menuText,noteText,left,right))
+        }
+    } else {
+        fmt.Fprintln(out,dim("NAVIGATION"))
+        for i,entry:=range entries {
+            item:=fmt.Sprintf("  %02d  %s",i+1,entry)
+            if selected==i {item=fmt.Sprintf("> %02d  %s",i+1,entry)}
+            if selected==i {fmt.Fprintln(out,cyan(cliThemeClip(item,width)))}
+            if selected!=i {fmt.Fprintln(out,cliThemeClip(item,width))}
+        }
+        fmt.Fprintln(out,"  00  Back")
+    }
+    fmt.Fprintln(out)
+    fmt.Fprintln(out,dim(rule))
+    fmt.Fprintln(out,dim("[Up/Down] Navigate  [Enter] Select  [Esc] Back  [0] Exit"))
+}
+
+// cliThemeColumns pads the raw text *before* styling is applied. ANSI control
+// sequences do not count toward column width.
+func cliThemeColumns(a,b string,left,right int) string {
+    pad:=func(v string,w int) string {
+        v=cliThemeClip(v,w)
+        return v+strings.Repeat(" ",w-len([]rune(v)))
+    }
+    return pad(a,left)+"   "+pad(b,right)
+}
+
+func cliThemeSectionTitle(title string) string {
+    if strings.Contains(title,"MAIN MENU") {return "WORKSPACE  /  OVERVIEW"}
+    return strings.TrimSpace(strings.ReplaceAll(cliThemePlain(title),"VULNORA — ",""))
+}
+
+func cliThemeTagline(banner string) string {
+    lines:=strings.Split(banner,"\n")
+    if len(lines)>1 {
+        tag:=strings.TrimSpace(cliThemePlain(lines[1]))
+        if tag!="" {return tag}
+    }
+    return "Discover / Assess / Verify / Report"
+}
+
+func cliThemeWrap(value string,width int) []string {
+    words:=strings.Fields(cliThemePlain(value))
+    if len(words)==0{return nil}
+    lines:=[]string{}
+    line:=""
+    for _,word:=range words {
+        if line!=""&&len([]rune(line))+1+len([]rune(word))>width{
+            lines=append(lines,line)
+            line=""
+        }
+        if line!=""{line+=" "}
+        line+=word
+    }
+    if line!=""{lines=append(lines,cliThemeClip(line,width))}
+    return lines
 }
 
 func cliThemeMax(a,b int) int {if a>b{return a};return b}
