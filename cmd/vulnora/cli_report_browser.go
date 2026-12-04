@@ -105,6 +105,7 @@ func cliFilterReports(reports []cliSavedReport, query string) []cliSavedReport {
 
 func cliPrintReportTable(out io.Writer,reports []cliSavedReport,page,selected int,query string,tty bool) {
     const pageSize=10
+    const width=76
     pages:=(len(reports)+pageSize-1)/pageSize
     if pages==0{pages=1}
     if page>=pages{page=pages-1}
@@ -113,31 +114,39 @@ func cliPrintReportTable(out io.Writer,reports []cliSavedReport,page,selected in
     end:=start+pageSize
     if end>len(reports){end=len(reports)}
     if tty {fmt.Fprint(out,"\x1b[2J\x1b[H")}
-    fmt.Fprintf(out,"  VULNORA / SAVED REPORTS                         %d reports  |  page %d/%d\n",len(reports),page+1,pages)
-    if query!="" {fmt.Fprintf(out,"  Filter: %s\n",cliBrowserClip(query,60))}
-    fmt.Fprintln(out,"  "+strings.Repeat("─",88))
-    fmt.Fprintf(out,"  %-3s  %-35s  %-16s  %-10s %8s\n","#","TARGET","DATE / TIME","STATUS","FINDINGS")
-    fmt.Fprintln(out,"  "+strings.Repeat("─",88))
+    colored:=tty&&cliColorsEnabled()
+    cyan:=func(value string)string{if !colored{return value};return "\x1b[1;36m"+value+"\x1b[0m"}
+    dim:=func(value string)string{if !colored{return value};return "\x1b[90m"+value+"\x1b[0m"}
+    rule:=strings.Repeat("-",width)
+    fmt.Fprintln(out,cyan("VULNORA")+"  "+dim("SECURITY ASSESSMENT"))
+    fmt.Fprintln(out,dim(rule))
+    fmt.Fprintf(out,"REPORTS  /  SAVED ASSESSMENTS             %d total  |  page %d/%d\n",len(reports),page+1,pages)
+    if query!="" {fmt.Fprintf(out,"FILTER   %s\n",cliBrowserClip(query,width-9))}
+    fmt.Fprintln(out,dim(rule))
+    fmt.Fprintf(out,"  %-3s %-31s  %-16s  %-9s %4s\n","#","TARGET","DATE / TIME","STATUS","FINDINGS")
+    fmt.Fprintln(out,dim(rule))
     for i:=start;i<end;i++ {
         r:=reports[i]
         marker:=" "
         if i==selected{marker=">"}
-        line:=fmt.Sprintf("%s %2d  %-35s  %-16s  %-10s %8d",
-            marker,i-start+1,cliBrowserClip(cliBrowserTarget(r.summary.Target),35),
-            r.modified.Format("2006-01-02 15:04"),cliBrowserClip(r.summary.Status,10),len(r.summary.Findings))
-        if tty&&i==selected {fmt.Fprintf(out,"\x1b[48;5;24m\x1b[97;1m%s\x1b[0m\n",line)}else{fmt.Fprintln(out,line)}
+        row:=fmt.Sprintf("%s %2d  %-31s  %-16s  %-9s %4d",
+            marker,i-start+1,cliBrowserClip(cliBrowserTarget(r.summary.Target),31),
+            r.modified.Format("2006-01-02 15:04"),cliBrowserClip(r.summary.Status,9),len(r.summary.Findings))
+        if i==selected {fmt.Fprintln(out,cyan(row))}else{fmt.Fprintln(out,row)}
     }
-    if end==start {fmt.Fprintln(out,"  No matching reports. Press / to change filter.")}
-    fmt.Fprintln(out,"  "+strings.Repeat("─",88))
-    if selected>=0&&selected<len(reports){
-        chosen:=reports[selected]
-        fmt.Fprintf(out,"  SELECTED  %s  |  %s\n",cliBrowserClip(cliBrowserTarget(chosen.summary.Target),58),cliSafeLabel(chosen.summary.Status))
-        fmt.Fprintf(out,"  Scanned: %s   Findings: %d   Observations: %d\n",
-            chosen.modified.Format("2006-01-02 15:04"),len(chosen.summary.Findings),len(chosen.summary.Observations))
-        fmt.Fprintf(out,"  Workflows: %d executed / %d skipped\n",chosen.summary.Stats.Executed,chosen.summary.Stats.Skipped)
+    if end==start {fmt.Fprintln(out,"No matching reports. Press / to change the search filter.")}
+    fmt.Fprintln(out,dim(rule))
+    if selected>=0&&selected<len(reports) {
+        r:=reports[selected]
+        fmt.Fprintln(out,cyan("SELECTED ASSESSMENT"))
+        fmt.Fprintln(out,"TARGET     "+cliBrowserClip(cliBrowserTarget(r.summary.Target),width-11))
+        fmt.Fprintf(out,"STATUS     %s    FINDINGS  %d    OBSERVATIONS  %d\n",
+            cliBrowserClip(r.summary.Status,13),len(r.summary.Findings),len(r.summary.Observations))
+        fmt.Fprintf(out,"WORKFLOWS  %d executed  /  %d skipped\n",r.summary.Stats.Executed,r.summary.Stats.Skipped)
     }
-    fmt.Fprintln(out,"\n  ↑ ↓ Select   Enter Open   ← → Pages   / Search   R Refresh   Esc Back")
-    if !tty {fmt.Fprintln(out,"  Number shortcut (1-10), n/p pages, 0 back")}
+    fmt.Fprintln(out)
+    fmt.Fprintln(out,dim("[Up/Down] Select  [Enter] Open  [Left/Right] Pages  [/] Search  [Esc] Back"))
+    if !tty {fmt.Fprintln(out,"Number shortcut (1-10), n/p pages, 0 back")}
 }
 
 func (m *cliMenu) browseSavedReports(root string) error {
