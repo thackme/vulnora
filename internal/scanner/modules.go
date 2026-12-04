@@ -27,7 +27,7 @@ type Module interface {
 // An additional module is enabled by adding it here; external JSON rules
 // are loaded independently and require no recompilation.
 func BuiltinModules() []Module {
-	return []Module{phpErrorDisclosure{}, webSecurityObservations{}, webSourceDiagnostics{}}
+	return []Module{phpErrorDisclosure{}}
 }
 
 type phpErrorDisclosure struct{}

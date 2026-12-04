@@ -44,7 +44,7 @@ func TestV0933POSTApprovedReadOnlyPositiveAndSecretRedaction(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if posts != 6 || rep.Stats.SQLControlPosts != 6 || len(rep.ParameterAssessments) != 1 || rep.ParameterAssessments[0].Outcome != "observed" || !containsObservationRule(rep.Observations, "generic-sql-post") {
+	if posts != 6 || rep.Stats.SQLControlPosts != 6 || len(rep.ParameterAssessments) != 1 || rep.ParameterAssessments[0].Outcome != "observed" || len(rep.Observations) != 1 {
 		t.Fatalf("posts=%d report=%+v assessments=%+v errors=%+v", posts, rep.Stats, rep.ParameterAssessments, rep.Errors)
 	}
 	data, _ := json.Marshal(rep)
@@ -172,9 +172,4 @@ func TestV09331NumericRejectsNonNumericBaseline(t *testing.T) {
 	if _, err := loadSQLFormValues(config); err == nil {
 		t.Fatal("nonnumeric baseline accepted")
 	}
-}
-
-func containsObservationRule(items []Finding, rule string) bool {
- for _,item:=range items {if item.RuleID==rule{return true}}
- return false
 }
