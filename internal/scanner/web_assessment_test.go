@@ -52,3 +52,33 @@ func TestGeneralWebsiteCrawlIncludesSafeGETFormsAndUnquotedLinks(t *testing.T) {
  }
  if !foundSearch||!foundNews{t.Fatalf("failed to crawl ordinary GET form and unquoted link: %+v",report.Checked)}
 }
+
+func TestGenericSourceDisclosureAndSQLDiagnostics(t *testing.T) {
+ checker:=webSourceDiagnostics{}
+ php:=Response{URL:"https://site.example/source.php",StatusCode:200,
+  Header:http.Header{"Content-Type":[]string{"text/plain"}},
+  Body:"<?php $db_password='PRIVATE_SECRET'; echo 'hello';"}
+ found:=checker.Check(php)
+ if len(found)!=1||found[0].Status!="confirmed"||found[0].RuleID!="web-php-source-disclosure" {
+  t.Fatalf("PHP source detection: %+v",found)
+ }
+ if strings.Contains(found[0].Evidence,"PRIVATE_SECRET"){t.Fatal("source disclosure leaked secret")}
+ sql:=Response{URL:"https://site.example/api",StatusCode:500,Body:"SQLSTATE[42000]: syntax error near my_sensitive_query"}
+ found=checker.Check(sql)
+ if len(found)!=1||found[0].Status!="observed"||found[0].Kind!="observation" {t.Fatalf("SQL disclosure: %+v",found)}
+ if strings.Contains(found[0].Evidence,"my_sensitive_query"){t.Fatal("database diagnostic leaked")}
+ sql.StatusCode=200
+ if len(checker.Check(sql))!=0 {t.Fatal("HTTP 200 text must not confirm SQL injection")}
+ php.Body="<html><pre>&lt;?php echo 'documentation';&lt;/pre></html>"
+ if len(checker.Check(php))!=0 {t.Fatal("documentation code sample misidentified as PHP source")}
+}
+
+func TestHTTPSPasswordFormInsecureAction(t *testing.T) {
+ r:=Response{URL:"https://site.example/login",StatusCode:200,
+ Header:http.Header{"Content-Type":[]string{"text/html"}},
+ Body:`<form action="http://site.example/session" method="POST"><input type="password" name="p"></form>`}
+ got:=webSecurityObservations{}.Check(r)
+ if len(got)!=1||got[0].RuleID!="web-password-post-http"||got[0].Kind!="observation" {
+  t.Fatalf("missing unsafe password POST observation: %+v",got)
+ }
+}
