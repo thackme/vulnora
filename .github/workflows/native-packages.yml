@@ -110,6 +110,9 @@ jobs:
             if (!(Test-Path (Join-Path $env:ProgramFiles 'Vulnora/update-trust.json'))) { throw 'Release trust configuration missing' }
             if (!(Test-Path (Join-Path $env:ProgramFiles 'Vulnora/setup-full.ps1'))) { throw 'Full setup script missing' }
             if (!(Test-Path (Join-Path $env:ProgramFiles 'Vulnora/tools/dvwa-xss-browser.mjs'))) { throw 'Full browser script missing' }
+            foreach ($forbidden in @('lab','lab-tools','internal','testfixtures','r7-outside-root-proof.txt')) {
+              if (Test-Path (Join-Path $env:ProgramFiles ("Vulnora/" + $forbidden))) { throw "MSI unexpectedly installed lab/test material: $forbidden" }
+            }
           } finally {
             $p = Start-Process msiexec.exe -PassThru -Wait -ArgumentList @('/x', ('"' + $msi + '"'), '/qn', '/norestart', '/l*v', ('"' + $uninstallLog + '"'))
             if ($p.ExitCode -notin @(0,3010)) { Get-Content $uninstallLog -Tail 90; throw "MSI uninstall failed: $($p.ExitCode)" }
