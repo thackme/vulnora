@@ -93,6 +93,10 @@ jobs:
             if (!(Test-Path $name -PathType Container)) { throw "Missing asset directory $name" }
             Copy-Item -Recurse -Force $name "dist/windows/$name"
           }
+          # Do not ship standalone PHP labs or source-only test fixtures.
+          foreach ($forbidden in @('lab','lab-tools','internal','testfixtures','r7-outside-root-proof.txt')) {
+            if (Test-Path (Join-Path 'dist/windows' $forbidden)) { throw "Forbidden lab/test resource in MSI staging: $forbidden" }
+          }
           Copy-Item package.json dist/windows/package.json
           Copy-Item packaging/windows/setup-full.ps1 dist/windows/setup-full.ps1
           Copy-Item packaging/windows/setup-full.cmd dist/windows/setup-full.cmd
@@ -167,6 +171,9 @@ jobs:
           if ($p.ExitCode -notin @(0,3010)) { throw "MSI install returned $($p.ExitCode)" }
           try {
             if (!(Test-Path "$env:ProgramFiles\Vulnora\config\r3\loopback-8080.json")) { throw 'Signed MSI missing default R3 config' }
+            foreach ($forbidden in @('lab','lab-tools','internal','testfixtures','r7-outside-root-proof.txt')) {
+              if (Test-Path (Join-Path "$env:ProgramFiles\Vulnora" $forbidden)) { throw "Signed MSI installed forbidden lab/test resource: $forbidden" }
+            }
             & "$env:ProgramFiles\Vulnora\vulnora.exe" doctor
             if ($LASTEXITCODE -ne 0) { throw 'Installed CLI doctor failed' }
             $config = Get-Content "$env:ProgramFiles\Vulnora\update-trust.json" -Raw | ConvertFrom-Json
