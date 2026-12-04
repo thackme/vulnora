@@ -194,11 +194,9 @@ func (m *cliMenu) interactiveScan(mode int) error {
  if mode!=3&&auth==1&&interactiveSelected(mode,categories,"R1")&&u.Scheme=="http"&&u.Host=="127.0.0.1:8080"&&(u.Path=="/"||u.Path==""){
   args=append(args,"-fi-canary","r1-fi-canary.txt","-fi-marker","VULNORA_R1_PAIRED_CANARY_2026_65")
  }
- fmt.Fprintln(m.out,"\nSCAN CONFIGURATION")
- fmt.Fprintf(m.out,"Target: %s\nMode: %s\n",target,[]string{"","Full Automatic","Vulnerability-Based","Passive"}[mode])
- if mode==2{fmt.Fprintf(m.out,"Vulnerabilities: %s (%d workflows)\n",strings.Join(categories,", "),len(ids))}
- fmt.Fprintf(m.out,"Pages: %d | Requests: %d | Active: %d | Timeout: %ds\n",limits.Pages,limits.Requests,limits.Active,limits.Timeout)
- fmt.Fprintf(m.out,"Report: %s\nScanning...\n",output)
+ categoriesLabel:=""
+ if mode==2 {categoriesLabel=fmt.Sprintf("%s (%d workflows)",strings.Join(categories,", "),len(ids))}
+ cliRenderScanLaunch(m.out,target,[]string{"","Full Automatic","Vulnerability-Based","Passive"}[mode],categoriesLabel,output,limits)
  return m.interactiveRun(args,env,output)
 }
 func (m *cliMenu) interactiveRun(args,env []string,output string) error {
