@@ -170,9 +170,7 @@ func (m *cliMenu) interactiveScan(mode int) error {
   auth,err=m.menu("AUTHENTICATION",[]string{"No Authentication","Cookie-Based","Credential-Based"},false)
   if err!=nil||auth==0{return err}
  }
- if auth==3&&!interactiveCredentialTarget(target) {
-  return errors.New("username/password login currently supports only the /mutillidae/ application; public hosts require HTTPS. For other applications use an existing session cookie or a configured authentication workflow")
- }
+
  limits,err:=m.interactiveProfile(auth,interactiveLoopback(target));if err!=nil{return err}
 
  flags:=[]string{}
@@ -190,7 +188,7 @@ func (m *cliMenu) interactiveScan(mode int) error {
    if user==""||pass==""||strings.ContainsAny(user+pass,"\r\n"){return errors.New("invalid credentials")}
    env=append(env,"VULNORA_MUT_USER="+user,"VULNORA_MUT_PASSWORD="+pass)
    flags=append(flags,"-mutillidae-user-env","VULNORA_MUT_USER","-mutillidae-password-env","VULNORA_MUT_PASSWORD")
-   if u.Scheme=="http" {flags=append(flags,"-mutillidae-security-level","0")}
+   if interactiveCredentialTarget(target)&&u.Scheme=="http" {flags=append(flags,"-mutillidae-security-level","0")}
   }
   if interactiveSelected(mode,categories,"R3"){env=append(env,"VULNORA_R3_UPLOAD_APPROVED=YES")}
   if interactiveSelected(mode,categories,"R8"){env=append(env,"VULNORA_R8_AUTHZ_APPROVED=YES","VULNORA_R8_LIFECYCLE_APPROVED=YES")}
