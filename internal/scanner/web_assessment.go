@@ -40,6 +40,23 @@ func (webSecurityObservations) Check(resp Response) []Finding {
    "medium","observed",resp,"A password input was present in an HTTP page; no credentials were submitted.",
    "Serve the login page and submission endpoint exclusively over HTTPS."))
  }
+ if u.Scheme=="https" && htmlResponse {
+  for _,form:=range extractForms(resp.URL,resp.Body) {
+   action,err:=url.Parse(form.Action)
+   if err!=nil||action==nil||action.Scheme!="http"||!strings.EqualFold(form.Method,"POST") {continue}
+   hasPassword:=false
+   for _,control:=range form.Controls {
+    if control.Type=="password" {hasPassword=true;break}
+   }
+   if hasPassword {
+    results=append(results,webObservation("web-password-post-http","HTTPS password form submits over HTTP",
+     "high","observed",resp,
+     "A password form on an HTTPS page targets a cleartext HTTP action; action URL and values redacted.",
+     "Require an HTTPS submission endpoint and prohibit credential-bearing HTTP redirects."))
+    break
+   }
+  }
+ }
  if u.Scheme=="https" {
   insecure,scriptReadable:=false,false
   for _,raw:=range resp.Header.Values("Set-Cookie") {
