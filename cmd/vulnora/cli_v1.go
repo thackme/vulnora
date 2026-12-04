@@ -75,9 +75,16 @@ func interactiveLoopback(target string) bool {
  u,err:=url.Parse(target);if err!=nil{return false}
  ip:=net.ParseIP(u.Hostname());return ip!=nil&&ip.IsLoopback()
 }
-func interactivePrivateHTTP(target string) bool {
- u,err:=url.Parse(target);if err!=nil{return false}
- ip:=net.ParseIP(u.Hostname());return u.Scheme=="http"&&ip!=nil&&ip.To4()!=nil&&(ip.IsPrivate()||ip.IsLoopback())
+// The built-in credential adapter understands Mutillidae's form only.
+// Hostnames and public IPs are valid over TLS; plaintext credential login
+// remains limited to private or loopback IPv4 training systems.
+func interactiveCredentialTarget(target string) bool {
+ u,err:=url.Parse(target)
+ if err!=nil||u==nil||u.User!=nil||u.Host==""||u.RawQuery!=""||u.Fragment!=""||u.EscapedPath()!="/mutillidae/" {return false}
+ if u.Scheme=="https" {return true}
+ if u.Scheme!="http" {return false}
+ ip:=net.ParseIP(u.Hostname())
+ return ip!=nil&&ip.To4()!=nil&&(ip.IsPrivate()||ip.IsLoopback())
 }
 func (m *cliMenu) interactiveCategories() ([]string,[]string,error) {
  defs,err:=workflow.Load(cliAssessmentWorkflowDir(),workflow.DefaultRegistry());if err!=nil{return nil,nil,err}
@@ -163,6 +170,9 @@ func (m *cliMenu) interactiveScan(mode int) error {
   auth,err=m.menu("AUTHENTICATION",[]string{"No Authentication","Cookie-Based","Credential-Based"},false)
   if err!=nil||auth==0{return err}
  }
+ if auth==3&&!interactiveCredentialTarget(target) {
+  return errors.New("username/password login currently supports only the /mutillidae/ application; public hosts require HTTPS. For other applications use an existing session cookie or a configured authentication workflow")
+ }
  limits,err:=m.interactiveProfile(auth,interactiveLoopback(target));if err!=nil{return err}
 
  flags:=[]string{}
@@ -178,9 +188,9 @@ func (m *cliMenu) interactiveScan(mode int) error {
    user,err:=m.ask("Username","");if err!=nil{return err}
    pass,err:=m.interactiveSecret("Password");if err!=nil{return err}
    if user==""||pass==""||strings.ContainsAny(user+pass,"\r\n"){return errors.New("invalid credentials")}
-   if !interactivePrivateHTTP(target)||u.EscapedPath()!="/mutillidae/"{return errors.New("credential adapter requires a supported private HTTP application path")}
    env=append(env,"VULNORA_MUT_USER="+user,"VULNORA_MUT_PASSWORD="+pass)
-   flags=append(flags,"-mutillidae-user-env","VULNORA_MUT_USER","-mutillidae-password-env","VULNORA_MUT_PASSWORD","-mutillidae-security-level","0")
+   flags=append(flags,"-mutillidae-user-env","VULNORA_MUT_USER","-mutillidae-password-env","VULNORA_MUT_PASSWORD")
+   if u.Scheme=="http" {flags=append(flags,"-mutillidae-security-level","0")}
   }
   if interactiveSelected(mode,categories,"R3"){env=append(env,"VULNORA_R3_UPLOAD_APPROVED=YES")}
   if interactiveSelected(mode,categories,"R8"){env=append(env,"VULNORA_R8_AUTHZ_APPROVED=YES","VULNORA_R8_LIFECYCLE_APPROVED=YES")}
