@@ -138,32 +138,37 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
     strong := func(s string) string {return color(s,"1;37")}
     rule := strings.Repeat("-",width)
     home := banner != ""
-    // Home gets one centered, rotating ASCII identity. All other menus
-    // keep a compact header and leave the terminal area for actual work.
+    viewport:=width
     if home {
-        viewport:=cliDetectedTerminalWidth()
+        viewport=cliDetectedTerminalWidth()
         if viewport<=0 {viewport=width}
         fmt.Fprintln(out)
         cliRenderCenteredWordmark(out,banner,viewport,colored)
         fmt.Fprintln(out)
-    } else {
-        fmt.Fprintln(out,cyan("VULNORA")+"  "+dim("SECURITY ASSESSMENT"))
     }
-    fmt.Fprintln(out,dim(rule))
+    // Keep the navigation underneath the same centered banner on wide
+    // terminals. Buffer only the visual panel; input behavior is unchanged.
+    panelOut:=out
+    var panel strings.Builder
+    if home && viewport>width {panelOut=&panel}
+    if !home {
+        fmt.Fprintln(panelOut,cyan("VULNORA")+"  "+dim("SECURITY ASSESSMENT"))
+    }
+    fmt.Fprintln(panelOut,dim(rule))
     if home {
-        fmt.Fprintln(out,"MODE     Interactive")
+        fmt.Fprintln(panelOut,"MODE     Interactive")
         if reportPath=="" {reportPath="Unavailable"}
-        fmt.Fprintln(out,"REPORTS  "+cliThemeClip(reportPath,width-9))
-        fmt.Fprintln(out,dim(rule))
+        fmt.Fprintln(panelOut,"REPORTS  "+cliThemeClip(reportPath,width-9))
+        fmt.Fprintln(panelOut,dim(rule))
     }
     fmt.Fprintln(out)
     label := cliThemeSectionTitle(title)
-    fmt.Fprintln(out,strong(cliThemeClip(label,width)))
+    fmt.Fprintln(panelOut,strong(cliThemeClip(label,width)))
     fmt.Fprintln(out)
     if home {
         // Left menu is navigable; the right pane explains the selected action.
-        fmt.Fprintln(out,dim(cliThemeColumns("NAVIGATION","SELECTED OPERATION",left,right)))
-        fmt.Fprintln(out,dim(cliThemeColumns(strings.Repeat("-",left),strings.Repeat("-",right),left,right)))
+        fmt.Fprintln(panelOut,dim(cliThemeColumns("NAVIGATION","SELECTED OPERATION",left,right)))
+        fmt.Fprintln(panelOut,dim(cliThemeColumns(strings.Repeat("-",left),strings.Repeat("-",right),left,right)))
         detail := cliThemeDescription(title,selected)
         detailLines := cliThemeWrap(detail,right)
         total:=len(entries)+1
@@ -180,21 +185,27 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
             noteText:=cliThemeClip(note,right)
             row:=cliThemeColumns(menuText,noteText,left,right)
             if i==selected {row=cyan(row[:left])+row[left:]}
-            fmt.Fprintln(out,row)
+            fmt.Fprintln(panelOut,row)
         }
     } else {
-        fmt.Fprintln(out,dim("NAVIGATION"))
+        fmt.Fprintln(panelOut,dim("NAVIGATION"))
         for i,entry:=range entries {
             item:=fmt.Sprintf("  %02d  %s",i+1,entry)
             if selected==i {item=fmt.Sprintf("> %02d  %s",i+1,entry)}
-            if selected==i {fmt.Fprintln(out,cyan(cliThemeClip(item,width)))}
-            if selected!=i {fmt.Fprintln(out,cliThemeClip(item,width))}
+            if selected==i {fmt.Fprintln(panelOut,cyan(cliThemeClip(item,width)))}
+            if selected!=i {fmt.Fprintln(panelOut,cliThemeClip(item,width))}
         }
-        fmt.Fprintln(out,"  00  Back")
+        fmt.Fprintln(panelOut,"  00  Back")
     }
     fmt.Fprintln(out)
-    fmt.Fprintln(out,dim(rule))
-    fmt.Fprintln(out,dim("[Up/Down] Navigate  [Enter] Select  [Esc] Back  [0] Exit"))
+    fmt.Fprintln(panelOut,dim(rule))
+    fmt.Fprintln(panelOut,dim("[Up/Down] Navigate  [Enter] Select  [Esc] Back  [0] Exit"))
+    if home && viewport>width {
+        inset:=strings.Repeat(" ",(viewport-width)/2)
+        for _,row:=range strings.Split(strings.TrimSuffix(panel.String(),"\n"),"\n") {
+            fmt.Fprintln(out,inset+row)
+        }
+    }
 }
 
 // cliThemeColumns aligns raw text before any ANSI styling is applied.
