@@ -576,6 +576,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		return Report{}, errors.New("Mutillidae login requires both credential environment variable names")
 	}
 	credentialLogin := cfg.MutillidaeUserEnv != ""
+	genericLogin := credentialLogin && target.EscapedPath() != "/mutillidae/"
 	if cfg.MutillidaeSecurityLevel != "" {
 		if (cfg.MutillidaeSecurityLevel != "0" && cfg.MutillidaeSecurityLevel != "5") || !credentialLogin {
 			return Report{}, errors.New("-mutillidae-security-level requires credential login and supports only private lab level 0 or 5")
@@ -585,10 +586,11 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		}
 	}
 	if credentialLogin {
-		ip := net.ParseIP(target.Hostname())
-		privateHTTP := target.Scheme == "http" && ip != nil && ip.To4() != nil && (ip.IsPrivate() || ip.IsLoopback())
-		if !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" || target.EscapedPath() != "/mutillidae/" || target.User != nil || target.RawQuery != "" || target.Fragment != "" || !(target.Scheme == "https" || privateHTTP) {
-			return Report{}, errors.New("Mutillidae credential login requires an authorized /mutillidae/ root with HTTPS or private IPv4 HTTP")
+		if !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" || !genericCredentialOrigin(target) {
+			return Report{}, errors.New("credential login requires approved path scan on HTTPS or private IPv4 HTTP")
+		}
+		if genericLogin && cfg.MutillidaeSecurityLevel != "" {
+			return Report{}, errors.New("Mutillidae security-level setting cannot be used with a generic application")
 		}
 		if cfg.Cookie != "" || cfg.SessionCookieEnv != "" || cfg.MaxRequests < 4 {
 			return Report{}, errors.New("credential login requires a finite budget of at least four requests and no supplied cookie")
@@ -636,16 +638,23 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	}}
 
 	if credentialLogin {
-		cookie, security, loginErr := mutillidaeCredentialLogin(ctx, target.String(), client, os.Getenv(cfg.MutillidaeUserEnv), os.Getenv(cfg.MutillidaePasswordEnv), cfg.MutillidaeSecurityLevel)
-		if loginErr != nil {
-			return Report{}, loginErr
+		if genericLogin {
+			cookie, loginErr := genericCredentialLogin(ctx, target, client, os.Getenv(cfg.MutillidaeUserEnv), os.Getenv(cfg.MutillidaePasswordEnv))
+			if loginErr != nil {return Report{}, loginErr}
+			cfg.Cookie = cookie
+			report.AuthStatus = "authenticated_verified_with_credentials"
+			report.Stats.AuthenticationPosts++
+			report.Stats.ActiveRequests++
+		} else {
+			cookie, security, loginErr := mutillidaeCredentialLogin(ctx, target.String(), client, os.Getenv(cfg.MutillidaeUserEnv), os.Getenv(cfg.MutillidaePasswordEnv), cfg.MutillidaeSecurityLevel)
+			if loginErr != nil {return Report{}, loginErr}
+			cfg.Cookie = cookie
+			report.AuthStatus = "authenticated_verified_with_credentials"
+			report.MutillidaeSecurity = security
+			report.Stats.AuthenticationPosts++
+			report.Stats.ActiveRequests += security.Toggles
+			report.Stats.PrerequisitePosts += security.Toggles
 		}
-		cfg.Cookie = cookie
-		report.AuthStatus = "authenticated_verified_with_credentials"
-		report.MutillidaeSecurity = security
-		report.Stats.AuthenticationPosts++
-		report.Stats.ActiveRequests += security.Toggles
-		report.Stats.PrerequisitePosts += security.Toggles
 	}
 
 	// Establish cookie-dependent access before classifying an externally supplied session.
