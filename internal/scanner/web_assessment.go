@@ -40,6 +40,22 @@ func (webSecurityObservations) Check(resp Response) []Finding {
    "medium","observed",resp,"A password input was present in an HTTP page; no credentials were submitted.",
    "Serve the login page and submission endpoint exclusively over HTTPS."))
  }
+ // Password inputs in GET forms can expose credentials in URLs, browser
+ // history and logs. Inspect markup only; never submit the form.
+ if htmlResponse {
+  for _,form:=range extractForms(resp.URL,resp.Body) {
+   if !strings.EqualFold(form.Method,"GET") {continue}
+   for _,control:=range form.Controls {
+    if control.Type=="password" && !control.Disabled {
+     results=append(results,webObservation("web-password-get-form","Password form uses GET submission",
+      "medium","observed",resp,"An enabled named password input is present in a GET form; no submission was performed.",
+      "Use HTTPS POST for credentials and avoid recording sensitive values in URLs or logs."))
+     break
+    }
+   }
+   if len(results)>0 && results[len(results)-1].RuleID=="web-password-get-form" {break}
+  }
+ }
  if u.Scheme=="https" && htmlResponse {
   for _,form:=range extractForms(resp.URL,resp.Body) {
    action,err:=url.Parse(form.Action)

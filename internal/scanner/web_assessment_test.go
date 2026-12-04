@@ -82,3 +82,22 @@ func TestHTTPSPasswordFormInsecureAction(t *testing.T) {
   t.Fatalf("missing unsafe password POST observation: %+v",got)
  }
 }
+
+func TestPasswordGETFormObservation(t *testing.T) {
+ r:=Response{URL:"https://site.example/login",StatusCode:200,
+ Header:http.Header{"Content-Type":[]string{"text/html"}},
+ Body:`<form action="/login"><input name="user"><input type="password" name="p" value="PRIVATE"></form>`}
+ got:=webSecurityObservations{}.Check(r)
+ if len(got)!=1||got[0].RuleID!="web-password-get-form"||got[0].Status!="observed"||strings.Contains(got[0].Evidence,"PRIVATE") {
+  t.Fatalf("incorrect GET credential observation: %+v",got)
+ }
+ for _,body:=range []string{
+  `<form method="POST"><input type="password" name="p"></form>`,
+  `<form method="GET"><input type="password" name="p" disabled></form>`,
+  `<form method="GET"><input type="password"></form>`,
+  `<form method="GET"><input type="search" name="q"></form>`,
+ } {
+  r.Body=body
+  if found:=(webSecurityObservations{}).Check(r);len(found)!=0 {t.Fatalf("unexpected observation: %+v",found)}
+ }
+}
