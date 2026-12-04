@@ -873,6 +873,21 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 				formSeen[key] = true
 				report.Forms = append(report.Forms, form)
 			}
+			// A GET form action is a discoverable, read-only navigation surface.
+			// Never automatically submit POST forms, modify form fields, or
+			// follow out-of-scope or potentially state-changing actions.
+			if strings.EqualFold(form.Method, http.MethodGet) && !riskyAction(form.Action) &&
+				!stateChangingQuery(form.Action) && !sessionTerminatingURL(mustURL(form.Action)) {
+				u := normalizeURL(mustURL(form.Action))
+				if !staticAssetURL(u) {
+					addEndpoint(u)
+					key := u.String()
+					if !queued[key] && len(queued) < cfg.MaxPages*20 {
+						queue = append(queue, key)
+						queued[key] = true
+					}
+				}
+			}
 		}
 		for _, candidate := range extractLinks(r.URL, r.Body) {
 			u, err := url.Parse(candidate)
