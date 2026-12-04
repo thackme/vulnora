@@ -42,7 +42,7 @@ func cliWordmarkLines(stroke string, spacing int) []string {
             glyph:=cliWordmarkGlyphs[letter][row]
             glyphs=append(glyphs,strings.ReplaceAll(glyph,"#",stroke))
         }
-        lines[row]=strings.TrimRight(strings.Join(glyphs,strings.Repeat(" ",spacing))," ")
+        lines[row]=strings.Join(glyphs,strings.Repeat(" ",spacing))
     }
     return lines
 }
