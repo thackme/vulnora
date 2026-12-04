@@ -114,3 +114,35 @@ func TestMutillidaeCredentialLoginFailsClosed(t *testing.T) {
 	}
 	os.Unsetenv("VULNORA_TEST_MUT_PASSWORD")
 }
+
+func TestMutillidaeCredentialLoginOverHTTPS(t *testing.T) {
+ server:=httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+  switch {
+  case r.URL.Query().Get("page")=="upload-file.php":
+   if c,err:=r.Cookie("PHPSESSID");err==nil&&c.Value=="session-safe" {
+    fmt.Fprint(w,`<span>Security Level: 0</span><form method="POST" enctype="multipart/form-data"><input type="file" name="filename"></form>`)
+   } else {
+    w.Header().Set("Location","/mutillidae/index.php?page=login.php")
+    w.WriteHeader(http.StatusFound)
+   }
+  case r.URL.Query().Get("page")=="login.php" && r.Method=="GET":
+   fmt.Fprint(w,`<form method="POST" action="index.php?page=login.php"><input type="text" name="username"><input type="password" name="password"></form>`)
+  case r.URL.Query().Get("page")=="login.php" && r.Method=="POST":
+   if err:=r.ParseForm();err!=nil||r.Form.Get("username")!="allowed"||r.Form.Get("password")!="secret-for-test" {
+    w.WriteHeader(http.StatusForbidden);return
+   }
+   http.SetCookie(w,&http.Cookie{Name:"PHPSESSID",Value:"session-safe",Path:"/mutillidae/",Secure:true,HttpOnly:true})
+   w.Header().Set("Location","/mutillidae/index.php?page=upload-file.php")
+   w.WriteHeader(http.StatusFound)
+  default:
+   http.NotFound(w,r)
+  }
+ }))
+ defer server.Close()
+ cookie,diagnostic,err:=mutillidaeCredentialLogin(context.Background(),server.URL+"/mutillidae/",server.Client(),"allowed","secret-for-test","")
+ if err!=nil {t.Fatal(err)}
+ if !strings.Contains(cookie,"PHPSESSID=session-safe")||diagnostic==nil||diagnostic.Status!="observed" {
+  t.Fatalf("missing verified TLS session (diagnostic=%+v)",diagnostic)
+ }
+ if strings.Contains(cookie,"secret-for-test"){t.Fatal("password exposed")}
+}
