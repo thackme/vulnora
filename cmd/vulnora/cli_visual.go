@@ -138,11 +138,15 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
     strong := func(s string) string {return color(s,"1;37")}
     rule := strings.Repeat("-",width)
     home := banner != ""
-    // One unambiguous brand heading. The existing rotating banners supply
-    // a different short launch tagline; they are not printed as bulky ASCII art.
+    // The home screen shows the requested block wordmark when the viewport
+    // fits it; narrower terminals retain the original compact heading.
     if home {
         tag := cliThemeTagline(banner)
-        fmt.Fprintf(out,"%s  %s\n", cyan("VULNORA"), dim("PHP SECURITY ASSESSMENT"))
+        if !cliRenderBlockWordmark(out, cliViewportWidth(), colored) {
+            fmt.Fprintf(out,"%s  %s\n", cyan("VULNORA"), dim("PHP SECURITY ASSESSMENT"))
+        } else {
+            fmt.Fprintln(out,dim("PHP Vulnerability & Exploitability Assessment"))
+        }
         fmt.Fprintln(out,dim(cliThemeClip(tag,width)))
     } else {
         fmt.Fprintln(out,cyan("VULNORA")+"  "+dim("SECURITY ASSESSMENT"))
@@ -193,6 +197,20 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
     fmt.Fprintln(out)
     fmt.Fprintln(out,dim(rule))
     fmt.Fprintln(out,dim("[Up/Down] Navigate  [Enter] Select  [Esc] Back  [0] Exit"))
+}
+
+
+// cliRenderBlockWordmark renders the complete block-font identity only when
+// it fits the visible terminal. No frames or centering are added.
+func cliRenderBlockWordmark(out io.Writer, viewport int, colored bool) bool {
+    rows := strings.Split(cliLogo, "\n")
+    for _, row := range rows {
+        if len([]rune(row)) > viewport { return false }
+    }
+    for _, row := range rows {
+        if colored { fmt.Fprintf(out, "\x1b[1;36m%s\x1b[0m\n", row) } else { fmt.Fprintln(out, row) }
+    }
+    return true
 }
 
 // cliThemeColumns aligns raw text before any ANSI styling is applied.
