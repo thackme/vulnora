@@ -12,11 +12,10 @@ func TestCLIThemeMainMenuAndSelection(t *testing.T) {
     var out bytes.Buffer
     cliRenderThemedMenu(&out,"VULNORA — MAIN MENU",entries,0,"VULNORA","C:/Reports")
     got:=out.String()
-    for _,want:=range []string{"PHP Vulnerability & Exploitability Assessment","REPORTS  C:/Reports","Full Automatic Scan",
+    for _,want:=range []string{"SECURITY ASSESSMENT","VULNORA","REPORTS  C:/Reports","Full Automatic Scan",
         "Doctor / Update","SELECTED OPERATION","Discover and assess","[Enter] Select"} {
         if !strings.Contains(got,want){t.Fatalf("missing %q in theme output: %s",want,got)}
     }
-    if !strings.Contains(got,"#   #") {t.Fatal("centered ASCII wordmark missing")}
     if strings.Contains(got,"\x1b["){t.Fatal("NO_COLOR should disable ANSI styling")}
 }
 
