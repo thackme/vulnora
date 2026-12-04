@@ -12,7 +12,7 @@ func TestCLIThemeMainMenuAndSelection(t *testing.T) {
     var out bytes.Buffer
     cliRenderThemedMenu(&out,"VULNORA — MAIN MENU",entries,0,"VULNORA","C:/Reports")
     got:=out.String()
-    for _,want:=range []string{"CYBER COMMAND CENTER","VULNORA","REPORTS  C:/Reports","Full Automatic Scan",
+    for _,want:=range []string{"SECURITY ASSESSMENT","VULNORA","REPORTS  C:/Reports","Full Automatic Scan",
         "Doctor / Update","SELECTED OPERATION","Discover and assess","[Enter] Select"} {
         if !strings.Contains(got,want){t.Fatalf("missing %q in theme output: %s",want,got)}
     }
@@ -67,8 +67,11 @@ func TestCLIRotatingWordmarkPreservesSeparateLines(t *testing.T) {
     cliRenderThemedMenu(&out, "VULNORA - MAIN MENU",
         []string{"Full Automatic Scan"}, 0, banner, "C:/Reports")
     result := out.String()
-    if !strings.Contains(result, "VULNORA  //  SECURITY\nPHP vulnerability assessment\nEVIDENCE  /  WORKFLOWS  /  RESULTS\n") {
-        t.Fatalf("wordmark lines were joined or changed: %q", result)
+    if !strings.Contains(result, "PHP vulnerability assessment\n") {
+        t.Fatalf("rotating tagline missing: %q", result)
+    }
+    if strings.Contains(result, "VULNORA  //  SECURITY") || strings.Contains(result, "EVIDENCE  /  WORKFLOWS") {
+        t.Fatal("bulky legacy wordmark still printed")
     }
     for _, line := range strings.Split(result, "\n") {
         if len([]rune(line)) > 62 {
