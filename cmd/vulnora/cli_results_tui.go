@@ -68,3 +68,21 @@ func cliRenderResultWorkspace(out io.Writer, report cliScanSummary, choices []st
     fmt.Fprintln(out,dim(line))
     fmt.Fprintln(out,dim("[Up/Down] Navigate  [Enter] Select  [Esc] Back"))
 }
+
+// cliRenderScanLaunch keeps the scanning phase visually consistent with the
+// home and results views, without making unsupported progress estimates.
+func cliRenderScanLaunch(out io.Writer, target, mode, categories, reportPath string, limits interactiveLimits) {
+    const width=62
+    rule:=strings.Repeat("-",width)
+    fmt.Fprintln(out,"\nVULNORA  /  SECURITY ASSESSMENT")
+    fmt.Fprintln(out,rule)
+    fmt.Fprintln(out,"ASSESSMENT  /  RUNNING")
+    fmt.Fprintln(out,"TARGET     "+cliThemeClip(cliSafeFindingURL(target),width-11))
+    fmt.Fprintln(out,"MODE       "+cliThemeClip(mode,width-11))
+    if categories!="" {fmt.Fprintln(out,"WORKFLOWS  "+cliThemeClip(categories,width-11))}
+    fmt.Fprintf(out,"LIMITS     %d pages / %d requests / %d active / %ds\n",
+        limits.Pages,limits.Requests,limits.Active,limits.Timeout)
+    fmt.Fprintln(out,rule)
+    fmt.Fprintln(out,"The assessment is running. Results will load from saved JSON.")
+    fmt.Fprintln(out,"REPORT     "+cliThemeClip(reportPath,width-11))
+}
