@@ -142,7 +142,7 @@ func cliPrintReportTable(out io.Writer,reports []cliSavedReport,page,selected in
         fmt.Fprintln(out,"TARGET     "+cliBrowserClip(cliBrowserTarget(r.summary.Target),width-11))
         fmt.Fprintf(out,"STATUS     %s    FINDINGS  %d    OBSERVATIONS  %d\n",
             cliBrowserClip(r.summary.Status,13),len(r.summary.Findings),len(r.summary.Observations))
-        fmt.Fprintf(out,"WORKFLOWS  %d executed  /  %d skipped\n",r.summary.Stats.Executed,r.summary.Stats.Skipped)
+        fmt.Fprintf(out,"WORKFLOWS  %d executed / %d skipped\n",r.summary.Stats.Executed,r.summary.Stats.Skipped)
     }
     fmt.Fprintln(out)
     fmt.Fprintln(out,dim("[Up/Down] Select  [Enter] Open  [Left/Right] Pages  [/] Search  [Esc] Back"))
