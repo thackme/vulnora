@@ -161,10 +161,10 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
         fmt.Fprintln(panelOut,"REPORTS  "+cliThemeClip(reportPath,width-9))
         fmt.Fprintln(panelOut,dim(rule))
     }
-    fmt.Fprintln(out)
+    fmt.Fprintln(panelOut)
     label := cliThemeSectionTitle(title)
     fmt.Fprintln(panelOut,strong(cliThemeClip(label,width)))
-    fmt.Fprintln(out)
+    fmt.Fprintln(panelOut)
     if home {
         // Left menu is navigable; the right pane explains the selected action.
         fmt.Fprintln(panelOut,dim(cliThemeColumns("NAVIGATION","SELECTED OPERATION",left,right)))
@@ -197,7 +197,7 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
         }
         fmt.Fprintln(panelOut,"  00  Back")
     }
-    fmt.Fprintln(out)
+    fmt.Fprintln(panelOut)
     fmt.Fprintln(panelOut,dim(rule))
     fmt.Fprintln(panelOut,dim("[Up/Down] Navigate  [Enter] Select  [Esc] Back  [0] Exit"))
     if home && viewport>width {
