@@ -103,14 +103,14 @@ func TestV045PortableParameterAliasesAndEvidence(t *testing.T) {
 	}
 }
 func TestV045RejectUnsafePortableSQLValues(t *testing.T) {
-	base, err := os.ReadFile("../../profiles/php-lab-portable-binding-example.json")
+	base, err := os.ReadFile("testdata/php-lab-portable-binding-example.json")
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, value := range []string{"7;DELETE", "-7", "123456789", "1 OR 1=1"} {
 		s := strings.Replace(string(base), `"reference": "1"`, `"reference": "`+value+`"`, 1)
 		// Keep relative paths resolving from profiles/ for this validation test.
-		file := "../../profiles/.v045-unsafe-check.json"
+		file := filepath.Join("testdata", ".v045-unsafe-check.json")
 		if err := os.WriteFile(file, []byte(s), 0600); err != nil {
 			t.Fatal(err)
 		}

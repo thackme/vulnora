@@ -18,7 +18,7 @@ func TestEmbeddedSourceMatchesControlledLab(t *testing.T) {
         t.Run(embedded, func(t *testing.T) {
             got, err := Read(embedded)
             if err != nil { t.Fatal(err) }
-            want, err := os.ReadFile(filepath.Join("..", "..", "lab", source))
+            want, err := os.ReadFile(filepath.Join("..", "testfixtures", "assessment-lab", source))
             if err != nil { t.Fatal(err) }
             if !bytes.Equal(got, want) {
                 t.Fatalf("%s differs from %s; update the immutable embedded snapshot when the lab contract changes", embedded, source)

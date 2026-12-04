@@ -14,10 +14,10 @@ func TestV043MappedApprovedVerificationAndSecureControls(t *testing.T) {
 	for _, secure := range []bool{false, true} {
 		t.Run(fmt.Sprintf("secure=%t", secure), func(t *testing.T) {
 			group := "verification"
-			manifest := "../../profiles/php-lab-approved-verification.json"
+			manifest := "testdata/php-lab-approved-verification.json"
 			if secure {
 				group = "verification-secure"
-				manifest = "../../profiles/php-lab-approved-verification-secure.json"
+				manifest = "testdata/php-lab-approved-verification-secure.json"
 			}
 			p, err := Load(manifest)
 			if err != nil {
@@ -86,7 +86,7 @@ func TestV043MappedApprovedVerificationAndSecureControls(t *testing.T) {
 }
 
 func TestV043InconclusiveCoverage(t *testing.T) {
-	p, err := Load("../../profiles/php-lab-approved-verification.json")
+	p, err := Load("testdata/php-lab-approved-verification.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -99,7 +99,7 @@ func TestV043InconclusiveCoverage(t *testing.T) {
 }
 
 func TestV043MissingDiscoveredInputsAreNotProbed(t *testing.T) {
-	p, err := Load("../../profiles/php-lab-approved-verification.json")
+	p, err := Load("testdata/php-lab-approved-verification.json")
 	if err != nil {
 		t.Fatal(err)
 	}

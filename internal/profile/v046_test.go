@@ -39,13 +39,13 @@ func TestV046BindingDiagnosticsNoPayload(t *testing.T) {
 }
 
 func TestV046RejectUnsafePortableBindingBeforeScan(t *testing.T) {
-	base, err := os.ReadFile("../../profiles/php-lab-portable-binding-example.json")
+	base, err := os.ReadFile("testdata/php-lab-portable-binding-example.json")
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, name := range []string{"page%0dInjected", "x=y", "../../secret", "a.b"} {
 		replacement := strings.Replace(string(base), `"parameter": "page"`, `"parameter": "`+name+`"`, 1)
-		dir, err := filepath.Abs("../../profiles")
+		dir, err := filepath.Abs("testdata")
 		if err != nil {
 			t.Fatal(err)
 		}

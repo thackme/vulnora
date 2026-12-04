@@ -14,7 +14,7 @@ func TestScopedPHPLab(t *testing.T) {
 	if _, err := exec.LookPath("php"); err != nil {
 		t.Skip("PHP CLI unavailable")
 	}
-	fixture := filepath.Join("..", "..", "lab", "r2")
+	fixture := filepath.Join("..", "..", "internal", "testfixtures", "assessment-lab", "r2")
 	out := filepath.Join(t.TempDir(), "r2.json")
 	if err := run(context.Background(), "php", fixture, out); err != nil {
 		t.Fatal(err)

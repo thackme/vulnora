@@ -16,7 +16,7 @@ import (
 
 func r6FixtureTestServer(t *testing.T, brokenSecure bool, brokenHash bool) *httptest.Server {
 	t.Helper()
-	lab := filepath.Join("..", "..", "lab")
+	lab := filepath.Join("..", "..", "internal", "testfixtures", "assessment-lab")
 	vhash, shash, err := r6FixtureSourceContract(lab)
 	if err != nil { t.Fatal(err) }
 	if brokenHash { shash = strings.Repeat("0", 64) }
@@ -85,7 +85,7 @@ func TestR6SQLLabAllowsOnlyExactApprovedLoopback(t *testing.T) {
 func TestR6SQLLabAttestedRepeatableSQLiteComparison(t *testing.T) {
 	server := r6FixtureTestServer(t, false, false)
 	defer server.Close()
-	lab := filepath.Join("..", "..", "lab")
+	lab := filepath.Join("..", "..", "internal", "testfixtures", "assessment-lab")
 	ev, err := runR6SQLLab(context.Background(), server.URL+"/", lab, 2*time.Second)
 	if err != nil { t.Fatal(err) }
 	if ev.Status != "confirmed_bounded_sql_query_effect" || !ev.SourceAttested || !ev.InvalidInputBlocked || ev.Requests != 15 || ev.RepeatCount != 2 {
@@ -98,7 +98,7 @@ func TestR6SQLLabAttestedRepeatableSQLiteComparison(t *testing.T) {
 func TestR6SQLLabRejectsCounterfeitSecureControl(t *testing.T) {
 	server := r6FixtureTestServer(t, true, false)
 	defer server.Close()
-	ev, err := runR6SQLLab(context.Background(), server.URL+"/", filepath.Join("..", "..", "lab"), time.Second)
+	ev, err := runR6SQLLab(context.Background(), server.URL+"/", filepath.Join("..", "..", "internal", "testfixtures", "assessment-lab"), time.Second)
 	if err == nil || ev.Status != "inconclusive" || ev.Exploitability != "not_established" {
 		t.Fatalf("secure control failure incorrectly confirmed: %+v, %v", ev, err)
 	}
@@ -107,7 +107,7 @@ func TestR6SQLLabRejectsCounterfeitSecureControl(t *testing.T) {
 func TestR6SQLLabRejectsUnattestedServerSource(t *testing.T) {
 	server := r6FixtureTestServer(t, false, true)
 	defer server.Close()
-	ev, err := runR6SQLLab(context.Background(), server.URL+"/", filepath.Join("..", "..", "lab"), time.Second)
+	ev, err := runR6SQLLab(context.Background(), server.URL+"/", filepath.Join("..", "..", "internal", "testfixtures", "assessment-lab"), time.Second)
 	if err == nil || ev.Status != "inconclusive" || ev.SourceAttested {
 		t.Fatalf("server/source mismatch incorrectly accepted: %+v, %v", ev, err)
 	}
@@ -121,7 +121,7 @@ func TestR6SQLLabRejectsUnattestedServerSource(t *testing.T) {
 }
 
 func TestR6SQLFixtureDigestsAreSHA256(t *testing.T) {
-	vhash, shash, err := r6FixtureSourceContract(filepath.Join("..", "..", "lab"))
+	vhash, shash, err := r6FixtureSourceContract(filepath.Join("..", "..", "internal", "testfixtures", "assessment-lab"))
 	if err != nil { t.Fatal(err) }
 	for _, hash := range []string{vhash, shash} {
 		if len(hash) != sha256.Size*2 { t.Fatalf("invalid sha256: %s", hash) }

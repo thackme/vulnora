@@ -10,7 +10,7 @@ import (
 )
 
 func TestV042MappedProfile(t *testing.T) {
-	p, err := Load("../../profiles/php-lab-mapped-get.json")
+	p, err := Load("testdata/php-lab-mapped-get.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -37,7 +37,7 @@ func TestV042MappedProfile(t *testing.T) {
 	}
 }
 func TestV042MappedInvalidConfidenceFailsClosed(t *testing.T) {
-	b, err := os.ReadFile("../../profiles/php-lab-mapped-get.json")
+	b, err := os.ReadFile("testdata/php-lab-mapped-get.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -46,7 +46,7 @@ func TestV042MappedInvalidConfidenceFailsClosed(t *testing.T) {
 		t.Fatal(err)
 	}
 	m.Checks[0].Discovery.Confidence = "confirmed"
-	dst := filepath.Join("../../profiles", "v042-invalid-tmp.json")
+	dst := filepath.Join("testdata", "v042-invalid-tmp.json")
 	defer os.Remove(dst)
 	data, _ := json.Marshal(m)
 	if err := os.WriteFile(dst, data, 0600); err != nil {

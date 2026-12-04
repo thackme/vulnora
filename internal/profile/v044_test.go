@@ -14,10 +14,10 @@ import (
 func TestV044UnifiedThreeCategoryCoverage(t *testing.T) {
 	for _, secure := range []bool{false, true} {
 		group := "verification"
-		filename := "../../profiles/php-lab-unified-verification.json"
+		filename := "testdata/php-lab-unified-verification.json"
 		if secure {
 			group = "verification-secure"
-			filename = "../../profiles/php-lab-unified-verification-secure.json"
+			filename = "testdata/php-lab-unified-verification-secure.json"
 		}
 		p, err := Load(filename)
 		if err != nil {
