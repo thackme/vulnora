@@ -202,11 +202,13 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 		case "down", "\x1b[B", "j":
 			selected = (selected + 1) % len(entries)
 		case "enter", "":
+            if m.keys { fmt.Fprintln(m.out) }
 			return selected + 1, nil
 		case "esc", "\x1b", "0", "q":
 			return 0, nil
 		default:
 			if n, e := strconv.Atoi(key); e == nil && n >= 1 && n <= len(entries) {
+                if m.keys { fmt.Fprintln(m.out) }
 				return n, nil
 			}
 			fmt.Fprintln(m.out, "Invalid selection.")
