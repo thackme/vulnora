@@ -138,12 +138,14 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
     strong := func(s string) string {return color(s,"1;37")}
     rule := strings.Repeat("-",width)
     home := banner != ""
-    // One unambiguous brand heading. The existing rotating banners supply
-    // a different short launch tagline; they are not printed as bulky ASCII art.
+    // Home gets one centered, rotating ASCII identity. All other menus
+    // keep a compact header and leave the terminal area for actual work.
     if home {
-        tag := cliThemeTagline(banner)
-        fmt.Fprintf(out,"%s  %s\n", cyan("VULNORA"), dim("PHP SECURITY ASSESSMENT"))
-        fmt.Fprintln(out,dim(cliThemeClip(tag,width)))
+        viewport:=cliDetectedTerminalWidth()
+        if viewport<=0 {viewport=width}
+        fmt.Fprintln(out)
+        cliRenderCenteredWordmark(out,banner,viewport,colored)
+        fmt.Fprintln(out)
     } else {
         fmt.Fprintln(out,cyan("VULNORA")+"  "+dim("SECURITY ASSESSMENT"))
     }
