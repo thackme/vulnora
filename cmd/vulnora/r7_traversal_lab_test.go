@@ -52,7 +52,7 @@ func TestR7TraversalLabRequiresExactApprovedOrigin(t *testing.T) {
 
 func r7FixtureTestServer(t *testing.T, breakSecure, breakHash, breakMissing bool) *httptest.Server {
 	t.Helper()
-	contract, err := r7FixtureSourceContract(filepath.Join("..", "..", "lab"))
+	contract, err := r7FixtureSourceContract(filepath.Join("..", "..", "internal", "testfixtures", "assessment-lab"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -116,7 +116,7 @@ func r7FixtureTestServer(t *testing.T, breakSecure, breakHash, breakMissing bool
 func TestR7TraversalLabAttestedRepeatedControls(t *testing.T) {
 	server := r7FixtureTestServer(t, false, false, false)
 	defer server.Close()
-	ev, err := runR7TraversalLab(context.Background(), server.URL+"/", filepath.Join("..", "..", "lab"), time.Second)
+	ev, err := runR7TraversalLab(context.Background(), server.URL+"/", filepath.Join("..", "..", "internal", "testfixtures", "assessment-lab"), time.Second)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -140,7 +140,7 @@ func TestR7TraversalLabFailsClosedOnSpoofedSourceAndControls(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			server := r7FixtureTestServer(t, tc.secure, tc.hash, tc.missing)
 			defer server.Close()
-			ev, err := runR7TraversalLab(context.Background(), server.URL+"/", filepath.Join("..", "..", "lab"), time.Second)
+			ev, err := runR7TraversalLab(context.Background(), server.URL+"/", filepath.Join("..", "..", "internal", "testfixtures", "assessment-lab"), time.Second)
 			if err == nil || ev.Status != "inconclusive" || ev.Exploitability != "not_established" || ev.OutsideRootReadVerified {
 				t.Fatalf("R7 incorrectly confirmed failed controls: %+v, err=%v", ev, err)
 			}
@@ -152,7 +152,7 @@ func TestR7TraversalLabFailsClosedOnSpoofedSourceAndControls(t *testing.T) {
 }
 
 func TestR7MainLabSourceContract(t *testing.T) {
-    contract, err := r7FixtureSourceContract8080(filepath.Join("..", "..", "lab"))
+    contract, err := r7FixtureSourceContract8080(filepath.Join("..", "..", "internal", "testfixtures", "assessment-lab"))
     if err != nil { t.Fatal(err) }
     for name, digest := range map[string]string{
         "vulnerable": contract.VulnerableSHA256,
@@ -191,7 +191,7 @@ func TestR7TraversalLabRejectsUnapprovedLocalFixture(t *testing.T) {
 }
 
 func TestR7MainLabContractDoesNotRequireOutsideFileInInstallRoot(t *testing.T) {
-    source := filepath.Join("..", "..", "lab")
+    source := filepath.Join("..", "..", "internal", "testfixtures", "assessment-lab")
     // Construct an isolated, read-only-style installation containing only
     // the inside fixture files, never a sibling outside-root proof.
     root := t.TempDir()

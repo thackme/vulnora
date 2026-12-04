@@ -21,7 +21,7 @@ func TestValidateAllowsAuthorizedLoopbackAnyPort(t *testing.T) {
 func TestEmbeddedR6SourceContractForInstalledScanner(t *testing.T) {
     embeddedV, embeddedS, err := SourceContract("")
     if err != nil { t.Fatal(err) }
-    sourceV, sourceS, err := SourceContract(filepath.Join("..", "..", "lab"))
+    sourceV, sourceS, err := SourceContract(filepath.Join("..", "testfixtures", "assessment-lab"))
     if err != nil { t.Fatal(err) }
     if embeddedV != sourceV || embeddedS != sourceS {
         t.Fatalf("embedded R6 contract does not match tracked lab sources")
