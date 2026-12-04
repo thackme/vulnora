@@ -76,6 +76,22 @@ func interactiveLoopback(target string) bool {
  u,err:=url.Parse(target);if err!=nil{return false}
  ip:=net.ParseIP(u.Hostname());return ip!=nil&&ip.IsLoopback()
 }
+// Match scanner.Run active-request tiers without relaxing engine safeguards.
+func interactiveActiveLimit(target string) int {
+ u,err:=url.Parse(target)
+ if err!=nil||u==nil||u.Scheme!="http" {return 20}
+ ip:=net.ParseIP(u.Hostname())
+ if ip==nil||ip.To4()==nil {return 20}
+ if ip.IsLoopback() {return 90}
+ if ip.IsPrivate() {return 80}
+ return 20
+}
+func interactiveBoundedLimits(target string, limits interactiveLimits) (interactiveLimits,bool) {
+ max:=interactiveActiveLimit(target)
+ if limits.Active>max {limits.Active=max;return limits,true}
+ return limits,false
+}
+
 func interactivePrivateHTTP(target string) bool {
  u,err:=url.Parse(target);if err!=nil{return false}
  ip:=net.ParseIP(u.Hostname());return u.Scheme=="http"&&ip!=nil&&ip.To4()!=nil&&(ip.IsPrivate()||ip.IsLoopback())
@@ -165,6 +181,13 @@ func (m *cliMenu) interactiveScan(mode int) error {
   if err!=nil||auth==0{return err}
  }
  limits,err:=m.interactiveProfile(auth,interactiveLoopback(target));if err!=nil{return err}
+ requestedActive:=limits.Active
+ var adjusted bool
+ limits,adjusted=interactiveBoundedLimits(target,limits)
+ if adjusted {
+  fmt.Fprintf(m.out,"Scan safety: active-request limit reduced from %d to %d for this target. Higher limits are only allowed for explicitly authorized private IPv4 HTTP labs.\n",requestedActive,limits.Active)
+ }
+
  flags:=[]string{}
  env:=[]string{}
  if mode!=3 {
@@ -199,6 +222,22 @@ func (m *cliMenu) interactiveScan(mode int) error {
  cliRenderScanLaunch(m.out,target,[]string{"","Full Automatic","Vulnerability-Based","Passive"}[mode],categoriesLabel,output,limits)
  return m.interactiveRun(args,env,output)
 }
+// Surface scanner configuration errors, not arbitrary subprocess output
+// that may contain URLs, query values, credentials or response bodies.
+func interactiveScanError(stderr string) string {
+ for _,line:=range strings.Split(stderr,"\n") {
+  line=strings.TrimSpace(line)
+  if !strings.HasPrefix(line,"Error: ") {continue}
+  msg:=strings.TrimPrefix(line,"Error: ")
+  low:=strings.ToLower(msg)
+  if strings.ContainsAny(msg,"?@")||strings.Contains(low,"cookie")||strings.Contains(low,"password")||
+   strings.Contains(low,"token")||strings.Contains(low,"secret")||strings.Contains(low,"credential") {return ""}
+  if len([]rune(msg))>300 {return ""}
+  return cliSafeLabel(msg)
+ }
+ return ""
+}
+
 func (m *cliMenu) interactiveRun(args,env []string,output string) error {
  exe,err:=os.Executable();if err!=nil{return err}
  cmd:=exec.Command(exe,args...);cmd.Env=append(os.Environ(),env...);cmd.Stdin=os.Stdin
@@ -206,7 +245,11 @@ func (m *cliMenu) interactiveRun(args,env []string,output string) error {
  cmd.Stdout=io.Discard;cmd.Stderr=&diagnostics
  if err=cmd.Run();err!=nil{
   fmt.Fprintln(m.out,"Scan failed; no results screen will be generated.")
-  if diagnostics.Len()>0{fmt.Fprintln(m.out,"Scan engine reported an error; check target and prerequisites.")}
+  if msg:=interactiveScanError(diagnostics.String());msg!="" {
+   fmt.Fprintln(m.out,"Reason:",msg)
+  } else {
+   fmt.Fprintln(m.out,"Scan engine exited without a safe diagnostic. Check the target and prerequisites.")
+  }
   return err
  }
  report,err:=cliLoadScanSummary(output);if err!=nil{return fmt.Errorf("cannot read generated scan JSON: %w",err)}
