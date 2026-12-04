@@ -67,10 +67,10 @@ func TestCLIRotatingWordmarkPreservesSeparateLines(t *testing.T) {
     cliRenderThemedMenu(&out, "VULNORA - MAIN MENU",
         []string{"Full Automatic Scan"}, 0, banner, "C:/Reports")
     result := out.String()
-    if !strings.Contains(result, "PHP vulnerability assessment\n") {
+    if !strings.Contains(result, "EVIDENCE  /  WORKFLOWS  /  RESULTS\n") {
         t.Fatalf("rotating tagline missing: %q", result)
     }
-    if strings.Contains(result, "VULNORA  //  SECURITY") || strings.Contains(result, "EVIDENCE  /  WORKFLOWS") {
+    if strings.Contains(result, "VULNORA  //  SECURITY") || strings.Contains(result, "PHP vulnerability assessment") {
         t.Fatal("bulky legacy wordmark still printed")
     }
     for _, line := range strings.Split(result, "\n") {
