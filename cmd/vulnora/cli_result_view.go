@@ -186,7 +186,9 @@ func (m *cliMenu) scanResultsMenu(path string, report cliScanSummary) error {
     for {
         // Print actionable results *before* the menu; avoid repainting them
         // away when returning from a scan.
-        fmt.Fprintln(m.out,"\n  Scan complete. Review your findings or open the full HTML report.")
+        if !m.keys && strings.EqualFold(report.Status,"completed") {
+            fmt.Fprintln(m.out,"\n  Assessment complete. Review the findings or open the HTML report.")
+        }
         n,err:=m.menu("SCAN RESULTS — NEXT ACTION",[]string{
             "View structured findings (severity, status, CWE, OWASP, URL)",
             "View observations",
@@ -212,8 +214,10 @@ func (m *cliMenu) scanResultsMenu(path string, report cliScanSummary) error {
         // For keyboard-driven menus, wait for a fresh key before clearing
         // the result screen. In scripted tests, continuation is line-based.
         if n>=1&&n<=5 {
-            _,e:=m.line("Press Enter to continue: ")
-            if e!=nil {return e}
+            if m.keys {m.pauseOutput()} else {
+                _,e:=m.line("Press Enter to continue: ")
+                if e!=nil {return e}
+            }
         }
     }
 }
