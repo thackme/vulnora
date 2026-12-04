@@ -176,8 +176,9 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
             if i<len(detailLines) {note=detailLines[i]}
             menuText:=cliThemeClip(item,left)
             noteText:=cliThemeClip(note,right)
-            if i==selected {menuText=cyan(menuText)}
-            fmt.Fprintln(out,cliThemeColumns(menuText,noteText,left,right))
+            row:=cliThemeColumns(menuText,noteText,left,right)
+            if i==selected {row=cyan(row[:left])+row[left:]}
+            fmt.Fprintln(out,row)
         }
     } else {
         fmt.Fprintln(out,dim("NAVIGATION"))
@@ -194,8 +195,7 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
     fmt.Fprintln(out,dim("[Up/Down] Navigate  [Enter] Select  [Esc] Back  [0] Exit"))
 }
 
-// cliThemeColumns pads the raw text *before* styling is applied. ANSI control
-// sequences do not count toward column width.
+// cliThemeColumns aligns raw text before any ANSI styling is applied.
 func cliThemeColumns(a,b string,left,right int) string {
     pad:=func(v string,w int) string {
         v=cliThemeClip(v,w)
