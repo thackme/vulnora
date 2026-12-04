@@ -39,7 +39,7 @@ func cliRenderWideResults(out io.Writer,report cliScanSummary,choices []string,s
     dim:=func(s string)string{return paint(s,"90")}
     warning:=func(s string)string{return paint(s,"1;33")}
     rule:=strings.Repeat("-",width)
-    left:=(width-3)*2/3
+    left:=(width-3)/2
     right:=width-3-left
     fmt.Fprintln(out,cyan("VULNORA")+"  "+dim("SECURITY ASSESSMENT  /  RESULTS"))
     fmt.Fprintln(out,dim(rule))
