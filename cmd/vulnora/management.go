@@ -187,16 +187,6 @@ func managementDoctor(full bool) error {
     missing=true
    }
   }
-  // The intentionally vulnerable lab is now an optional standalone ZIP.
-  // An explicitly configured external lab path must still be valid.
-  labPath:=strings.TrimSpace(os.Getenv("VULNORA_LAB_DIR"))
-  labExplicit:=labPath!=""
-  if !labExplicit {labPath=installedAsset("lab")}
-  if info,err:=os.Stat(labPath);err!=nil||!info.IsDir() {
-   if labExplicit {fmt.Println("[MISSING] configured VULNORA_LAB_DIR:",labPath);missing=true
-   }else{fmt.Println("[INFO] optional standalone PHP lab not installed; download the separate lab ZIP")}
-  }else{fmt.Println("[OK] optional PHP lab:",labPath)}
-
  }
  if missing {
   if runtime.GOOS=="linux" {
