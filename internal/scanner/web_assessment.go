@@ -4,7 +4,6 @@ package scanner
 // already-fetched pages only: they do not guess administrative URLs, submit
 // forms, or change server state. Observations are not exploitability proofs.
 import (
-    "net/http"
     "net/url"
     "regexp"
     "strings"
