@@ -31,21 +31,9 @@ vulnora scan -u http://127.0.0.1:8080/ -scope path -active -authorize-lab -max-p
 
 The scan writes its raw JSON and companion summary JSON, Markdown and HTML reports.
 
-## Developer-only PHP fixtures
+## Testing without a bundled vulnerable lab
 
-The repository retains `lab/` and maintenance helpers under `lab-tools/` because regression tests and R6/R7 source attestations depend on these trusted fixture sources. These files are **not shipped in installed scanner packages**, and the repository no longer publishes a standalone lab ZIP.
-
-Run the deliberately vulnerable PHP fixtures only on a private, authorized loopback interface:
-
-```powershell
-& "C:\php\php.exe" -S 127.0.0.1:8080 -t .\lab
-```
-
-On Linux: `php -S 127.0.0.1:8080 -t lab`.
-
-For source-attested local fixture checks with an externally extracted lab, `VULNORA_LAB_DIR` may point to the trusted fixture directory. Ordinary scanning needs no lab path.
-
-For controlled demonstration steps, see [MENTOR_DEMO_GUIDE.md](MENTOR_DEMO_GUIDE.md).
+The production repository and installers do not include the former standalone PHP training lab. Automated Go tests use narrowly scoped test fixtures under `internal/testfixtures/`. For separate authorized laboratory demonstrations, supply your own isolated environment; scan authorization and request-budget controls remain mandatory.
 
 ## Release
 

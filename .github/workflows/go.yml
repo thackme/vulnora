@@ -40,7 +40,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - name: Test PHP fixture startup on Windows release runner
+      - name: Test isolated PHP acceptance fixture on Windows release runner
         shell: pwsh
         run: |
           if (!(Get-Command php -ErrorAction SilentlyContinue)) { throw 'Windows CI runner must provide PHP CLI for fixture coverage' }

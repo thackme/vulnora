@@ -1,0 +1,11 @@
+{
+  "id": "php-lab-vulnerabilities",
+  "name": "Controlled PHP Lab: Vulnerability Verification",
+  "description": "Controlled known-fixture tests for loose comparison, deserialization and boolean SQL injection. No generic target inference. Requires active opt-in.",
+  "allowed_hosts": ["127.0.0.1", "localhost", "[::1]"],
+  "checks": [
+    {"directory": "../../../examples/php-loose-comparison", "workflow_id": "php-controlled-loose-comparison-vulnerable", "mode": "active"},
+    {"directory": "../../../examples/php-deserialization", "workflow_id": "php-controlled-deserialization-vulnerable", "mode": "active"},
+    {"directory": "../../../examples/php-sql-boolean", "workflow_id": "php-controlled-sql-boolean-vulnerable", "mode": "active"}
+  ]
+}
