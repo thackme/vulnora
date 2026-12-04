@@ -848,7 +848,13 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			}
 		}
 		for _, m := range modules {
-			report.Findings = append(report.Findings, m.Check(r)...)
+			for _, finding := range m.Check(r) {
+				if finding.Kind == "observation" {
+					report.Observations = append(report.Observations, finding)
+				} else {
+					report.Findings = append(report.Findings, finding)
+				}
+			}
 		}
 		report.Findings = append(report.Findings, verifyPHPInfo(r)...)
 		fingerprint(r, tech)
