@@ -586,8 +586,9 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	}
 	if credentialLogin {
 		ip := net.ParseIP(target.Hostname())
-		if !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" || target.Scheme != "http" || target.EscapedPath() != "/mutillidae/" || ip == nil || ip.To4() == nil || (!ip.IsPrivate() && !ip.IsLoopback()) {
-			return Report{}, errors.New("credential login requires explicit authorization, active mode and exact private HTTP /mutillidae/ root")
+		privateHTTP := target.Scheme == "http" && ip != nil && ip.To4() != nil && (ip.IsPrivate() || ip.IsLoopback())
+		if !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" || target.EscapedPath() != "/mutillidae/" || target.User != nil || target.RawQuery != "" || target.Fragment != "" || !(target.Scheme == "https" || privateHTTP) {
+			return Report{}, errors.New("Mutillidae credential login requires an authorized /mutillidae/ root with HTTPS or private IPv4 HTTP")
 		}
 		if cfg.Cookie != "" || cfg.SessionCookieEnv != "" || cfg.MaxRequests < 4 {
 			return Report{}, errors.New("credential login requires a finite budget of at least four requests and no supplied cookie")
