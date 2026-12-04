@@ -108,6 +108,26 @@ func cliPrintResultHighlights(out io.Writer, data cliScanSummary) {
     fmt.Fprintln(out,"")
 }
 
+// Present one finding at a time in plain language, without conflating
+// "confirmed finding" with unrestricted exploitability.
+func cliFindingStatusLabel(status string) string {
+    switch strings.ToLower(strings.TrimSpace(status)) {
+    case "confirmed": return "Confirmed by available evidence"
+    case "potential": return "Potential - further verification needed"
+    case "inconclusive": return "Inconclusive - evidence insufficient"
+    case "negative": return "Not reproduced in this assessment"
+    default: return cliSafeLabel(status)
+    }
+}
+
+func cliExploitabilityLabel(status string) string {
+    switch strings.ToLower(strings.TrimSpace(status)) {
+    case "bounded_effect_verified": return "Controlled effect verified (limited test)"
+    case "", "-", "not_assessed", "unknown": return "Not established"
+    default: return cliSafeLabel(strings.ReplaceAll(status, "_", " "))
+    }
+}
+
 func cliPrintStructuredFindings(out io.Writer, data cliScanSummary, observations bool) {
     findings:=append([]cliFinding(nil),data.Findings...)
     title:="FINDINGS"
@@ -118,18 +138,26 @@ func cliPrintStructuredFindings(out io.Writer, data cliScanSummary, observations
         b,ok:=rank[strings.ToLower(findings[j].Severity)];if !ok {b=5}
         return a<b
     })
-    fmt.Fprintf(out,"\n  ── %s (%d) ──\n",title,len(findings))
+    fmt.Fprintf(out,"\n  %s (%d)\n",title,len(findings))
     if len(findings)==0 {fmt.Fprintln(out,"  None recorded.");return}
+    fmt.Fprintln(out,"  ------------------------------------------------------------")
     for i,f:=range findings {
-        fmt.Fprintf(out,"  %02d  [%s] %s\n",i+1,strings.ToUpper(cliSafeLabel(f.Severity)),cliSafeLabel(f.Name))
-        fmt.Fprintf(out,"      Status: %s   Rule: %s\n",cliSafeLabel(f.Status),cliSafeLabel(f.RuleID))
-        fmt.Fprintf(out,"      CWE: %s   OWASP: %s   Exploitability: %s\n",
-            cliSafeLabel(f.CWE),cliSafeLabel(f.OWASP),cliSafeLabel(f.Exploitability))
-        if f.CVSS!=nil {fmt.Fprintf(out,"      CVSS %s: %.1f (source-rated)\n",cliSafeLabel(f.CVSS.Version),f.CVSS.Score)}
-        fmt.Fprintf(out,"      Location: %s\n",cliSafeFindingURL(f.URL))
-        if f.Parameter!=""{fmt.Fprintf(out,"      Parameter: %s\n",cliSafeLabel(f.Parameter))}
+        fmt.Fprintf(out,"\n  %02d. %s\n",i+1,cliSafeLabel(f.Name))
+        fmt.Fprintf(out,"      Severity        %s\n",strings.ToUpper(cliSafeLabel(f.Severity)))
+        fmt.Fprintf(out,"      Evidence        %s\n",cliFindingStatusLabel(f.Status))
+        fmt.Fprintf(out,"      Affected URL    %s\n",cliSafeFindingURL(f.URL))
+        if f.Parameter!=""{fmt.Fprintf(out,"      Input parameter %s\n",cliSafeLabel(f.Parameter))}
+        fmt.Fprintf(out,"      Exploitability  %s\n",cliExploitabilityLabel(f.Exploitability))
+        if f.CVSS!=nil {
+            fmt.Fprintf(out,"      CVSS %s         %.1f (source-rated, not target-specific)\n",cliSafeLabel(f.CVSS.Version),f.CVSS.Score)
+        } else {
+            fmt.Fprintln(out,"      CVSS            Not scored")
+        }
+        fmt.Fprintf(out,"      Classification  CWE: %s  |  OWASP: %s\n",cliSafeLabel(f.CWE),cliSafeLabel(f.OWASP))
+        fmt.Fprintf(out,"      Detection rule  %s\n",cliSafeLabel(f.RuleID))
+        if i<len(findings)-1 {fmt.Fprintln(out,"  ------------------------------------------------------------")}
     }
-    fmt.Fprintln(out,"  Full evidence, remediation and CVSS details: HTML report.")
+    fmt.Fprintln(out,"\n  For supporting evidence and remediation, open the HTML report.")
 }
 
 func cliDerivedHTMLPath(jsonPath string) string {
