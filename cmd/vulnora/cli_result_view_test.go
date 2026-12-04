@@ -107,3 +107,29 @@ func TestCLILoadScanSummaryRejectsNonScanAndHTMLFilePaths(t *testing.T) {
         t.Fatalf("wrong HTML path %q",got)
     }
 }
+
+func TestCLIStructuredFindingsUseHumanReadableLabels(t *testing.T) {
+    t.Setenv("NO_COLOR", "")
+    var out bytes.Buffer
+    report:=cliScanSummary{Findings:[]cliFinding{
+        {Name:"Controlled local file inclusion",Severity:"medium",Status:"confirmed",
+            RuleID:"fi-canary",CWE:"CWE-98",OWASP:"A05:2025 Injection",
+            URL:"http://127.0.0.1:8080/r1-fi-positive.php?token=secret",
+            Parameter:"page"},
+        {Name:"PHP technology disclosure",Severity:"info",Status:"potential",
+            RuleID:"php-version-header",Exploitability:"bounded_effect_verified"},
+    }}
+    cliPrintStructuredFindings(&out,report,false)
+    got:=out.String()
+    for _,want:=range []string{
+        "01. Controlled local file inclusion","Severity        MEDIUM",
+        "Evidence        Confirmed by available evidence",
+        "Exploitability  Not established","Input parameter page",
+        "Classification  CWE: CWE-98","Detection rule  fi-canary",
+        "Evidence        Potential - further verification needed",
+        "Controlled effect verified (limited test)","For supporting evidence and remediation",
+    }{
+        if !strings.Contains(got,want){t.Errorf("missing %q in findings screen: %s",want,got)}
+    }
+    if strings.Contains(got,"token=secret"){t.Fatal("finding URL leaked query parameters")}
+}
