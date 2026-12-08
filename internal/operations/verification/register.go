@@ -22,6 +22,7 @@ func Register(reg contract.Registry) {
 	reg["verify.php_sql_boolean"] = PHPSQLBooleanProof
 	reg["verify.sql_semantic_controls"] = SQLSemanticControls
 	reg["verify.sql_boolean_get"] = GenericSQLGet
+	reg["verify.sql_error_get"] = GenericSQLErrorGet
 	reg["verify.sql_boolean_post"] = GenericSQLPost
 	reg["verify.html_marker"] = HTMLMarker
 	reg["verify.php_loose_comparison"] = PHPLooseComparison
