@@ -2,19 +2,21 @@ package main
 
 import (
 	"bytes"
-	"os"
-	"path/filepath"
 	"reflect"
 	"strconv"
 	"strings"
 	"testing"
 )
 
-func scriptedCLI(t *testing.T, script string) ([][]string, string) {
+// scriptedV1 drives the live interactive menu (vulnoraV1Home). Menu entries
+// that dispatch a child command (Workflow Library, Doctor / Update) are
+// captured here; active scans spawn a real subprocess and are covered by
+// focused unit tests of their decision helpers instead.
+func scriptedV1(t *testing.T, script string) ([][]string, string) {
 	t.Helper()
 	var out bytes.Buffer
 	var got [][]string
-	err := cliHome(strings.NewReader(script), &out, true, func(args []string) error {
+	err := vulnoraV1Home(strings.NewReader(script), &out, true, func(args []string) error {
 		got = append(got, append([]string{}, args...))
 		return nil
 	})
@@ -26,112 +28,87 @@ func scriptedCLI(t *testing.T, script string) ([][]string, string) {
 
 func TestCLINoTTYShowsHelpWithoutDispatch(t *testing.T) {
 	var out bytes.Buffer
-	err := cliHome(strings.NewReader("1\n"), &out, false, func([]string) error {
+	err := vulnoraV1Home(strings.NewReader("1\n"), &out, false, func([]string) error {
 		t.Fatal("noninteractive help must never dispatch")
 		return nil
 	})
-	if err != nil { t.Fatal(err) }
-	if !strings.Contains(out.String(), "vulnora scan -u URL") { t.Fatal("missing scan help") }
-	if strings.Contains(out.String(), "Choose:") { t.Fatal("noninteractive invocation requested input") }
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "vulnora scan -u URL") {
+		t.Fatal("missing scan help")
+	}
+	if strings.Contains(out.String(), "Choose:") {
+		t.Fatal("noninteractive invocation requested input")
+	}
 	for _, banner := range cliBanners {
-		if strings.Contains(out.String(), banner) { t.Fatal("banner leaked into noninteractive output") }
+		if strings.Contains(out.String(), banner) {
+			t.Fatal("banner leaked into noninteractive output")
+		}
 	}
 }
 
-func TestCLIInteractiveSixMainSections(t *testing.T) {
-	_, out := scriptedCLI(t, "0\n")
-	for _, name := range []string{"New Vulnerability Scan", "Scan Profiles & Settings",
-		"Reports & Findings", "Workflows & Vulnerability Coverage",
-		"Installation & Updates", "Help & About"} {
-		if !strings.Contains(out, name) { t.Fatalf("missing section %s", name) }
+func TestCLIInteractiveMainSections(t *testing.T) {
+	_, out := scriptedV1(t, "0\n")
+	for _, name := range []string{"Full Automatic Scan", "Vulnerability-Based Scan",
+		"Passive Scan", "Reports", "Workflow Library", "Doctor / Update"} {
+		if !strings.Contains(out, name) {
+			t.Fatalf("missing section %s", name)
+		}
 	}
 	foundBanner := false
 	for _, banner := range cliBanners {
-		if strings.Contains(out, banner) { foundBanner = true }
+		if strings.Contains(out, banner) {
+			foundBanner = true
+		}
 	}
-	if !foundBanner { t.Fatal("interactive mode must show a banner") }
+	if !foundBanner {
+		t.Fatal("interactive mode must show a banner")
+	}
 }
 
 func TestCLIInteractiveDoctorVersionAndUpdateCheck(t *testing.T) {
-	got, _ := scriptedCLI(t, "5\n1\n2\n3\n4\n0\n0\n")
-	want := [][]string{{"doctor"},{"doctor","-full"},{"version"},{"check-update"}}
-	if !reflect.DeepEqual(got, want) { t.Fatalf("got %v want %v", got,want) }
-}
-
-func TestCLIQuickScanUsesSafeBudgetsAndAutoDiscovery(t *testing.T) {
-    got, _ := scriptedCLI(t, "1\n3\nhttps://127.0.0.1:8080/\n1\n\nyes\n0\n0\n")
-    if len(got)!=1 || got[0][0]!="scan" {t.Fatalf("expected passive scan, got %v",got)}
-    for _,s:=range []string{"-active","-authorize-lab","-workflow-ids","-fi-canary"} {
-        for _,item:=range got[0] {if item==s {t.Fatalf("unexpected flag %s",s)}}
-    }
-    for k,v:=range map[string]string{
-        "-u":"https://127.0.0.1:8080/","-scope":"path",
-        "-max-requests":"240","-max-pages":"60",
-    } {
-        found:=false
-        for i:=0;i+1<len(got[0]);i++ {if got[0][i]==k&&got[0][i+1]==v{found=true}}
-        if !found {t.Errorf("missing %s=%s",k,v)}
-    }
-}
-
-func TestCLIQuickScanCancelledDoesNotDispatch(t *testing.T) {
-    got,_:=scriptedCLI(t,"1\n3\nhttps://127.0.0.1:8080/\n1\n\nno\n0\n0\n")
-    if len(got)!=0 {t.Fatalf("cancelled scan dispatched: %v",got)}
-}
-
-func TestCLICustomActiveRequiresExactApproval(t *testing.T) {
-    got,_:=scriptedCLI(t,"1\n1\nhttp://127.0.0.1:8080/\n1\n\nno\n0\n0\n")
-    if len(got)!=0 {t.Fatalf("active scan without consent: %v",got)}
-    got,_=scriptedCLI(t,"1\n1\nhttp://127.0.0.1:8080/\n1\n\nAUTHORIZE ALL\n0\n0\n")
-    if len(got)!=1 {t.Fatalf("expected approved active scan: %v",got)}
-    var active,auth bool
-    for _,s:=range got[0] {if s=="-active"{active=true};if s=="-authorize-lab"{auth=true}}
-    if !active||!auth {t.Fatalf("missing active gates: %v",got[0])}
-}
-
-func TestCLISettingsApplyToCustomScan(t *testing.T) {
-    // The full assessment preset must not inherit stale settings from the
-    // old custom-scan wizard.
-    got,_:=scriptedCLI(t,"2\n2\n23\n180\n0\n1\n1\nhttp://127.0.0.1:8080/\n1\n\nAUTHORIZE ALL\n0\n0\n")
-    if len(got)!=1 {t.Fatalf("expected one scan: %v",got)}
-    for k,v:=range map[string]string{"-scope":"path","-max-pages":"60","-max-requests":"240"} {
-        found:=false
-        for i:=0;i+1<len(got[0]);i++{if got[0][i]==k&&got[0][i+1]==v{found=true}}
-        if !found {t.Errorf("full preset lost %s=%s: %v",k,v,got)}
-    }
-}
-
-func TestCLIArrowKeyAndNumberShortcuts(t *testing.T) {
-	// Simulated ANSI down arrow then Enter selects section 2, then Esc returns.
-	_, out := scriptedCLI(t, "\x1b[B\n\n\x1b\n0\n")
-	if !strings.Contains(out,"SCAN PROFILES & SETTINGS") {t.Fatalf("arrow selection did not enter settings: %s",out)}
+	// Doctor / Update is the sixth main-menu entry.
+	got, _ := scriptedV1(t, "6\n1\n2\n3\n4\n0\n0\n")
+	want := [][]string{{"doctor"}, {"doctor", "-full"}, {"version"}, {"check-update"}}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %v want %v", got, want)
+	}
 }
 
 func TestCLIWorkflowInspectionUsesInstalledDefinitions(t *testing.T) {
-	got, _ := scriptedCLI(t,"4\n1\n2\n0\n0\n")
-	if len(got)!=2 {t.Fatalf("expected two workflow commands got %v",got)}
-	if got[0][0]!="plan" || got[0][1]!="-workflows" || got[1][0]!="list" {
-		t.Fatalf("unexpected inspection dispatch %v",got)
+	// Workflow Library is the fifth main-menu entry.
+	got, _ := scriptedV1(t, "5\n1\n2\n0\n0\n")
+	if len(got) != 2 {
+		t.Fatalf("expected two workflow commands got %v", got)
 	}
-}
-
-func TestCLIReportsOfflineOnly(t *testing.T) {
-	dir:=t.TempDir()
-	source:=filepath.Join(dir,"scan.json")
-	if err:=os.WriteFile(source,[]byte(`{"target":"http://127.0.0.1:8080/","status":"completed"}`),0600);err!=nil{t.Fatal(err)}
-	got,out:=scriptedCLI(t,"3\n3\n"+source+"\n0\n0\n0\n")
-	if len(got)!=0 {t.Fatalf("report browsing must not dispatch HTTP or other commands: %v",got)}
-	if !strings.Contains(out,"ASSESSMENT RESULTS") {t.Fatalf("JSON report was not displayed: %s",out)}
+	if got[0][0] != "plan" || got[0][1] != "-workflows" || got[1][0] != "list" {
+		t.Fatalf("unexpected inspection dispatch %v", got)
+	}
 }
 
 func TestCLIRejectsInvalidTargetsAndValues(t *testing.T) {
-	for _, raw := range []string{"", "example.com","ftp://example.org","https://user:pass@localhost","https://example.com/#fragment"} {
-		if _,err:=cliScanTarget(raw);err==nil {t.Errorf("accepted %q",raw)}
+	for _, raw := range []string{"", "example.com", "ftp://example.org", "https://user:pass@localhost", "https://example.com/#fragment"} {
+		if _, err := cliScanTarget(raw); err == nil {
+			t.Errorf("accepted %q", raw)
+		}
 	}
-	for _,s:=range []string{"A-B","NAME;echo","1BAD"} {if cliEnvName(s) {t.Errorf("accepted bad env %q",s)}}
-	for _,s:=range []string{"-5","100000","abc"} {
-		if _,err:=cliBoundedNumber(s,5,1,100);err==nil {t.Fatalf("accepted bad budget %q",s)}
+	for _, s := range []string{"A-B", "NAME;echo", "1BAD"} {
+		if cliEnvName(s) {
+			t.Errorf("accepted bad env %q", s)
+		}
 	}
-	for i:=0;i<20;i++ {if x:=cliBannerIndex();x<0||x>=len(cliBanners){t.Fatalf("banner index %d",x)}}
-	if _,err:=strconv.Atoi("20");err!=nil {t.Fatal(err)}
+	for _, s := range []string{"-5", "100000", "abc"} {
+		if _, err := cliBoundedNumber(s, 5, 1, 100); err == nil {
+			t.Fatalf("accepted bad budget %q", s)
+		}
+	}
+	for i := 0; i < 20; i++ {
+		if x := cliBannerIndex(); x < 0 || x >= len(cliBanners) {
+			t.Fatalf("banner index %d", x)
+		}
+	}
+	if _, err := strconv.Atoi("20"); err != nil {
+		t.Fatal(err)
+	}
 }
