@@ -1,0 +1,28 @@
+# Requests one fixed, well-known file. Reads only whether it is a Composer
+# manifest; the file content is not stored in the report.
+id: exposed-composer-lock
+kind: vulnerability
+name: Composer lock file publicly readable
+severity: low
+cwe: CWE-538
+owasp: A02:2025 Security Misconfiguration
+area: R9 Configuration exposure
+tags: php, composer, exposure
+references: https://getcomposer.org/doc/01-basic-usage.md
+description: composer.lock is served from the web root and lists every PHP package and exact version, which helps an attacker match known CVEs.
+remediation: Serve only the public/ directory, or deny access to composer.json and composer.lock in the web server configuration.
+steps:
+  - use: http.get
+    path: ./composer.lock
+    save_as: lock
+  - use: response.status_is
+    input: lock
+    status: 200
+    save_as: ok
+  - use: response.body_contains_all
+    input: lock
+    value: content-hash || packages
+    save_as: looks_like_lock
+result:
+  confirmed_when: ok && looks_like_lock
+  status: potential

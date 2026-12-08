@@ -1,0 +1,31 @@
+# Passive: one GET of the target page, then header checks. No test inputs.
+id: missing-security-headers
+kind: vulnerability
+name: Missing browser security headers
+severity: low
+cwe: CWE-693
+owasp: A02:2025 Security Misconfiguration
+area: R9 Configuration exposure
+tags: headers, passive
+references: https://owasp.org/www-project-secure-headers/
+description: The page is served without Content-Security-Policy or X-Frame-Options, so browsers get no protection against framing or injected script.
+remediation: Send Content-Security-Policy and X-Frame-Options (or CSP frame-ancestors) from the web server or PHP header().
+steps:
+  - use: http.get
+    path: ./
+    save_as: page
+  - use: response.header_exists
+    input: page
+    header: Content-Security-Policy
+    save_as: has_csp
+  - use: response.header_exists
+    input: page
+    header: X-Frame-Options
+    save_as: has_xfo
+  - use: response.status_in
+    input: page
+    value: 200,203
+    save_as: served
+result:
+  confirmed_when: served && !has_csp || served && !has_xfo
+  status: potential

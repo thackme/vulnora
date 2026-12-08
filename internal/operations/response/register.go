@@ -36,4 +36,9 @@ func Register(reg contract.Registry) {
 	reg["response.body_not_contains"] = BodyNotContains
 	reg["response.header_exists"] = HeaderExists
 	reg["response.content_type_is"] = ContentTypeIs
+	reg["response.body_regex"] = BodyRegex
+	reg["response.header_regex"] = HeaderRegex
+	reg["response.body_contains_any"] = BodyContainsAny
+	reg["response.body_contains_all"] = BodyContainsAll
+	reg["response.status_in"] = StatusIn
 }
