@@ -54,8 +54,8 @@ type Definition struct {
 	Area       string `json:"area,omitempty"`
 	References string `json:"references,omitempty"`
 	Tags       string `json:"tags,omitempty"`
-	Steps                     []Step `json:"steps"`
-	Result                    Result `json:"result"`
+	Steps      []Step `json:"steps"`
+	Result     Result `json:"result"`
 }
 
 // IsBoundedSQLPOST identifies the bounded SQL POST observation
@@ -80,7 +80,7 @@ func (d Definition) IsBoundedSQLGET() bool {
 		return false
 	}
 	for _, step := range d.Steps {
-		if step.Use == "verify.sql_boolean_get" {
+		if step.Use == "verify.sql_boolean_get" || step.Use == "verify.sql_error_get" {
 			return true
 		}
 	}
@@ -483,19 +483,19 @@ func (d Definition) Validate(reg Registry) error {
 				return errors.New("form surface requires a single read-only metadata observation step")
 			}
 		case "verify.r6_sqlite_lab":
-            // Definition selects a pre-registered Go operator. It cannot supply
-            // arbitrary URLs, SQL inputs, credentials or a proof classification.
-            if d.Kind != "vulnerability" || d.VulnerabilityID != "php.sql_injection_bounded_sqlite_lab" ||
-                d.ForEach != "" || d.Requires != "" || d.Provides != "" ||
-                len(d.Steps) != 1 || i != 0 || d.Result.Status != "confirmed" ||
-                d.Result.ConfirmedWhen != s.SaveAs || s.SaveAs != "verified" ||
-                s.Path != "" || s.Input != "" || s.Value != "" || s.Body != "" ||
-                s.Method != "" || s.AuthContext != "" || s.Parameter != "" ||
-                s.Header != "" || s.BodyInput != "" || s.Baseline != "" ||
-                s.ReferenceProof != "" || s.TestedProof != "" || s.ExpectedAccess != "" ||
-                s.DenyMarker != "" || s.Status != 0 || s.Seconds != 0 || s.Mode != "" {
-                return errors.New("R6 SQLite confirmation requires one fixed authorized lab operator")
-            }
+			// Definition selects a pre-registered Go operator. It cannot supply
+			// arbitrary URLs, SQL inputs, credentials or a proof classification.
+			if d.Kind != "vulnerability" || d.VulnerabilityID != "php.sql_injection_bounded_sqlite_lab" ||
+				d.ForEach != "" || d.Requires != "" || d.Provides != "" ||
+				len(d.Steps) != 1 || i != 0 || d.Result.Status != "confirmed" ||
+				d.Result.ConfirmedWhen != s.SaveAs || s.SaveAs != "verified" ||
+				s.Path != "" || s.Input != "" || s.Value != "" || s.Body != "" ||
+				s.Method != "" || s.AuthContext != "" || s.Parameter != "" ||
+				s.Header != "" || s.BodyInput != "" || s.Baseline != "" ||
+				s.ReferenceProof != "" || s.TestedProof != "" || s.ExpectedAccess != "" ||
+				s.DenyMarker != "" || s.Status != 0 || s.Seconds != 0 || s.Mode != "" {
+				return errors.New("R6 SQLite confirmation requires one fixed authorized lab operator")
+			}
 		case "verify.r2_session_progress":
 			// Fixed observation only; no user-supplied HTTP inputs or hidden workflow payloads.
 			if d.ID != "r2-session-upload-progress" || d.Kind != "observation" || d.VulnerabilityID != "" || d.ForEach != "" || d.Requires != "" || d.Provides != "" || len(d.Steps) != 1 || i != 0 || d.Result.Status != "observed" || d.Result.ConfirmedWhen != s.SaveAs || s.Value != "config_probe" || s.Path != "" || s.Input != "" || s.Body != "" || s.Parameter != "" || s.Method != "" || s.AuthContext != "" || s.Baseline != "" || s.ReferenceProof != "" || s.Header != "" || s.BodyInput != "" || s.TestedProof != "" || s.ExpectedAccess != "" || s.DenyMarker != "" || s.Status != 0 || s.Seconds != 0 || s.Mode != "" {
@@ -564,6 +564,18 @@ func (d Definition) Validate(reg Registry) error {
 						return fmt.Errorf("step %d: invalid SQL reflection prefix", i)
 					}
 				}
+			}
+			if !d.IsBoundedSQLGET() || d.Result.Status != "observed" ||
+				len(d.Steps) != 2 || i != 1 || !seen[s.Input] || s.Parameter != "@parameter" || s.Value != "" || s.Path != "" || s.Method != "" || s.Body != "" ||
+				d.Steps[0].Use != "http.get" || d.Steps[0].Path != "@candidate" || s.Input != d.Steps[0].SaveAs || d.Result.ConfirmedWhen != s.SaveAs {
+				return errors.New("generic SQL GET requires the fixed two-step read-only observation sequence")
+			}
+		case "verify.sql_error_get":
+			// Error-based SQL GET is the same fixed two-step read-only sequence as
+			// the boolean variant, but takes none of the region/status options: the
+			// only input is one apostrophe appended to @parameter.
+			if s.FalseHTTPStatus != 0 || s.RegionTag != "" || s.ReflectionPrefix != "" {
+				return fmt.Errorf("step %d: error-based SQL GET takes no region, reflection or status options", i)
 			}
 			if !d.IsBoundedSQLGET() || d.Result.Status != "observed" ||
 				len(d.Steps) != 2 || i != 1 || !seen[s.Input] || s.Parameter != "@parameter" || s.Value != "" || s.Path != "" || s.Method != "" || s.Body != "" ||

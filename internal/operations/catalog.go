@@ -55,6 +55,8 @@ var documented = map[string]OperatorInfo{
 	"php.info_page_detect":       {Class: ClassPassive, Fields: "input", Returns: "bool", Summary: "Response looks like phpinfo() output."},
 	"advisory.upstream_affected": {Class: ClassPassive, Fields: "value (CVE ID)", Returns: "bool", Summary: "Detected PHP version is in the advisory's affected range."},
 	"time.wait":                  {Class: ClassPassive, Fields: "seconds (1-15)", Returns: "-", Summary: "Pause between steps."},
+	"verify.sql_boolean_get":     {Class: ClassActive, Fields: "input (candidate response), parameter (@parameter)", Returns: "bool", Summary: "Bounded read-only boolean SQL differential over a discovered GET parameter (-active)."},
+	"verify.sql_error_get":       {Class: ClassActive, Fields: "input (candidate response), parameter (@parameter)", Returns: "bool", Summary: "Error-based SQL check: one apostrophe vs a balanced quote, read-only, GET-only (-active)."},
 }
 
 // Catalog lists every registered operator with its safety class.

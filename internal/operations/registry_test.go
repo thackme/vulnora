@@ -80,6 +80,7 @@ func TestDefaultRegistryOperations(t *testing.T) {
 		"verify.php_sql_boolean",
 		"verify.session_evidence",
 		"verify.sql_boolean_get",
+		"verify.sql_error_get",
 		"verify.sql_boolean_post",
 		"verify.sql_semantic_controls",
 		"verify.traversal_canary",
