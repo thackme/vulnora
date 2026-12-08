@@ -71,6 +71,8 @@ type Finding struct {
 	CVSSNotScoredReason  string                      `json:"cvss_not_scored_reason,omitempty"`
 	Description          string                      `json:"description"`
 	Remediation          string                      `json:"remediation"`
+	Area                 string                      `json:"area,omitempty"`
+	References           []string                    `json:"references,omitempty"`
 }
 
 // FormControl is a value-free representation of a discovered HTML control.
@@ -970,9 +972,9 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			state.Grant(assessment.Capability{Name: name, SourceWorkflow: f.ID, SourceURL: address, Parameter: f.Parameter, EvidenceOperations: verifiedOps}, f.Status)
 		}
 		if f.Kind == "observation" {
-			report.Observations = append(report.Observations, Finding{Kind: f.Kind, VulnerabilityID: f.VulnerabilityID, RuleID: f.ID, Name: f.Name, Severity: f.Severity, Status: f.Status, URL: address, Parameter: f.Parameter, Evidence: f.Evidence, Description: f.Description, Remediation: f.Remediation, Requires: f.Requires, Provides: f.Provides, EvidenceRecords: f.EvidenceRecords, Verification: f.Verification})
+			report.Observations = append(report.Observations, Finding{Kind: f.Kind, VulnerabilityID: f.VulnerabilityID, RuleID: f.ID, Name: f.Name, Severity: f.Severity, Status: f.Status, URL: address, Parameter: f.Parameter, Evidence: f.Evidence, Description: f.Description, Remediation: f.Remediation, Requires: f.Requires, Provides: f.Provides, EvidenceRecords: f.EvidenceRecords, Verification: f.Verification, CWE: f.CWE, OWASP: f.OWASP, Area: f.Area, References: f.References, MappingBasis: declaredBasis(f)})
 		} else {
-			report.Findings = append(report.Findings, Finding{Kind: f.Kind, VulnerabilityID: f.VulnerabilityID, RuleID: f.ID, Name: f.Name, Severity: f.Severity, Status: f.Status, URL: address, Parameter: f.Parameter, Evidence: f.Evidence, Description: f.Description, Remediation: f.Remediation, Requires: f.Requires, Provides: f.Provides, EvidenceRecords: f.EvidenceRecords, Verification: f.Verification})
+			report.Findings = append(report.Findings, Finding{Kind: f.Kind, VulnerabilityID: f.VulnerabilityID, RuleID: f.ID, Name: f.Name, Severity: f.Severity, Status: f.Status, URL: address, Parameter: f.Parameter, Evidence: f.Evidence, Description: f.Description, Remediation: f.Remediation, Requires: f.Requires, Provides: f.Provides, EvidenceRecords: f.EvidenceRecords, Verification: f.Verification, CWE: f.CWE, OWASP: f.OWASP, Area: f.Area, References: f.References, MappingBasis: declaredBasis(f)})
 		}
 	}
 	// P289: Reserve fixed-cost, independently authorized lab workflows before
@@ -2963,9 +2965,9 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			if f.Kind == "chain" {
 				report.ChainAssessments = append(report.ChainAssessments, Finding{Kind: f.Kind, RuleID: f.ID, Name: f.Name, Severity: f.Severity, Status: f.Status, URL: f.URL, Evidence: f.Evidence, StageOne: f.StageOne, StageTwo: f.StageTwo, Description: f.Description, EvidenceRecords: f.EvidenceRecords})
 			} else if f.Kind == "observation" {
-				report.Observations = append(report.Observations, Finding{Kind: f.Kind, VulnerabilityID: f.VulnerabilityID, RuleID: f.ID, Name: f.Name, Severity: f.Severity, Status: f.Status, URL: f.URL, Evidence: f.Evidence, Description: f.Description, Remediation: f.Remediation, Requires: f.Requires, Provides: f.Provides, EvidenceRecords: f.EvidenceRecords, Verification: f.Verification})
+				report.Observations = append(report.Observations, Finding{Kind: f.Kind, VulnerabilityID: f.VulnerabilityID, RuleID: f.ID, Name: f.Name, Severity: f.Severity, Status: f.Status, URL: f.URL, Evidence: f.Evidence, Description: f.Description, Remediation: f.Remediation, Requires: f.Requires, Provides: f.Provides, EvidenceRecords: f.EvidenceRecords, Verification: f.Verification, CWE: f.CWE, OWASP: f.OWASP, Area: f.Area, References: f.References, MappingBasis: declaredBasis(f)})
 			} else {
-				report.Findings = append(report.Findings, Finding{Kind: f.Kind, VulnerabilityID: f.VulnerabilityID, RuleID: f.ID, Name: f.Name, Severity: f.Severity, Status: f.Status, URL: f.URL, Evidence: f.Evidence, Description: f.Description, Remediation: f.Remediation, Requires: f.Requires, Provides: f.Provides, EvidenceRecords: f.EvidenceRecords, Verification: f.Verification})
+				report.Findings = append(report.Findings, Finding{Kind: f.Kind, VulnerabilityID: f.VulnerabilityID, RuleID: f.ID, Name: f.Name, Severity: f.Severity, Status: f.Status, URL: f.URL, Evidence: f.Evidence, Description: f.Description, Remediation: f.Remediation, Requires: f.Requires, Provides: f.Provides, EvidenceRecords: f.EvidenceRecords, Verification: f.Verification, CWE: f.CWE, OWASP: f.OWASP, Area: f.Area, References: f.References, MappingBasis: declaredBasis(f)})
 			}
 		}
 	}
@@ -3322,6 +3324,11 @@ func populateFindingAssessmentMetadata(report *Report) {
 func annotateScanFindingTaxonomy(report *Report) {
 	for i := range report.Findings {
 		f := &report.Findings[i]
+		if f.MappingBasis == assessment.WorkflowDeclaredBasis {
+			// Author-declared CWE/OWASP from the workflow file is kept as is.
+			f.CWEName = assessment.CWEName(f.CWE)
+			continue
+		}
 		mapping := assessment.AssessFindingTaxonomy(
 			f.VulnerabilityID, f.Name, f.Status, f.URL, f.Parameter, f.Evidence,
 		)
@@ -3638,4 +3645,12 @@ func reflectionContextResult(body, token string) string {
 		return "HTML metacharacters appear escaped; XSS execution not established"
 	}
 	return "benign marker reflected but HTML context or sanitization is indeterminate; XSS execution not established"
+}
+
+// declaredBasis marks findings whose workflow declared its own CWE or OWASP.
+func declaredBasis(f *workflow.Finding) string {
+	if f.CWE != "" || f.OWASP != "" {
+		return assessment.WorkflowDeclaredBasis
+	}
+	return ""
 }

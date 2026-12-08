@@ -56,6 +56,9 @@ func taxonomy(e EvidenceEntry) (string, string) {
 	const misconfiguration = "A02:2025 Security Misconfiguration"
 	const accessControl = "A01:2025 Broken Access Control"
 	const insecureDesign = "A06:2025 Insecure Design"
+	if e.MappingBasis == WorkflowDeclaredBasis {
+		return e.CWE, e.OWASP
+	}
 	switch e.VulnerabilityID {
 	case "php.controlled_command_injection", "php.command_injection":
 		return "CWE-78", injection
@@ -164,6 +167,10 @@ func taxonomy(e EvidenceEntry) (string, string) {
 // offline JSON. It never changes a source finding's status or impact.
 func annotateEvidenceTaxonomy(entries []EvidenceEntry) {
 	for i := range entries {
+		if entries[i].MappingBasis == WorkflowDeclaredBasis {
+			entries[i].CWEName = cweName(entries[i].CWE)
+			continue
+		}
 		cwe, owasp := taxonomy(entries[i])
 		entries[i].CWE = cwe
 		entries[i].CWEName = cweName(cwe)
@@ -232,6 +239,9 @@ func (r UnifiedReport) Matrix() []MatrixRow {
 			basis := "unmapped"
 			if cwe != "" || ow != "" {
 				basis = "indicative_taxonomy_not_additional_proof"
+			}
+			if e.MappingBasis == WorkflowDeclaredBasis {
+				basis = WorkflowDeclaredBasis
 			}
 			severity := e.Severity
 			if severity == "" {

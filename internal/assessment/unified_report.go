@@ -122,6 +122,10 @@ type finding struct {
 	Limitations          string      `json:"limitations"`
 	Description          string      `json:"description"`
 	Remediation          string      `json:"remediation"`
+	CWE                  string      `json:"cwe,omitempty"`
+	OWASP                string      `json:"owasp,omitempty"`
+	MappingBasis         string      `json:"mapping_basis,omitempty"`
+	Area                 string      `json:"area,omitempty"`
 }
 type sourceReport struct {
 	Errors             []string `json:"errors"`
@@ -609,6 +613,12 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 			}
 			e.SourceFiles = []string{fn}
 			e.EvidenceCount = 1
+			if f.MappingBasis == WorkflowDeclaredBasis {
+				e.CWE, e.OWASP, e.MappingBasis = f.CWE, f.OWASP, WorkflowDeclaredBasis
+				if f.Area != "" {
+					e.ImpactScope = f.Area
+				}
+			}
 			switch {
 			case isConfirmed(f.Status):
 				r.Confirmed = append(r.Confirmed, e)

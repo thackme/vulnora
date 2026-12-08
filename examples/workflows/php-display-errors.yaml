@@ -1,0 +1,23 @@
+# Passive: reads the page the scan already requests and looks for PHP's own
+# warning format with a file path and line number.
+id: php-display-errors-on
+kind: vulnerability
+name: PHP errors displayed to visitors
+severity: low
+cwe: CWE-209
+owasp: A02:2025 Security Misconfiguration
+area: R9 Configuration exposure
+tags: php, passive
+description: A PHP warning or error with a server file path is shown in the page, which means display_errors is on.
+remediation: Set display_errors=Off and log_errors=On in production php.ini.
+steps:
+  - use: http.get
+    path: ./
+    save_as: page
+  - use: response.body_regex
+    input: page
+    value: '(?i)<b>(warning|notice|fatal error|deprecated)</b>:.{1,300} on line <b>[0-9]+</b>'
+    save_as: php_error
+result:
+  confirmed_when: php_error
+  status: potential

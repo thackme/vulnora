@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/thackme/vulnora/internal/advisory"
+	"github.com/thackme/vulnora/internal/operations"
 	"github.com/thackme/vulnora/internal/assessment"
 	"github.com/thackme/vulnora/internal/authdiscovery"
 	"github.com/thackme/vulnora/internal/authworkflow"
@@ -103,6 +104,8 @@ func writePlanJSON(path string, plan profile.AssessmentPlan) error {
 func usage() {
 	fmt.Fprintln(os.Stderr, "  vulnora version | doctor [-full] | check-update [--prerelease] | update [--prerelease] (managed installation)")
 	fmt.Fprintln(os.Stderr, "  vulnora advisory-update [-advisories FILE] [-force] (NVD metadata refresh incl. PHP version ranges; no target requests)")
+	fmt.Fprintln(os.Stderr, "  vulnora operators [-json] [-class passive|build|request|active] (operator catalog for workflow authors)")
+	fmt.Fprintln(os.Stderr, "  vulnora workflow-validate FILE|DIR ... (offline check of custom workflow definitions; see docs/WRITING_WORKFLOWS.md)")
 	fmt.Fprintln(os.Stderr, "  vulnora dvwa-r8-authz -u HTTP_PRIVATE_DVWA_ROOT -nonadmin-cookie-env VULNORA_DVWA_NONADMIN_COOKIE -active -authorize-lab [-output r8-authz.json] (6 read-only GET requests)")
 	fmt.Fprintln(os.Stderr, "Usage:\n  vulnora evidence-report -inputs REPORT1.json,REPORT2.json [-manual-xss MANUAL.json] [-output summary.json] [-markdown summary.md] (offline, no HTTP)\n  vulnora list [-rules checks]\n  vulnora dvwa-command-post -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (7 bounded GET/POST requests)\n  vulnora dvwa-xss-reflect -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (7 requests; raw markup only, not browser-executed XSS)\n  vulnora dvwa-sql-confirm -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (11 request bounded confirmation)\n  vulnora dvwa-sql-compare -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE]\n  vulnora auth-workflow -config FILE -authorize-lab -active [-output FILE]\n  vulnora auth-sql-check -u HTTP_PRIVATE_LAB_URL -login-url URL -verify-url URL -sql-endpoint URL -authorize-lab -active [-security-level low] [-output FILE]\n  vulnora auth-discover -u HTTP_PRIVATE_LAB_URL -login-url URL -verify-url URL -authorize-lab [-output FILE]\n  vulnora readiness -profile FILE [-u URL] [-active] [-fi-canary FILE -fi-marker MARKER]\n  vulnora preflight -profile FILE -u URL -active [-fi-canary FILE -fi-marker MARKER] [-timeout 5s]\n  vulnora binding-map -profile FILE -report REPORT.json [-output CANDIDATES.json] [-selections SELECT.json -output-profile PROFILE.json]\n  vulnora input-inventory -report SCAN.json [-output INVENTORY.json] (offline, no probes)\n  vulnora input-plan -inventory INVENTORY.json [-output PLAN.json] (offline, non-executable)\n  vulnora request-templates -inventory INVENTORY.json -plan PLAN.json [-output TEMPLATES.json] (offline, non-executable)\n  vulnora request-templates -validate TEMPLATES.json (offline only)\n  vulnora request-prepare -templates TEMPLATES.json [-output REVIEW.json] (offline only)\n  vulnora request-compose -inventory INVENTORY.json -templates TEMPLATES.json -baseline hello -changed world -out-dir DIR [-max-forms 2] [-conditional-candidates] [-report-only] (offline candidates)\n  vulnora request-workflow -config WORKFLOW.json|WORKFLOW.yaml [-plan | -authorize-lab -active] [-conditional] [-output RESULT.json] (bounded reviewed multi-operation workflow)\n  vulnora request-header-templates -templates TEMPLATES.json -form-id FORM_ID -output HEADER_TEMPLATES.json (offline)\n  vulnora request-operation -templates TEMPLATES.json -form-id FORM_ID -operation response.compare -baseline hello -changed world -authorize-lab -active [-output RESULT.json] (registered operation dispatcher)\n  vulnora request-get-compare -templates TEMPLATES.json -form-id FORM_ID -baseline hello -changed world -authorize-lab -active [-output COMPARE.json] (private lab repeatable GET comparison)\n  vulnora request-runtime-check -templates TEMPLATES.json -authorize-lab [-output RUNTIME.json] (read-only private lab GETs)\n  vulnora assessment-reconcile -plan PLAN.json -report REPORT.json [-output TRACE.json]\n  vulnora assessment-plan -profile FILE [-u URL] [-active -preflight] [-fi-canary FILE -fi-marker MARKER] [-output plan.json]\n  vulnora plan -workflows DIR [-workflow-ids id1,id2] | -profile profiles/lab-basic.json\n  vulnora advisory-check -php-version 8.2.12 [-advisories FILE] [-output results.json] (offline, no HTTP)\n  vulnora scan -u URL [-profile profiles/lab-basic.json] [-rules checks] [-workflows workflows] [-max-pages 10] [-max-requests 0] [-advisories intelligence/php-advisories.json] [-timeout 5s] [-scope host|path] [-cookie SESSION_COOKIE | -session-cookie-env ENV_NAME] [-session-verify-url URL -session-verify-marker TEXT] [-active] [-authorize-lab] [-auto-probes=true|false] [-fi-canary relative.txt -fi-marker UNIQUE_MARKER] [-output report.json] [-report=true|false]")
 }
@@ -119,7 +122,7 @@ func main() {
 					cliHelp(os.Stdout)
 				}
 				return nil
-			case "scan", "list", "plan", "evidence-report", "advisory-check", "advisory-update", "dvwa-r8-authz", "dvwa-command-post", "dvwa-xss-reflect", "dvwa-sql-confirm", "dvwa-sql-compare", "auth-workflow", "auth-discover", "auth-sql-check", "readiness", "preflight", "assessment-plan", "binding-map", "assessment-reconcile", "input-inventory", "input-plan", "request-templates", "request-prepare", "request-compose", "request-workflow", "request-header-templates", "request-operation", "request-get-compare", "request-runtime-check":
+			case "scan", "list", "plan", "evidence-report", "advisory-check", "advisory-update", "workflow-validate", "operators", "dvwa-r8-authz", "dvwa-command-post", "dvwa-xss-reflect", "dvwa-sql-confirm", "dvwa-sql-compare", "auth-workflow", "auth-discover", "auth-sql-check", "readiness", "preflight", "assessment-plan", "binding-map", "assessment-reconcile", "input-inventory", "input-plan", "request-templates", "request-prepare", "request-compose", "request-workflow", "request-header-templates", "request-operation", "request-get-compare", "request-runtime-check":
 				executable, err := os.Executable()
 				if err != nil {
 					return err
@@ -161,6 +164,64 @@ func main() {
 			fail(err)
 		}
 		fmt.Printf("Advisory refresh: updated=%t curated=%d discovered=%d last_successful=%s\n", updated, len(db.Advisories), len(db.Discovered), db.LastSuccessfulRefresh)
+	case "operators":
+		fs := flag.NewFlagSet("operators", flag.ExitOnError)
+		asJSON := fs.Bool("json", false, "print JSON")
+		class := fs.String("class", "", "only this safety class")
+		fs.Parse(os.Args[2:])
+		cat := []operations.OperatorInfo{}
+		for _, op := range operations.Catalog() {
+			if *class == "" || op.Class == *class {
+				cat = append(cat, op)
+			}
+		}
+		if *asJSON {
+			b, _ := json.MarshalIndent(cat, "", "  ")
+			fmt.Println(string(b))
+			break
+		}
+		for _, op := range cat {
+			fmt.Printf("%-40s %-8s %s\n", op.Name, op.Class, op.Summary)
+			if op.Fields != "see source" {
+				fmt.Printf("%-40s %-8s fields: %s -> %s\n", "", "", op.Fields, op.Returns)
+			}
+		}
+	case "workflow-validate":
+		if len(os.Args) < 3 {
+			fail(fmt.Errorf("usage: vulnora workflow-validate FILE|DIR ..."))
+		}
+		reg := workflow.DefaultRegistry()
+		bad := 0
+		for _, p := range os.Args[2:] {
+			info, err := os.Stat(p)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "FAIL %s: %v\n", p, err)
+				bad++
+				continue
+			}
+			if info.IsDir() {
+				defs, err := workflow.Load(p, reg)
+				if err != nil {
+					fmt.Fprintf(os.Stderr, "FAIL %v\n", err)
+					bad++
+					continue
+				}
+				for _, d := range defs {
+					fmt.Printf("OK   %s (%s)\n", d.ID, d.Name)
+				}
+				continue
+			}
+			d, err := workflow.LoadFile(p, reg)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "FAIL %v\n", err)
+				bad++
+				continue
+			}
+			fmt.Printf("OK   %s (%s) %s %s\n", d.ID, d.Name, d.CWE, d.Area)
+		}
+		if bad > 0 {
+			os.Exit(1)
+		}
 	case "evidence-report":
 		fs := flag.NewFlagSet("evidence-report", flag.ExitOnError)
 		inputs := fs.String("inputs", "", "comma-separated existing JSON assessment reports")

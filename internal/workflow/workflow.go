@@ -47,6 +47,13 @@ type Definition struct {
 	Severity                  string `json:"severity"`
 	Description               string `json:"description"`
 	Remediation               string `json:"remediation"`
+	// Author-declared classification. It labels the finding and report; it
+	// is not extra proof.
+	CWE        string `json:"cwe,omitempty"`
+	OWASP      string `json:"owasp,omitempty"`
+	Area       string `json:"area,omitempty"`
+	References string `json:"references,omitempty"`
+	Tags       string `json:"tags,omitempty"`
 	Steps                     []Step `json:"steps"`
 	Result                    Result `json:"result"`
 }
@@ -138,6 +145,10 @@ type Finding struct {
 	Provides                                                                       []string           `json:"provides,omitempty"`
 	EvidenceRecords                                                                []EvidenceRecord   `json:"evidence_records,omitempty"`
 	Verification                                                                   *VerificationScope `json:"verification,omitempty"`
+	CWE                                                                            string             `json:"cwe,omitempty"`
+	OWASP                                                                          string             `json:"owasp,omitempty"`
+	Area                                                                           string             `json:"area,omitempty"`
+	References                                                                     []string           `json:"references,omitempty"`
 }
 
 func DefaultRegistry() Registry { return operations.DefaultRegistry() }
@@ -154,6 +165,9 @@ func (d Definition) Validate(reg Registry) error {
 	}
 	if d.ID == "" || d.Name == "" || len(d.Steps) == 0 || len(d.Steps) > 16 {
 		return errors.New("workflow requires id, name, and 1-16 steps")
+	}
+	if err := d.validateMetadata(); err != nil {
+		return err
 	}
 	// Keep serialized-object probing limited to the fixed property-free lab canary.
 	controlledCommand := false
@@ -655,6 +669,27 @@ func (d Definition) Validate(reg Registry) error {
 			if !seen[s.Input] || s.Value == "" {
 				return fmt.Errorf("step %d: missing media type", i)
 			}
+		case "response.body_regex", "response.header_regex":
+			if !seen[s.Input] {
+				return fmt.Errorf("step %d: missing input response", i)
+			}
+			if _, err := responseops.CompilePattern(s.Value); err != nil {
+				return fmt.Errorf("step %d: invalid regex: %v", i, err)
+			}
+			if s.Use == "response.header_regex" && (s.Header == "" || strings.ContainsAny(s.Header, "\r\n")) {
+				return fmt.Errorf("step %d: header_regex needs a header", i)
+			}
+		case "response.body_contains_any", "response.body_contains_all":
+			if !seen[s.Input] || len(responseops.SplitWords(s.Value)) == 0 || len(responseops.SplitWords(s.Value)) > 32 {
+				return fmt.Errorf("step %d: value must list 1-32 words separated by ||", i)
+			}
+		case "response.status_in":
+			if !seen[s.Input] {
+				return fmt.Errorf("step %d: missing input response", i)
+			}
+			if _, err := responseops.ParseStatusList(s.Value); err != nil {
+				return fmt.Errorf("step %d: %v", i, err)
+			}
 		case "response.status_is":
 			if !seen[s.Input] || s.Status < 100 || s.Status > 599 {
 				return fmt.Errorf("step %d: invalid HTTP status check", i)
@@ -843,7 +878,26 @@ func (d Definition) Validate(reg Registry) error {
 	if d.ForEach != "" && d.ForEach != "file_parameter" && d.ForEach != "get_parameter" && d.ForEach != "post_form" && d.ForEach != "form_surface" && d.ForEach != "session_evidence" {
 		return errors.New("unsupported for_each mode")
 	}
-	if !seen[d.Result.ConfirmedWhen] {
+	if IsExpression(d.Result.ConfirmedWhen) {
+		if _, err := parseCondition(d.Result.ConfirmedWhen); err != nil {
+			return err
+		}
+		uses := map[string]string{}
+		for _, st := range d.Steps {
+			uses[st.SaveAs] = st.Use
+		}
+		for _, name := range ConditionNames(d.Result.ConfirmedWhen) {
+			if !seen[name] {
+				return fmt.Errorf("result.confirmed_when references unknown step %q", name)
+			}
+			if !expressionMatcher[uses[name]] {
+				return fmt.Errorf("result.confirmed_when expressions may only combine generic matchers; %q uses %s", name, uses[name])
+			}
+		}
+		if len(PositiveConditionNames(d.Result.ConfirmedWhen)) == 0 {
+			return errors.New("result.confirmed_when needs at least one positive (non-negated) term per expression")
+		}
+	} else if !seen[d.Result.ConfirmedWhen] {
 		return errors.New("result.confirmed_when must reference a saved step")
 	}
 	if d.Result.Status != "potential" && d.Result.Status != "confirmed" && !(d.Kind == "observation" && d.Result.Status == "observed") && !(d.Kind == "chain" && d.Result.Status == "verified") {
@@ -1066,6 +1120,9 @@ func ExecuteBound(ctx context.Context, d Definition, reg Registry, fetch Fetch, 
 		}
 	}
 	outcome, ok := values[d.Result.ConfirmedWhen].(bool)
+	if IsExpression(d.Result.ConfirmedWhen) {
+		outcome, ok = EvaluateCondition(d.Result.ConfirmedWhen, values)
+	}
 	if proof, yes := values[d.Result.ConfirmedWhen].(contract.SemanticSQLProof); yes {
 		outcome, ok = proof.Observed, true
 	}
@@ -1129,6 +1186,12 @@ func ExecuteBound(ctx context.Context, d Definition, reg Registry, fetch Fetch, 
 		}
 	}
 	finding := &Finding{Kind: d.Kind, VulnerabilityID: d.VulnerabilityID, ID: d.ID, Name: d.Name, Severity: severity, Status: resultStatus, URL: targetURL, Parameter: b.Parameter, Evidence: evidence, Description: d.Description, Remediation: d.Remediation, EvidenceRecords: evidenceRecords}
+	finding.CWE, finding.OWASP, finding.Area = d.CWE, d.OWASP, d.Area
+	for _, ref := range strings.Split(d.References, ",") {
+		if ref = strings.TrimSpace(ref); ref != "" {
+			finding.References = append(finding.References, ref)
+		}
+	}
 	// Preserve the existing confirmed status for backward compatibility, but
 	// explicitly scope what that status does and does not establish.
 	if resultStatus == "confirmed" && strings.HasPrefix(d.VulnerabilityID, "auth.") {
@@ -1268,9 +1331,16 @@ func parseYAML(b []byte, d *Definition) error {
 			return fmt.Errorf("line %d: expected key: value", n+1)
 		}
 		key := strings.TrimSpace(parts[0])
-		val := strings.Trim(strings.TrimSpace(parts[1]), "\"'")
-		if strings.ContainsAny(val, "{}[]") {
-			return fmt.Errorf("line %d: unsupported YAML construct", n+1)
+		rawVal := strings.TrimSpace(parts[1])
+		// A value wrapped in matching quotes may contain regex brackets and
+		// braces; unquoted flow-style YAML ([a, b] / {k: v}) stays rejected.
+		quoted := len(rawVal) >= 2 && (rawVal[0] == '"' || rawVal[0] == '\'') && rawVal[len(rawVal)-1] == rawVal[0]
+		val := strings.Trim(rawVal, "\"'")
+		if quoted {
+			val = rawVal[1 : len(rawVal)-1]
+		}
+		if !quoted && strings.ContainsAny(val, "{}[]") {
+			return fmt.Errorf("line %d: unsupported YAML construct (quote values that contain brackets)", n+1)
 		}
 		switch section {
 		case "steps":
@@ -1379,6 +1449,16 @@ func parseYAML(b []byte, d *Definition) error {
 				d.Requires = val
 			case "provides":
 				d.Provides = val
+			case "cwe":
+				d.CWE = val
+			case "owasp":
+				d.OWASP = val
+			case "area":
+				d.Area = val
+			case "references":
+				d.References = val
+			case "tags":
+				d.Tags = val
 			default:
 				return fmt.Errorf("line %d: unsupported top-level field %s", n+1, key)
 			}
