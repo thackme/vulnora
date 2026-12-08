@@ -1,0 +1,5 @@
+{"@programName":"ZAP","site":[{"@name":"http://127.0.0.1:8080","alerts":[
+{"pluginid":"40018","alert":"SQL Injection","name":"SQL Injection","riskcode":"3","confidence":"2","desc":"<p>SQL injection may be possible.</p>","solution":"<p>Use prepared statements.</p>","cweid":"89","instances":[{"uri":"http://127.0.0.1:8080/sql-vulnerable.php?item=1","method":"GET","param":"item","attack":"1' OR '1'='1","evidence":"You have an error"}]},
+{"pluginid":"10010","alert":"Cookie No HttpOnly Flag","name":"Cookie No HttpOnly Flag","riskcode":"1","confidence":"2","desc":"x","solution":"y","cweid":"1004","instances":[{"uri":"http://127.0.0.1:8080/r8-cookie-weak.php","method":"GET","param":"PHPSESSID"}]},
+{"pluginid":"99999","alert":"Marked false positive","name":"FP","riskcode":"3","confidence":"0","cweid":"79","instances":[{"uri":"http://127.0.0.1:8080/","method":"GET"}]}
+]}]}
