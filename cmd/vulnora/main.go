@@ -14,7 +14,6 @@ import (
 	"time"
 
 	"github.com/thackme/vulnora/internal/advisory"
-	"github.com/thackme/vulnora/internal/operations"
 	"github.com/thackme/vulnora/internal/assessment"
 	"github.com/thackme/vulnora/internal/authdiscovery"
 	"github.com/thackme/vulnora/internal/authworkflow"
@@ -23,6 +22,7 @@ import (
 	"github.com/thackme/vulnora/internal/dvwaxss"
 	"github.com/thackme/vulnora/internal/inputinventory"
 	"github.com/thackme/vulnora/internal/jsoninput"
+	"github.com/thackme/vulnora/internal/operations"
 	"github.com/thackme/vulnora/internal/profile"
 	"github.com/thackme/vulnora/internal/scanner"
 	"github.com/thackme/vulnora/internal/workflow"
@@ -167,8 +167,11 @@ func main() {
 	case "operators":
 		fs := flag.NewFlagSet("operators", flag.ExitOnError)
 		asJSON := fs.Bool("json", false, "print JSON")
-		class := fs.String("class", "", "only this safety class")
+		class := fs.String("class", "", "only this safety class: passive|build|request|active")
 		fs.Parse(os.Args[2:])
+		if !validOperatorClass(*class) {
+			fail(fmt.Errorf("unknown class %q (use passive|build|request|active)", *class))
+		}
 		cat := []operations.OperatorInfo{}
 		for _, op := range operations.Catalog() {
 			if *class == "" || op.Class == *class {
@@ -1702,3 +1705,13 @@ func main() {
 	}
 }
 func fail(err error) { fmt.Fprintln(os.Stderr, "Error:", err); os.Exit(1) }
+
+// validOperatorClass reports whether an operators -class filter value is one
+// of the known safety classes. An empty value means "all classes".
+func validOperatorClass(class string) bool {
+	switch class {
+	case "", operations.ClassPassive, operations.ClassBuild, operations.ClassRequest, operations.ClassActive:
+		return true
+	}
+	return false
+}
