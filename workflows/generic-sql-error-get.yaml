@@ -1,0 +1,21 @@
+id: generic-sql-error-get
+kind: observation
+for_each: get_parameter
+candidate_parameters: id,user_id,product_id,item_id,item,record_id,search,query,q,name,username,keyword,term,lookup
+context_required_parameters: username
+exclude_candidate_paths: /dvwa/vulnerabilities/sqli/,/dvwa/vulnerabilities/sqli_blind/,/dvwa/vulnerabilities/open_redirect/source/info.php
+name: Error-based SQL injection signal on GET parameter
+severity: medium
+description: Appends one apostrophe to a GET parameter and checks for a repeatable database error that a balanced quote removes. A match shows input reaches a SQL string unescaped; it is an indicator requiring review, not confirmed data access. Read-only, GET-only, no data extraction.
+remediation: Use parameterized queries / prepared statements for every database call and validate input server-side.
+steps:
+  - use: http.get
+    path: "@candidate"
+    save_as: baseline
+  - use: verify.sql_error_get
+    input: baseline
+    parameter: "@parameter"
+    save_as: sql_error_observed
+result:
+  confirmed_when: sql_error_observed
+  status: observed
