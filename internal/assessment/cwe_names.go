@@ -22,6 +22,12 @@ func cweName(id string) string {
 		return "Unrestricted Upload of File with Dangerous Type"
 	case "CWE-502":
 		return "Deserialization of Untrusted Data"
+	case "CWE-209":
+		return "Generation of Error Message Containing Sensitive Information"
+	case "CWE-538":
+		return "Insertion of Sensitive Information into Externally-Accessible File or Directory"
+	case "CWE-693":
+		return "Protection Mechanism Failure"
 	case "CWE-639":
 		return "Authorization Bypass Through User-Controlled Key"
 	case "CWE-614":
@@ -45,3 +51,9 @@ func cweLabel(id string) string {
 	}
 	return id // Unknown IDs retain their source value; no name is invented.
 }
+
+// WorkflowDeclaredBasis marks CWE/OWASP values declared by a workflow author.
+const WorkflowDeclaredBasis = "workflow_declared_not_additional_proof"
+
+// CWEName exposes the audited CWE name table; unknown IDs return "".
+func CWEName(id string) string { return cweName(id) }
