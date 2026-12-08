@@ -122,8 +122,11 @@ type finding struct {
 	Limitations          string      `json:"limitations"`
 	Description          string      `json:"description"`
 	Remediation          string      `json:"remediation"`
+	CWE                  string      `json:"cwe,omitempty"`
+	Area                 string      `json:"area,omitempty"`
 }
 type sourceReport struct {
+	ImportedFrom       string   `json:"imported_from"`
 	Errors             []string `json:"errors"`
 	MutillidaeSecurity *struct {
 		OriginalLevel string `json:"original_level"`
@@ -349,6 +352,15 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 		}
 		seenNames[strings.ToLower(fn)] = true
 		origin := "automated_vulnora_report"
+		if s.ImportedFrom != "" {
+			if s.ImportedFrom != "nuclei" && s.ImportedFrom != "zap" {
+				return r, fmt.Errorf("%s has unsupported imported_from %q", fn, s.ImportedFrom)
+			}
+			if s.Assessment != "" || s.EvidenceOrigin != "" {
+				return r, fmt.Errorf("%s mixes imported results with a Vulnora assessment", fn)
+			}
+			origin = "imported_third_party_" + s.ImportedFrom
+		}
 		if s.Assessment == "local_runtime_diagnostic" {
 			if len(s.Findings) != 0 || s.EvidenceOrigin != "" || s.Target != "local PHP CLI (operator-owned)" || len(s.RuntimeEvidence) != 1 || s.RuntimeEvidence[0].SAPI != "cli" {
 				return r, fmt.Errorf("%s has invalid local diagnostic scope", fn)
@@ -609,10 +621,21 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 			}
 			e.SourceFiles = []string{fn}
 			e.EvidenceCount = 1
+			if s.ImportedFrom != "" {
+				// Third-party results keep the tool's CWE but are never
+				// treated as confirmed by Vulnora.
+				e.CWE = f.CWE
+				if isConfirmed(e.Classification) {
+					e.Classification = "potential"
+				}
+				if f.Area != "" {
+					e.ImpactScope = f.Area
+				}
+			}
 			switch {
-			case isConfirmed(f.Status):
+			case isConfirmed(e.Classification):
 				r.Confirmed = append(r.Confirmed, e)
-			case f.Status == "potential":
+			case e.Classification == "potential":
 				r.Potential = append(r.Potential, e)
 			default:
 				r.Observations = append(r.Observations, e)

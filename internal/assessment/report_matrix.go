@@ -56,6 +56,9 @@ func taxonomy(e EvidenceEntry) (string, string) {
 	const misconfiguration = "A02:2025 Security Misconfiguration"
 	const accessControl = "A01:2025 Broken Access Control"
 	const insecureDesign = "A06:2025 Insecure Design"
+	if strings.HasPrefix(e.EvidenceOrigin, "imported_third_party_") {
+		return e.CWE, owaspForCWE(e.CWE)
+	}
 	switch e.VulnerabilityID {
 	case "php.controlled_command_injection", "php.command_injection":
 		return "CWE-78", injection
@@ -380,4 +383,24 @@ func exploitabilityPresentation(status, boundedEffect string, source EvidenceEnt
 		return "Source-described effect"
 	}
 	return "Not established"
+}
+
+// owaspForCWE gives an indicative OWASP Top 10 2025 category for CWEs
+// reported by imported third-party tools. Unknown CWEs stay unmapped.
+func owaspForCWE(cwe string) string {
+	switch cwe {
+	case "CWE-77", "CWE-78", "CWE-79", "CWE-89", "CWE-94", "CWE-95", "CWE-98", "CWE-564", "CWE-88":
+		return "A05:2025 Injection"
+	case "CWE-22", "CWE-23", "CWE-35", "CWE-284", "CWE-285", "CWE-639", "CWE-352", "CWE-73":
+		return "A01:2025 Broken Access Control"
+	case "CWE-287", "CWE-306", "CWE-307", "CWE-384", "CWE-521", "CWE-613", "CWE-614", "CWE-1004", "CWE-1275":
+		return "A07:2025 Authentication Failures"
+	case "CWE-16", "CWE-200", "CWE-209", "CWE-215", "CWE-497", "CWE-538", "CWE-548", "CWE-693", "CWE-1021":
+		return "A02:2025 Security Misconfiguration"
+	case "CWE-434":
+		return "A06:2025 Insecure Design"
+	case "CWE-502":
+		return "A08:2025 Software or Data Integrity Failures"
+	}
+	return ""
 }

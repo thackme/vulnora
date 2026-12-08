@@ -47,6 +47,23 @@ To refresh automatically, either add `-refresh-advisories` to `vulnora scan`, wh
 schtasks /Create /SC DAILY /ST 06:00 /TN "Vulnora advisory update" /TR "vulnora.exe advisory-update"
 ```
 
+## Combining results from other scanners
+
+Vulnora can merge results from established scanners into its evidence report. Each finding is mapped to the R1-R9 areas and to CWE/OWASP where the tool supplies a CWE, and is labeled with the tool that reported it. Imported findings are never marked *confirmed*, attack strings and raw responses are not copied, and findings for hosts other than `-target` are dropped.
+
+```bash
+nuclei -u http://127.0.0.1:8080/ -jsonl -o nuclei.jsonl
+vulnora import-results -tool nuclei -input nuclei.jsonl -target http://127.0.0.1:8080/ -output nuclei-import.json
+
+# ZAP: Report -> Generate Report -> "Traditional JSON Report"
+vulnora import-results -tool zap -input zap-report.json -target http://127.0.0.1:8080/ -output zap-import.json
+
+# One report with Vulnora's own scan plus both tools
+vulnora evidence-report -inputs lab-scan.json,nuclei-import.json,zap-import.json -output combined.json -markdown combined.md -html combined.html
+```
+
+Run third-party tools only against targets you are authorized to test.
+
 ## Testing without a bundled vulnerable lab
 
 The production repository and installers do not include the former standalone PHP training lab. Automated Go tests use narrowly scoped test fixtures under `internal/testfixtures/`. For separate authorized laboratory demonstrations, supply your own isolated environment; scan authorization and request-budget controls remain mandatory.
