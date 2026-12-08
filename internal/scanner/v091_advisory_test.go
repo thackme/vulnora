@@ -23,7 +23,8 @@ func TestV091AdvisoryCorrelationUsesObservedVersionOnly(t *testing.T) {
 	curated := 0
 	for _, a := range report.AdvisoryAssessments {
 		if a.Category == "php_advisory_review" {
-			if a.ExposureStatus != "not_assessed" || a.VersionStatus != "unknown" {
+			// NVD ranges may place a discovered CVE in or out of range, but never beyond "potential".
+			if !((a.VersionStatus == "unknown" && a.ExposureStatus == "not_assessed") || (a.VersionStatus == "outside_nvd_affected_range" && a.ExposureStatus == "not_demonstrated") || (a.VersionStatus == "upstream_affected_range" && a.ExposureStatus == "potential" && len(a.ConditionsUnverified) > 0)) {
 				t.Fatalf("discovery incorrectly promoted: %+v", a)
 			}
 			continue
