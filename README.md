@@ -31,6 +31,17 @@ vulnora scan -u http://127.0.0.1:8080/ -scope path -active -authorize-lab -max-p
 
 The scan writes its raw JSON and companion summary JSON, Markdown and HTML reports.
 
+## Adding checks
+
+Vulnora is modular. Detection logic lives in workflow files (`workflows/*.yaml|json`) that compose built-in operators. To add a check, add a file:
+
+```bash
+vulnora operators                       # list operators and their safety class
+vulnora workflow-validate my-check.yaml # check a new workflow offline
+```
+
+See [docs/WRITING_WORKFLOWS.md](docs/WRITING_WORKFLOWS.md), [docs/ADDING_OPERATORS.md](docs/ADDING_OPERATORS.md) and `examples/workflows/`.
+
 ## Keeping PHP advisory intelligence current
 
 `vulnora advisory-update` pulls PHP CVEs modified in the last 90 days from the NVD API (`cpe:2.3:a:php:php`), including each CVE's affected PHP version ranges. Scans then match the detected PHP version against those ranges as well as the curated advisories. A match is reported as *potential*: vendor backports and runtime prerequisites remain unverified. The command contacts NVD only, never a scan target, and it caches results for 24 hours unless `-force` is given.
