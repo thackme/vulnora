@@ -3,6 +3,8 @@ package main
 import (
  "bufio"
  "bytes"
+ "crypto/rand"
+ "encoding/hex"
  "encoding/json"
  "errors"
  "fmt"
@@ -74,6 +76,33 @@ func (m *cliMenu) interactiveProfile(auth int, _ bool) (interactiveLimits,error)
 func interactiveLoopback(target string) bool {
  u,err:=url.Parse(target);if err!=nil{return false}
  ip:=net.ParseIP(u.Hostname());return ip!=nil&&ip.IsLoopback()
+}
+// interactiveAuthorize requires explicit operator confirmation before any active
+// scan. A loopback fixture gets a yes/no; any other target (a real host the
+// operator must own or be permitted to assess) requires a typed phrase, so
+// active probing of a remote host is never a single accidental keypress.
+func (m *cliMenu) interactiveAuthorize(target string) error {
+ if interactiveLoopback(target) {
+  ok,err:=m.ask("Active scan of a local loopback target. Confirm this is an authorized test lab. Proceed? (yes/no)","no")
+  if err!=nil{return err}
+  if !strings.EqualFold(ok,"yes"){fmt.Fprintln(m.out,"Scan cancelled; no requests sent.");return errCLIReturnMainMenu}
+  return nil
+ }
+ fmt.Fprintln(m.out,"")
+ fmt.Fprintln(m.out,"[!] Active scan sends requests that can change application state.")
+ fmt.Fprintln(m.out,"    Only scan a system you own or are explicitly authorized to assess.")
+ v,err:=m.ask("Type AUTHORIZE to confirm you are permitted to actively scan this exact target","")
+ if err!=nil{return err}
+ if v!="AUTHORIZE"{fmt.Fprintln(m.out,"Scan cancelled; no requests sent.");return errCLIReturnMainMenu}
+ return nil
+}
+// interactiveCanaryMarker derives a fresh, unpredictable R1 paired-canary marker
+// per run instead of a build-time constant, so the marker a scan looks for
+// cannot be guessed or collide between runs or operators.
+func interactiveCanaryMarker() (string,error) {
+ b:=make([]byte,16)
+ if _,err:=rand.Read(b);err!=nil{return "",err}
+ return "VULNORA_R1_CANARY_"+hex.EncodeToString(b),nil
 }
 // The built-in credential adapter understands Mutillidae's form only.
 // Hostnames and public IPs are valid over TLS; plaintext credential login
@@ -165,6 +194,9 @@ func (m *cliMenu) interactiveScan(mode int) error {
  if mode==2 {categories,ids,err=m.interactiveCategories();if err!=nil{return err}}
  target,err:=m.promptTarget();if err!=nil{return err}
  u,_:=url.Parse(target)
+ if mode!=3 {
+  if err=m.interactiveAuthorize(target);err!=nil{return err}
+ }
  auth:=1
  if mode!=3 {
   auth,err=m.menu("AUTHENTICATION",[]string{"No Authentication","Cookie-Based","Credential-Based"},false)
@@ -180,7 +212,7 @@ func (m *cliMenu) interactiveScan(mode int) error {
   case 2:
    session,err:=m.interactiveSecret("PHP Session ID");if err!=nil{return err}
    if session==""||strings.ContainsAny(session,";= \t\r\n"){return errors.New("invalid session ID")}
-   env=append(env,"VULNORA_SESSION_COOKIE=PHPSESSID="+session+"; security=low")
+   env=append(env,"VULNORA_SESSION_COOKIE=PHPSESSID="+session)
    flags=append(flags,"-session-cookie-env","VULNORA_SESSION_COOKIE")
   case 3:
    user,err:=m.ask("Username","");if err!=nil{return err}
@@ -199,8 +231,13 @@ func (m *cliMenu) interactiveScan(mode int) error {
  if mode!=3{args=append(args,"-active","-authorize-lab")}
  if mode==2{args=append(args,"-workflow-ids",strings.Join(ids,","),"-auto-probes=false")}
  args=append(args,flags...)
- if mode!=3&&auth==1&&interactiveSelected(mode,categories,"R1")&&u.Scheme=="http"&&u.Host=="127.0.0.1:8080"&&(u.Path=="/"||u.Path==""){
-  args=append(args,"-fi-canary","r1-fi-canary.txt","-fi-marker","VULNORA_R1_PAIRED_CANARY_2026_65")
+ if mode!=3&&auth==1&&interactiveSelected(mode,categories,"R1")&&interactiveLoopback(target)&&(u.Path=="/"||u.Path==""){
+  enable,err:=m.menu("R1 FILE-INCLUSION CANARY",[]string{"Enable paired canary (plants a benign marker file on this owned lab)","Skip"},false)
+  if err!=nil{return err}
+  if enable==1 {
+   marker,err:=interactiveCanaryMarker();if err!=nil{return err}
+   args=append(args,"-fi-canary","r1-fi-canary-"+marker[len(marker)-12:]+".txt","-fi-marker",marker)
+  }
  }
  categoriesLabel:=""
  if mode==2 {categoriesLabel=fmt.Sprintf("%s (%d workflows)",strings.Join(categories,", "),len(ids))}

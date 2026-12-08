@@ -180,30 +180,6 @@ func cliOpenLocalHTML(path string) error {
     return cmd.Start()
 }
 
-// A successful scan keeps its results visible until the operator explicitly
-// chooses to return. If a mocked dispatcher did not produce a report, the
-// legacy scripted test path remains unchanged.
-func (m *cliMenu) completedScan(args []string) error {
-    output:=""
-    for i:=0;i+1<len(args);i++ {if args[i]=="-output"{output=args[i+1]}}
-    if err:=m.dispatch(args);err!=nil {
-        fmt.Fprintf(m.out,"\nScan failed: %v\n",err)
-        return err
-    }
-    if output=="" {return nil}
-    report,err:=cliLoadScanSummary(output)
-    if err!=nil {
-        // Never silently go back to New Scan when the report is missing or
-        // invalid. The underlying scanner may still have printed diagnostics.
-        fmt.Fprintf(m.out,"\nScan command ended, but the report could not be displayed: %v\n",err)
-        fmt.Fprintf(m.out,"Requested report: %s\n",output)
-        return nil
-    }
-    m.lastReport=output
-    cliPrintScanSummary(m.out,report)
-    return m.scanResultsMenu(output,report)
-}
-
 // errCLIReturnMainMenu signals an intentional navigation action. It is not a
 // scan/report failure and must propagate through nested report browsers.
 var errCLIReturnMainMenu = errors.New("return to main menu")

@@ -2,6 +2,7 @@ package scanner
 
 import (
 	"encoding/json"
+	"fmt"
 	"github.com/thackme/vulnora/internal/workflow"
 	"strings"
 )
@@ -25,7 +26,9 @@ func consolidateFindings(findings []Finding) []Finding {
 		current := out[n]
 		sources := uniqueStrings(append(append([]string{}, current.DetectedBy...), incoming.DetectedBy...))
 		proof := uniqueRecords(append(append([]workflow.EvidenceRecord{}, current.EvidenceRecords...), incoming.EvidenceRecords...))
-		pieces := uniqueEvidence(current.Evidence, incoming.Evidence)
+		// Recover the already-merged pieces before deduplicating, so an earlier
+		// join is not treated as a single opaque observation.
+		pieces := uniqueEvidence(append(splitEvidence(current.Evidence), splitEvidence(incoming.Evidence)...)...)
 		requires := uniqueStrings(append(append([]string{}, current.Requires...), incoming.Requires...))
 		// Only confirmed findings may carry provided capabilities.
 		if findingRank(incoming.Status) > findingRank(current.Status) {
@@ -50,7 +53,44 @@ func consolidateFindings(findings []Finding) []Finding {
 		}
 		out[n] = current
 	}
+	// Apply the display cap once, on the fully merged evidence, so the summary
+	// count is accurate and large page-by-page repetition is bounded.
+	for i := range out {
+		out[i].Evidence = joinEvidence(splitEvidence(out[i].Evidence))
+	}
 	return out
+}
+
+const evidenceJoiner = "; additional evidence: "
+const evidenceOverflowSuffix = " more similar observation(s) omitted"
+
+// splitEvidence recovers the individual observations from a joined evidence
+// string, dropping any prior overflow summary so it can be recomputed.
+func splitEvidence(s string) []string {
+	if s == "" {
+		return nil
+	}
+	if strings.HasSuffix(s, evidenceOverflowSuffix) {
+		if i := strings.LastIndex(s, "; and "); i >= 0 {
+			s = s[:i]
+		}
+	}
+	return strings.Split(s, evidenceJoiner)
+}
+
+// maxEvidencePieces bounds how many distinct observations are spelled out in a
+// consolidated finding's evidence. The same issue (e.g. a weak cookie) can be
+// observed on many crawled pages; listing every one makes a report unreadable
+// without adding information. Distinct proof is still retained in
+// EvidenceRecords regardless of this display cap.
+const maxEvidencePieces = 5
+
+func joinEvidence(pieces []string) string {
+	if len(pieces) <= maxEvidencePieces {
+		return strings.Join(pieces, evidenceJoiner)
+	}
+	kept := strings.Join(pieces[:maxEvidencePieces], evidenceJoiner)
+	return fmt.Sprintf("%s; and %d%s", kept, len(pieces)-maxEvidencePieces, evidenceOverflowSuffix)
 }
 
 func uniqueStrings(values []string) []string {
