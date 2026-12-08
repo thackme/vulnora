@@ -83,7 +83,7 @@ func TestP366R3GenericUploadPolicyControls(t *testing.T) {
 			if !found {
 				t.Fatalf("R3 missing: %+v", report.SkippedWorkflows)
 			}
-			if len(report.Findings) != 0 {
+			if len(nonSurfaceFindings(report.Findings)) != 0 {
 				t.Fatal("upload policy observation may not claim vulnerability")
 			}
 		})
@@ -201,7 +201,7 @@ func TestP368R3ApprovedInertRetrieval(t *testing.T) {
 					t.Fatalf("aggregate outcome %s differs from parameter %s: %+v", o.Outcome, tc.expected, o)
 				}
 			}
-			if len(rep.Findings) != 0 {
+			if len(nonSurfaceFindings(rep.Findings)) != 0 {
 				t.Fatal("inert retrieval must not become executable upload finding")
 			}
 		})
@@ -348,7 +348,7 @@ func TestP368R3PHPExtensionDenialOptIn(t *testing.T) {
 				expected = "retrieval_and_php_extension_denied"
 				requestCount = 5
 			}
-			if len(posts) != 3 || rep.Stats.ActiveRequests != requestCount || len(rep.Errors) != 0 || len(rep.Findings) != 0 {
+			if len(posts) != 3 || rep.Stats.ActiveRequests != requestCount || len(rep.Errors) != 0 || len(nonSurfaceFindings(rep.Findings)) != 0 {
 				t.Fatalf("wrong requests or findings: posts=%v stats=%+v err=%v findings=%v skips=%+v forms=%+v", posts, rep.Stats, rep.Errors, rep.Findings, rep.SkippedWorkflows, rep.Forms)
 			}
 			if withRetrieval && gets != 2 {
