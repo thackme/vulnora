@@ -6,6 +6,12 @@
       "score": 9.8,
       "source": "https://nvd.nist.gov/vuln/detail/CVE-2022-37454"
     },
+    "CVE-2024-3566": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "score": 9.8,
+      "source": "https://nvd.nist.gov/vuln/detail/CVE-2024-3566"
+    },
     "CVE-2025-1218": {
       "version": "3.1",
       "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -121,7 +127,7 @@
       "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-93682"
     }
   },
-  "last_successful_refresh": "2026-11-28T10:57:51Z",
+  "last_successful_refresh": "2026-12-08T15:31:27Z",
   "discovered_advisories": [
     {
       "id": "CVE-2000-0967",
@@ -135,7 +141,192 @@
       "summary": "The error_log function in basic_functions.c in PHP before 4.4.4 and 5.x before 5.1.5 allows local users to bypass safe mode and open_basedir restrictions via a \"php://\" or other scheme in the third argument, which disables safe mode.",
       "published": "2006-06-26T21:05:00.000",
       "last_modified": "2026-09-23T13:10:00.153",
-      "status": "Modified"
+      "status": "Modified",
+      "affected_ranges": [
+        {
+          "end_including": "4.4.3"
+        },
+        {
+          "exact": "3.0.1"
+        },
+        {
+          "exact": "3.0.2"
+        },
+        {
+          "exact": "3.0.3"
+        },
+        {
+          "exact": "3.0.4"
+        },
+        {
+          "exact": "3.0.5"
+        },
+        {
+          "exact": "3.0.6"
+        },
+        {
+          "exact": "3.0.7"
+        },
+        {
+          "exact": "3.0.8"
+        },
+        {
+          "exact": "3.0.9"
+        },
+        {
+          "exact": "3.0.10"
+        },
+        {
+          "exact": "3.0.11"
+        },
+        {
+          "exact": "3.0.12"
+        },
+        {
+          "exact": "3.0.13"
+        },
+        {
+          "exact": "3.0.14"
+        },
+        {
+          "exact": "3.0.15"
+        },
+        {
+          "exact": "3.0.16"
+        },
+        {
+          "exact": "3.0.17"
+        },
+        {
+          "exact": "3.0.18"
+        },
+        {
+          "exact": "4.0.0"
+        },
+        {
+          "exact": "4.0.1"
+        },
+        {
+          "exact": "4.0.2"
+        },
+        {
+          "exact": "4.0.3"
+        },
+        {
+          "exact": "4.0.4"
+        },
+        {
+          "exact": "4.0.5"
+        },
+        {
+          "exact": "4.0.6"
+        },
+        {
+          "exact": "4.0.7"
+        },
+        {
+          "exact": "4.1.0"
+        },
+        {
+          "exact": "4.1.1"
+        },
+        {
+          "exact": "4.1.2"
+        },
+        {
+          "exact": "4.2.0"
+        },
+        {
+          "exact": "4.2.1"
+        },
+        {
+          "exact": "4.2.2"
+        },
+        {
+          "exact": "4.2.3"
+        },
+        {
+          "exact": "4.3.0"
+        },
+        {
+          "exact": "4.3.1"
+        },
+        {
+          "exact": "4.3.2"
+        },
+        {
+          "exact": "4.3.3"
+        },
+        {
+          "exact": "4.3.4"
+        },
+        {
+          "exact": "4.3.5"
+        },
+        {
+          "exact": "4.3.6"
+        },
+        {
+          "exact": "4.3.7"
+        },
+        {
+          "exact": "4.3.8"
+        },
+        {
+          "exact": "4.3.9"
+        },
+        {
+          "exact": "4.3.10"
+        },
+        {
+          "exact": "4.3.11"
+        },
+        {
+          "exact": "4.4.0"
+        },
+        {
+          "exact": "4.4.1"
+        },
+        {
+          "exact": "4.4.2"
+        },
+        {
+          "exact": "5.0.0"
+        },
+        {
+          "exact": "5.0.1"
+        },
+        {
+          "exact": "5.0.2"
+        },
+        {
+          "exact": "5.0.3"
+        },
+        {
+          "exact": "5.0.4"
+        },
+        {
+          "exact": "5.0.5"
+        },
+        {
+          "exact": "5.1.0"
+        },
+        {
+          "exact": "5.1.1"
+        },
+        {
+          "exact": "5.1.2"
+        },
+        {
+          "exact": "5.1.3"
+        },
+        {
+          "exact": "5.1.4"
+        },
+        {
+          "exact": "5.1.6"
+        }
+      ]
     },
     {
       "cvss": {
@@ -148,7 +339,47 @@
       "summary": "The Keccak XKCP SHA-3 reference implementation before fdc6fef has an integer overflow and resultant buffer overflow that allows attackers to execute arbitrary code or eliminate expected cryptographic properties. This occurs in the sponge function interface.",
       "published": "2022-10-21T06:15:09.333",
       "last_modified": "2026-10-14T18:17:03.997",
-      "status": "Modified"
+      "status": "Modified",
+      "affected_ranges": [
+        {
+          "start_including": "7.2.0",
+          "end_excluding": "7.4.33"
+        },
+        {
+          "start_including": "8.0.0",
+          "end_excluding": "8.0.25"
+        },
+        {
+          "start_including": "8.1.0",
+          "end_excluding": "8.1.12"
+        }
+      ]
+    },
+    {
+      "cvss": {
+        "version": "3.1",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 9.8,
+        "source": "https://nvd.nist.gov/vuln/detail/CVE-2024-3566"
+      },
+      "id": "CVE-2024-3566",
+      "summary": "A command inject vulnerability allows an attacker to perform command injection on Windows applications that indirectly depend on the CreateProcess function when the specific conditions are satisfied.",
+      "published": "2024-04-10T16:15:16.083",
+      "last_modified": "2026-12-01T01:17:08.767",
+      "status": "Modified",
+      "affected_ranges": [
+        {
+          "end_excluding": "8.1.28"
+        },
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.18"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.6"
+        }
+      ]
     },
     {
       "cvss": {
@@ -161,7 +392,25 @@
       "summary": "The mysqlnd wire protocol parser reads fields out of server packets before checking that the packet still holds enough bytes for them. A malicious or compromised MySQL server can send a truncated packet and make the client read past the end of the packet buffer, which is undefined behaviour and can crash the process.",
       "published": "2026-09-25T21:17:20.993",
       "last_modified": "2026-10-23T14:55:37.780",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.34"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.35"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.26"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.11"
+        }
+      ]
     },
     {
       "cvss": {
@@ -174,7 +423,28 @@
       "summary": "In PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, the getimagesize() function may leak uninitialized heap memory into the APPn segments (e.g., APP1) when reading images in multi-chunk mode (such as via php://filter). This occurs due to a bug in php_read_stream_all_chunks() that overwrites the buffer without advancing the pointer, leaving tail bytes uninitialized. This may lead to information disclosure of sensitive heap data and affect the confidentiality of the target server.",
       "published": "2025-12-27T20:15:40.400",
       "last_modified": "2026-10-13T09:10:00.323",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.1.0",
+          "end_excluding": "8.1.34"
+        },
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.30"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.29"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.16"
+        },
+        {
+          "exact": "8.5.0"
+        }
+      ]
     },
     {
       "cvss": {
@@ -187,7 +457,29 @@
       "summary": "In PHP versions:8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1, a heap buffer overflow occurs in array_merge() when the total element count of packed arrays exceeds 32-bit limits or HT_MAX_SIZE, due to an integer overflow in the precomputation of element counts using zend_hash_num_elements(). This may lead to memory corruption or crashes and affect the integrity and availability of the target server.",
       "published": "2025-12-27T20:15:40.570",
       "last_modified": "2026-10-13T09:10:00.323",
-      "status": "Modified"
+      "status": "Modified",
+      "affected_ranges": [
+        {
+          "start_including": "8.1.0",
+          "end_excluding": "8.1.34"
+        },
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.30"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.29"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.16"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.1"
+        }
+      ]
     },
     {
       "cvss": {
@@ -200,7 +492,29 @@
       "summary": "In PHP versions 8.1.* before 8.1.34, 8.2.* before 8.2.30, 8.3.* before 8.3.29, 8.4.* before 8.4.16, 8.5.* before 8.5.1 when using the PDO PostgreSQL driver with PDO::ATTR_EMULATE_PREPARES enabled, an invalid character sequence (such as \\x99) in a prepared statement parameter may cause the quoting function PQescapeStringConn to return NULL, leading to a null pointer dereference in pdo_parse_params() function. This may lead to crashes (segmentation fault) and affect the availability of the target server.",
       "published": "2025-12-27T20:15:40.717",
       "last_modified": "2026-10-13T09:10:00.323",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.1.0",
+          "end_excluding": "8.1.34"
+        },
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.30"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.29"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.16"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.1"
+        }
+      ]
     },
     {
       "cvss": {
@@ -213,7 +527,25 @@
       "summary": "The SOAP HTTP client guards its response buffer growth with a check that relies on signed integer overflow, which is undefined behaviour and is not guaranteed to trigger. When the check is optimised away, a malicious SOAP server can make the client allocate a buffer far smaller than the data it then writes into it, producing a heap buffer overflow.",
       "published": "2026-09-25T21:17:19.840",
       "last_modified": "2026-10-23T14:56:56.713",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.34"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.35"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.26"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.11"
+        }
+      ]
     },
     {
       "cvss": {
@@ -226,7 +558,25 @@
       "summary": "Improper escaping of backslashes in attacker-provided parameters would allow for trivial SQL injection in PHP versions from 8.2.* before 8.2.33, from 8.3.* before 8.3.33, from 8.4.* before 8.4.24, and from 8.5.* before 8.5.9.",
       "published": "2026-07-30T12:17:27.120",
       "last_modified": "2026-10-23T22:10:00.160",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.33"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.33"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.24"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.9"
+        }
+      ]
     },
     {
       "cvss": {
@@ -239,7 +589,17 @@
       "summary": "Attacker-provided inputs to bccomp() could lead to an out-of-bounds write with stack and heap corruption in PHP versions from 8.4.* before 8.4.24 and from 8.5.* before 8.5.9.",
       "published": "2026-07-30T12:17:27.347",
       "last_modified": "2026-10-23T22:10:00.160",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.24"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.9"
+        }
+      ]
     },
     {
       "cvss": {
@@ -252,7 +612,25 @@
       "summary": "On Windows, PHP's filesystem and stream APIs do not reject reserved device names such as CON, PRN, AUX, NUL, COM1 to COM9, LPT1 to LPT9, CONIN$ and CONOUT$ when they appear as a component of a path. An attacker-controlled filename therefore reaches CreateFileW() and opens a device instead of the regular file the application expected, which can block or hang the request and exhaust worker processes.",
       "published": "2026-09-25T21:17:23.253",
       "last_modified": "2026-10-23T14:43:15.817",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.34"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.35"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.26"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.11"
+        }
+      ]
     },
     {
       "cvss": {
@@ -265,7 +643,25 @@
       "summary": "phar_tar_number() parses the octal size field of a TAR header into a uint32_t with no overflow check. The field is 11 octal digits wide and holds values up to 0x1FFFFFFFF, so a size above 0xFFFFFFFF silently wraps. The parser then skips the wrong number of data blocks and interprets attacker-controlled file content as the next TAR header, which lets a crafted archive inject entries that PharData reports and extracts as if they were genuine.",
       "published": "2026-09-25T21:17:23.790",
       "last_modified": "2026-10-23T14:07:18.323",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.34"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.35"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.26"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.11"
+        }
+      ]
     },
     {
       "cvss": {
@@ -278,7 +674,25 @@
       "summary": "Circular symbolic links in phar archives could lead to unbounded recursion, exhausting the C stack and crashing the PHP process, in PHP versions from 8.2.* before 8.2.33, from 8.3.* before 8.3.33, from 8.4.* before 8.4.24, and from 8.5.* before 8.5.9.",
       "published": "2026-07-30T12:19:04.300",
       "last_modified": "2026-10-23T22:10:00.160",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.33"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.33"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.24"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.9"
+        }
+      ]
     },
     {
       "cvss": {
@@ -291,7 +705,25 @@
       "summary": "cleanup_xml_node() in the SOAP XML parser recurses once per XML nesting level with no depth limit. An unauthenticated attacker can post a SOAP request containing tens of thousands of nested elements to any SoapServer endpoint, exhaust the stack and crash the process. The same unbounded recursion exists in the SOAP value decoder and in the WSDL node search helper.",
       "published": "2026-09-25T21:17:24.550",
       "last_modified": "2026-10-23T13:49:32.333",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.34"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.35"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.26"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.11"
+        }
+      ]
     },
     {
       "cvss": {
@@ -304,7 +736,25 @@
       "summary": "When the http:// stream wrapper follows a redirect it forwards the user-supplied Authorization, Cookie and Proxy-Authorization headers unchanged, even when the redirect target is a different host, a different port, or a downgrade from HTTPS to HTTP. A server that can steer a redirect therefore receives credentials that were only meant for the original origin. This is the same class of issue that libcurl fixed in 7.58.0 ( CVE-2018-1000007 https://github.com/advisories/GHSA-g7x2-hrfp-pv5f ).",
       "published": "2026-09-25T21:17:24.673",
       "last_modified": "2026-10-23T13:46:07.313",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.34"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.35"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.26"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.11"
+        }
+      ]
     },
     {
       "cvss": {
@@ -317,7 +767,25 @@
       "summary": "php_openssl_matches_wildcard_name() in ext/openssl/xp_ssl.c underflows the length argument passed to memchr() when a TLS server certificate presents a wildcard name whose literal characters are together longer than the hostname being verified. A malicious server presenting such a certificate makes the PHP client read up to SIZE_MAX bytes past the end of a heap allocation. The path is reachable from any default client stream, because verify_peer_name is enabled by default.",
       "published": "2026-09-25T21:17:24.793",
       "last_modified": "2026-10-27T13:14:13.607",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.34"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.35"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.26"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.11"
+        }
+      ]
     },
     {
       "cvss": {
@@ -330,7 +798,25 @@
       "summary": "The IPv6 branch of the FastCGI client access check compares only the first 12 bytes of a 16-byte IPv6 address, so listen.allowed_clients matches on a /96 prefix instead of the exact address. An attacker who can source an address sharing the first 96 bits with an allowed one passes the check and reaches the FastCGI endpoint.",
       "published": "2026-09-25T22:18:49.807",
       "last_modified": "2026-10-27T15:40:27.307",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.34"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.35"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.26"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.11"
+        }
+      ]
     },
     {
       "cvss": {
@@ -343,7 +829,25 @@
       "summary": "PHP's OpenSSL stream peer verification checks the certificate's subjectAltName entries first and, whenever no entry matches, falls back to the Common Name. RFC 6125 requires the CN to be ignored once the certificate presents any service identity, so a certificate carrying a non-matching DNS SAN was still accepted when its CN matched the requested peer_name. A certificate trusted by the client for one name can therefore be used to impersonate another.",
       "published": "2026-09-25T21:17:24.913",
       "last_modified": "2026-10-23T13:20:43.460",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.34"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.35"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.26"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.11"
+        }
+      ]
     },
     {
       "cvss": {
@@ -356,7 +860,25 @@
       "summary": "The convert.base64-encode, convert.quoted-printable-encode and convert.quoted-printable-decode stream filters accept a line-break-chars option whose length is tracked separately from the string itself. The filter constructors duplicate the value with pestrdup(), which stops at the first NUL byte, while keeping the original length. When the filter later emits a line break it copies the recorded length out of the truncated allocation, reading past its end and placing adjacent heap bytes into the filter output.",
       "published": "2026-09-25T22:18:49.943",
       "last_modified": "2026-10-27T15:33:55.553",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.34"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.35"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.26"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.11"
+        }
+      ]
     },
     {
       "cvss": {
@@ -369,7 +891,25 @@
       "summary": "When the HTTP stream wrapper follows a redirect and the response carries a Location header with an empty value, the redirect code reads one byte past the end of the heap buffer holding the location. The value of that out-of-bounds byte decides which redirect target is built, so a malicious server controls whether the client is sent to the host root or to the current directory.",
       "published": "2026-09-25T20:17:47.597",
       "last_modified": "2026-10-23T14:58:22.930",
-      "status": "Analyzed"
+      "status": "Analyzed",
+      "affected_ranges": [
+        {
+          "start_including": "8.2.0",
+          "end_excluding": "8.2.34"
+        },
+        {
+          "start_including": "8.3.0",
+          "end_excluding": "8.3.35"
+        },
+        {
+          "start_including": "8.4.0",
+          "end_excluding": "8.4.26"
+        },
+        {
+          "start_including": "8.5.0",
+          "end_excluding": "8.5.11"
+        }
+      ]
     }
   ],
   "schema_version": 1,

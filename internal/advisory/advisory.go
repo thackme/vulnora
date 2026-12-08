@@ -56,6 +56,7 @@ type Assessment struct {
 	ConditionsUnverified []string    `json:"conditions_unverified,omitempty"`
 	References           []string    `json:"references"`
 	Remediation          string      `json:"remediation"`
+	R2Signals            []string    `json:"r2_signals,omitempty"`
 }
 
 var versionRE = regexp.MustCompile(`^(?:PHP/|PHP\s+)?(\d+)\.(\d+)\.(\d+)$`)
@@ -193,7 +194,18 @@ func Evaluate(db Database, version, source string) []Assessment {
 				cvss = &published
 			}
 		}
-		results = append(results, Assessment{CVSS: cvss, ID: a.ID, Title: a.Summary, Category: "php_advisory_review", Severity: "unrated", Version: version, VersionSource: source, VersionStatus: "unknown", ExposureStatus: "not_assessed", Confidence: "low", Reason: "NVD discovery only; affected versions and runtime conditions require review", References: []string{"https://nvd.nist.gov/vuln/detail/" + a.ID}, Remediation: "Review vendor advisory and affected releases; apply verified applicable fixes."})
+		status, exposure, confidence, reason := evaluateDiscovered(a, observed, err)
+		res := Assessment{CVSS: cvss, ID: a.ID, Title: a.Summary, Category: "php_advisory_review", Severity: "unrated", Version: version, VersionSource: source, VersionStatus: status, ExposureStatus: exposure, Confidence: confidence, Reason: reason, References: []string{"https://nvd.nist.gov/vuln/detail/" + a.ID}, Remediation: "Review vendor advisory and affected releases; apply verified applicable fixes."}
+		if classes := R2SignalClasses(a.Summary); len(classes) > 0 {
+			// Tag with the R2 php2shell-style condition classes; Category stays
+			// php_advisory_review so discovered records remain distinguishable.
+			res.R2Signals = classes
+			res.Reason += "; R2 condition classes from description: " + strings.Join(classes, ", ")
+		}
+		if status == "upstream_affected_range" {
+			res.ConditionsUnverified = []string{"Whether the deployment includes a vendor-backported patch", "Whether the vulnerable code path is reachable on this deployment"}
+		}
+		results = append(results, res)
 	}
 	return results
 }

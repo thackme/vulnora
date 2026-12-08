@@ -24,6 +24,12 @@ func cweName(id string) string {
 		return "Deserialization of Untrusted Data"
 	case "CWE-639":
 		return "Authorization Bypass Through User-Controlled Key"
+	case "CWE-614":
+		return "Sensitive Cookie in HTTPS Session Without 'Secure' Attribute"
+	case "CWE-1004":
+		return "Sensitive Cookie Without 'HttpOnly' Flag"
+	case "CWE-1275":
+		return "Sensitive Cookie with Improper SameSite Attribute"
 	default:
 		return ""
 	}

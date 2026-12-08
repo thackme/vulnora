@@ -32,7 +32,7 @@ func generateScanEvidenceReport(scanJSON string) (scanEvidencePaths, error) {
 	if err := validateEvidenceReportPaths([]string{scanJSON}, "", paths.JSON, paths.Markdown, paths.HTML); err != nil {
 		return paths, err
 	}
-	report, err := assessment.BuildUnifiedReport([]string{scanJSON}, "")
+	report, err := assessment.BuildUnifiedReportWithOptions([]string{scanJSON}, "", assessment.UnifiedReportOptions{AllowPartial: true})
 	if err != nil {
 		return paths, fmt.Errorf("build offline summary: %w", err)
 	}

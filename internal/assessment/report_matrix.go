@@ -100,6 +100,19 @@ func taxonomy(e EvidenceEntry) (string, string) {
 			return "CWE-200", misconfiguration
 		}
 		return "", misconfiguration
+	case "php.session_cookie_flags":
+		// Directly observed Set-Cookie attributes.
+		if strings.Contains(e.Evidence, "HttpOnly") {
+			return "CWE-1004", "A07:2025 Authentication Failures"
+		}
+		if strings.Contains(e.Evidence, "Secure") {
+			return "CWE-614", "A07:2025 Authentication Failures"
+		}
+		return "CWE-1275", "A07:2025 Authentication Failures"
+	case "php.sql_injection_error_differential":
+		return "CWE-89", injection
+	case "php.path_traversal_generic_marker":
+		return "CWE-22", accessControl
 	case "php.technology_disclosure":
 		// X-Powered-By / version identification alone is not specific enough.
 		return "", misconfiguration
