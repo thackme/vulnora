@@ -3157,6 +3157,8 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	})
 	// Consolidate equivalent observations by normalized vulnerability identity and endpoint.
 	// Keep original detection sources, strongest defensible status, and distinct proof.
+	// Passive: reads responses already received; sends no requests.
+	report.Findings = append(report.Findings, sqlErrorSignals(responses)...)
 	report.Findings = consolidateFindings(report.Findings)
 	for _, v := range tech {
 		report.Technologies = append(report.Technologies, v)
