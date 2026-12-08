@@ -124,6 +124,7 @@ type finding struct {
 	Remediation          string      `json:"remediation"`
 }
 type sourceReport struct {
+	Errors             []string `json:"errors"`
 	MutillidaeSecurity *struct {
 		OriginalLevel string `json:"original_level"`
 		VerifiedLevel string `json:"verified_level"`
@@ -286,7 +287,19 @@ func canonicalCategory(f finding) string {
 func isConfirmed(s string) bool {
 	return s == "confirmed" || s == "confirmed_in_approved_lab" || s == "confirmed_raw_markup_reflection_in_approved_lab"
 }
+// UnifiedReportOptions controls which source scans may be aggregated.
+type UnifiedReportOptions struct {
+	// AllowPartial accepts scans whose status is "partial" (for example a
+	// request ceiling or a workflow warning). The report states which
+	// sources were partial and why, so incomplete coverage is never hidden.
+	AllowPartial bool
+}
+
 func BuildUnifiedReport(paths []string, manualPath string) (UnifiedReport, error) {
+	return BuildUnifiedReportWithOptions(paths, manualPath, UnifiedReportOptions{})
+}
+
+func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts UnifiedReportOptions) (UnifiedReport, error) {
 	r := UnifiedReport{GeneratorVersion: ReportGeneratorVersion, GeneratedAt: time.Now().UTC().Format(time.RFC3339), SchemaVersion: 2, ReportType: "php_vulnerability_evidence_summary", Mode: "offline_aggregation_no_network", Sources: []SourceSummary{}, Confirmed: []EvidenceEntry{}, Potential: []EvidenceEntry{}, Observations: []EvidenceEntry{}, NegativeControls: []EvidenceEntry{}, ManualEvidence: []EvidenceEntry{}, Limitations: []string{
 		"Reports from independent targets and configurations are separate assessments; findings are not merged into a single live target.",
 		"Confirmation and impact are limited to each source's stated verification scope; no new testing or exploitation is performed.",
@@ -320,7 +333,13 @@ func BuildUnifiedReport(paths []string, manualPath string) (UnifiedReport, error
 		if s.Target == "" || s.Status == "" {
 			return r, fmt.Errorf("%s is missing target or status", filepath.Base(p))
 		}
-		if s.Status != "completed" {
+		if s.Status == "partial" && opts.AllowPartial {
+			note := fmt.Sprintf("%s is a PARTIAL scan: coverage is incomplete and absence of a finding means nothing for untested areas.", filepath.Base(p))
+			if len(s.Errors) > 0 {
+				note += " Reported issues: " + strings.Join(s.Errors, "; ")
+			}
+			r.Limitations = append(r.Limitations, note)
+		} else if s.Status != "completed" {
 			return r, fmt.Errorf("%s has non-completed status %q: cannot aggregate as completed evidence", filepath.Base(p), s.Status)
 		}
 		fn := filepath.Base(p)
