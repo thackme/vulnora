@@ -55,7 +55,8 @@ func TestCuratedDatabaseLoads(t *testing.T) {
 	}
 	for _, a := range Evaluate(db, "8.2.12", "HTTP header") {
 		if a.Category == "php_advisory_review" {
-			if a.ExposureStatus != "not_assessed" || a.VersionStatus != "unknown" {
+			// NVD ranges may place a discovered CVE in or out of range, but never beyond "potential".
+			if !((a.VersionStatus == "unknown" && a.ExposureStatus == "not_assessed") || (a.VersionStatus == "outside_nvd_affected_range" && a.ExposureStatus == "not_demonstrated") || (a.VersionStatus == "upstream_affected_range" && a.ExposureStatus == "potential" && len(a.ConditionsUnverified) > 0)) {
 				t.Fatalf("discovered advisory incorrectly promoted: %+v", a)
 			}
 			continue
