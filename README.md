@@ -31,6 +31,22 @@ vulnora scan -u http://127.0.0.1:8080/ -scope path -active -authorize-lab -max-p
 
 The scan writes its raw JSON and companion summary JSON, Markdown and HTML reports.
 
+## Keeping PHP advisory intelligence current
+
+`vulnora advisory-update` pulls PHP CVEs modified in the last 90 days from the NVD API (`cpe:2.3:a:php:php`), including each CVE's affected PHP version ranges. Scans then match the detected PHP version against those ranges as well as the curated advisories. A match is reported as *potential*: vendor backports and runtime prerequisites remain unverified. The command contacts NVD only, never a scan target, and it caches results for 24 hours unless `-force` is given.
+
+To refresh automatically, either add `-refresh-advisories` to `vulnora scan`, which refreshes first if the catalog is over 24 hours old and only warns on failure, or schedule the command:
+
+```bash
+# Linux/WSL: daily at 06:00 (crontab -e)
+0 6 * * * /usr/bin/vulnora advisory-update >> "$HOME/.vulnora-advisory.log" 2>&1
+```
+
+```powershell
+# Windows: daily at 06:00
+schtasks /Create /SC DAILY /ST 06:00 /TN "Vulnora advisory update" /TR "vulnora.exe advisory-update"
+```
+
 ## Testing without a bundled vulnerable lab
 
 The production repository and installers do not include the former standalone PHP training lab. Automated Go tests use narrowly scoped test fixtures under `internal/testfixtures/`. For separate authorized laboratory demonstrations, supply your own isolated environment; scan authorization and request-budget controls remain mandatory.

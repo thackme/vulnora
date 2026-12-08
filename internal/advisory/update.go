@@ -25,6 +25,9 @@ type DiscoveredRecord struct {
 	Published string      `json:"published"`
 	Modified  string      `json:"last_modified"`
 	Status    string      `json:"status"`
+	// AffectedRanges are vulnerable php:php CPE ranges from NVD. Empty means
+	// NVD gave no usable range and the CVE stays "review only".
+	AffectedRanges []VersionRange `json:"affected_ranges,omitempty"`
 }
 
 // NVD timestamps are UTC; accept both explicit RFC3339 and the NVD local-looking format.
@@ -124,6 +127,7 @@ type nvdPage struct {
 				V40 []nvdCVSSMetric `json:"cvssMetricV40"`
 				V31 []nvdCVSSMetric `json:"cvssMetricV31"`
 			} `json:"metrics"`
+			Configurations []nvdConfiguration `json:"configurations"`
 		} `json:"cve"`
 	} `json:"vulnerabilities"`
 }
@@ -204,7 +208,7 @@ func refresh(ctx context.Context, path string, force bool, now time.Time, client
 				break
 			}
 		}
-		candidate := DiscoveredRecord{ID: c.ID, Summary: summary, Published: c.Published, Modified: c.Modified, Status: c.Status, CVSS: nvdPublishedRating(c.ID, c.Metrics.V40, c.Metrics.V31)}
+		candidate := DiscoveredRecord{ID: c.ID, Summary: summary, Published: c.Published, Modified: c.Modified, Status: c.Status, CVSS: nvdPublishedRating(c.ID, c.Metrics.V40, c.Metrics.V31), AffectedRanges: phpRanges(c.Configurations)}
 		if err := validateDiscovered(Database{Discovered: []DiscoveredRecord{candidate}}); err != nil {
 			return db, false, err
 		}

@@ -191,6 +191,7 @@ type sourceReport struct {
 		CVSS           *CVSSRating `json:"cvss"`
 		Conditions     []string    `json:"conditions_unverified"`
 		References     []string    `json:"references"`
+		R2Signals      []string    `json:"r2_signals"`
 	} `json:"advisory_assessments"`
 	DeploymentAssessments []struct {
 		ID                   string `json:"id"`
@@ -490,6 +491,8 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 			category := "PHP advisory " + item.ID
 			if item.Category == "php_runtime_memory_state" {
 				category = "PHP runtime advisory " + item.ID
+			} else if len(item.R2Signals) > 0 {
+				category = "PHP runtime advisory " + item.ID + " (R2 signals: " + strings.Join(item.R2Signals, ", ") + ")"
 			}
 			e := EvidenceEntry{Category: category, Endpoint: s.Target, Classification: "advisory_review", EvidenceOrigin: origin, SourceFile: fn, SourceFiles: []string{fn}, EvidenceCount: 1, Evidence: item.VersionStatus + " / " + item.ExposureStatus + ": " + item.Reason, Exploitability: "not_established", Limitations: "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.", Remediation: item.Remediation, Authentication: auth, SecurityLevel: s.SecurityLevel}
 			if item.Confidence == "low" || item.Confidence == "medium" || item.Confidence == "high" {
@@ -501,7 +504,7 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 			if len(item.References) > 0 {
 				e.Evidence += "; source references: " + strings.Join(item.References, "; ")
 			}
-			if item.Category == "php_runtime_memory_state" && item.ExposureStatus == "potential" && item.VersionStatus == "upstream_affected_range" {
+			if (item.Category == "php_runtime_memory_state" || len(item.R2Signals) > 0) && item.ExposureStatus == "potential" && item.VersionStatus == "upstream_affected_range" {
 				e.Classification = "potential"
 				e.CVSS = validatedCVSS(item.CVSS, true)
 				e.Severity = item.Severity
