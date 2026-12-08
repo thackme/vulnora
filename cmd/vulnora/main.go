@@ -1609,12 +1609,15 @@ func main() {
 				fail(err)
 			}
 			fmt.Println("Report:", *output)
-			if *autoReport && report.Status == "completed" {
+			if *autoReport && (report.Status == "completed" || report.Status == "partial") {
 				paths, err := generateScanEvidenceReport(*output)
 				if err != nil {
 					fail(fmt.Errorf("scan JSON saved to %s but automatic evidence reporting failed: %w", *output, err))
 				}
 				fmt.Printf("Evidence summary: %s\nMarkdown: %s\nHTML: %s\n", paths.JSON, paths.Markdown, paths.HTML)
+				if report.Status == "partial" {
+					fmt.Fprintln(os.Stderr, "Note: scan status is \"partial\"; the report lists why and treats coverage as incomplete.")
+				}
 				if *openReport {
 					if err := openScanHTMLReport(paths.HTML); err != nil {
 						fmt.Fprintf(os.Stderr, "Warning: HTML report saved but browser could not be opened: %v\n", err)

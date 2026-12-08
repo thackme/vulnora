@@ -47,7 +47,7 @@ func TestPatch20R8LifecycleApprovedFixture(t *testing.T) {
 		if id == "" {
 			nextID++
 			id = fmt.Sprintf("test-%d", nextID)
-			http.SetCookie(w, &http.Cookie{Name: "VULNORA_R8_SID", Value: id, Path: "/"})
+			http.SetCookie(w, &http.Cookie{Name: "VULNORA_R8_SID", Value: id, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode})
 		}
 		switch r.URL.Query().Get("action") {
 		case "login":
@@ -55,7 +55,7 @@ func TestPatch20R8LifecycleApprovedFixture(t *testing.T) {
 			newID := fmt.Sprintf("test-%d", nextID)
 			delete(sessions, id)
 			sessions[newID] = true
-			http.SetCookie(w, &http.Cookie{Name: "VULNORA_R8_SID", Value: newID, Path: "/"})
+			http.SetCookie(w, &http.Cookie{Name: "VULNORA_R8_SID", Value: newID, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode})
 			fmt.Fprint(w, "VULNORA_R8_LOGIN_SUCCESS")
 		case "logout":
 			delete(sessions, id)
