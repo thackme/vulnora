@@ -81,8 +81,16 @@ func taxonomy(e EvidenceEntry) (string, string) {
 			return "CWE-79", injection
 		}
 		return "", ""
-	case "php.unsafe_object_deserialization":
+	case "php.unsafe_object_deserialization", "php.deserialization_indicator":
 		return "CWE-502", "A08:2025 Software or Data Integrity Failures"
+	case "php.file_inclusion_indicator":
+		return "CWE-98", injection
+	case "php.path_traversal_indicator":
+		return "CWE-22", accessControl
+	case "php.command_exec_indicator":
+		return "CWE-78", injection
+	case "php.file_upload_surface":
+		return "CWE-434", insecureDesign
 	case "php.executable_upload":
 		// Only a fixed harmless script executed in the approved loopback lab.
 		return "CWE-434", insecureDesign

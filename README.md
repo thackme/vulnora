@@ -31,6 +31,11 @@ vulnora scan -u http://127.0.0.1:8080/ -scope path -active -authorize-lab -max-p
 
 The scan writes its raw JSON and companion summary JSON, Markdown and HTML reports.
 
+Detection works on **any authorized site**, not just the bundled lab. See
+[docs/GENERIC_DETECTION.md](docs/GENERIC_DETECTION.md) for the R1–R9 coverage
+matrix, the signals each area reads, and how findings are classified
+(observed / potential / confirmed) under the safety model.
+
 ## Adding checks
 
 Vulnora is modular. Detection logic lives in workflow files (`workflows/*.yaml|json`) that compose built-in operators. To add a check, add a file:
