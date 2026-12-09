@@ -15,10 +15,33 @@ const cliLogo = `  ██╗   ██╗██╗   ██╗██╗     █�
    ╚████╔╝ ╚██████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║██║  ██║
     ╚═══╝   ╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝`
 
-// cliWordmarkSettle is the colour the static menu renders the wordmark in
-// (cliRenderBlockWordmark). Every animation ends on this exact colour so the
-// final animated frame matches the settled menu wordmark seamlessly.
-const cliWordmarkSettle = "\x1b[1;36m"
+// cliWordmarkGradient is the bright electric-cyan vertical gradient the static
+// menu renders the wordmark in (brightest near the top, deepening toward the
+// bottom). Every animation settles on this exact per-row gradient so the final
+// animated frame matches the settled menu wordmark seamlessly. Truecolor
+// sequences give the vivid electric cyan; terminals without truecolor degrade
+// to their nearest cyan.
+var cliWordmarkGradient = []string{
+    "\x1b[1;38;2;140;246;255m",
+    "\x1b[1;38;2;78;234;255m",
+    "\x1b[1;38;2;42;223;255m",
+    "\x1b[1;38;2;32;212;255m",
+    "\x1b[1;38;2;22;200;252m",
+    "\x1b[1;38;2;16;190;248m",
+}
+
+// cliWordmarkColor returns the gradient colour for a given wordmark row, clamped
+// to the last shade for rows beyond the gradient.
+func cliWordmarkColor(row int) string {
+    if row < 0 { row = 0 }
+    if row >= len(cliWordmarkGradient) { row = len(cliWordmarkGradient) - 1 }
+    return cliWordmarkGradient[row]
+}
+
+// cliWordmarkSettle is a single representative shade from the gradient, used for
+// intermediate single-colour animation frames that then settle on the full
+// per-row gradient.
+const cliWordmarkSettle = "\x1b[1;38;2;42;223;255m"
 
 // cliAnimateWordmark plays a short launch animation for the VULNORA wordmark. A
 // different animation style is chosen each launch (different from the previous
@@ -39,7 +62,7 @@ func cliAnimateWordmark(out io.Writer) {
     // Settle on the static menu colour, then restore the cursor and clear
     // scrollback so only the menu's single wordmark remains.
     defer func() {
-        drawAll(func(int) string { return cliWordmarkSettle })
+        drawAll(cliWordmarkColor)
         fmt.Fprint(out, "\x1b[?25h\x1b[0m\x1b[3J")
     }()
 
@@ -282,8 +305,8 @@ func cliRenderBlockWordmark(out io.Writer, wordmark string, viewport int, colore
     for _, row := range rows {
         if len([]rune(row)) > viewport { return false }
     }
-    for _, row := range rows {
-        if colored { fmt.Fprintf(out, "\x1b[1;36m%s\x1b[0m\n", row) } else { fmt.Fprintln(out, row) }
+    for i, row := range rows {
+        if colored { fmt.Fprintf(out, "%s%s\x1b[0m\n", cliWordmarkColor(i), row) } else { fmt.Fprintln(out, row) }
     }
     return true
 }
