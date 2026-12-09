@@ -179,6 +179,9 @@ func TestCLIAttackSurfaceSurfacesNotablePathsAndCookies(t *testing.T) {
             {URL:"http://127.0.0.1:8080/phpinfo.php"},
             {URL:"http://127.0.0.1:8080/config/config.inc.php.dist"},
             {URL:"http://127.0.0.1:8080/about.php"},
+            {URL:"http://127.0.0.1:8080/admin/clients.xls"},
+            {URL:"http://127.0.0.1:8080/cgi.exe"},
+            {URL:"http://127.0.0.1:8080/swagger/index.html"},
         },
         CookiesObserved:[]cliCookie{
             {Name:"PHPSESSID",HTTPOnly:false,Secure:false,SameSite:false,SessionLike:true},
@@ -189,13 +192,14 @@ func TestCLIAttackSurfaceSurfacesNotablePathsAndCookies(t *testing.T) {
     cliPrintAttackSurface(&out,report)
     got:=out.String()
     for _,want:=range []string{
-        "NOTABLE PATHS (2)","phpinfo.php","config.inc.php.dist","not assessed as vulnerable",
+        "NOTABLE PATHS (5)","phpinfo.php","config.inc.php.dist","clients.xls","cgi.exe","swagger","not assessed as vulnerable",
         "COOKIES OBSERVED (2)","PHPSESSID","attributes: none","[session-like]","theme","HttpOnly, Secure, SameSite",
     }{
         if !strings.Contains(got,want){t.Errorf("surface missing %q in:\n%s",want,got)}
     }
-    // about.php is not a sensitive pattern and must not be flagged notable.
-    if strings.Contains(got,"NOTABLE PATHS (3)"){t.Errorf("non-sensitive path incorrectly flagged notable:\n%s",got)}
+    // about.php is not a sensitive pattern and must not be flagged notable
+    // (5 of the 6 endpoints are notable; about.php is the one left out).
+    if strings.Contains(got,"NOTABLE PATHS (6)"){t.Errorf("non-sensitive path incorrectly flagged notable:\n%s",got)}
 }
 
 func TestCLIDiscoveryResultsMenuAutoShowsMapAndOffersNoAssessment(t *testing.T) {

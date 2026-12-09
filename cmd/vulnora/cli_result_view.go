@@ -355,9 +355,15 @@ func cliPrintAttackSurface(out io.Writer, data cliScanSummary) {
 // claim that it is exposed-in-error or exploitable.
 func cliNotablePaths(endpoints []cliSurfaceEndpoint) []string {
     patterns:=[]string{
+        // config / secrets / VCS
         "phpinfo","setup.php","install","config",".inc",".dist",".bak",".old",".orig",
         ".swp",".sql",".env",".git",".svn","compose.yml","compose.yaml","docker-compose",
         "dockerfile",".log","backup","adminer","phpmyadmin",".htaccess","web.config",".ini",
+        ".pem",".key","id_rsa",".p12",".keystore","credentials",".npmrc",
+        // admin / tooling surfaces
+        "/admin","swagger","/api-docs","actuator","server-status","/.well-known",
+        // data / archive / executable files worth a look
+        ".xls",".xlsx",".csv",".exe",".cgi",".zip",".tar",".gz",".rar",".7z",".dmp",".db",
     }
     out:=[]string{}
     seen:=map[string]bool{}
