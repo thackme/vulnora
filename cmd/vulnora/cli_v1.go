@@ -61,16 +61,29 @@ func interactiveSaveProfile(name string, limits interactiveLimits) error {
  b,err:=json.MarshalIndent(profiles,"","  ");if err!=nil{return err}
  return os.WriteFile(path,b,0600)
 }
+// errCLIBack signals that the user pressed Esc/0 on a wizard step and wants
+// the previous step, not the main menu.
+var errCLIBack = errors.New("back to previous step")
+
 func (m *cliMenu) interactiveProfile(auth int, _ bool) (interactiveLimits,error) {
- choice,err:=m.menu("SCAN PROFILE",[]string{"Default","Custom","Saved profile","Unlimited (no page or request limit)"},false)
- if err!=nil||choice==0{return interactiveLimits{},err}
+ var choice int
+ var err error
  limits:=interactiveDefault(auth)
- if choice==3 {
+ for {
+  choice,err=m.menu("SCAN PROFILE",[]string{"Default","Custom","Saved profile","Unlimited (no page or request limit)"},false)
+  if err!=nil{return interactiveLimits{},err}
+  if choice==0{return interactiveLimits{},errCLIBack}
+  if choice!=3{break}
   profiles:=interactiveLoadProfiles(); names:=make([]string,0,len(profiles))
   for n:=range profiles {names=append(names,n)};sort.Strings(names)
-  if len(names)==0{return limits,errors.New("no saved profiles")}
-  n,e:=m.menu("SAVED PROFILES",names,false);if e!=nil||n==0{return interactiveLimits{},e}
+  if len(names)==0{fmt.Fprintln(m.out,"No saved profiles yet. Create one with Custom.");continue}
+  n,e:=m.menu("SAVED PROFILES",names,false);if e!=nil{return interactiveLimits{},e}
+  if n==0{continue} // back to SCAN PROFILE
   limits=profiles[names[n-1]]
+  break
+ }
+ if choice==3 {
+  // saved profile already selected above
  } else if choice==4 {
   limits=interactiveUnlimited(auth)
   fmt.Fprintln(m.out,"Unlimited profile: no page limit and no total request limit; the scan runs until the in-scope site is exhausted.")
@@ -192,7 +205,8 @@ func interactiveReportDir() (string,error) {
 func (m *cliMenu) interactiveOutput() (string,error) {
  dir,err:=interactiveReportDir();if err!=nil{return "",err}
  choice,err:=m.menu("REPORT DESTINATION",[]string{"Default","Custom"},false)
- if err!=nil||choice==0{return "",err}
+ if err!=nil{return "",err}
+ if choice==0{return "",errCLIBack}
  if choice==2 {dir,err=m.ask("Report directory",dir);if err!=nil{return "",err}}
  if dir=="" {return "",errors.New("report directory required")}
  path:=filepath.Join(dir,"scan-"+time.Now().Format("20060102-150405.000000000"))
@@ -228,42 +242,73 @@ func interactiveBaseScanArgs(mode int, target string, limits interactiveLimits, 
  return []string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(requests),"-max-active-requests",strconv.Itoa(activeBudget),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output}
 }
 
-func (m *cliMenu) interactiveScan(mode int) error {
- categories,ids:=[]string{},[]string{}
- var err error
- if mode==2 {categories,ids,err=m.interactiveCategories();if err!=nil{return err}}
- target,err:=m.promptTarget();if err!=nil{return err}
- u,_:=url.Parse(target)
- if mode!=3 {
-  if err=m.interactiveAuthorize(target);err!=nil{return err}
- }
- // Authentication applies to every mode, including Passive Scan: an
- // authenticated crawl maps the attack surface behind a login (DVWA via cookie,
- // Mutillidae via credentials) while a discovery-only scan still performs no
- // assessment.
- auth,err:=m.menu("AUTHENTICATION",[]string{"No Authentication","Cookie-Based","Credential-Based"},false)
- if err!=nil||auth==0{return err}
-
- limits,err:=m.interactiveProfile(auth,interactiveLoopback(target));if err!=nil{return err}
-
+// interactiveCredentials collects the secrets for the chosen authentication
+// method and returns the scan flags and child-process environment for them.
+func (m *cliMenu) interactiveCredentials(auth int, target string, u *url.URL) ([]string,[]string,error) {
  flags:=[]string{}
  env:=[]string{}
  switch auth {
  case 2:
-  session,err:=m.interactiveSecret("PHP Session ID");if err!=nil{return err}
-  if session==""||strings.ContainsAny(session,";= \t\r\n"){return errors.New("invalid session ID")}
+  session,err:=m.interactiveSecret("PHP Session ID");if err!=nil{return nil,nil,err}
+  if session==""||strings.ContainsAny(session,";= \t\r\n"){return nil,nil,errors.New("invalid session ID")}
   // DVWA (the primary cookie-auth lab) gates its content behind a security-level
   // cookie; without security=low an authenticated crawl still can't reach it, so
   // the paired attribute is sent alongside the session id.
   env=append(env,"VULNORA_SESSION_COOKIE=PHPSESSID="+session+"; security=low")
   flags=append(flags,"-session-cookie-env","VULNORA_SESSION_COOKIE")
  case 3:
-  user,err:=m.ask("Username","");if err!=nil{return err}
-  pass,err:=m.interactiveSecret("Password");if err!=nil{return err}
-  if user==""||pass==""||strings.ContainsAny(user+pass,"\r\n"){return errors.New("invalid credentials")}
+  user,err:=m.ask("Username","");if err!=nil{return nil,nil,err}
+  pass,err:=m.interactiveSecret("Password");if err!=nil{return nil,nil,err}
+  if user==""||pass==""||strings.ContainsAny(user+pass,"\r\n"){return nil,nil,errors.New("invalid credentials")}
   env=append(env,"VULNORA_MUT_USER="+user,"VULNORA_MUT_PASSWORD="+pass)
   flags=append(flags,"-mutillidae-user-env","VULNORA_MUT_USER","-mutillidae-password-env","VULNORA_MUT_PASSWORD")
-  if interactiveCredentialTarget(target)&&u.Scheme=="http" {flags=append(flags,"-mutillidae-security-level","0")}
+  if interactiveCredentialTarget(target)&&u!=nil&&u.Scheme=="http" {flags=append(flags,"-mutillidae-security-level","0")}
+ }
+ return flags,env,nil
+}
+
+func (m *cliMenu) interactiveScan(mode int) error {
+ categories,ids:=[]string{},[]string{}
+ var err error
+ if mode==2 {categories,ids,err=m.interactiveCategories();if err!=nil{return err}}
+ // The wizard is a sequence of steps. Esc/0 on a menu step returns to the
+ // previous step instead of abandoning the scan: Authentication -> target,
+ // Scan profile -> Authentication, Report destination -> Scan profile.
+ var target,output string
+ var u *url.URL
+ var auth int
+ var limits interactiveLimits
+ var flags,env []string
+ for step:=0;step<4; {
+  switch step {
+  case 0:
+   target,err=m.promptTarget();if err!=nil{return err}
+   u,_=url.Parse(target)
+   if mode!=3 {
+    if err=m.interactiveAuthorize(target);err!=nil{return err}
+   }
+   step++
+  case 1:
+   // Authentication applies to every mode, including Passive Scan: an
+   // authenticated crawl maps the attack surface behind a login (DVWA via cookie,
+   // Mutillidae via credentials) while a discovery-only scan still performs no
+   // assessment.
+   auth,err=m.menu("AUTHENTICATION",[]string{"No Authentication","Cookie-Based","Credential-Based"},false)
+   if err!=nil{return err}
+   if auth==0{step--;continue}
+   flags,env,err=m.interactiveCredentials(auth,target,u);if err!=nil{return err}
+   step++
+  case 2:
+   limits,err=m.interactiveProfile(auth,interactiveLoopback(target))
+   if errors.Is(err,errCLIBack){step--;continue}
+   if err!=nil{return err}
+   step++
+  case 3:
+   output,err=m.interactiveOutput()
+   if errors.Is(err,errCLIBack){step--;continue}
+   if err!=nil{return err}
+   step++
+  }
  }
  // Active-only approvals never apply to a discovery-only passive crawl.
  if mode!=3 {
@@ -271,7 +316,6 @@ func (m *cliMenu) interactiveScan(mode int) error {
   if interactiveSelected(mode,categories,"R8"){env=append(env,"VULNORA_R8_AUTHZ_APPROVED=YES","VULNORA_R8_LIFECYCLE_APPROVED=YES")}
   if auth==2&&interactiveSelected(mode,categories,"XSS"){flags=append(flags,"-browser-xss")}
  }
- output,err:=m.interactiveOutput();if err!=nil{return err}
  // Passive Scan (mode 3) sends no active requests, so its active-request
  // budget must stay within the scanner's non-active ceiling (20). The higher
  // active budgets only apply to the authorized, -active automatic scans.

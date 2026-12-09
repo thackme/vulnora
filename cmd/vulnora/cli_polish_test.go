@@ -155,3 +155,39 @@ func TestPassiveScanUnlimitedArgs(t *testing.T) {
 		t.Fatalf("launch screen should say unlimited: %q", out.String())
 	}
 }
+
+// TestScanWizardEscGoesToPreviousStep walks the scan wizard backwards with
+// 0 (the scripted equivalent of Esc) and checks each step returns to the one
+// before it instead of the main menu. No scan is launched.
+func TestScanWizardEscGoesToPreviousStep(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	t.Setenv("APPDATA", t.TempDir())
+	script := strings.Join([]string{
+		"1",                      // main: Full Automatic Scan
+		"http://127.0.0.1:8080/", // target
+		"yes",                    // loopback authorization
+		"1",                      // AUTHENTICATION: none
+		"0",                      // SCAN PROFILE: back -> AUTHENTICATION
+		"1",                      // AUTHENTICATION: none
+		"3",                      // SCAN PROFILE: saved (none) -> stays on SCAN PROFILE
+		"1",                      // SCAN PROFILE: default
+		"0",                      // REPORT DESTINATION: back -> SCAN PROFILE
+		"0",                      // SCAN PROFILE: back -> AUTHENTICATION
+		"0",                      // AUTHENTICATION: back -> target prompt
+		"",                       // blank target ends the wizard
+		"0",                      // main: exit
+	}, "\n") + "\n"
+	got, out := scriptedV1(t, script)
+	if len(got) != 0 {
+		t.Fatalf("no command should be dispatched, got %v", got)
+	}
+	for title, want := range map[string]int{"AUTHENTICATION": 3, "SCAN PROFILE": 4, "REPORT DESTINATION": 1, "Authorized target URL": 2} {
+		if n := strings.Count(out, title); n != want {
+			t.Errorf("%q shown %d times, want %d", title, n, want)
+		}
+	}
+	if !strings.Contains(out, "No saved profiles yet") {
+		t.Error("empty saved-profile list should say so and stay on SCAN PROFILE")
+	}
+}
