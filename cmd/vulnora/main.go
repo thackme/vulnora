@@ -1264,6 +1264,7 @@ func main() {
 		browserXSS := fs.Bool("browser-xss", false, "opt-in private DVWA Playwright Chromium XSS proof; seven bounded top-level GET navigations; Node.js and Playwright required")
 		fiCanary := fs.String("fi-canary", "", "optional relative non-sensitive lab canary file (requires -active and -fi-marker)")
 		fiMarker := fs.String("fi-marker", "", "expected unique content of the lab canary (requires -fi-canary)")
+		discoveryOnly := fs.Bool("discovery-only", false, "pure reconnaissance: crawl and map the attack surface (endpoints, forms, technologies) only; run no detection, probes, workflows or advisory correlation and produce no findings")
 		fs.Parse(os.Args[2:])
 		if *refreshAdvisories {
 			if db, updated, err := advisory.Refresh(context.Background(), *advisories, false); err != nil {
@@ -1319,7 +1320,7 @@ func main() {
 		// its path; source-attested loopback diagnostics may use an optional
 		// environment-configured lab location or available source fixtures.
 		localLabDir := os.Getenv("VULNORA_LAB_DIR")
-		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: localLabDir, RequireWorkflows: workflowsExplicit || len(ids) > 0, MaxPages: *maxPages, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker}
+		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: localLabDir, RequireWorkflows: workflowsExplicit || len(ids) > 0, MaxPages: *maxPages, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker, DiscoveryOnly: *discoveryOnly}
 		provided := 0
 
 		for _, value := range []string{

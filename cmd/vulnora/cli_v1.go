@@ -221,7 +221,12 @@ func (m *cliMenu) interactiveScan(mode int) error {
  }
  output,err:=m.interactiveOutput();if err!=nil{return err}
  args:=[]string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(limits.Requests),"-max-active-requests",strconv.Itoa(limits.Active),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output,"-open-report=true"}
+ // Passive Scan (mode 3) is pure reconnaissance: crawl and map the attack
+ // surface with no detection, probes or assessment. Full Automatic and
+ // Vulnerability-Based scans perform active, authorized confirmation.
+ if mode==3{args=append(args,"-discovery-only")}
  if mode!=3{args=append(args,"-active","-authorize-lab")}
+ m.discovery=mode==3
  if mode==2{args=append(args,"-workflow-ids",strings.Join(ids,","),"-auto-probes=false")}
  args=append(args,flags...)
  // The R1 paired canary is validated against a fixed, non-secret fixture file

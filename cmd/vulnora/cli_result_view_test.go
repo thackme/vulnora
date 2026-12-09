@@ -167,8 +167,54 @@ func TestCLIAttackSurfaceHandlesEmptyDiscovery(t *testing.T) {
     var out bytes.Buffer
     cliPrintAttackSurface(&out,cliScanSummary{Target:"http://x/"})
     got:=out.String()
-    for _,want:=range []string{"No endpoints were discovered","No forms were discovered","No technologies were fingerprinted","No input parameters were observed"}{
+    for _,want:=range []string{"No endpoints were discovered","No forms were discovered","No technologies were fingerprinted","No notable paths were surfaced","No cookies were set during the crawl","No input parameters were observed"}{
         if !strings.Contains(got,want){t.Errorf("empty attack surface missing %q",want)}
+    }
+}
+
+func TestCLIAttackSurfaceSurfacesNotablePathsAndCookies(t *testing.T) {
+    report:=cliScanSummary{
+        Target:"http://127.0.0.1:8080/",
+        Endpoints:[]cliEndpoint{
+            {URL:"http://127.0.0.1:8080/phpinfo.php"},
+            {URL:"http://127.0.0.1:8080/config/config.inc.php.dist"},
+            {URL:"http://127.0.0.1:8080/about.php"},
+        },
+        CookiesObserved:[]cliCookie{
+            {Name:"PHPSESSID",HTTPOnly:false,Secure:false,SameSite:false,SessionLike:true},
+            {Name:"theme",HTTPOnly:true,Secure:true,SameSite:true},
+        },
+    }
+    var out bytes.Buffer
+    cliPrintAttackSurface(&out,report)
+    got:=out.String()
+    for _,want:=range []string{
+        "NOTABLE PATHS (2)","phpinfo.php","config.inc.php.dist","not assessed as vulnerable",
+        "COOKIES OBSERVED (2)","PHPSESSID","attributes: none","[session-like]","theme","HttpOnly, Secure, SameSite",
+    }{
+        if !strings.Contains(got,want){t.Errorf("surface missing %q in:\n%s",want,got)}
+    }
+    // about.php is not a sensitive pattern and must not be flagged notable.
+    if strings.Contains(got,"NOTABLE PATHS (3)"){t.Errorf("non-sensitive path incorrectly flagged notable:\n%s",got)}
+}
+
+func TestCLIDiscoveryResultsMenuAutoShowsMapAndOffersNoAssessment(t *testing.T) {
+    report:=cliScanSummary{
+        Target:"http://127.0.0.1:8080/",Status:"completed",
+        Endpoints:[]cliEndpoint{{URL:"http://127.0.0.1:8080/index.php",Parameters:[]string{"q"}}},
+    }
+    var out bytes.Buffer
+    // Discovery menu: return to main (option 3).
+    m:=cliMenu{reader:bufio.NewReader(strings.NewReader("3\n")),out:&out,discovery:true}
+    if err:=m.scanResultsMenu("scan.json",report);err!=nil&&!errors.Is(err,errCLIReturnMainMenu){
+        t.Fatal(err)
+    }
+    got:=out.String()
+    // The map is auto-shown before any selection, and the menu is recon-only.
+    if !strings.Contains(got,"ATTACK SURFACE"){t.Errorf("discovery menu did not auto-show the map:\n%s",got)}
+    if !strings.Contains(got,"PASSIVE RECON — NEXT ACTION"){t.Errorf("missing recon menu title:\n%s",got)}
+    if strings.Contains(got,"structured findings")||strings.Contains(got,"HTML evidence report"){
+        t.Errorf("discovery menu offered assessment actions it should not:\n%s",got)
     }
 }
 

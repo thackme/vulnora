@@ -48,6 +48,13 @@ type cliTechnology struct {
     Evidence string `json:"evidence"`
     Confidence string `json:"confidence"`
 }
+type cliCookie struct {
+    Name string `json:"name"`
+    HTTPOnly bool `json:"httponly"`
+    Secure bool `json:"secure"`
+    SameSite bool `json:"samesite"`
+    SessionLike bool `json:"session_like"`
+}
 type cliScanSummary struct {
     Target string `json:"target"`
     Status string `json:"status"`
@@ -57,6 +64,7 @@ type cliScanSummary struct {
     Endpoints []cliEndpoint `json:"endpoints"`
     Forms []cliForm `json:"forms"`
     Technologies []cliTechnology `json:"technologies"`
+    CookiesObserved []cliCookie `json:"cookies_observed"`
 }
 
 // Only deserialize safe presentation fields. Never render raw evidence,
@@ -298,6 +306,37 @@ func cliPrintAttackSurface(out io.Writer, data cliScanSummary) {
         }
     }
 
+    // Notable paths — discovered URLs matching sensitive-file patterns. This is
+    // surfacing for a human's attention, not a vulnerability claim.
+    notable:=cliNotablePaths(endpoints)
+    fmt.Fprintf(out,"\n  NOTABLE PATHS (%d)\n",len(notable))
+    if len(notable)==0 {
+        fmt.Fprintln(out,"  No notable paths were surfaced.")
+    } else {
+        for _,n:=range notable {fmt.Fprintf(out,"  - %s\n",n)}
+        fmt.Fprintln(out,"  (surfaced for review — not assessed as vulnerable)")
+    }
+
+    // Cookies observed — names and which security attributes were present. No
+    // values, and no judgement about whether a missing attribute is a problem.
+    fmt.Fprintf(out,"\n  COOKIES OBSERVED (%d)\n",len(data.CookiesObserved))
+    if len(data.CookiesObserved)==0 {
+        fmt.Fprintln(out,"  No cookies were set during the crawl.")
+    } else {
+        cookies:=append([]cliCookie(nil),data.CookiesObserved...)
+        sort.SliceStable(cookies,func(i,j int)bool{return cookies[i].Name<cookies[j].Name})
+        for _,c:=range cookies {
+            attrs:=[]string{}
+            if c.HTTPOnly {attrs=append(attrs,"HttpOnly")}
+            if c.Secure {attrs=append(attrs,"Secure")}
+            if c.SameSite {attrs=append(attrs,"SameSite")}
+            present:="none"
+            if len(attrs)>0 {present=strings.Join(attrs,", ")}
+            tag:="";if c.SessionLike {tag=" [session-like]"}
+            fmt.Fprintf(out,"  - %-24s attributes: %s%s\n",cliSafeLabel(c.Name),present,tag)
+        }
+    }
+
     // Parameter index
     index:=cliParameterIndex(data)
     fmt.Fprintf(out,"\n  PARAMETER INDEX (%d unique)\n",len(index))
@@ -306,7 +345,31 @@ func cliPrintAttackSurface(out io.Writer, data cliScanSummary) {
     } else {
         fmt.Fprintf(out,"  %s\n",strings.Join(index,"  "))
     }
-    fmt.Fprintln(out,"\n  Passive observation only. Parameter and field names are shown without values.")
+    fmt.Fprintln(out,"\n  Passive observation only. Names and attributes are shown without values; nothing here is an assessment.")
+}
+
+// cliNotablePaths surfaces discovered endpoint URLs whose path matches a
+// sensitive-file pattern (config, backups, VCS metadata, info/setup pages).
+// It is discovery, not assessment: the path is flagged for a human, with no
+// claim that it is exposed-in-error or exploitable.
+func cliNotablePaths(endpoints []cliSurfaceEndpoint) []string {
+    patterns:=[]string{
+        "phpinfo","setup.php","install","config",".inc",".dist",".bak",".old",".orig",
+        ".swp",".sql",".env",".git",".svn","compose.yml","compose.yaml","docker-compose",
+        "dockerfile",".log","backup","adminer","phpmyadmin",".htaccess","web.config",".ini",
+    }
+    out:=[]string{}
+    seen:=map[string]bool{}
+    for _,e:=range endpoints {
+        low:=strings.ToLower(e.url)
+        for _,p:=range patterns {
+            if strings.Contains(low,p) {
+                if !seen[e.url] {seen[e.url]=true;out=append(out,e.url)}
+                break
+            }
+        }
+    }
+    return out
 }
 
 // cliCleanNames cleans and drops empty identifier strings, preserving order.
@@ -345,6 +408,9 @@ var errCLIReturnMainMenu = errors.New("return to main menu")
 func (m *cliMenu) scanResultsMenu(path string, report cliScanSummary) error {
     m.resultSummary=&report
     defer func(){m.resultSummary=nil}()
+    if m.discovery {
+        return m.discoveryResultsMenu(path,report)
+    }
     for {
         // Print actionable results *before* the menu; avoid repainting them
         // away when returning from a scan.
@@ -378,6 +444,37 @@ func (m *cliMenu) scanResultsMenu(path string, report cliScanSummary) error {
         // For keyboard-driven menus, wait for a fresh key before clearing
         // the result screen. In scripted tests, continuation is line-based.
         if n>=1&&n<=6 {
+            if m.keys {m.pauseOutput()} else {
+                _,e:=m.line("Press Enter to continue: ")
+                if e!=nil {return e}
+            }
+        }
+    }
+}
+
+// discoveryResultsMenu is the Passive Scan (pure reconnaissance) results screen.
+// It leads with the attack-surface map automatically — mapping is the point of a
+// passive scan — and offers no findings/assessment actions, because a discovery
+// scan produces none. The map is re-viewable and the saved files remain listed.
+func (m *cliMenu) discoveryResultsMenu(path string, report cliScanSummary) error {
+    // Auto-show the attack-surface map once, up front.
+    cliPrintAttackSurface(m.out,report)
+    for {
+        n,err:=m.menu("PASSIVE RECON — NEXT ACTION",[]string{
+            "View attack surface again (endpoints, forms, technologies)",
+            "Show saved report paths",
+            "Return to main menu",
+        },false)
+        if err!=nil{return err}
+        switch n {
+        case 0:return nil
+        case 3:return errCLIReturnMainMenu
+        case 1:cliPrintAttackSurface(m.out,report)
+        case 2:
+            base:=strings.TrimSuffix(path,filepath.Ext(path))
+            fmt.Fprintf(m.out,"  Scan JSON  : %s\n  Summary    : %s-summary.json\n  Markdown   : %s-summary.md\n  HTML       : %s-summary.html\n",path,base,base,base)
+        }
+        if n>=1&&n<=2 {
             if m.keys {m.pauseOutput()} else {
                 _,e:=m.line("Press Enter to continue: ")
                 if e!=nil {return e}
