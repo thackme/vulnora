@@ -15,6 +15,44 @@ const cliLogo = `  ██╗   ██╗██╗   ██╗██╗     █�
    ╚████╔╝ ╚██████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║██║  ██║
     ╚═══╝   ╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝`
 
+// cliWordmarkShape is one compact VULNORA block design; rendering it in several
+// fill glyphs gives distinct wordmarks that all share a verified-aligned grid
+// (every row is the same width). cliLogo is kept as a separate, taller design.
+var cliWordmarkShape = []string{
+	"█   █ █   █ █     █   █  ███  ████   ███  ",
+	"█   █ █   █ █     ██  █ █   █ █   █ █   █ ",
+	"█   █ █   █ █     █ █ █ █   █ ████  █████ ",
+	" █ █  █   █ █     █  ██ █   █ █  █  █   █ ",
+	"  █   ████  █████ █   █  ███  █   █ █   █ ",
+}
+
+// cliWordmarks are the launch-rotated VULNORA designs. One is chosen at random
+// per interactive launch (see cliPickWordmark), so each new terminal session
+// opens with a different wordmark, and it then stays fixed for that session.
+var cliWordmarks = cliBuildWordmarks()
+
+func cliBuildWordmarks() []string {
+	fill := func(glyph rune) string {
+		rows := make([]string, len(cliWordmarkShape))
+		for i, row := range cliWordmarkShape {
+			rows[i] = strings.Map(func(r rune) rune {
+				if r == '█' {
+					return glyph
+				}
+				return r
+			}, row)
+		}
+		return strings.Join(rows, "\n")
+	}
+	return []string{cliLogo, fill('█'), fill('#'), fill('▓'), fill('▒'), fill('='), fill('*')}
+}
+
+// cliPickWordmark selects one wordmark design for this launch, different from
+// the previous launch when possible.
+func cliPickWordmark() string {
+	return cliWordmarks[cliRotatingStyleIndex(len(cliWordmarks), "last-wordmark-style")]
+}
+
 // Animation is TTY-only and never appears in redirected JSON, CLI scripts,
 // or plain-text tests. NO_COLOR and TERM=dumb disable decoration.
 func cliColorsEnabled() bool {
@@ -124,7 +162,7 @@ func cliThemeDescription(title string,selected int) string {
 // It is intentionally glyph-safe: no Unicode frames, no full-width ANSI
 // background, and no terminal-width assumptions beyond a 62-column viewport.
 // Selection and commands continue to be handled by cliMenu.menu.
-func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected int, banner, reportPath string) {
+func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected int, banner, reportPath, wordmark string) {
     const width = 62
     const left = 33
     const right = width-left-3
@@ -142,7 +180,7 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
     // fits it; narrower terminals retain the original compact heading.
     if home {
         tag := cliThemeTagline(banner)
-        if !cliRenderBlockWordmark(out, cliViewportWidth(), colored) {
+        if !cliRenderBlockWordmark(out, wordmark, cliViewportWidth(), colored) {
             fmt.Fprintf(out,"%s  %s\n", cyan("VULNORA"), dim("PHP SECURITY ASSESSMENT"))
         } else {
             fmt.Fprintln(out,dim("PHP Vulnerability & Exploitability Assessment"))
@@ -202,8 +240,9 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
 
 // cliRenderBlockWordmark renders the complete block-font identity only when
 // it fits the visible terminal. No frames or centering are added.
-func cliRenderBlockWordmark(out io.Writer, viewport int, colored bool) bool {
-    rows := strings.Split(cliLogo, "\n")
+func cliRenderBlockWordmark(out io.Writer, wordmark string, viewport int, colored bool) bool {
+    if strings.TrimSpace(wordmark) == "" { wordmark = cliLogo }
+    rows := strings.Split(wordmark, "\n")
     for _, row := range rows {
         if len([]rune(row)) > viewport { return false }
     }
