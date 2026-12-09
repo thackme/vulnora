@@ -126,7 +126,7 @@ func TestCLIAttackSurfaceListsDiscoveryAndRedactsQueryValues(t *testing.T) {
     got:=out.String()
     for _,want:=range []string{
         "ATTACK SURFACE","ENDPOINTS (2)","http://127.0.0.1:8080/page.php","params: file, id",
-        "FORMS (1)","[POST] http://127.0.0.1:8080/login.php","fields: username, password",
+        "FORMS (1)","[POST] http://127.0.0.1:8080/login.php","fields: password, username",
         "TECHNOLOGIES (1)","PHP","X-Powered-By header",
         "PARAMETER INDEX (4 unique)","file","id","password","username",
     }{
@@ -136,6 +136,31 @@ func TestCLIAttackSurfaceListsDiscoveryAndRedactsQueryValues(t *testing.T) {
     for _,secret:=range []string{"secret_value","token=LEAK","LEAK"}{
         if strings.Contains(got,secret){t.Errorf("query value %q leaked into attack surface",secret)}
     }
+}
+
+func TestCLIAttackSurfaceDeduplicatesEndpointsAndForms(t *testing.T) {
+    report:=cliScanSummary{
+        Target:"http://127.0.0.1:8080/",
+        Endpoints:[]cliEndpoint{
+            {URL:"http://127.0.0.1:8080/instructions.php",Parameters:nil},
+            {URL:"http://127.0.0.1:8080/instructions.php?doc=x",Parameters:[]string{"doc"}},
+            {URL:"http://127.0.0.1:8080/instructions.php?doc=y",Parameters:[]string{"doc"}},
+            {URL:"http://127.0.0.1:8080/fi/?page=a",Parameters:[]string{"page"}},
+            {URL:"http://127.0.0.1:8080/fi/?page=b",Parameters:[]string{"page"}},
+        },
+        Forms:[]cliForm{
+            {Action:"http://127.0.0.1:8080/sqli/",Method:"get",Fields:[]string{"id","Submit"}},
+            {Action:"http://127.0.0.1:8080/sqli/",Method:"get",Fields:[]string{"Submit","id"}},
+        },
+    }
+    var out bytes.Buffer
+    cliPrintAttackSurface(&out,report)
+    got:=out.String()
+    // instructions.php (union doc) + fi/ (page) = 2 unique endpoints, not 5.
+    if !strings.Contains(got,"ENDPOINTS (2)"){t.Errorf("endpoints not merged to 2:\n%s",got)}
+    if !strings.Contains(got,"FORMS (1)"){t.Errorf("duplicate forms not collapsed to 1:\n%s",got)}
+    if strings.Count(got,"instructions.php")!=1{t.Errorf("instructions.php listed more than once:\n%s",got)}
+    if !strings.Contains(got,"params: doc"){t.Errorf("merged endpoint lost its parameter:\n%s",got)}
 }
 
 func TestCLIAttackSurfaceHandlesEmptyDiscovery(t *testing.T) {

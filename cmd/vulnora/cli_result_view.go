@@ -198,6 +198,56 @@ func cliParameterIndex(data cliScanSummary) []string {
     return out
 }
 
+type cliSurfaceEndpoint struct { url string; params []string }
+type cliSurfaceForm struct { method, action string; fields []string }
+
+// cliMergeEndpoints collapses discovered endpoints to one entry per safe URL,
+// unioning their parameter NAMES (sorted, de-duplicated). The same path crawled
+// from several referring pages otherwise appears as repeated rows.
+func cliMergeEndpoints(in []cliEndpoint) []cliSurfaceEndpoint {
+    params:=map[string]map[string]bool{}
+    order:=[]string{}
+    for _,e:=range in {
+        url:=cliSafeFindingURL(e.URL)
+        if url=="-" {continue}
+        if _,ok:=params[url];!ok {params[url]=map[string]bool{};order=append(order,url)}
+        for _,p:=range e.Parameters {
+            if n:=cliCleanText(p);n!="" {params[url][n]=true}
+        }
+    }
+    sort.Strings(order)
+    out:=make([]cliSurfaceEndpoint,0,len(order))
+    for _,url:=range order {
+        names:=make([]string,0,len(params[url]))
+        for n:=range params[url] {names=append(names,n)}
+        sort.Strings(names)
+        out=append(out,cliSurfaceEndpoint{url:url,params:names})
+    }
+    return out
+}
+
+// cliMergeForms drops exact duplicate forms (same method, safe action and field
+// set), keeping genuinely distinct forms on a shared action separate.
+func cliMergeForms(in []cliForm) []cliSurfaceForm {
+    seen:=map[string]bool{}
+    out:=[]cliSurfaceForm{}
+    for _,f:=range in {
+        method:=strings.ToUpper(cliSafeLabel(f.Method));if method=="-"{method="GET"}
+        action:=cliSafeFindingURL(f.Action)
+        fields:=cliCleanNames(f.Fields)
+        sort.Strings(fields)
+        key:=method+"|"+action+"|"+strings.Join(fields,",")
+        if seen[key]{continue}
+        seen[key]=true
+        out=append(out,cliSurfaceForm{method:method,action:action,fields:fields})
+    }
+    sort.SliceStable(out,func(i,j int)bool{
+        if out[i].action!=out[j].action {return out[i].action<out[j].action}
+        return out[i].method<out[j].method
+    })
+    return out
+}
+
 // cliPrintAttackSurface renders the passive discovery map: endpoints, forms,
 // detected technologies and a flat parameter index. Every field here is already
 // collected by the passive crawl, so no new requests are made to display it.
@@ -207,30 +257,30 @@ func cliPrintAttackSurface(out io.Writer, data cliScanSummary) {
     fmt.Fprintf(out,"\n  ATTACK SURFACE — %s\n",cliSafeLabel(data.Target))
     fmt.Fprintln(out,"  ------------------------------------------------------------")
 
-    // Endpoints
-    fmt.Fprintf(out,"\n  ENDPOINTS (%d)\n",len(data.Endpoints))
-    if len(data.Endpoints)==0 {
+    // Endpoints — collapse to one row per safe URL, unioning parameter names so
+    // the same path crawled from several pages is not listed repeatedly.
+    endpoints:=cliMergeEndpoints(data.Endpoints)
+    fmt.Fprintf(out,"\n  ENDPOINTS (%d)\n",len(endpoints))
+    if len(endpoints)==0 {
         fmt.Fprintln(out,"  No endpoints were discovered in the crawl scope.")
     } else {
-        eps:=append([]cliEndpoint(nil),data.Endpoints...)
-        sort.SliceStable(eps,func(i,j int)bool{return eps[i].URL<eps[j].URL})
-        for i,e:=range eps {
+        for i,e:=range endpoints {
             params:="-"
-            if names:=cliCleanNames(e.Parameters);len(names)>0 {params=strings.Join(names,", ")}
-            fmt.Fprintf(out,"  %02d  %s\n      params: %s\n",i+1,cliSafeFindingURL(e.URL),cliSafeLabel(params))
+            if len(e.params)>0 {params=strings.Join(e.params,", ")}
+            fmt.Fprintf(out,"  %02d  %s\n      params: %s\n",i+1,e.url,cliSafeLabel(params))
         }
     }
 
-    // Forms
-    fmt.Fprintf(out,"\n  FORMS (%d)\n",len(data.Forms))
-    if len(data.Forms)==0 {
+    // Forms — drop exact duplicate (method, action, field-set) rows.
+    forms:=cliMergeForms(data.Forms)
+    fmt.Fprintf(out,"\n  FORMS (%d)\n",len(forms))
+    if len(forms)==0 {
         fmt.Fprintln(out,"  No forms were discovered.")
     } else {
-        for i,f:=range data.Forms {
-            method:=strings.ToUpper(cliSafeLabel(f.Method));if method=="-"{method="GET"}
+        for i,f:=range forms {
             fields:="-"
-            if names:=cliCleanNames(f.Fields);len(names)>0 {fields=strings.Join(names,", ")}
-            fmt.Fprintf(out,"  %02d  [%s] %s\n      fields: %s\n",i+1,method,cliSafeFindingURL(f.Action),cliSafeLabel(fields))
+            if len(f.fields)>0 {fields=strings.Join(f.fields,", ")}
+            fmt.Fprintf(out,"  %02d  [%s] %s\n      fields: %s\n",i+1,f.method,f.action,cliSafeLabel(fields))
         }
     }
 
