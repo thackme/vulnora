@@ -27,8 +27,13 @@ var cliBanners = []string{
 
 // cliBannerIndex uses an OS-provided random value once per interactive launch.
 // Never output the banner to scripted commands, reports or redirected streams.
-func cliBannerIndex() int {
-    count:=len(cliBanners)
+func cliBannerIndex() int { return cliRotatingStyleIndex(len(cliBanners), "last-banner-style") }
+
+// cliRotatingStyleIndex returns a random index in [0,count) that differs from
+// the previous launch's choice when possible, so a new terminal session always
+// opens with a different style. Only the previous style *number* is persisted,
+// never any user data.
+func cliRotatingStyleIndex(count int, cacheFile string) int {
     if count<=1{return 0}
     random:=func(limit int) int {
         n,err:=rand.Int(rand.Reader,big.NewInt(int64(limit)))
@@ -36,13 +41,11 @@ func cliBannerIndex() int {
         return int(n.Int64())
     }
     index:=random(count)
-    // Persist only the previous *style number*, never user data. Each new
-    // terminal launch chooses a different style from the last one.
     cache,err:=os.UserCacheDir()
     if err!=nil{return index}
     dir:=filepath.Join(cache,"vulnora")
     if err=os.MkdirAll(dir,0700);err!=nil{return index}
-    file:=filepath.Join(dir,"last-banner-style")
+    file:=filepath.Join(dir,cacheFile)
     if raw,e:=os.ReadFile(file);e==nil {
         last,e:=strconv.Atoi(strings.TrimSpace(string(raw)))
         if e==nil&&last>=0&&last<count {index=(last+1+random(count-1))%count}
@@ -111,6 +114,7 @@ type cliMenu struct {
 	out      io.Writer
 	keys     bool
 	banner   string
+	wordmark string
 	dispatch func([]string) error
 	cfg      cliSession
 	lastReport string
@@ -157,7 +161,7 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 			if banner {
 				if root,err:=m.reportRoot();err==nil {reportPath=root}
 			}
-			cliRenderThemedMenu(m.out,title,entries,selected,func()string{if banner{return m.banner};return ""}(),reportPath)
+			cliRenderThemedMenu(m.out,title,entries,selected,func()string{if banner{return m.banner};return ""}(),reportPath,m.wordmark)
 		} else {
 		if strings.HasPrefix(title,"SCAN RESULTS") && m.resultSummary!=nil {
             cliPrintScanSummary(m.out,*m.resultSummary)

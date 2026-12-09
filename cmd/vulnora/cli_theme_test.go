@@ -10,7 +10,7 @@ func TestCLIThemeMainMenuAndSelection(t *testing.T) {
     t.Setenv("NO_COLOR","")
     entries:=[]string{"Full Automatic Scan","Vulnerability-Based Scan","Passive Scan","Reports","Workflow Library","Doctor / Update"}
     var out bytes.Buffer
-    cliRenderThemedMenu(&out,"VULNORA — MAIN MENU",entries,0,"VULNORA","C:/Reports")
+    cliRenderThemedMenu(&out,"VULNORA — MAIN MENU",entries,0,"VULNORA","C:/Reports",cliLogo)
     got:=out.String()
     for _,want:=range []string{"SECURITY ASSESSMENT","VULNORA","REPORTS  C:/Reports","Full Automatic Scan",
         "Doctor / Update","SELECTED OPERATION","Discover and assess","[Enter] Select"} {
@@ -23,7 +23,7 @@ func TestCLIThemeHandlesLongPathsAndNoBanner(t *testing.T) {
     t.Setenv("NO_COLOR","")
     var out bytes.Buffer
     path:="C:/"+strings.Repeat("nested/",30)+"Reports"
-    cliRenderThemedMenu(&out,"REPORTS",[]string{"Browse Saved Reports"},0,"",path)
+    cliRenderThemedMenu(&out,"REPORTS",[]string{"Browse Saved Reports"},0,"",path,"")
     if strings.Contains(out.String(),path){t.Fatal("long path should not be printed in submenu")}
     if strings.Contains(out.String(),"SELECTED OPERATION"){t.Fatal("non-home menus should not show home description")}
     if got:=cliThemeClip("abcdefghi",6);got!="abc..." {t.Fatalf("clip=%q",got)}
@@ -47,7 +47,7 @@ func TestCLIHomeUsesPlainAlignedTerminalRows(t *testing.T) {
     t.Setenv("NO_COLOR","")
     var out bytes.Buffer
     entries:=[]string{"Full Automatic Scan","Vulnerability-Based Scan","Passive Scan","Reports","Workflow Library","Doctor / Update"}
-    cliRenderThemedMenu(&out,"VULNORA - MAIN MENU",entries,0,cliBanners[0],"C:/Users/test/AppData/Local/Vulnora/Reports")
+    cliRenderThemedMenu(&out,"VULNORA - MAIN MENU",entries,0,cliBanners[0],"C:/Users/test/AppData/Local/Vulnora/Reports",cliLogo)
     text:=out.String()
     if strings.ContainsAny(text,"╭╮╰╯┌┐└┘│║╔╗") {
         t.Fatal("terminal home must not depend on unstable box-drawing frames")
@@ -65,7 +65,7 @@ func TestCLIRotatingWordmarkPreservesSeparateLines(t *testing.T) {
     var out bytes.Buffer
     banner := "VULNORA  //  SECURITY\nPHP vulnerability assessment\nEVIDENCE  /  WORKFLOWS  /  RESULTS"
     cliRenderThemedMenu(&out, "VULNORA - MAIN MENU",
-        []string{"Full Automatic Scan"}, 0, banner, "C:/Reports")
+        []string{"Full Automatic Scan"}, 0, banner, "C:/Reports", cliLogo)
     result := out.String()
     if !strings.Contains(result, "EVIDENCE  /  WORKFLOWS  /  RESULTS\n") {
         t.Fatalf("rotating tagline missing: %q", result)
@@ -80,17 +80,42 @@ func TestCLIRotatingWordmarkPreservesSeparateLines(t *testing.T) {
     }
 }
 
+func TestCLIWordmarksAreAlignedAndRotatable(t *testing.T) {
+    if len(cliWordmarks) < 3 {
+        t.Fatalf("need several rotating wordmark designs, got %d", len(cliWordmarks))
+    }
+    // Every generated design is built from cliWordmarkShape, so its rows must be
+    // equal width (any misalignment would show as a ragged banner).
+    shapeWidth := len([]rune(cliWordmarkShape[0]))
+    for r, row := range cliWordmarkShape {
+        if len([]rune(row)) != shapeWidth {
+            t.Fatalf("shape row %d width %d != %d (misaligned): %q", r, len([]rune(row)), shapeWidth, row)
+        }
+    }
+    for idx, wm := range cliWordmarks {
+        if strings.TrimSpace(wm) == "" || strings.Count(wm, "\n") < 2 {
+            t.Fatalf("wordmark %d too short: %q", idx, wm)
+        }
+    }
+    // cliLogo must be one of the designs, and the compact shape must render on a
+    // narrow terminal where cliLogo falls back.
+    var narrow bytes.Buffer
+    if !cliRenderBlockWordmark(&narrow, cliWordmarks[1], 62, false) {
+        t.Fatal("compact wordmark should fit a 62-column terminal")
+    }
+}
+
 func TestCLIBlockWordmarkResponsive(t *testing.T) {
     t.Setenv("NO_COLOR", "")
     var wide bytes.Buffer
-    if !cliRenderBlockWordmark(&wide, 120, false) {
+    if !cliRenderBlockWordmark(&wide, cliLogo, 120, false) {
         t.Fatal("block wordmark should render on a wide terminal")
     }
     if !strings.Contains(wide.String(), "██╗") || strings.Count(strings.TrimSuffix(wide.String(), "\n"), "\n") != 5 {
         t.Fatalf("block wordmark malformed: %q", wide.String())
     }
     var narrow bytes.Buffer
-    if cliRenderBlockWordmark(&narrow, 62, false) || narrow.Len() != 0 {
+    if cliRenderBlockWordmark(&narrow, cliLogo, 62, false) || narrow.Len() != 0 {
         t.Fatal("narrow terminal must use the compact fallback without partial art")
     }
 }
