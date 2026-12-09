@@ -80,13 +80,13 @@ func TestOperatorsUsageListsClasses(t *testing.T) {
 }
 
 func TestInteractiveLimitsUnlimitedAndCap(t *testing.T) {
-	ok := []interactiveLimits{{0, 0, 20, 10}, {0, 240, 90, 10}, {60, 240, 90, 10}}
+	ok := []interactiveLimits{{0, 0, 20, 10}, {0, 0, 90, 10}, {0, 240, 90, 10}, {60, 240, 90, 10}}
 	for _, l := range ok {
 		if err := validateInteractiveLimits(l); err != nil {
 			t.Errorf("%+v should be valid: %v", l, err)
 		}
 	}
-	bad := []interactiveLimits{{-1, 0, 20, 10}, {10, -1, 20, 10}, {10, 0, 21, 10}, {10, 50, 60, 10}, {10, 240, 91, 10}, {10, 240, 0, 10}, {10, 240, 20, 0}}
+	bad := []interactiveLimits{{-1, 0, 20, 10}, {10, -1, 20, 10}, {10, 50, 60, 10}, {10, 240, 91, 10}, {10, 240, 0, 10}, {10, 240, 20, 0}}
 	for _, l := range bad {
 		if err := validateInteractiveLimits(l); err == nil {
 			t.Errorf("%+v should be rejected", l)
@@ -108,19 +108,36 @@ func TestInteractiveUnlimitedProfile(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if l.Pages != 0 || l.Requests != 0 || l.Active != 20 || l.Timeout < 1 {
-		t.Fatalf("unlimited profile = %+v, want pages=0 requests=0 active=20", l)
+	if l.Pages != 0 || l.Requests != 0 || l.Active != 90 || l.Timeout < 1 {
+		t.Fatalf("unlimited profile = %+v, want pages=0 requests=0 active=90", l)
 	}
 	if err := validateInteractiveLimits(l); err != nil {
 		t.Fatalf("unlimited profile must pass validation: %v", err)
 	}
-	if !strings.Contains(out.String(), "safety cap stays at 20") {
+	if !strings.Contains(out.String(), "maximum safety cap of 90") {
 		t.Fatalf("missing unlimited notice: %q", out.String())
 	}
 	for auth := 1; auth <= 3; auth++ {
 		if err := validateInteractiveLimits(interactiveUnlimited(auth)); err != nil {
 			t.Errorf("auth=%d: %v", auth, err)
 		}
+	}
+}
+
+func TestActiveScanUnlimitedArgsRunEveryTest(t *testing.T) {
+	l := interactiveUnlimited(1)
+	for _, mode := range []int{1, 2} {
+		args := strings.Join(interactiveBaseScanArgs(mode, "http://127.0.0.1:8080/", l, "out.json"), " ")
+		for _, want := range []string{"-max-pages 0", "-max-requests 100000", "-max-active-requests 90"} {
+			if !strings.Contains(args, want) {
+				t.Errorf("mode %d unlimited args missing %q: %s", mode, want, args)
+			}
+		}
+	}
+	// An explicit finite total is never rewritten.
+	args := strings.Join(interactiveBaseScanArgs(1, "http://127.0.0.1:8080/", interactiveLimits{0, 240, 90, 10}, "o.json"), " ")
+	if !strings.Contains(args, "-max-requests 240") {
+		t.Fatalf("finite request total was changed: %s", args)
 	}
 }
 

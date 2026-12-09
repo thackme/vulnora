@@ -44,17 +44,25 @@ not change their behaviour.
 
 ## Interactive menu
 
-The SCAN PROFILE menu has an **Unlimited (no page or request limit)** choice.
-It sets maximum pages and maximum requests to `0` (unlimited), keeps the
-active-request cap at 20 (the most the scanner allows without a finite
-request total) and starts the scan after printing a notice. The same
-choice is offered for Full Automatic, Vulnerability-Based and Passive
-(discovery-only) scans, and the launch screen shows `unlimited` for those limits.
+The SCAN PROFILE menu has an **Unlimited (no page or request limit)** choice,
+offered for every scan type:
+
+- **Full Automatic and Vulnerability-Based:** no page limit, the maximum
+  active cap of 90, and a total request budget of 100,000. The engine and its
+  bounded lab proofs need a finite total to reserve their requests against, so
+  the menu passes this very large ceiling instead of `0`; with a true `0`,
+  active budgets above 20 are refused and the lab proofs are skipped. No lab
+  scan comes close to 100,000 requests, so in practice every page and test
+  runs.
+- **Passive (discovery-only):** no page limit and no request limit (`0` and
+  `0`). Passive scans send no active requests.
+
+The launch screen shows `unlimited` for those limits.
 
 The custom scan profile follows the same rules:
 maximum pages and maximum requests accept `0` for unlimited, and maximum
-active requests stays between 1 and 90 (above 20 only with a finite request
-count).
+active requests stays between 1 and 90. Unlimited requests with more than 20
+active requests is passed to the engine as the 100,000 ceiling.
 
 ## Other commands
 

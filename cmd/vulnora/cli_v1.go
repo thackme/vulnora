@@ -32,9 +32,17 @@ func interactiveDefault(auth int) interactiveLimits {
 // unlimited request total the scanner allows at most the default 20.
 func interactiveUnlimited(auth int) interactiveLimits {
  l:=interactiveDefault(auth)
- l.Pages,l.Requests,l.Active=0,0,scanner.DefaultMaxActiveRequests
+ l.Pages,l.Requests,l.Active=0,0,scanner.MaxActiveRequestsCap
  return l
 }
+
+// interactiveUnlimitedRequestCeiling is the total request budget passed to the
+// engine when a menu profile asks for unlimited requests alongside an active
+// budget above 20. The engine and its bounded lab proofs need a finite total
+// to reserve their requests against; this value is far beyond any lab scan, so
+// in practice the crawl and every test run to completion. The active-request
+// cap (at most 90) still bounds intrusive traffic.
+const interactiveUnlimitedRequestCeiling = 100000
 func interactiveProfilesPath() (string,error) {
  dir,err:=os.UserConfigDir(); if err!=nil{return "",err}
  return filepath.Join(dir,"Vulnora","scan-profiles.json"),nil
@@ -66,7 +74,7 @@ func (m *cliMenu) interactiveProfile(auth int, _ bool) (interactiveLimits,error)
  } else if choice==4 {
   limits=interactiveUnlimited(auth)
   fmt.Fprintln(m.out,"Unlimited profile: no page limit and no total request limit; the scan runs until the in-scope site is exhausted.")
-  fmt.Fprintf(m.out,"The active-request safety cap stays at %d. Use only on targets you are authorized to test.\n",limits.Active)
+  fmt.Fprintf(m.out,"Active tests use the maximum safety cap of %d (Passive Scan sends none). Use only on targets you are authorized to test.\n",limits.Active)
  } else if choice==2 {
   if limits.Pages,err=m.askNumber("Maximum pages (0 = unlimited)",limits.Pages,0,500);err!=nil{return limits,err}
   if limits.Requests,err=m.askNumber("Maximum requests (0 = unlimited)",limits.Requests,0,5000);err!=nil{return limits,err}
@@ -193,11 +201,11 @@ func (m *cliMenu) interactiveOutput() (string,error) {
 }
 // validateInteractiveLimits mirrors the scan command's rules: pages and
 // requests accept 0 as an explicit unlimited opt-in, while the active
-// request ceiling stays a hard cap (1-90; above 20 needs finite requests).
+// request ceiling stays a hard cap (1-90). Unlimited requests with more than
+// 20 active requests is translated to interactiveUnlimitedRequestCeiling.
 func validateInteractiveLimits(l interactiveLimits) error {
  if l.Pages<0||l.Requests<0||l.Timeout<1{return errors.New("invalid scan limits")}
  if l.Active<1||l.Active>90{return errors.New("invalid scan limits: active requests must be 1-90 (hard safety cap)")}
- if l.Requests==0 && l.Active>20{return errors.New("invalid scan limits: active requests above 20 need a finite maximum request count")}
  if l.Requests>0 && l.Active>l.Requests{return errors.New("invalid scan limits: active requests cannot exceed maximum requests")}
  return nil
 }
@@ -215,7 +223,9 @@ func passiveActiveBudget(mode, active int) int {
 // menu scan mode. Pages and requests of 0 are passed through as unlimited.
 func interactiveBaseScanArgs(mode int, target string, limits interactiveLimits, output string) []string {
  activeBudget:=passiveActiveBudget(mode,limits.Active)
- return []string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(limits.Requests),"-max-active-requests",strconv.Itoa(activeBudget),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output}
+ requests:=limits.Requests
+ if requests==0 && activeBudget>scanner.DefaultMaxActiveRequests {requests=interactiveUnlimitedRequestCeiling}
+ return []string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(requests),"-max-active-requests",strconv.Itoa(activeBudget),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output}
 }
 
 func (m *cliMenu) interactiveScan(mode int) error {
