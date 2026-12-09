@@ -15,39 +15,78 @@ const cliLogo = `  ██╗   ██╗██╗   ██╗██╗     █�
    ╚████╔╝ ╚██████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║██║  ██║
     ╚═══╝   ╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝`
 
-// cliAnimateWordmark plays a short launch animation for the VULNORA wordmark:
-// a line-by-line cyan reveal, then a bright highlight band that sweeps down the
-// logo a couple of times, then it settles. It is TTY-only and writes terminal
-// control sequences, so it must never run for redirected output, scripts or
-// tests; callers gate it on an interactive terminal.
+// cliWordmarkSettle is the colour the static menu renders the wordmark in
+// (cliRenderBlockWordmark). Every animation ends on this exact colour so the
+// final animated frame matches the settled menu wordmark seamlessly.
+const cliWordmarkSettle = "\x1b[1;36m"
+
+// cliAnimateWordmark plays a short launch animation for the VULNORA wordmark. A
+// different animation style is chosen each launch (different from the previous
+// one), and all styles settle on the static menu colour. It is TTY-only and
+// writes terminal control sequences, so it must never run for redirected
+// output, scripts or tests; callers gate it on an interactive terminal.
 func cliAnimateWordmark(out io.Writer) {
     if !cliColorsEnabled() { return }
     rows := strings.Split(cliLogo, "\n")
     shades := []string{"\x1b[38;5;45m","\x1b[38;5;51m","\x1b[38;5;87m","\x1b[38;5;51m","\x1b[38;5;45m","\x1b[38;5;39m"}
-    draw := func(highlight int) {
+    drawAll := func(color func(i int) string) {
         fmt.Fprint(out, "\x1b[H")
         for i, row := range rows {
-            color := shades[i%len(shades)]
-            if i == highlight { color = "\x1b[1;97m" }
-            fmt.Fprint(out, color, row, "\x1b[0m\n")
+            fmt.Fprint(out, color(i), row, "\x1b[0m\n")
         }
     }
     fmt.Fprint(out, "\x1b[?25l\x1b[2J\x1b[H")
-    defer fmt.Fprint(out, "\x1b[?25h\x1b[0m")
-    // Reveal the wordmark one line at a time.
-    for i, row := range rows {
-        fmt.Fprint(out, shades[i%len(shades)], row, "\x1b[0m\n")
-        time.Sleep(55 * time.Millisecond)
-    }
-    // Sweep a bright highlight band down the wordmark.
-    for pass := 0; pass < 2; pass++ {
-        for band := 0; band < len(rows); band++ {
-            draw(band)
-            time.Sleep(42 * time.Millisecond)
+    // Settle on the static menu colour, then restore the cursor and clear
+    // scrollback so only the menu's single wordmark remains.
+    defer func() {
+        drawAll(func(int) string { return cliWordmarkSettle })
+        fmt.Fprint(out, "\x1b[?25h\x1b[0m\x1b[3J")
+    }()
+
+    switch cliRotatingStyleIndex(4, "last-animation-style") {
+    case 0: // line-by-line reveal, then a bright band sweeps down
+        for i, row := range rows {
+            fmt.Fprint(out, shades[i%len(shades)], row, "\x1b[0m\n")
+            time.Sleep(55 * time.Millisecond)
+        }
+        for pass := 0; pass < 2; pass++ {
+            for band := 0; band < len(rows); band++ {
+                drawAll(func(i int) string { if i == band { return "\x1b[1;97m" }; return shades[i%len(shades)] })
+                time.Sleep(40 * time.Millisecond)
+            }
+        }
+    case 1: // typewriter: each line types in from the left
+        for i, row := range rows {
+            fmt.Fprint(out, shades[i%len(shades)])
+            chars := []rune(row)
+            for j := 0; j < len(chars); j += 6 {
+                end := j + 6; if end > len(chars) { end = len(chars) }
+                fmt.Fprint(out, string(chars[j:end]))
+                time.Sleep(6 * time.Millisecond)
+            }
+            fmt.Fprint(out, "\x1b[0m\n")
+        }
+    case 2: // fade-in: the whole wordmark brightens through several shades
+        for _, f := range []string{"\x1b[38;5;238m","\x1b[38;5;24m","\x1b[38;5;31m","\x1b[38;5;45m",cliWordmarkSettle} {
+            drawAll(func(int) string { return f })
+            time.Sleep(95 * time.Millisecond)
+        }
+    default: // colour wave: a bright column sweeps left to right
+        width := 0
+        for _, r := range rows { if n := len([]rune(r)); n > width { width = n } }
+        for c := 0; c < width+6; c += 2 {
+            fmt.Fprint(out, "\x1b[H")
+            for i, row := range rows {
+                var b strings.Builder
+                for x, ch := range []rune(row) {
+                    if x >= c-3 && x <= c { b.WriteString("\x1b[1;97m") } else { b.WriteString(shades[i%len(shades)]) }
+                    b.WriteRune(ch)
+                }
+                fmt.Fprint(out, b.String(), "\x1b[0m\n")
+            }
+            time.Sleep(20 * time.Millisecond)
         }
     }
-    draw(-1)
-    time.Sleep(120 * time.Millisecond)
 }
 
 // Animation is TTY-only and never appears in redirected JSON, CLI scripts,
