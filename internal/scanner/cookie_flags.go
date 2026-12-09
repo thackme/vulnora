@@ -32,6 +32,29 @@ func sessionCookieName(name string) bool {
 	return false
 }
 
+// recordCookieObservations captures, for pure reconnaissance, the NAME and
+// security attributes of each cookie set during the crawl. Values are never
+// stored and no judgement is made about missing attributes — it is discovery,
+// not assessment. Each distinct cookie name is recorded once.
+func recordCookieObservations(resp Response, seen map[string]bool, report *Report) {
+	if resp.Header == nil || len(resp.Header.Values("Set-Cookie")) == 0 {
+		return
+	}
+	for _, c := range (&http.Response{Header: resp.Header}).Cookies() {
+		if c.Name == "" || seen[c.Name] {
+			continue
+		}
+		seen[c.Name] = true
+		report.CookiesObserved = append(report.CookiesObserved, CookieObservation{
+			Name:        c.Name,
+			HTTPOnly:    c.HttpOnly,
+			Secure:      c.Secure,
+			SameSite:    c.SameSite != 0 && c.SameSite != http.SameSiteDefaultMode,
+			SessionLike: sessionCookieName(c.Name),
+		})
+	}
+}
+
 func (sessionCookieFlags) Check(resp Response) []Finding {
 	if resp.Header == nil || len(resp.Header.Values("Set-Cookie")) == 0 {
 		return nil

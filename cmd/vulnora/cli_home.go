@@ -119,6 +119,7 @@ type cliMenu struct {
 	cfg      cliSession
 	lastReport string
 	resultSummary *cliScanSummary
+	discovery bool
 }
 
 func (m *cliMenu) line(prompt string) (string, error) {
