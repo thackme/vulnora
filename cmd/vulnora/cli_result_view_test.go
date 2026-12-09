@@ -1,8 +1,10 @@
 package main
 
 import (
+    "bufio"
     "bytes"
     "encoding/json"
+    "errors"
     "os"
     "path/filepath"
     "strings"
@@ -60,31 +62,29 @@ func TestCLICommandArgumentsNeverInterpretShellOrRawCookies(t *testing.T) {
 
 func TestCLICompletedScanStructuredFindingsAndHTMLLocation(t *testing.T) {
     dir:=t.TempDir()
-    script:="1\n3\nhttps://example.org/\n1\n"+filepath.Join(dir,"scan.json")+"\nyes\n1\n\n5\n\n6\n0\n0\n"
-    var out bytes.Buffer
-    runs:=0
-    err:=cliHome(strings.NewReader(script),&out,true,func(args []string)error{
-        runs++
-        if len(args)==0||args[0]!="scan"{t.Fatalf("unexpected command: %v",args)}
-        path:=""
-        for i:=0;i+1<len(args);i++ {if args[i]=="-output"{path=args[i+1]}}
-        if path==""{t.Fatal("scan missing output")}
-        report:=map[string]any{
-            "target":"https://example.org/","status":"completed",
-            "stats":map[string]any{"pages_crawled":23,"requests_total":116,"active_requests":85,"workflows_executed":15,"workflows_skipped":14},
-            "findings":[]any{map[string]any{
-                "name":"SQL boolean differential","rule_id":"r6-test","severity":"medium",
-                "status":"confirmed","cwe":"CWE-89","owasp":"A03","url":"https://example.org/sql",
-                "exploitability_status":"bounded_effect_verified","evidence":"SENSITIVE_RESPONSE_BODY",
-            }},
-            "observations":[]any{map[string]any{"name":"Header disclosure","severity":"info"}},
-            "cookie":"DO_NOT_SHOW",
-        }
-        b,e:=json.Marshal(report);if e!=nil{t.Fatal(e)}
-        if e=os.WriteFile(path,b,0600);e!=nil{t.Fatal(e)}
-        return nil
-    })
+    path:=filepath.Join(dir,"scan.json")
+    report:=map[string]any{
+        "target":"https://example.org/","status":"completed",
+        "stats":map[string]any{"pages_crawled":23,"requests_total":116,"active_requests":85,"workflows_executed":15,"workflows_skipped":14},
+        "findings":[]any{map[string]any{
+            "name":"SQL boolean differential","rule_id":"r6-test","severity":"medium",
+            "status":"confirmed","cwe":"CWE-89","owasp":"A03","url":"https://example.org/sql",
+            "exploitability_status":"bounded_effect_verified","evidence":"SENSITIVE_RESPONSE_BODY",
+        }},
+        "observations":[]any{map[string]any{"name":"Header disclosure","severity":"info"}},
+        "cookie":"DO_NOT_SHOW",
+    }
+    b,e:=json.Marshal(report);if e!=nil{t.Fatal(e)}
+    if e=os.WriteFile(path,b,0600);e!=nil{t.Fatal(e)}
+
+    summary,err:=cliLoadScanSummary(path)
     if err!=nil{t.Fatal(err)}
+    var out bytes.Buffer
+    // Results navigation: summary, structured findings, saved paths, return.
+    m:=cliMenu{reader:bufio.NewReader(strings.NewReader("3\n\n1\n\n5\n\n6\n")),out:&out}
+    if err:=m.scanResultsMenu(path,summary);err!=nil && !errors.Is(err,errCLIReturnMainMenu){
+        t.Fatal(err)
+    }
     actual:=out.String()
     for _,item:=range []string{"ASSESSMENT RESULTS","Findings     1","HTTP         116","SQL boolean differential","CWE-89","A03","-summary.html"} {
         if !strings.Contains(actual,item){t.Errorf("missing %q in post-scan experience: %s",item,actual)}
@@ -92,7 +92,6 @@ func TestCLICompletedScanStructuredFindingsAndHTMLLocation(t *testing.T) {
     for _,secret:=range []string{"SENSITIVE_RESPONSE_BODY","DO_NOT_SHOW"}{
         if strings.Contains(actual,secret){t.Errorf("secret leaked into result menu")}
     }
-    if runs!=1{t.Fatalf("expected one scan and its results, got %d",runs)}
 }
 
 func TestCLILoadScanSummaryRejectsNonScanAndHTMLFilePaths(t *testing.T) {

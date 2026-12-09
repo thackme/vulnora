@@ -267,104 +267,6 @@ func (m *cliMenu) outputName() string {
 	return filepath.Join(dir, "vulnora-scan-"+time.Now().Format("20060102-150405")+".json")
 }
 
-func (m *cliMenu) scan(quick bool) error {
-	target, err := m.promptTarget()
-	if err != nil { return err }
-	cfg := m.cfg
-	if quick {
-		cfg = cliDefaults()
-	}
-	args := []string{"scan", "-u", target, "-scope", cfg.scope,
-		"-max-pages", strconv.Itoa(cfg.maxPages),
-		"-max-requests", strconv.Itoa(cfg.maxRequests),
-		"-max-active-requests", strconv.Itoa(cfg.maxActive),
-		"-timeout", cfg.timeout}
-	if !quick {
-		mode, err := m.menu("Scan mode", []string{"Passive scan (default)", "Bounded active scan on an explicitly authorized target"}, false)
-		if err != nil { return err }
-		if mode == 0 { return nil }
-		if mode == 2 {
-			fmt.Fprintln(m.out, "Active probes may alter lab state. Only use on targets you own or are explicitly authorized to test.")
-			approval, err := m.ask("Type AUTHORIZE to approve the active assessment", "")
-			if err != nil { return err }
-			if approval != "AUTHORIZE" { return fmt.Errorf("active authorization not granted; no requests sent") }
-			args = append(args, "-active", "-authorize-lab")
-		}
-		if cfg.sessionEnv != "" {
-			args = append(args, "-session-cookie-env", cfg.sessionEnv)
-		}
-		if cfg.profilePath != "" {
-			args = append(args, "-profile", cfg.profilePath)
-		}
-	}
-	output, err := m.ask("Save JSON report (HTML/Markdown generated automatically)", m.outputName())
-	if err != nil { return err }
-	if output == "" { return fmt.Errorf("report path is required") }
-	args = append(args, "-output", output)
-	fmt.Fprintf(m.out, "\nScan preview: %s | scope=%s | pages=%d | requests=%d | timeout=%s\n", target, cfg.scope, cfg.maxPages, cfg.maxRequests, cfg.timeout)
-	if strings.Contains(strings.Join(args, " "), "-active") { fmt.Fprintln(m.out, "Mode: authorized active") } else { fmt.Fprintln(m.out, "Mode: passive") }
-	fmt.Fprintln(m.out, "All installed workflow definitions are discovered automatically. Existing safety controls apply.")
-	confirm, err := m.ask("Start this scan? (yes/no)", "no")
-	if err != nil { return err }
-	if !strings.EqualFold(confirm, "yes") { fmt.Fprintln(m.out, "Scan cancelled. No requests sent."); return nil }
-	return m.completedScan(args)
-}
-
-func (m *cliMenu) scanMenu() error {
-	for {
-		n, err := m.menu("NEW SECURITY ASSESSMENT", []string{
-			"Full automatic scan  |  All applicable workflows",
-			"Vulnerability scan   |  Select one or more categories",
-			"Passive scan         |  Discovery and observations",
-		}, false)
-		if err != nil || n == 0 { return err }
-		if err = m.newAssessment(n); err != nil {
-			fmt.Fprintln(m.out, "Scan setup:", err)
-		}
-	}
-}
-
-func (m *cliMenu) settings() error {
-	for {
-		n, err := m.menu("SCAN PROFILES & SETTINGS (session only)", []string{
-			"Set scope (host/path)", "Set request and page budgets",
-			"Set timeout and active-request cap", "Set session cookie environment-variable name",
-			"Set report directory", "Set local assessment profile", "Restore bounded defaults"}, false)
-		if err != nil || n == 0 { return err }
-		switch n {
-		case 1:
-			v, e := m.ask("Scope: host or path", m.cfg.scope); if e != nil {return e}
-			if v == "host" || v == "path" {m.cfg.scope = v} else {fmt.Fprintln(m.out, "Invalid scope")}
-		case 2:
-			pages,e := m.askNumber("Maximum pages",m.cfg.maxPages,1,500);if e!=nil {fmt.Fprintln(m.out,e);continue}
-			req,e := m.askNumber("Maximum HTTP requests",m.cfg.maxRequests,1,5000);if e!=nil {fmt.Fprintln(m.out,e);continue}
-			m.cfg.maxPages,m.cfg.maxRequests=pages,req
-		case 3:
-			v,e:=m.ask("HTTP timeout (e.g. 10s)",m.cfg.timeout);if e!=nil{return e}
-			t,e:=time.ParseDuration(v);if e!=nil||t<=0||t>time.Minute {fmt.Fprintln(m.out,"Timeout must be between 1ns and 1m");continue}
-			c,e:=m.askNumber("Maximum active requests (<=80; values above 20 require approved private IPv4 HTTP path-scoped lab and finite total budget)",m.cfg.maxActive,1,80);if e!=nil {fmt.Fprintln(m.out,e);continue}
-			m.cfg.timeout,m.cfg.maxActive=v,c
-		case 4:
-			v,e:=m.ask("Session-cookie environment variable (blank disables)",m.cfg.sessionEnv);if e!=nil{return e}
-			if v!=""&&!cliEnvName(v) {fmt.Fprintln(m.out,"Invalid environment-variable name");continue}
-			m.cfg.sessionEnv=v
-		case 5:
-			v,e:=m.ask("Existing report directory",m.cfg.outputDir);if e!=nil{return e}
-			fi,e:=os.Stat(v);if e!=nil||!fi.IsDir() {fmt.Fprintln(m.out,"Directory does not exist");continue}
-			m.cfg.outputDir=v
-		case 6:
-			v,e:=m.ask("Existing local profile manifest (blank clears)",m.cfg.profilePath);if e!=nil{return e}
-			if v!="" {
-				fi,e:=os.Stat(v);if e!=nil||fi.IsDir(){fmt.Fprintln(m.out,"Profile file does not exist.");continue}
-			}
-			m.cfg.profilePath=v
-		case 7:
-			m.cfg=cliDefaults()
-			fmt.Fprintln(m.out,"Safe session defaults restored.")
-		}
-	}
-}
-
 func cliEnvName(s string) bool {
 	if s=="" {return false}
 	for i,r:=range s {
@@ -419,41 +321,36 @@ func (m *cliMenu) management() error {
 	}
 }
 
-func (m *cliMenu) help() error {
-	for {
-		n,err:=m.menu("HELP & ABOUT",[]string{"Quick command reference","Full advanced command reference","Version and platform"},false)
-		if err!=nil||n==0{return err}
-		switch n {
-		case 1:cliHelp(m.out)
-		case 2:m.run([]string{"help","advanced"})
-		case 3:m.run([]string{"version"})
-		}
+// cliConfiguredEnv validates that a credential is supplied out-of-band through
+// an environment variable rather than typed on a command line or recorded.
+func cliConfiguredEnv(name string) error {
+	if !cliEnvName(name) || strings.ToUpper(name)!=name {
+		return fmt.Errorf("enter an uppercase environment-variable name (A-Z, 0-9 and underscore)")
 	}
+	value, exists := os.LookupEnv(name)
+	if !exists || strings.TrimSpace(value)=="" || strings.ContainsAny(value,"\r\n") {
+		return fmt.Errorf("credential environment variable is missing or invalid; set it in the terminal before launching Vulnora")
+	}
+	return nil
 }
 
-func cliHome(in io.Reader, out io.Writer, interactive bool, dispatch func([]string) error) error {
-	if !interactive { cliHelp(out); return nil }
-	m:=cliMenu{reader:bufio.NewReader(in),out:out,dispatch:dispatch,cfg:cliDefaults(),banner:cliBanners[cliBannerIndex()]}
-	m.keys = in==os.Stdin && out==os.Stdout && cliTTY()
-	// The selected wordmark is rendered once per menu redraw; no animated intro.
-	for {
-		n,err:=m.menu("VULNORA — MAIN MENU",[]string{
-			"New Vulnerability Scan","Scan Profiles & Settings",
-			"Reports & Findings","Workflows & Vulnerability Coverage",
-			"Installation & Updates","Command Center","Help & About"},true)
-		if err==io.EOF{return nil}
-		if err!=nil{return err}
-		switch n {
-		case 0:return nil
-		case 1:err=m.scanMenu()
-		case 2:err=m.settings()
-		case 3:err=m.reports()
-		case 4:err=m.workflows()
-		case 5:err=m.management()
-		case 6:err=m.commandCenter()
-		case 7:err=m.help()
-		}
-		if err==io.EOF{return nil}
-		if err!=nil {fmt.Fprintf(out,"Menu error: %v\n",err)}
+// cliAssessmentWorkflowDir honors installed definitions and explicit data-dir
+// overrides. When go test runs from cmd/vulnora in a source checkout, the
+// workflow directory is two levels above the package directory.
+func cliAssessmentWorkflowDir() string {
+	path := installedAsset("workflows")
+	if st, err := os.Stat(path); err == nil && st.IsDir() {
+		return path
 	}
+	// Do not substitute source assets for an incomplete managed installation.
+	if root := installationRoot(); root != "" {
+		if _, err := os.Stat(filepath.Join(root,"manifest.json")); err == nil {
+			return path
+		}
+	}
+	sourcePath := filepath.Join("..","..","workflows")
+	if st, err := os.Stat(sourcePath); err == nil && st.IsDir() {
+		return sourcePath
+	}
+	return path
 }

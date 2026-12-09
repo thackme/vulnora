@@ -26,6 +26,44 @@ func TestSemanticConsolidationPreservesStrongestEvidence(t *testing.T) {
 		}
 	}
 }
+func TestConsolidationCapsMergedEvidence(t *testing.T) {
+	// The same weak-cookie finding can be observed on many crawled pages. Once
+	// the per-page URL is dropped from the evidence the observations dedupe to
+	// one; distinct observations beyond a small cap are summarized, not spelled
+	// out forever.
+	in := []Finding{}
+	for i := 0; i < 12; i++ {
+		in = append(in, Finding{
+			RuleID: "session-cookie-flags", VulnerabilityID: "php.session_cookie_flags",
+			Status: "confirmed", URL: "https://localhost/", Parameter: "PHPSESSID",
+			Evidence: strings.Repeat("x", i+1), // 12 distinct evidence strings
+		})
+	}
+	out := consolidateFindings(in)
+	if len(out) != 1 {
+		t.Fatalf("cookie findings did not consolidate: %d", len(out))
+	}
+	pieces := strings.Count(out[0].Evidence, "additional evidence:")
+	if pieces > maxEvidencePieces-1 {
+		t.Fatalf("evidence not capped: %d joiners in %q", pieces, out[0].Evidence)
+	}
+	if !strings.Contains(out[0].Evidence, "more similar observation(s) omitted") {
+		t.Fatalf("overflow not summarized: %q", out[0].Evidence)
+	}
+}
+func TestIdenticalCookieEvidenceDeduplicatesToOne(t *testing.T) {
+	// Identical cookie evidence seen across pages must collapse to a single
+	// entry with no "additional evidence" tail.
+	same := `Set-Cookie for session-like cookie "PHPSESSID" lacks: HttpOnly. Cookie value not recorded.`
+	out := consolidateFindings([]Finding{
+		{RuleID: "session-cookie-flags", VulnerabilityID: "php.session_cookie_flags", Status: "confirmed", URL: "https://localhost/", Parameter: "PHPSESSID", Evidence: same},
+		{RuleID: "session-cookie-flags", VulnerabilityID: "php.session_cookie_flags", Status: "confirmed", URL: "https://localhost/", Parameter: "PHPSESSID", Evidence: same},
+		{RuleID: "session-cookie-flags", VulnerabilityID: "php.session_cookie_flags", Status: "confirmed", URL: "https://localhost/", Parameter: "PHPSESSID", Evidence: same},
+	})
+	if len(out) != 1 || out[0].Evidence != same {
+		t.Fatalf("identical cookie evidence not deduplicated: %+v", out)
+	}
+}
 func TestPotentialNeverGrantsCapabilityViaDedup(t *testing.T) {
 	out := consolidateFindings([]Finding{
 		{RuleID: "confirmed", VulnerabilityID: "x.y", Status: "confirmed", URL: "http://localhost/test", Evidence: "proof"},
