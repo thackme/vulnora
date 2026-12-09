@@ -103,3 +103,19 @@ func TestCLIRenderFxFrameKeepsRowWidth(t *testing.T) {
 		}
 	}
 }
+
+func TestCLILaunchStyleOverride(t *testing.T) {
+	if len(cliLaunchStyleNames) != 4+cliEffectCount {
+		t.Fatalf("style names %d, want %d", len(cliLaunchStyleNames), 4+cliEffectCount)
+	}
+	for i, name := range cliLaunchStyleNames {
+		t.Setenv("VULNORA_ANIMATION", name)
+		if got := cliLaunchStyle(); got != i {
+			t.Fatalf("%s -> %d, want %d", name, got, i)
+		}
+	}
+	t.Setenv("VULNORA_ANIMATION", "7")
+	if got := cliLaunchStyle(); got != 7 {
+		t.Fatalf("numeric override -> %d", got)
+	}
+}
