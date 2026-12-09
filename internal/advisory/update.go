@@ -134,14 +134,20 @@ type nvdPage struct {
 
 // Refresh retrieves public advisory metadata only; no assessment target is contacted.
 // A bounded single-page query fails closed if truncated. Curated records are never overwritten.
-func Refresh(ctx context.Context, path string, force bool) (Database, bool, error) {
+// The baseline database is read from readPath and the refreshed database is written to
+// writePath. The two differ when the installed catalog is read-only (e.g. a Program Files
+// install) so refreshes land in a per-user writable overlay instead of failing.
+func Refresh(ctx context.Context, readPath, writePath string, force bool) (Database, bool, error) {
 	client := &http.Client{Timeout: 30 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return errors.New("advisory redirects disabled") }}
-	return refresh(ctx, path, force, time.Now().UTC(), client, nvdEndpoint)
+	return refresh(ctx, readPath, writePath, force, time.Now().UTC(), client, nvdEndpoint)
 }
 
-func refresh(ctx context.Context, path string, force bool, now time.Time, client *http.Client, endpoint string) (Database, bool, error) {
+func refresh(ctx context.Context, readPath, writePath string, force bool, now time.Time, client *http.Client, endpoint string) (Database, bool, error) {
 	now = now.UTC()
-	db, err := Load(path)
+	if writePath == "" {
+		writePath = readPath
+	}
+	db, err := Load(readPath)
 	if err != nil {
 		return db, false, err
 	}
@@ -234,7 +240,12 @@ func refresh(ctx context.Context, path string, force bool, now time.Time, client
 	if err != nil {
 		return db, false, err
 	}
-	f, err := os.CreateTemp(filepath.Dir(path), ".advisories-*.json")
+	if dir := filepath.Dir(writePath); dir != "" {
+		if err = os.MkdirAll(dir, 0o755); err != nil {
+			return db, false, err
+		}
+	}
+	f, err := os.CreateTemp(filepath.Dir(writePath), ".advisories-*.json")
 	if err != nil {
 		return db, false, err
 	}
@@ -249,7 +260,7 @@ func refresh(ctx context.Context, path string, force bool, now time.Time, client
 	if _, err = Load(f.Name()); err != nil {
 		return db, false, err
 	}
-	if err = os.Rename(f.Name(), path); err != nil {
+	if err = os.Rename(f.Name(), writePath); err != nil {
 		return db, false, err
 	}
 	return db, true, nil
