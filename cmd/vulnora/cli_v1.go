@@ -178,6 +178,15 @@ func (m *cliMenu) interactiveOutput() (string,error) {
  if err=os.MkdirAll(path,0700);err!=nil{return "",err}
  return filepath.Join(path,"scan.json"),nil
 }
+// passiveActiveBudget clamps the active-request budget for Passive Scan (mode 3)
+// to the scanner's non-active ceiling. Passive/discovery scans send no active
+// requests, so a higher budget (valid only for authorized -active scans) would
+// otherwise be rejected by the engine's request-budget validation.
+func passiveActiveBudget(mode, active int) int {
+ if mode==3 && active>20 {return 20}
+ return active
+}
+
 func (m *cliMenu) interactiveScan(mode int) error {
  categories,ids:=[]string{},[]string{}
  var err error
@@ -220,7 +229,11 @@ func (m *cliMenu) interactiveScan(mode int) error {
   if auth==2&&interactiveSelected(mode,categories,"XSS"){flags=append(flags,"-browser-xss")}
  }
  output,err:=m.interactiveOutput();if err!=nil{return err}
- args:=[]string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(limits.Requests),"-max-active-requests",strconv.Itoa(limits.Active),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output,"-open-report=true"}
+ // Passive Scan (mode 3) sends no active requests, so its active-request
+ // budget must stay within the scanner's non-active ceiling (20). The higher
+ // active budgets only apply to the authorized, -active automatic scans.
+ activeBudget:=passiveActiveBudget(mode,limits.Active)
+ args:=[]string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(limits.Requests),"-max-active-requests",strconv.Itoa(activeBudget),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output,"-open-report=true"}
  // Passive Scan (mode 3) is pure reconnaissance: crawl and map the attack
  // surface with no detection, probes or assessment. Full Automatic and
  // Vulnerability-Based scans perform active, authorized confirmation.
