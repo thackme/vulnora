@@ -1,0 +1,101 @@
+package main
+
+import (
+	"bytes"
+	"flag"
+	"os"
+	"os/exec"
+	"strings"
+	"testing"
+)
+
+// TestCLIPolishHelper re-runs main() in a child process so exit codes and
+// stderr can be checked. It does nothing in a normal test run.
+func TestCLIPolishHelper(t *testing.T) {
+	if os.Getenv("VULNORA_CLI_HELPER") != "1" {
+		return
+	}
+	args := strings.Split(os.Getenv("VULNORA_CLI_ARGS"), " ")
+	os.Args = append([]string{"vulnora"}, args...)
+	main()
+	os.Exit(0)
+}
+
+func runCLI(t *testing.T, args string) (string, int) {
+	t.Helper()
+	cmd := exec.Command(os.Args[0], "-test.run=^TestCLIPolishHelper$")
+	cmd.Env = append(os.Environ(), "VULNORA_CLI_HELPER=1", "VULNORA_CLI_ARGS="+args)
+	var out bytes.Buffer
+	cmd.Stdout, cmd.Stderr = &out, &out
+	err := cmd.Run()
+	code := 0
+	if ee, ok := err.(*exec.ExitError); ok {
+		code = ee.ExitCode()
+	} else if err != nil {
+		t.Fatal(err)
+	}
+	return out.String(), code
+}
+
+func TestScanWithoutTargetSaysUIsMissing(t *testing.T) {
+	out, code := runCLI(t, "scan")
+	if code != 2 || !strings.Contains(out, "scan requires -u URL") {
+		t.Fatalf("exit=%d output=%q", code, out)
+	}
+	if strings.Contains(out, "dvwa-command-post") {
+		t.Fatalf("missing -u should not dump the whole command reference: %q", out)
+	}
+}
+
+func TestScanRejectsNegativePages(t *testing.T) {
+	out, code := runCLI(t, "scan -u http://127.0.0.1:1/ -max-pages -1")
+	if code == 0 || !strings.Contains(out, "-max-pages cannot be negative") {
+		t.Fatalf("exit=%d output=%q", code, out)
+	}
+}
+
+func TestAdvisoryCheckRequiresVersion(t *testing.T) {
+	out, code := runCLI(t, "advisory-check")
+	if code != 2 || !strings.Contains(out, "requires -php-version") {
+		t.Fatalf("exit=%d output=%q", code, out)
+	}
+	if strings.Contains(out, "version=unknown") {
+		t.Fatalf("should not print per-CVE unknown results without a version: %q", out)
+	}
+}
+
+func TestOperatorsUsageListsClasses(t *testing.T) {
+	fs := flag.NewFlagSet("operators", flag.ContinueOnError)
+	fs.Bool("json", false, "print JSON")
+	fs.String("class", "", "only this safety class")
+	var b bytes.Buffer
+	fs.SetOutput(&b)
+	writeOperatorsUsage(&b, fs)
+	for _, c := range []string{"passive", "build", "request", "active"} {
+		if !strings.Contains(b.String(), "\n  "+c+" ") {
+			t.Errorf("operators usage does not describe class %q:\n%s", c, b.String())
+		}
+	}
+}
+
+func TestInteractiveLimitsUnlimitedAndCap(t *testing.T) {
+	ok := []interactiveLimits{{0, 0, 20, 10}, {0, 240, 90, 10}, {60, 240, 90, 10}}
+	for _, l := range ok {
+		if err := validateInteractiveLimits(l); err != nil {
+			t.Errorf("%+v should be valid: %v", l, err)
+		}
+	}
+	bad := []interactiveLimits{{-1, 0, 20, 10}, {10, -1, 20, 10}, {10, 0, 21, 10}, {10, 50, 60, 10}, {10, 240, 91, 10}, {10, 240, 0, 10}, {10, 240, 20, 0}}
+	for _, l := range bad {
+		if err := validateInteractiveLimits(l); err == nil {
+			t.Errorf("%+v should be rejected", l)
+		}
+	}
+}
+
+func TestHelpTextUsesSingleDashFlags(t *testing.T) {
+	out, _ := runCLI(t, "help advanced")
+	if strings.Contains(out, " --") || strings.Contains(out, "[--") {
+		t.Fatalf("advanced help mixes --flag style:\n%s", out)
+	}
+}

@@ -31,6 +31,10 @@ vulnora scan -u http://127.0.0.1:8080/ -scope path -active -authorize-lab -max-p
 
 The scan writes its raw JSON and companion summary JSON, Markdown and HTML reports.
 
+Scan limits: `-max-pages` (default 10) and `-max-requests` (default 0) both
+accept `0` as unlimited; `-max-active-requests` (default 20, max 90) is a hard
+safety cap with no unlimited setting. See [docs/SCAN_LIMITS.md](docs/SCAN_LIMITS.md).
+
 Detection works on **any authorized site**, not just the bundled lab. See
 [docs/GENERIC_DETECTION.md](docs/GENERIC_DETECTION.md) for the R1–R9 coverage
 matrix, the signals each area reads, and how findings are classified

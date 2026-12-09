@@ -302,6 +302,22 @@ type CGIPrerequisiteEvidence struct {
 	Requests   int    `json:"requests"`
 }
 
+// Scan limit defaults. Page and total-request limits are user
+// overridable, and both accept an explicit opt-in to unlimited. The
+// active-request ceiling is a hard safety cap that cannot be disabled.
+const (
+	// DefaultMaxPages is used when Config.MaxPages is zero.
+	DefaultMaxPages = 10
+	// UnlimitedPages disables the crawl page limit (CLI: -max-pages 0).
+	UnlimitedPages = -1
+	// DefaultMaxActiveRequests is used when Config.MaxActiveRequests is zero.
+	DefaultMaxActiveRequests = 20
+	// MaxActiveRequestsCap is the absolute active-request ceiling. Values
+	// above DefaultMaxActiveRequests additionally require -active,
+	// -authorize-lab, -scope path and a finite -max-requests.
+	MaxActiveRequestsCap = 90
+)
+
 type Config struct {
 	CGIURL                  string // separately approved exact in-scope CGI route
 	R2ProgressURL           string // explicitly approved exact loopback-only R2 fixture
@@ -317,9 +333,9 @@ type Config struct {
 	DiscoveryFilters        map[string]DiscoveryFilter // optional per-workflow discovery policy
 	WorkflowIDs             []string                   // explicit allowlist of workflow IDs, never auto-select other workflows
 	Timeout                 time.Duration
-	MaxPages                int
+	MaxPages                int    // crawl page limit; zero selects DefaultMaxPages, UnlimitedPages (-1) disables
 	MaxRequests             int    // hard HTTP request ceiling; zero disables
-	MaxActiveRequests       int    // opt-in shared active-request ceiling (default 20, max 80 on explicitly authorized private IPv4 HTTP labs)
+	MaxActiveRequests       int    // hard shared active-request ceiling (default 20, max 90 on explicitly authorized private IPv4 HTTP labs)
 	AdvisoriesFile          string // opt-in local advisory JSON; offline correlation after crawl
 	DeploymentIdentity      *advisory.DeploymentIdentity
 	DeploymentTarget        string
@@ -404,22 +420,25 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	if cfg.Timeout <= 0 {
 		cfg.Timeout = 5 * time.Second
 	}
-	if cfg.MaxPages <= 0 {
-		cfg.MaxPages = 10
+	switch {
+	case cfg.MaxPages == 0:
+		cfg.MaxPages = DefaultMaxPages
+	case cfg.MaxPages < UnlimitedPages:
+		return Report{}, errors.New("-max-pages cannot be negative (use 0 for unlimited)")
 	}
 	if cfg.MaxRequests < 0 {
 		return Report{}, errors.New("-max-requests cannot be negative")
 	}
 	if cfg.MaxActiveRequests == 0 {
-		cfg.MaxActiveRequests = 20
+		cfg.MaxActiveRequests = DefaultMaxActiveRequests
 	}
-	if cfg.MaxActiveRequests < 1 || cfg.MaxActiveRequests > 90 {
-		return Report{}, errors.New("-max-active-requests must be between 1 and 90")
+	if cfg.MaxActiveRequests < 1 || cfg.MaxActiveRequests > MaxActiveRequestsCap {
+		return Report{}, fmt.Errorf("-max-active-requests must be between 1 and %d (hard safety cap; it has no unlimited setting)", MaxActiveRequestsCap)
 	}
 	// Operator-selected higher budgets are available for authorized targets,
 	// including public domain names. Keep finite total budgets, active opt-in,
 	// and path scope; don't silently rewrite user-selected limits.
-	if cfg.MaxActiveRequests > 20 {
+	if cfg.MaxActiveRequests > DefaultMaxActiveRequests {
 		if !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" || cfg.MaxRequests == 0 {
 			return Report{}, errors.New("-max-active-requests above 20 requires -active -authorize-lab -scope path and finite -max-requests")
 		}
@@ -866,7 +885,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		return r, true
 	}
 	modules := BuiltinModules()
-	for len(queue) > 0 && len(report.Checked) < cfg.MaxPages {
+	for len(queue) > 0 && (cfg.MaxPages == UnlimitedPages || len(report.Checked) < cfg.MaxPages) {
 		current := queue[0]
 		queue = queue[1:]
 		if crawlSeen[current] {
@@ -935,7 +954,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			}
 			addEndpoint(u)
 			key := u.String()
-			if !queued[key] && len(queued) < cfg.MaxPages*20 {
+			if !queued[key] && (cfg.MaxPages == UnlimitedPages || len(queued) < cfg.MaxPages*20) {
 				queue = append(queue, key)
 				queued[key] = true
 			}

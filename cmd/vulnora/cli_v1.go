@@ -55,12 +55,12 @@ func (m *cliMenu) interactiveProfile(auth int, _ bool) (interactiveLimits,error)
   n,e:=m.menu("SAVED PROFILES",names,false);if e!=nil||n==0{return interactiveLimits{},e}
   limits=profiles[names[n-1]]
  } else if choice==2 {
-  if limits.Pages,err=m.askNumber("Maximum pages",limits.Pages,1,500);err!=nil{return limits,err}
-  if limits.Requests,err=m.askNumber("Maximum requests",limits.Requests,1,5000);err!=nil{return limits,err}
-  if limits.Active,err=m.askNumber("Maximum active requests",limits.Active,1,90);err!=nil{return limits,err}
+  if limits.Pages,err=m.askNumber("Maximum pages (0 = unlimited)",limits.Pages,0,500);err!=nil{return limits,err}
+  if limits.Requests,err=m.askNumber("Maximum requests (0 = unlimited)",limits.Requests,0,5000);err!=nil{return limits,err}
+  if limits.Active,err=m.askNumber("Maximum active requests (hard cap 1-90)",limits.Active,1,90);err!=nil{return limits,err}
   if limits.Timeout,err=m.askNumber("Timeout in seconds",limits.Timeout,1,180);err!=nil{return limits,err}
  }
- if limits.Pages<1||limits.Requests<1||limits.Active<1||limits.Active>90||limits.Timeout<1||limits.Active>limits.Requests{return limits,errors.New("invalid scan limits")}
+ if err:=validateInteractiveLimits(limits);err!=nil{return limits,err}
  if choice==2 {
   save,e:=m.ask("Save this profile? (yes/no)","no");if e!=nil{return limits,e}
   if strings.EqualFold(save,"yes") {
@@ -182,6 +182,17 @@ func (m *cliMenu) interactiveOutput() (string,error) {
 // to the scanner's non-active ceiling. Passive/discovery scans send no active
 // requests, so a higher budget (valid only for authorized -active scans) would
 // otherwise be rejected by the engine's request-budget validation.
+// validateInteractiveLimits mirrors the scan command's rules: pages and
+// requests accept 0 as an explicit unlimited opt-in, while the active
+// request ceiling stays a hard cap (1-90; above 20 needs finite requests).
+func validateInteractiveLimits(l interactiveLimits) error {
+ if l.Pages<0||l.Requests<0||l.Timeout<1{return errors.New("invalid scan limits")}
+ if l.Active<1||l.Active>90{return errors.New("invalid scan limits: active requests must be 1-90 (hard safety cap)")}
+ if l.Requests==0 && l.Active>20{return errors.New("invalid scan limits: active requests above 20 need a finite maximum request count")}
+ if l.Requests>0 && l.Active>l.Requests{return errors.New("invalid scan limits: active requests cannot exceed maximum requests")}
+ return nil
+}
+
 func passiveActiveBudget(mode, active int) int {
  if mode==3 && active>20 {return 20}
  return active
