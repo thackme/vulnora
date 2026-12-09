@@ -61,6 +61,7 @@ type cliScanSummary struct {
     Stats cliScanStats `json:"stats"`
     Findings []cliFinding `json:"findings"`
     Observations []cliFinding `json:"observations"`
+    DiscoveryOnly bool `json:"discovery_only"`
     Endpoints []cliEndpoint `json:"endpoints"`
     Forms []cliForm `json:"forms"`
     Technologies []cliTechnology `json:"technologies"`
@@ -471,8 +472,9 @@ func (m *cliMenu) discoveryResultsMenu(path string, report cliScanSummary) error
         case 3:return errCLIReturnMainMenu
         case 1:cliPrintAttackSurface(m.out,report)
         case 2:
-            base:=strings.TrimSuffix(path,filepath.Ext(path))
-            fmt.Fprintf(m.out,"  Scan JSON  : %s\n  Summary    : %s-summary.json\n  Markdown   : %s-summary.md\n  HTML       : %s-summary.html\n",path,base,base,base)
+            // Passive scans are terminal-only: no summary/Markdown/HTML is
+            // generated, so only the discovery JSON is listed.
+            fmt.Fprintf(m.out,"  Discovery JSON : %s\n  (passive scan is terminal-only; no HTML report is generated)\n",path)
         }
         if n>=1&&n<=2 {
             if m.keys {m.pauseOutput()} else {

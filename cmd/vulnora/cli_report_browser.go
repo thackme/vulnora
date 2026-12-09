@@ -71,6 +71,11 @@ func (m *cliMenu) openSavedScan(path string) error {
     summary,err:=cliLoadScanSummary(path)
     if err!=nil{return err}
     m.lastReport=path
+    // A saved passive (discovery-only) report opens in the same terminal recon
+    // view it was scanned with — never the findings/HTML assessment flow.
+    prev:=m.discovery
+    m.discovery=summary.DiscoveryOnly
+    defer func(){m.discovery=prev}()
     return m.scanResultsMenu(path,summary)
 }
 

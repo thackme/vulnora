@@ -218,6 +218,25 @@ func TestCLIDiscoveryResultsMenuAutoShowsMapAndOffersNoAssessment(t *testing.T) 
     }
 }
 
+func TestCLIOpenSavedDiscoveryReportUsesReconView(t *testing.T) {
+    dir:=t.TempDir()
+    path:=filepath.Join(dir,"scan.json")
+    report:=map[string]any{
+        "target":"http://127.0.0.1:8080/","status":"completed","discovery_only":true,
+        "endpoints":[]any{map[string]any{"url":"http://127.0.0.1:8080/index.php","parameters":[]any{"q"}}},
+    }
+    b,_:=json.Marshal(report)
+    if e:=os.WriteFile(path,b,0600);e!=nil{t.Fatal(e)}
+    var out bytes.Buffer
+    m:=cliMenu{reader:bufio.NewReader(strings.NewReader("3\n")),out:&out}
+    if err:=m.openSavedScan(path);err!=nil&&!errors.Is(err,errCLIReturnMainMenu){t.Fatal(err)}
+    got:=out.String()
+    if !strings.Contains(got,"PASSIVE RECON — NEXT ACTION"){t.Errorf("saved discovery report did not open in recon view:\n%s",got)}
+    if strings.Contains(got,"HTML evidence report"){t.Errorf("recon view offered HTML report option:\n%s",got)}
+    // Opening a saved discovery report must not leave m.discovery set for later reports.
+    if m.discovery{t.Error("m.discovery leaked after openSavedScan")}
+}
+
 func TestCLIStructuredFindingsUseHumanReadableLabels(t *testing.T) {
     t.Setenv("NO_COLOR", "")
     var out bytes.Buffer
