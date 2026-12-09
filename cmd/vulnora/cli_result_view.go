@@ -33,12 +33,30 @@ type cliScanStats struct {
     Executed int `json:"workflows_executed"`
     Skipped int `json:"workflows_skipped"`
 }
+type cliEndpoint struct {
+    URL string `json:"url"`
+    Parameters []string `json:"parameters"`
+}
+type cliForm struct {
+    Page string `json:"page"`
+    Action string `json:"action"`
+    Method string `json:"method"`
+    Fields []string `json:"fields"`
+}
+type cliTechnology struct {
+    Name string `json:"name"`
+    Evidence string `json:"evidence"`
+    Confidence string `json:"confidence"`
+}
 type cliScanSummary struct {
     Target string `json:"target"`
     Status string `json:"status"`
     Stats cliScanStats `json:"stats"`
     Findings []cliFinding `json:"findings"`
     Observations []cliFinding `json:"observations"`
+    Endpoints []cliEndpoint `json:"endpoints"`
+    Forms []cliForm `json:"forms"`
+    Technologies []cliTechnology `json:"technologies"`
 }
 
 // Only deserialize safe presentation fields. Never render raw evidence,
@@ -160,6 +178,96 @@ func cliPrintStructuredFindings(out io.Writer, data cliScanSummary, observations
     fmt.Fprintln(out,"\n  For supporting evidence and remediation, open the HTML report.")
 }
 
+// cliParameterIndex returns the sorted, de-duplicated set of every input name
+// observed across discovered endpoints and forms. Names only; no values.
+func cliParameterIndex(data cliScanSummary) []string {
+    seen:=map[string]bool{}
+    for _,e:=range data.Endpoints {
+        for _,p:=range e.Parameters {
+            if n:=cliCleanText(p);n!="" {seen[n]=true}
+        }
+    }
+    for _,f:=range data.Forms {
+        for _,field:=range f.Fields {
+            if n:=cliCleanText(field);n!="" {seen[n]=true}
+        }
+    }
+    out:=make([]string,0,len(seen))
+    for n:=range seen {out=append(out,n)}
+    sort.Strings(out)
+    return out
+}
+
+// cliPrintAttackSurface renders the passive discovery map: endpoints, forms,
+// detected technologies and a flat parameter index. Every field here is already
+// collected by the passive crawl, so no new requests are made to display it.
+// URLs are shown without query strings or userinfo; only parameter and field
+// NAMES are listed, never their values.
+func cliPrintAttackSurface(out io.Writer, data cliScanSummary) {
+    fmt.Fprintf(out,"\n  ATTACK SURFACE — %s\n",cliSafeLabel(data.Target))
+    fmt.Fprintln(out,"  ------------------------------------------------------------")
+
+    // Endpoints
+    fmt.Fprintf(out,"\n  ENDPOINTS (%d)\n",len(data.Endpoints))
+    if len(data.Endpoints)==0 {
+        fmt.Fprintln(out,"  No endpoints were discovered in the crawl scope.")
+    } else {
+        eps:=append([]cliEndpoint(nil),data.Endpoints...)
+        sort.SliceStable(eps,func(i,j int)bool{return eps[i].URL<eps[j].URL})
+        for i,e:=range eps {
+            params:="-"
+            if names:=cliCleanNames(e.Parameters);len(names)>0 {params=strings.Join(names,", ")}
+            fmt.Fprintf(out,"  %02d  %s\n      params: %s\n",i+1,cliSafeFindingURL(e.URL),cliSafeLabel(params))
+        }
+    }
+
+    // Forms
+    fmt.Fprintf(out,"\n  FORMS (%d)\n",len(data.Forms))
+    if len(data.Forms)==0 {
+        fmt.Fprintln(out,"  No forms were discovered.")
+    } else {
+        for i,f:=range data.Forms {
+            method:=strings.ToUpper(cliSafeLabel(f.Method));if method=="-"{method="GET"}
+            fields:="-"
+            if names:=cliCleanNames(f.Fields);len(names)>0 {fields=strings.Join(names,", ")}
+            fmt.Fprintf(out,"  %02d  [%s] %s\n      fields: %s\n",i+1,method,cliSafeFindingURL(f.Action),cliSafeLabel(fields))
+        }
+    }
+
+    // Technologies
+    fmt.Fprintf(out,"\n  TECHNOLOGIES (%d)\n",len(data.Technologies))
+    if len(data.Technologies)==0 {
+        fmt.Fprintln(out,"  No technologies were fingerprinted.")
+    } else {
+        techs:=append([]cliTechnology(nil),data.Technologies...)
+        sort.SliceStable(techs,func(i,j int)bool{return techs[i].Name<techs[j].Name})
+        for _,t:=range techs {
+            conf:=cliSafeLabel(t.Confidence)
+            fmt.Fprintf(out,"  - %-24s %s\n",cliSafeLabel(t.Name),conf)
+            if ev:=cliCleanText(t.Evidence);ev!="" {fmt.Fprintf(out,"      %s\n",cliSafeLabel(ev))}
+        }
+    }
+
+    // Parameter index
+    index:=cliParameterIndex(data)
+    fmt.Fprintf(out,"\n  PARAMETER INDEX (%d unique)\n",len(index))
+    if len(index)==0 {
+        fmt.Fprintln(out,"  No input parameters were observed.")
+    } else {
+        fmt.Fprintf(out,"  %s\n",strings.Join(index,"  "))
+    }
+    fmt.Fprintln(out,"\n  Passive observation only. Parameter and field names are shown without values.")
+}
+
+// cliCleanNames cleans and drops empty identifier strings, preserving order.
+func cliCleanNames(in []string) []string {
+    out:=make([]string,0,len(in))
+    for _,v:=range in {
+        if n:=cliCleanText(v);n!="" {out=append(out,n)}
+    }
+    return out
+}
+
 func cliDerivedHTMLPath(jsonPath string) string {
     return strings.TrimSuffix(jsonPath,filepath.Ext(jsonPath))+"-summary.html"
 }
@@ -196,6 +304,7 @@ func (m *cliMenu) scanResultsMenu(path string, report cliScanSummary) error {
         n,err:=m.menu("SCAN RESULTS — NEXT ACTION",[]string{
             "View structured findings (severity, status, CWE, OWASP, URL)",
             "View observations",
+            "View attack surface (endpoints, forms, technologies)",
             "View assessment summary",
             "Open HTML evidence report",
             "Show saved report paths",
@@ -204,20 +313,21 @@ func (m *cliMenu) scanResultsMenu(path string, report cliScanSummary) error {
         if err!=nil{return err}
         switch n {
         case 0:return nil
-        case 6:return errCLIReturnMainMenu
+        case 7:return errCLIReturnMainMenu
         case 1:cliPrintStructuredFindings(m.out,report,false)
         case 2:cliPrintStructuredFindings(m.out,report,true)
-        case 3:cliPrintScanSummary(m.out,report)
-        case 4:
+        case 3:cliPrintAttackSurface(m.out,report)
+        case 4:cliPrintScanSummary(m.out,report)
+        case 5:
             html:=cliDerivedHTMLPath(path)
             if e:=cliOpenLocalHTML(html);e!=nil {fmt.Fprintf(m.out,"Could not open HTML report: %v\n",e)} else {fmt.Fprintf(m.out,"Opened HTML report: %s\n",html)}
-        case 5:
+        case 6:
             base:=strings.TrimSuffix(path,filepath.Ext(path))
             fmt.Fprintf(m.out,"  Scan JSON  : %s\n  Summary    : %s-summary.json\n  Markdown   : %s-summary.md\n  HTML       : %s-summary.html\n",path,base,base,base)
         }
         // For keyboard-driven menus, wait for a fresh key before clearing
         // the result screen. In scripted tests, continuation is line-based.
-        if n>=1&&n<=5 {
+        if n>=1&&n<=6 {
             if m.keys {m.pauseOutput()} else {
                 _,e:=m.line("Press Enter to continue: ")
                 if e!=nil {return e}

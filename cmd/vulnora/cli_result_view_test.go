@@ -80,8 +80,8 @@ func TestCLICompletedScanStructuredFindingsAndHTMLLocation(t *testing.T) {
     summary,err:=cliLoadScanSummary(path)
     if err!=nil{t.Fatal(err)}
     var out bytes.Buffer
-    // Results navigation: summary, structured findings, saved paths, return.
-    m:=cliMenu{reader:bufio.NewReader(strings.NewReader("3\n\n1\n\n5\n\n6\n")),out:&out}
+    // Results navigation: summary(4), structured findings(1), saved paths(6), return(7).
+    m:=cliMenu{reader:bufio.NewReader(strings.NewReader("4\n\n1\n\n6\n\n7\n")),out:&out}
     if err:=m.scanResultsMenu(path,summary);err!=nil && !errors.Is(err,errCLIReturnMainMenu){
         t.Fatal(err)
     }
@@ -104,6 +104,46 @@ func TestCLILoadScanSummaryRejectsNonScanAndHTMLFilePaths(t *testing.T) {
     }
     if got:=cliDerivedHTMLPath(filepath.Join(root,"scan.json"));got!=filepath.Join(root,"scan-summary.html"){
         t.Fatalf("wrong HTML path %q",got)
+    }
+}
+
+func TestCLIAttackSurfaceListsDiscoveryAndRedactsQueryValues(t *testing.T) {
+    report:=cliScanSummary{
+        Target:"http://127.0.0.1:8080/",
+        Endpoints:[]cliEndpoint{
+            {URL:"http://127.0.0.1:8080/page.php?file=secret_value",Parameters:[]string{"file","id"}},
+            {URL:"http://127.0.0.1:8080/index.php",Parameters:nil},
+        },
+        Forms:[]cliForm{
+            {Page:"http://127.0.0.1:8080/",Action:"http://127.0.0.1:8080/login.php?token=LEAK",Method:"post",Fields:[]string{"username","password"}},
+        },
+        Technologies:[]cliTechnology{
+            {Name:"PHP",Evidence:"X-Powered-By header",Confidence:"high"},
+        },
+    }
+    var out bytes.Buffer
+    cliPrintAttackSurface(&out,report)
+    got:=out.String()
+    for _,want:=range []string{
+        "ATTACK SURFACE","ENDPOINTS (2)","http://127.0.0.1:8080/page.php","params: file, id",
+        "FORMS (1)","[POST] http://127.0.0.1:8080/login.php","fields: username, password",
+        "TECHNOLOGIES (1)","PHP","X-Powered-By header",
+        "PARAMETER INDEX (4 unique)","file","id","password","username",
+    }{
+        if !strings.Contains(got,want){t.Errorf("attack surface missing %q in:\n%s",want,got)}
+    }
+    // Query-string values must never be rendered; only names.
+    for _,secret:=range []string{"secret_value","token=LEAK","LEAK"}{
+        if strings.Contains(got,secret){t.Errorf("query value %q leaked into attack surface",secret)}
+    }
+}
+
+func TestCLIAttackSurfaceHandlesEmptyDiscovery(t *testing.T) {
+    var out bytes.Buffer
+    cliPrintAttackSurface(&out,cliScanSummary{Target:"http://x/"})
+    got:=out.String()
+    for _,want:=range []string{"No endpoints were discovered","No forms were discovered","No technologies were fingerprinted","No input parameters were observed"}{
+        if !strings.Contains(got,want){t.Errorf("empty attack surface missing %q",want)}
     }
 }
 
