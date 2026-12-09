@@ -15,6 +15,103 @@ const cliLogo = `  ██╗   ██╗██╗   ██╗██╗     █�
    ╚████╔╝ ╚██████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║██║  ██║
     ╚═══╝   ╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝`
 
+// cliWordmarkGradient is the bright electric-cyan vertical gradient the static
+// menu renders the wordmark in (brightest near the top, deepening toward the
+// bottom). Every animation settles on this exact per-row gradient so the final
+// animated frame matches the settled menu wordmark seamlessly. Truecolor
+// sequences give the vivid electric cyan; terminals without truecolor degrade
+// to their nearest cyan.
+var cliWordmarkGradient = []string{
+    "\x1b[1;38;2;140;246;255m",
+    "\x1b[1;38;2;78;234;255m",
+    "\x1b[1;38;2;42;223;255m",
+    "\x1b[1;38;2;32;212;255m",
+    "\x1b[1;38;2;22;200;252m",
+    "\x1b[1;38;2;16;190;248m",
+}
+
+// cliWordmarkColor returns the gradient colour for a given wordmark row, clamped
+// to the last shade for rows beyond the gradient.
+func cliWordmarkColor(row int) string {
+    if row < 0 { row = 0 }
+    if row >= len(cliWordmarkGradient) { row = len(cliWordmarkGradient) - 1 }
+    return cliWordmarkGradient[row]
+}
+
+// cliWordmarkSettle is a single representative shade from the gradient, used for
+// intermediate single-colour animation frames that then settle on the full
+// per-row gradient.
+const cliWordmarkSettle = "\x1b[1;38;2;42;223;255m"
+
+// cliAnimateWordmark plays a short launch animation for the VULNORA wordmark. A
+// different animation style is chosen each launch (different from the previous
+// one), and all styles settle on the static menu colour. It is TTY-only and
+// writes terminal control sequences, so it must never run for redirected
+// output, scripts or tests; callers gate it on an interactive terminal.
+func cliAnimateWordmark(out io.Writer) {
+    if !cliColorsEnabled() { return }
+    rows := strings.Split(cliLogo, "\n")
+    shades := []string{"\x1b[38;5;45m","\x1b[38;5;51m","\x1b[38;5;87m","\x1b[38;5;51m","\x1b[38;5;45m","\x1b[38;5;39m"}
+    drawAll := func(color func(i int) string) {
+        fmt.Fprint(out, "\x1b[H")
+        for i, row := range rows {
+            fmt.Fprint(out, color(i), row, "\x1b[0m\n")
+        }
+    }
+    fmt.Fprint(out, "\x1b[?25l\x1b[2J\x1b[H")
+    // Settle on the static menu colour, then restore the cursor and clear
+    // scrollback so only the menu's single wordmark remains.
+    defer func() {
+        drawAll(cliWordmarkColor)
+        fmt.Fprint(out, "\x1b[?25h\x1b[0m\x1b[3J")
+    }()
+
+    switch cliRotatingStyleIndex(4, "last-animation-style") {
+    case 0: // line-by-line reveal, then a bright band sweeps down
+        for i, row := range rows {
+            fmt.Fprint(out, shades[i%len(shades)], row, "\x1b[0m\n")
+            time.Sleep(55 * time.Millisecond)
+        }
+        for pass := 0; pass < 2; pass++ {
+            for band := 0; band < len(rows); band++ {
+                drawAll(func(i int) string { if i == band { return "\x1b[1;97m" }; return shades[i%len(shades)] })
+                time.Sleep(40 * time.Millisecond)
+            }
+        }
+    case 1: // typewriter: each line types in from the left
+        for i, row := range rows {
+            fmt.Fprint(out, shades[i%len(shades)])
+            chars := []rune(row)
+            for j := 0; j < len(chars); j += 6 {
+                end := j + 6; if end > len(chars) { end = len(chars) }
+                fmt.Fprint(out, string(chars[j:end]))
+                time.Sleep(6 * time.Millisecond)
+            }
+            fmt.Fprint(out, "\x1b[0m\n")
+        }
+    case 2: // fade-in: the whole wordmark brightens through several shades
+        for _, f := range []string{"\x1b[38;5;238m","\x1b[38;5;24m","\x1b[38;5;31m","\x1b[38;5;45m",cliWordmarkSettle} {
+            drawAll(func(int) string { return f })
+            time.Sleep(95 * time.Millisecond)
+        }
+    default: // colour wave: a bright column sweeps left to right
+        width := 0
+        for _, r := range rows { if n := len([]rune(r)); n > width { width = n } }
+        for c := 0; c < width+6; c += 2 {
+            fmt.Fprint(out, "\x1b[H")
+            for i, row := range rows {
+                var b strings.Builder
+                for x, ch := range []rune(row) {
+                    if x >= c-3 && x <= c { b.WriteString("\x1b[1;97m") } else { b.WriteString(shades[i%len(shades)]) }
+                    b.WriteRune(ch)
+                }
+                fmt.Fprint(out, b.String(), "\x1b[0m\n")
+            }
+            time.Sleep(20 * time.Millisecond)
+        }
+    }
+}
+
 // Animation is TTY-only and never appears in redirected JSON, CLI scripts,
 // or plain-text tests. NO_COLOR and TERM=dumb disable decoration.
 func cliColorsEnabled() bool {
@@ -124,7 +221,7 @@ func cliThemeDescription(title string,selected int) string {
 // It is intentionally glyph-safe: no Unicode frames, no full-width ANSI
 // background, and no terminal-width assumptions beyond a 62-column viewport.
 // Selection and commands continue to be handled by cliMenu.menu.
-func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected int, banner, reportPath string) {
+func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected int, banner, reportPath, wordmark string) {
     const width = 62
     const left = 33
     const right = width-left-3
@@ -142,7 +239,7 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
     // fits it; narrower terminals retain the original compact heading.
     if home {
         tag := cliThemeTagline(banner)
-        if !cliRenderBlockWordmark(out, cliViewportWidth(), colored) {
+        if !cliRenderBlockWordmark(out, wordmark, cliViewportWidth(), colored) {
             fmt.Fprintf(out,"%s  %s\n", cyan("VULNORA"), dim("PHP SECURITY ASSESSMENT"))
         } else {
             fmt.Fprintln(out,dim("PHP Vulnerability & Exploitability Assessment"))
@@ -202,13 +299,14 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
 
 // cliRenderBlockWordmark renders the complete block-font identity only when
 // it fits the visible terminal. No frames or centering are added.
-func cliRenderBlockWordmark(out io.Writer, viewport int, colored bool) bool {
-    rows := strings.Split(cliLogo, "\n")
+func cliRenderBlockWordmark(out io.Writer, wordmark string, viewport int, colored bool) bool {
+    if strings.TrimSpace(wordmark) == "" { wordmark = cliLogo }
+    rows := strings.Split(wordmark, "\n")
     for _, row := range rows {
         if len([]rune(row)) > viewport { return false }
     }
-    for _, row := range rows {
-        if colored { fmt.Fprintf(out, "\x1b[1;36m%s\x1b[0m\n", row) } else { fmt.Fprintln(out, row) }
+    for i, row := range rows {
+        if colored { fmt.Fprintf(out, "%s%s\x1b[0m\n", cliWordmarkColor(i), row) } else { fmt.Fprintln(out, row) }
     }
     return true
 }
