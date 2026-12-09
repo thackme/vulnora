@@ -17,6 +17,7 @@ import (
  "strconv"
  "strings"
  "time"
+ "github.com/thackme/vulnora/internal/scanner"
  "github.com/thackme/vulnora/internal/workflow"
 )
 
@@ -25,6 +26,14 @@ import (
 type interactiveLimits struct { Pages int `json:"pages"`; Requests int `json:"requests"`; Active int `json:"active"`; Timeout int `json:"timeout"` }
 func interactiveDefault(auth int) interactiveLimits {
  switch auth { case 2: return interactiveLimits{60,240,80,15}; case 3: return interactiveLimits{100,240,80,45}; default: return interactiveLimits{60,240,90,10} }
+}
+// interactiveUnlimited removes the page and total-request limits (0 =
+// unlimited). The active-request ceiling remains a hard safety cap; with an
+// unlimited request total the scanner allows at most the default 20.
+func interactiveUnlimited(auth int) interactiveLimits {
+ l:=interactiveDefault(auth)
+ l.Pages,l.Requests,l.Active=0,0,scanner.DefaultMaxActiveRequests
+ return l
 }
 func interactiveProfilesPath() (string,error) {
  dir,err:=os.UserConfigDir(); if err!=nil{return "",err}
@@ -45,7 +54,7 @@ func interactiveSaveProfile(name string, limits interactiveLimits) error {
  return os.WriteFile(path,b,0600)
 }
 func (m *cliMenu) interactiveProfile(auth int, _ bool) (interactiveLimits,error) {
- choice,err:=m.menu("SCAN PROFILE",[]string{"Default","Custom","Saved profile"},false)
+ choice,err:=m.menu("SCAN PROFILE",[]string{"Default","Custom","Saved profile","Unlimited (no page or request limit)"},false)
  if err!=nil||choice==0{return interactiveLimits{},err}
  limits:=interactiveDefault(auth)
  if choice==3 {
@@ -54,6 +63,10 @@ func (m *cliMenu) interactiveProfile(auth int, _ bool) (interactiveLimits,error)
   if len(names)==0{return limits,errors.New("no saved profiles")}
   n,e:=m.menu("SAVED PROFILES",names,false);if e!=nil||n==0{return interactiveLimits{},e}
   limits=profiles[names[n-1]]
+ } else if choice==4 {
+  limits=interactiveUnlimited(auth)
+  fmt.Fprintln(m.out,"Unlimited profile: no page limit and no total request limit; the scan runs until the in-scope site is exhausted.")
+  fmt.Fprintf(m.out,"The active-request safety cap stays at %d. Use only on targets you are authorized to test.\n",limits.Active)
  } else if choice==2 {
   if limits.Pages,err=m.askNumber("Maximum pages (0 = unlimited)",limits.Pages,0,500);err!=nil{return limits,err}
   if limits.Requests,err=m.askNumber("Maximum requests (0 = unlimited)",limits.Requests,0,5000);err!=nil{return limits,err}

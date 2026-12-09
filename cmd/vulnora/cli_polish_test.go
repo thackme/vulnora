@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"flag"
 	"os"
@@ -97,5 +98,28 @@ func TestHelpTextUsesSingleDashFlags(t *testing.T) {
 	out, _ := runCLI(t, "help advanced")
 	if strings.Contains(out, " --") || strings.Contains(out, "[--") {
 		t.Fatalf("advanced help mixes --flag style:\n%s", out)
+	}
+}
+
+func TestInteractiveUnlimitedProfile(t *testing.T) {
+	var out bytes.Buffer
+	m := cliMenu{reader: bufio.NewReader(strings.NewReader("4\n")), out: &out}
+	l, err := m.interactiveProfile(1, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if l.Pages != 0 || l.Requests != 0 || l.Active != 20 || l.Timeout < 1 {
+		t.Fatalf("unlimited profile = %+v, want pages=0 requests=0 active=20", l)
+	}
+	if err := validateInteractiveLimits(l); err != nil {
+		t.Fatalf("unlimited profile must pass validation: %v", err)
+	}
+	if !strings.Contains(out.String(), "safety cap stays at 20") {
+		t.Fatalf("missing unlimited notice: %q", out.String())
+	}
+	for auth := 1; auth <= 3; auth++ {
+		if err := validateInteractiveLimits(interactiveUnlimited(auth)); err != nil {
+			t.Errorf("auth=%d: %v", auth, err)
+		}
 	}
 }
