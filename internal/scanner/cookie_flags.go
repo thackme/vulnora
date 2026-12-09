@@ -84,7 +84,7 @@ func (sessionCookieFlags) Check(resp Response) []Finding {
 			Status:          "confirmed",
 			URL:             scope,
 			Parameter:       c.Name,
-			Evidence:        fmt.Sprintf("Set-Cookie for session-like cookie %q (first seen at %s) lacks: %s. Cookie value not recorded.", c.Name, redactQuery(u), strings.Join(missing, ", ")),
+			Evidence:        fmt.Sprintf("Set-Cookie for session-like cookie %q lacks: %s. Cookie value not recorded.", c.Name, strings.Join(missing, ", ")),
 			VerifiedEffect:  "Cookie attributes observed directly in the HTTP response; session theft or CSRF were not attempted",
 			ExploitabilityStatus: "bounded_effect_verified",
 			Description:     "Session cookies without HttpOnly can be read by injected script; without Secure they can travel over plain HTTP; without SameSite they are sent on cross-site requests, which widens CSRF exposure.",
