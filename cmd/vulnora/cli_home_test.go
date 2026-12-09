@@ -87,6 +87,19 @@ func TestCLIWorkflowInspectionUsesInstalledDefinitions(t *testing.T) {
 	}
 }
 
+func TestCLIAdvisoryRefreshDispatch(t *testing.T) {
+	// Doctor / Update (6) -> Refresh CVE advisory database (8). "no" to force
+	// runs a plain refresh; "yes" adds -force.
+	got, _ := scriptedV1(t, "6\n8\nno\n0\n0\n")
+	if len(got) != 1 || got[0][0] != "advisory-update" || len(got[0]) != 1 {
+		t.Fatalf("expected plain advisory-update, got %v", got)
+	}
+	got, _ = scriptedV1(t, "6\n8\nyes\n0\n0\n")
+	if len(got) != 1 || got[0][0] != "advisory-update" || !hasCLIFlag(got[0], "-force") {
+		t.Fatalf("expected forced advisory-update, got %v", got)
+	}
+}
+
 func TestCLIRejectsInvalidTargetsAndValues(t *testing.T) {
 	for _, raw := range []string{"", "example.com", "ftp://example.org", "https://user:pass@localhost", "https://example.com/#fragment"} {
 		if _, err := cliScanTarget(raw); err == nil {

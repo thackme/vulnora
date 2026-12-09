@@ -299,7 +299,7 @@ func (m *cliMenu) workflows() error {
 
 func (m *cliMenu) management() error {
 	for {
-		n,err:=m.menu("INSTALLATION & UPDATES",[]string{"Installation doctor","Full toolchain doctor (read-only)","Version","Check stable updates","Check release candidates","Install verified stable update","Install verified release candidate"},false)
+		n,err:=m.menu("INSTALLATION & UPDATES",[]string{"Installation doctor","Full toolchain doctor (read-only)","Version","Check stable updates","Check release candidates","Install verified stable update","Install verified release candidate","Refresh CVE advisory database (NVD)"},false)
 		if err!=nil||n==0{return err}
 		switch n {
 		case 1:m.run([]string{"doctor"})
@@ -317,6 +317,12 @@ func (m *cliMenu) management() error {
 			approve,e:=m.ask("Run verified release-candidate update? (yes/no)","no")
 			if e!=nil{return e}
 			if strings.EqualFold(approve,"yes"){m.run([]string{"update","-prerelease"})}
+		case 8:
+			// Offline-safe metadata refresh from NVD; makes no requests to any scan target.
+			fmt.Fprintln(m.out,"Refreshes the curated and NVD-discovered PHP advisory metadata (CVE version ranges). No scan-target requests are made.")
+			force,e:=m.ask("Force refresh even if the cache is under 24 hours old? (yes/no)","no")
+			if e!=nil{return e}
+			if strings.EqualFold(force,"yes"){m.run([]string{"advisory-update","-force"})}else{m.run([]string{"advisory-update"})}
 		}
 	}
 }
