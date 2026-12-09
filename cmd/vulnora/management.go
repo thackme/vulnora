@@ -62,6 +62,63 @@ func installedAsset(name string) string {
  if root!="" {p:=filepath.Join(root,name);if _,err:=os.Stat(p);err==nil{return p}}
  return name
 }
+
+// userDataRoot returns a per-user writable base directory for Vulnora state
+// (refreshed advisory overlays, reports). Program Files installs are read-only
+// for ordinary users, so mutable state must live under the user profile.
+func userDataRoot() string {
+ if local:=strings.TrimSpace(os.Getenv("LOCALAPPDATA"));local!="" {return filepath.Join(local,"Vulnora")}
+ if dir,err:=os.UserConfigDir();err==nil && dir!="" {return filepath.Join(dir,"Vulnora")}
+ if dir,err:=os.UserCacheDir();err==nil && dir!="" {return filepath.Join(dir,"Vulnora")}
+ return ""
+}
+
+// advisoryOverlayPath is the per-user writable copy of the PHP advisory
+// database. A successful refresh writes here when the installed catalog is
+// read-only; scans then prefer this copy so refreshes take effect.
+func advisoryOverlayPath() string {
+ root:=userDataRoot()
+ if root==""{return ""}
+ return filepath.Join(root,"intelligence","php-advisories.json")
+}
+
+// advisoryReadPath resolves the advisory database to read. An existing
+// user-refreshed overlay wins so that a prior refresh is honored; otherwise the
+// installed/bundled catalog (or a VULNORA_DATA_DIR override) is used.
+func advisoryReadPath() string {
+ if overlay:=advisoryOverlayPath();overlay!="" {
+  if _,err:=os.Stat(overlay);err==nil{return overlay}
+ }
+ return installedAsset(filepath.FromSlash("intelligence/php-advisories.json"))
+}
+
+// advisoryWritePath chooses where a refresh should write. It writes in place
+// when the resolved directory is writable; otherwise it falls back to the
+// per-user overlay so read-only Program Files installs can still refresh.
+func advisoryWritePath(readPath string) string {
+ if readPath!="" && dirWritable(filepath.Dir(readPath)) {return readPath}
+ if overlay:=advisoryOverlayPath();overlay!="" {return overlay}
+ return readPath
+}
+
+// dirWritable reports whether a file can be created in dir. A missing dir that
+// can be created counts as writable so the overlay can be provisioned.
+func dirWritable(dir string) bool {
+ if dir==""{return false}
+ if _,err:=os.Stat(dir);err!=nil {
+  if os.IsNotExist(err) {
+   if mkErr:=os.MkdirAll(dir,0o755);mkErr!=nil{return false}
+  } else {
+   return false
+  }
+ }
+ f,err:=os.CreateTemp(dir,".vulnora-wtest-*")
+ if err!=nil{return false}
+ name:=f.Name()
+ f.Close()
+ os.Remove(name)
+ return true
+}
 // resolvePackagedScanPath preserves explicit existing/absolute paths. Only
 // conventional paths to bundled non-secret resources can fall back to the
 // installation root when invoked from an unrelated working directory.

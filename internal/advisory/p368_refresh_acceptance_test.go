@@ -47,7 +47,7 @@ func TestP368MalformedAndIncompleteRefreshPreservesLastGoodCatalog(t *testing.T)
 				_, _ = w.Write([]byte(tc.body))
 			}))
 			defer server.Close()
-			_, changed, err := refresh(context.Background(), path, true, now, server.Client(), server.URL)
+			_, changed, err := refresh(context.Background(), path, path, true, now, server.Client(), server.URL)
 			if err == nil || changed {
 				t.Fatalf("invalid NVD response was accepted: changed=%v err=%v", changed, err)
 			}
