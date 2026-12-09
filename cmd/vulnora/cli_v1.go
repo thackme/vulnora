@@ -233,12 +233,18 @@ func (m *cliMenu) interactiveScan(mode int) error {
  // budget must stay within the scanner's non-active ceiling (20). The higher
  // active budgets only apply to the authorized, -active automatic scans.
  activeBudget:=passiveActiveBudget(mode,limits.Active)
- args:=[]string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(limits.Requests),"-max-active-requests",strconv.Itoa(activeBudget),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output,"-open-report=true"}
+ args:=[]string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(limits.Requests),"-max-active-requests",strconv.Itoa(activeBudget),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output}
  // Passive Scan (mode 3) is pure reconnaissance: crawl and map the attack
- // surface with no detection, probes or assessment. Full Automatic and
- // Vulnerability-Based scans perform active, authorized confirmation.
- if mode==3{args=append(args,"-discovery-only")}
- if mode!=3{args=append(args,"-active","-authorize-lab")}
+ // surface with no detection, probes or assessment. It is terminal-only — no
+ // summary/Markdown/HTML report is generated or opened, because an assessment
+ // report of a no-assessment scan would be misleading. Full Automatic and
+ // Vulnerability-Based scans perform active, authorized confirmation and keep
+ // their generated HTML evidence report.
+ if mode==3 {
+  args=append(args,"-discovery-only","-report=false","-open-report=false")
+ } else {
+  args=append(args,"-active","-authorize-lab","-open-report=true")
+ }
  m.discovery=mode==3
  if mode==2{args=append(args,"-workflow-ids",strings.Join(ids,","),"-auto-probes=false")}
  args=append(args,flags...)

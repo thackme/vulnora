@@ -252,6 +252,7 @@ type Report struct {
 	Status                string                          `json:"status"`
 	Checked               []string                        `json:"checked_urls"`
 	RuleChecked           []string                        `json:"rule_checked_urls"`
+	DiscoveryOnly         bool                            `json:"discovery_only,omitempty"`
 	Endpoints             []Endpoint                      `json:"endpoints"`
 	Forms                 []Form                          `json:"forms"`
 	Technologies          []Technology                    `json:"technologies"`
@@ -662,7 +663,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	if strings.ContainsAny(cfg.Cookie, "\r\n") {
 		return Report{}, errors.New("cookie contains invalid newline")
 	}
-	report := Report{Target: target.String(), Timestamp: time.Now().UTC().Format(time.RFC3339), Status: "completed", Scope: cfg.Scope, AuthStatus: "not-configured", Checked: []string{}, RuleChecked: []string{}, Findings: []Finding{}, Forms: []Form{}, Endpoints: []Endpoint{}, Technologies: []Technology{}}
+	report := Report{Target: target.String(), Timestamp: time.Now().UTC().Format(time.RFC3339), Status: "completed", Scope: cfg.Scope, AuthStatus: "not-configured", Checked: []string{}, RuleChecked: []string{}, Findings: []Finding{}, Forms: []Form{}, Endpoints: []Endpoint{}, Technologies: []Technology{}, DiscoveryOnly: cfg.DiscoveryOnly}
 	budgetExhausted := false
 	client := &http.Client{Timeout: cfg.Timeout, Transport: countingTransport{base: http.DefaultTransport, count: &report.Stats.RequestsTotal, max: cfg.MaxRequests, exhausted: &budgetExhausted}, CheckRedirect: func(req *http.Request, via []*http.Request) error {
 		if !inScope(req.URL) || stateChangingQuery(req.URL.String()) {
