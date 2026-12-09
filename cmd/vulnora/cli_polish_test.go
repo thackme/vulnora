@@ -123,3 +123,18 @@ func TestInteractiveUnlimitedProfile(t *testing.T) {
 		}
 	}
 }
+
+func TestPassiveScanUnlimitedArgs(t *testing.T) {
+	l := interactiveUnlimited(1)
+	args := strings.Join(interactiveBaseScanArgs(3, "http://127.0.0.1:8080/", l, "out.json"), " ")
+	for _, want := range []string{"-max-pages 0", "-max-requests 0", "-max-active-requests 20"} {
+		if !strings.Contains(args, want) {
+			t.Errorf("passive unlimited args missing %q: %s", want, args)
+		}
+	}
+	var out bytes.Buffer
+	cliRenderScanLaunch(&out, "http://127.0.0.1:8080/", "Passive", "", "out.json", l)
+	if !strings.Contains(out.String(), "unlimited pages / unlimited requests") {
+		t.Fatalf("launch screen should say unlimited: %q", out.String())
+	}
+}

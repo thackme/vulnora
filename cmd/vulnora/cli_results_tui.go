@@ -3,6 +3,7 @@ package main
 import (
     "fmt"
     "io"
+    "strconv"
     "strings"
 )
 
@@ -80,9 +81,15 @@ func cliRenderScanLaunch(out io.Writer, target, mode, categories, reportPath str
     fmt.Fprintln(out,"TARGET     "+cliThemeClip(cliSafeFindingURL(target),width-11))
     fmt.Fprintln(out,"MODE       "+cliThemeClip(mode,width-11))
     if categories!="" {fmt.Fprintln(out,"WORKFLOWS  "+cliThemeClip(categories,width-11))}
-    fmt.Fprintf(out,"LIMITS     %d pages / %d requests / %d active / %ds\n",
-        limits.Pages,limits.Requests,limits.Active,limits.Timeout)
+    fmt.Fprintf(out,"LIMITS     %s pages / %s requests / %d active / %ds\n",
+        cliLimitLabel(limits.Pages),cliLimitLabel(limits.Requests),limits.Active,limits.Timeout)
     fmt.Fprintln(out,rule)
     fmt.Fprintln(out,"The assessment is running. Results will load from saved JSON.")
     fmt.Fprintln(out,"REPORT     "+cliThemeClip(reportPath,width-11))
+}
+
+// cliLimitLabel renders a page or request limit; 0 means unlimited.
+func cliLimitLabel(n int) string {
+    if n==0 {return "unlimited"}
+    return strconv.Itoa(n)
 }

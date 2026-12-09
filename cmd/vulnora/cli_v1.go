@@ -191,10 +191,6 @@ func (m *cliMenu) interactiveOutput() (string,error) {
  if err=os.MkdirAll(path,0700);err!=nil{return "",err}
  return filepath.Join(path,"scan.json"),nil
 }
-// passiveActiveBudget clamps the active-request budget for Passive Scan (mode 3)
-// to the scanner's non-active ceiling. Passive/discovery scans send no active
-// requests, so a higher budget (valid only for authorized -active scans) would
-// otherwise be rejected by the engine's request-budget validation.
 // validateInteractiveLimits mirrors the scan command's rules: pages and
 // requests accept 0 as an explicit unlimited opt-in, while the active
 // request ceiling stays a hard cap (1-90; above 20 needs finite requests).
@@ -206,9 +202,20 @@ func validateInteractiveLimits(l interactiveLimits) error {
  return nil
 }
 
+// passiveActiveBudget clamps the active-request budget for Passive Scan (mode 3)
+// to the scanner's non-active ceiling. Passive/discovery scans send no active
+// requests, so a higher budget (valid only for authorized -active scans) would
+// otherwise be rejected by the engine's request-budget validation.
 func passiveActiveBudget(mode, active int) int {
  if mode==3 && active>20 {return 20}
  return active
+}
+
+// interactiveBaseScanArgs builds the scan limit arguments shared by every
+// menu scan mode. Pages and requests of 0 are passed through as unlimited.
+func interactiveBaseScanArgs(mode int, target string, limits interactiveLimits, output string) []string {
+ activeBudget:=passiveActiveBudget(mode,limits.Active)
+ return []string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(limits.Requests),"-max-active-requests",strconv.Itoa(activeBudget),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output}
 }
 
 func (m *cliMenu) interactiveScan(mode int) error {
@@ -258,8 +265,7 @@ func (m *cliMenu) interactiveScan(mode int) error {
  // Passive Scan (mode 3) sends no active requests, so its active-request
  // budget must stay within the scanner's non-active ceiling (20). The higher
  // active budgets only apply to the authorized, -active automatic scans.
- activeBudget:=passiveActiveBudget(mode,limits.Active)
- args:=[]string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(limits.Requests),"-max-active-requests",strconv.Itoa(activeBudget),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output}
+ args:=interactiveBaseScanArgs(mode,target,limits,output)
  // Passive Scan (mode 3) is pure reconnaissance: crawl and map the attack
  // surface with no detection, probes or assessment. It is terminal-only — no
  // summary/Markdown/HTML report is generated or opened, because an assessment

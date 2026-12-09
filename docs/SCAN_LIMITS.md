@@ -47,7 +47,9 @@ not change their behaviour.
 The SCAN PROFILE menu has an **Unlimited (no page or request limit)** choice.
 It sets maximum pages and maximum requests to `0` (unlimited), keeps the
 active-request cap at 20 (the most the scanner allows without a finite
-request total) and starts the scan after printing a notice.
+request total) and starts the scan after printing a notice. The same
+choice is offered for Full Automatic, Vulnerability-Based and Passive
+(discovery-only) scans, and the launch screen shows `unlimited` for those limits.
 
 The custom scan profile follows the same rules:
 maximum pages and maximum requests accept `0` for unlimited, and maximum
