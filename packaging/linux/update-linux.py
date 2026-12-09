@@ -164,7 +164,7 @@ def main():
             return
         print(f"Verified Vulnora update: {installed['version']} -> {signed['version']} ({tag})")
         if args.action == "check":
-            print("Run sudo vulnora update" + (" --prerelease" if args.prerelease else "") + " to install.")
+            print("Run sudo vulnora update" + (" -prerelease" if args.prerelease else "") + " to install.")
             return
         if os.geteuid() != 0:
             raise ValueError("Native package upgrades require root: run sudo vulnora update")

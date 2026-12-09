@@ -13,7 +13,7 @@ mentor area (R1–R9) detects generically, how, and how results are classified.
   differentials, attack surfaces — rather than sending destructive or
   data-extracting attacks.
 - **Request caps.** Active checks respect `-max-requests` and the active-request
-  budget.
+  budget (1-90, or unlimited only by explicit opt-in; see [SCAN_LIMITS.md](SCAN_LIMITS.md)).
 - **Conservative classification.** A detector reports:
   - `observed` — an attack surface exists (e.g. a file-upload form).
   - `potential` — an indicator consistent with the weakness was seen, but

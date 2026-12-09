@@ -319,7 +319,7 @@ func managementLinuxAction(action string, prerelease,yes bool) error {
 }
 func managementCheckUpdate(prerelease bool) (bool,error) {
  if m,err:=installedManifest();err==nil && m.PackageManager=="native" {return false,managementLinuxAction("check",prerelease,false)}
- if prerelease {return false,errors.New("--prerelease is supported for Linux native packages")}
+ if prerelease {return false,errors.New("-prerelease is supported for Linux native packages")}
 
  if m,err:=installedManifest();err==nil && m.PackageManager=="msi" {
   return false,managementMSIUpdate("Check",false)
@@ -337,13 +337,13 @@ func managementCheckUpdate(prerelease bool) (bool,error) {
 }
 func managementUpdate(yes,prerelease bool) error {
  if m,err:=installedManifest();err==nil && m.PackageManager=="native" {return managementLinuxAction("update",prerelease,yes)}
- if prerelease {return errors.New("--prerelease is supported for Linux native packages")}
+ if prerelease {return errors.New("-prerelease is supported for Linux native packages")}
 
  if m,err:=installedManifest();err==nil && m.PackageManager=="msi" {
   return managementMSIUpdate("Update",yes)
  }
  if hint:=nativePackageHint();hint!="" {return errors.New(hint)}
- if yes {return errors.New("--yes is only supported for verified native MSI updates")}
+ if yes {return errors.New("-yes is only supported for verified native MSI updates")}
  if _,err:=managementCheckUpdate(false);err!=nil{return err}
  root:=installationRoot()
  var cmd *exec.Cmd
@@ -367,8 +367,8 @@ func managementCommand(command string,args []string) error {
  if command=="doctor" || command=="update" || command=="check-update" {
   if err:=fs.Parse(args);err!=nil{return err}
   if len(fs.Args())>0 {return fmt.Errorf("unexpected arguments: %s",strings.Join(fs.Args()," "))}
-  if command!="update" && *yes {return errors.New("--yes is only supported for updates")}
-  if command!="update" && command!="check-update" && *prerelease {return errors.New("--prerelease is only supported for update checks")}
+  if command!="update" && *yes {return errors.New("-yes is only supported for updates")}
+  if command!="update" && command!="check-update" && *prerelease {return errors.New("-prerelease is only supported for update checks")}
  }
  switch command {
  case "version":managementVersion();return nil

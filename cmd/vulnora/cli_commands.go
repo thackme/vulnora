@@ -52,7 +52,7 @@ func cliCommandGroups() []cliCommandGroup {
             {"doctor","Check installation and dependencies","doctor [-full]"},
             {"version","Display version and build","version"},
             {"check-update","Verify update availability","check-update [-prerelease]"},
-            {"update","Install verified native-package update","update [-prerelease]"},
+            {"update","Install verified native-package update","update [-prerelease] [-yes]"},
             {"help","Show CLI usage and advanced options","help advanced"},
         }},
     }

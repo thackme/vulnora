@@ -43,7 +43,7 @@ installed package**. It validates the MSI product name and UpgradeCode before
 starting an independent Windows Installer process. This allows the current
 Vulnora executable to exit before the MSI replaces it.
 
-`vulnora update --yes` skips only the in-app confirmation; it **never bypasses
+`vulnora update -yes` skips only the in-app confirmation; it **never bypasses
 Windows UAC**. MSI upgrade logs are written in
 `%LOCALAPPDATA%\\Vulnora\\logs`. User configurations and evidence remain
 outside the package-managed directories and are not replaced.

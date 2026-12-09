@@ -22,9 +22,9 @@ GitHub Actions artifact as a signing-key bootstrap: those packages omit the pin.
 ## Update channel
 
     vulnora check-update
-    vulnora check-update --prerelease
-    sudo vulnora update --prerelease
-    sudo vulnora update --prerelease --yes
+    vulnora check-update -prerelease
+    sudo vulnora update -prerelease
+    sudo vulnora update -prerelease -yes
 
 Stable updates are the default. Prereleases are opt-in. The updater obtains
 the Linux signed metadata + detached CMS signature, validates the embedded

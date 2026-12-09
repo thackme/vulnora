@@ -6,9 +6,9 @@ import (
 )
 
 func TestNativeUpdaterNotAccidentallyEnabledForSourceInstall(t *testing.T) {
- // Source checkout must not allow --yes to trigger any native installer.
+ // Source checkout must not allow -yes (or --yes) to trigger any native installer.
  err := managementCommand("update", []string{"--yes"})
- if err == nil || !strings.Contains(err.Error(), "--yes is only supported") {
+ if err == nil || !strings.Contains(err.Error(), "-yes is only supported") {
   t.Fatalf("source update --yes should be rejected before side effects, got: %v", err)
  }
 }

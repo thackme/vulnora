@@ -141,7 +141,7 @@ downloads the MSI, confirms its signed hash, and hands control to an
 independent elevated verification process. The elevated process verifies again,
 copies the MSI into a protected staging directory, verifies the protected copy,
 then invokes Windows Installer. An unsigned MSI still requires Windows UAC.
-`update --yes` skips only the application prompt.
+`update -yes` skips only the application prompt.
 
 To test a **real update**, release a second independently approved version,
 such as `v1.0.1`, while `v1.0.0` is installed on a test Windows VM.

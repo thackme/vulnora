@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -102,12 +103,12 @@ func writePlanJSON(path string, plan profile.AssessmentPlan) error {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "  vulnora version | doctor [-full] | check-update [--prerelease] | update [--prerelease] (managed installation)")
+	fmt.Fprintln(os.Stderr, "  vulnora version | doctor [-full] | check-update [-prerelease] | update [-prerelease] [-yes] (managed installation)")
 	fmt.Fprintln(os.Stderr, "  vulnora advisory-update [-advisories FILE] [-force] (NVD metadata refresh incl. PHP version ranges; no target requests)")
 	fmt.Fprintln(os.Stderr, "  vulnora operators [-json] [-class passive|build|request|active] (operator catalog for workflow authors)")
 	fmt.Fprintln(os.Stderr, "  vulnora workflow-validate FILE|DIR ... (offline check of custom workflow definitions; see docs/WRITING_WORKFLOWS.md)")
 	fmt.Fprintln(os.Stderr, "  vulnora dvwa-r8-authz -u HTTP_PRIVATE_DVWA_ROOT -nonadmin-cookie-env VULNORA_DVWA_NONADMIN_COOKIE -active -authorize-lab [-output r8-authz.json] (6 read-only GET requests)")
-	fmt.Fprintln(os.Stderr, "Usage:\n  vulnora evidence-report -inputs REPORT1.json,REPORT2.json [-manual-xss MANUAL.json] [-output summary.json] [-markdown summary.md] (offline, no HTTP)\n  vulnora list [-rules checks]\n  vulnora dvwa-command-post -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (7 bounded GET/POST requests)\n  vulnora dvwa-xss-reflect -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (7 requests; raw markup only, not browser-executed XSS)\n  vulnora dvwa-sql-confirm -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (11 request bounded confirmation)\n  vulnora dvwa-sql-compare -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE]\n  vulnora auth-workflow -config FILE -authorize-lab -active [-output FILE]\n  vulnora auth-sql-check -u HTTP_PRIVATE_LAB_URL -login-url URL -verify-url URL -sql-endpoint URL -authorize-lab -active [-security-level low] [-output FILE]\n  vulnora auth-discover -u HTTP_PRIVATE_LAB_URL -login-url URL -verify-url URL -authorize-lab [-output FILE]\n  vulnora readiness -profile FILE [-u URL] [-active] [-fi-canary FILE -fi-marker MARKER]\n  vulnora preflight -profile FILE -u URL -active [-fi-canary FILE -fi-marker MARKER] [-timeout 5s]\n  vulnora binding-map -profile FILE -report REPORT.json [-output CANDIDATES.json] [-selections SELECT.json -output-profile PROFILE.json]\n  vulnora input-inventory -report SCAN.json [-output INVENTORY.json] (offline, no probes)\n  vulnora input-plan -inventory INVENTORY.json [-output PLAN.json] (offline, non-executable)\n  vulnora request-templates -inventory INVENTORY.json -plan PLAN.json [-output TEMPLATES.json] (offline, non-executable)\n  vulnora request-templates -validate TEMPLATES.json (offline only)\n  vulnora request-prepare -templates TEMPLATES.json [-output REVIEW.json] (offline only)\n  vulnora request-compose -inventory INVENTORY.json -templates TEMPLATES.json -baseline hello -changed world -out-dir DIR [-max-forms 2] [-conditional-candidates] [-report-only] (offline candidates)\n  vulnora request-workflow -config WORKFLOW.json|WORKFLOW.yaml [-plan | -authorize-lab -active] [-conditional] [-output RESULT.json] (bounded reviewed multi-operation workflow)\n  vulnora request-header-templates -templates TEMPLATES.json -form-id FORM_ID -output HEADER_TEMPLATES.json (offline)\n  vulnora request-operation -templates TEMPLATES.json -form-id FORM_ID -operation response.compare -baseline hello -changed world -authorize-lab -active [-output RESULT.json] (registered operation dispatcher)\n  vulnora request-get-compare -templates TEMPLATES.json -form-id FORM_ID -baseline hello -changed world -authorize-lab -active [-output COMPARE.json] (private lab repeatable GET comparison)\n  vulnora request-runtime-check -templates TEMPLATES.json -authorize-lab [-output RUNTIME.json] (read-only private lab GETs)\n  vulnora assessment-reconcile -plan PLAN.json -report REPORT.json [-output TRACE.json]\n  vulnora assessment-plan -profile FILE [-u URL] [-active -preflight] [-fi-canary FILE -fi-marker MARKER] [-output plan.json]\n  vulnora plan -workflows DIR [-workflow-ids id1,id2] | -profile profiles/lab-basic.json\n  vulnora advisory-check -php-version 8.2.12 [-advisories FILE] [-output results.json] (offline, no HTTP)\n  vulnora scan -u URL [-profile profiles/lab-basic.json] [-rules checks] [-workflows workflows] [-max-pages 10] [-max-requests 0] [-advisories intelligence/php-advisories.json] [-timeout 5s] [-scope host|path] [-cookie SESSION_COOKIE | -session-cookie-env ENV_NAME] [-session-verify-url URL -session-verify-marker TEXT] [-active] [-authorize-lab] [-auto-probes=true|false] [-fi-canary relative.txt -fi-marker UNIQUE_MARKER] [-output report.json] [-report=true|false]")
+	fmt.Fprintln(os.Stderr, "Usage:\n  vulnora evidence-report -inputs REPORT1.json,REPORT2.json [-manual-xss MANUAL.json] [-output summary.json] [-markdown summary.md] (offline, no HTTP)\n  vulnora list [-rules checks]\n  vulnora dvwa-command-post -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (7 bounded GET/POST requests)\n  vulnora dvwa-xss-reflect -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (7 requests; raw markup only, not browser-executed XSS)\n  vulnora dvwa-sql-confirm -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE] (11 request bounded confirmation)\n  vulnora dvwa-sql-compare -u HTTP_PRIVATE_LAB_DVWA_ROOT -expected-security low|high -cookie-env VULNORA_SESSION_COOKIE -authorize-lab -active [-output FILE]\n  vulnora auth-workflow -config FILE -authorize-lab -active [-output FILE]\n  vulnora auth-sql-check -u HTTP_PRIVATE_LAB_URL -login-url URL -verify-url URL -sql-endpoint URL -authorize-lab -active [-security-level low] [-output FILE]\n  vulnora auth-discover -u HTTP_PRIVATE_LAB_URL -login-url URL -verify-url URL -authorize-lab [-output FILE]\n  vulnora readiness -profile FILE [-u URL] [-active] [-fi-canary FILE -fi-marker MARKER]\n  vulnora preflight -profile FILE -u URL -active [-fi-canary FILE -fi-marker MARKER] [-timeout 5s]\n  vulnora binding-map -profile FILE -report REPORT.json [-output CANDIDATES.json] [-selections SELECT.json -output-profile PROFILE.json]\n  vulnora input-inventory -report SCAN.json [-output INVENTORY.json] (offline, no probes)\n  vulnora input-plan -inventory INVENTORY.json [-output PLAN.json] (offline, non-executable)\n  vulnora request-templates -inventory INVENTORY.json -plan PLAN.json [-output TEMPLATES.json] (offline, non-executable)\n  vulnora request-templates -validate TEMPLATES.json (offline only)\n  vulnora request-prepare -templates TEMPLATES.json [-output REVIEW.json] (offline only)\n  vulnora request-compose -inventory INVENTORY.json -templates TEMPLATES.json -baseline hello -changed world -out-dir DIR [-max-forms 2] [-conditional-candidates] [-report-only] (offline candidates)\n  vulnora request-workflow -config WORKFLOW.json|WORKFLOW.yaml [-plan | -authorize-lab -active] [-conditional] [-output RESULT.json] (bounded reviewed multi-operation workflow)\n  vulnora request-header-templates -templates TEMPLATES.json -form-id FORM_ID -output HEADER_TEMPLATES.json (offline)\n  vulnora request-operation -templates TEMPLATES.json -form-id FORM_ID -operation response.compare -baseline hello -changed world -authorize-lab -active [-output RESULT.json] (registered operation dispatcher)\n  vulnora request-get-compare -templates TEMPLATES.json -form-id FORM_ID -baseline hello -changed world -authorize-lab -active [-output COMPARE.json] (private lab repeatable GET comparison)\n  vulnora request-runtime-check -templates TEMPLATES.json -authorize-lab [-output RUNTIME.json] (read-only private lab GETs)\n  vulnora assessment-reconcile -plan PLAN.json -report REPORT.json [-output TRACE.json]\n  vulnora assessment-plan -profile FILE [-u URL] [-active -preflight] [-fi-canary FILE -fi-marker MARKER] [-output plan.json]\n  vulnora plan -workflows DIR [-workflow-ids id1,id2] | -profile profiles/lab-basic.json\n  vulnora advisory-check -php-version 8.2.12 [-advisories FILE] [-output results.json] (offline, no HTTP)\n  vulnora scan -u URL [-profile profiles/lab-basic.json] [-rules checks] [-workflows workflows] [-max-pages 10 (0 = unlimited)] [-max-requests 0 (0 = unlimited)] [-max-active-requests 20 (max 90; 0 = unlimited)] [-advisories intelligence/php-advisories.json] [-timeout 5s] [-scope host|path] [-cookie SESSION_COOKIE | -session-cookie-env ENV_NAME] [-session-verify-url URL -session-verify-marker TEXT] [-active] [-authorize-lab] [-auto-probes=true|false] [-fi-canary relative.txt -fi-marker UNIQUE_MARKER] [-output report.json] [-report=true|false]")
 }
 func main() {
 	if len(os.Args) < 2 {
@@ -169,6 +170,7 @@ func main() {
 		fs := flag.NewFlagSet("operators", flag.ExitOnError)
 		asJSON := fs.Bool("json", false, "print JSON")
 		class := fs.String("class", "", "only this safety class: passive|build|request|active")
+		fs.Usage = func() { writeOperatorsUsage(fs.Output(), fs) }
 		fs.Parse(os.Args[2:])
 		if !validOperatorClass(*class) {
 			fail(fmt.Errorf("unknown class %q (use passive|build|request|active)", *class))
@@ -267,11 +269,18 @@ func main() {
 		version := fs.String("php-version", "", "exact observed PHP version, e.g. 8.2.12")
 		output := fs.String("output", "", "optional JSON output")
 		fs.Parse(os.Args[2:])
+		if strings.TrimSpace(*version) == "" {
+			fmt.Fprintln(os.Stderr, "Error: advisory-check requires -php-version (the exact PHP version observed on the target, e.g. -php-version 8.2.12).")
+			fmt.Fprintln(os.Stderr, "Without a version, CVE applicability cannot be decided and every advisory would be reported as unknown.")
+			fmt.Fprintln(os.Stderr, "Run 'vulnora advisory-check -h' for options.")
+			os.Exit(2)
+		}
 		db, err := advisory.Load(*dbPath)
 		if err != nil {
 			fail(err)
 		}
-		results := advisory.Evaluate(db, *version, "operator-supplied")
+		fmt.Printf("Checking PHP %s against %d curated and %d discovered advisories (offline, no HTTP)\n", strings.TrimSpace(*version), len(db.Advisories), len(db.Discovered))
+		results := advisory.Evaluate(db, strings.TrimSpace(*version), "operator-supplied")
 		for _, r := range results {
 			fmt.Printf("%s: version=%s exposure=%s confidence=%s | %s\n", r.ID, r.VersionStatus, r.ExposureStatus, r.Confidence, r.Reason)
 		}
@@ -1227,7 +1236,7 @@ func main() {
 		target := fs.String("u", "", "authorized target URL")
 		dir := fs.String("rules", installedAsset("checks"), "legacy JSON rule directory")
 		workflows := fs.String("workflows", installedAsset("workflows"), "YAML/JSON workflow directory")
-		maxPages := fs.Int("max-pages", 10, "maximum pages to crawl (not an HTTP request ceiling)")
+		maxPages := fs.Int("max-pages", scanner.DefaultMaxPages, "maximum pages to crawl, not an HTTP request ceiling (0 = unlimited, explicit opt-in)")
 		maxRequests := fs.Int("max-requests", 0, "hard ceiling for all HTTP requests including redirects (0 = unlimited)")
 		advisories := fs.String("advisories", advisoryReadPath(), "local PHP advisory JSON for automatic offline version applicability correlation")
 		deploymentBuild := fs.String("deployment-build", "", "P139 build provenance JSON")
@@ -1256,7 +1265,7 @@ func main() {
 		sessionVerifyURL := fs.String("session-verify-url", "", "in-scope protected URL for cookie-dependent authentication verification")
 		sessionVerifyMarker := fs.String("session-verify-marker", "", "non-secret response marker present only for authenticated users")
 		authContexts := fs.String("auth-contexts", "", "optional JSON mapping named contexts to cookie environment variable names")
-		maxActive := fs.Int("max-active-requests", 20, "shared active-request ceiling (default 20; up to 80 on explicitly authorized private IPv4 HTTP labs)")
+		maxActive := fs.Int("max-active-requests", scanner.DefaultMaxActiveRequests, "cap on active (test-input) requests; 1-20, up to 90 with -active -authorize-lab -scope path and finite -max-requests, or 0 = unlimited (explicit opt-in; requires -active -authorize-lab -scope path)")
 		active := fs.Bool("active", false, "enable bounded active workflow requests and automatic probes")
 		workflowIDs := fs.String("workflow-ids", "", "comma-separated exact installed/custom workflow IDs (fail closed)")
 		profilePath := fs.String("profile", "", "local assessment profile (loopback only)")
@@ -1290,8 +1299,35 @@ func main() {
 		*advisories = resolvePackagedScanPath(*advisories)
 		*r3ControlFile = resolvePackagedScanPath(*r3ControlFile)
 		if *target == "" {
-			usage()
+			fmt.Fprintln(os.Stderr, "Error: scan requires -u URL (the authorized target to assess).")
+			fmt.Fprintln(os.Stderr, "Example: vulnora scan -u http://127.0.0.1:8080/ -scope path -output report.json")
+			fmt.Fprintln(os.Stderr, "Run 'vulnora scan -h' for all scan options.")
 			os.Exit(2)
+		}
+		if *maxPages < 0 {
+			fail(fmt.Errorf("-max-pages cannot be negative (use 0 for unlimited)"))
+		}
+		if *maxRequests < 0 {
+			fail(fmt.Errorf("-max-requests cannot be negative (use 0 for unlimited)"))
+		}
+		if *maxActive < 0 {
+			fail(fmt.Errorf("-max-active-requests cannot be negative (use 0 for unlimited)"))
+		}
+		unlimitedActive := false
+		if *maxActive == 0 {
+			if !*active || !*authorizeLab || *scope != "path" {
+				fail(fmt.Errorf("-max-active-requests 0 (unlimited) requires -active -authorize-lab -scope path"))
+			}
+			unlimitedActive = true
+			*maxActive = scanner.UnlimitedActiveBudget
+			fmt.Fprintln(os.Stderr, "Warning: -max-active-requests 0 removes the active-request ceiling; each check still uses its own bounded request budget. Use only on targets you are authorized to test.")
+		}
+		pageLimit := *maxPages
+		if pageLimit == 0 {
+			pageLimit = scanner.UnlimitedPages
+			if *maxRequests == 0 {
+				fmt.Fprintln(os.Stderr, "Warning: -max-pages 0 and -max-requests 0 remove both crawl limits; the scan runs until the in-scope site is exhausted. The active-request cap still applies unless -max-active-requests 0.")
+			}
 		}
 		workflowsExplicit := false
 		fs.Visit(func(f *flag.Flag) {
@@ -1325,7 +1361,7 @@ func main() {
 		// its path; source-attested loopback diagnostics may use an optional
 		// environment-configured lab location or available source fixtures.
 		localLabDir := os.Getenv("VULNORA_LAB_DIR")
-		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: localLabDir, RequireWorkflows: workflowsExplicit || len(ids) > 0, MaxPages: *maxPages, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker, DiscoveryOnly: *discoveryOnly}
+		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: localLabDir, RequireWorkflows: workflowsExplicit || len(ids) > 0, MaxPages: pageLimit, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, UnlimitedActive: unlimitedActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker, DiscoveryOnly: *discoveryOnly}
 		provided := 0
 
 		for _, value := range []string{
@@ -1714,6 +1750,19 @@ func fail(err error) { fmt.Fprintln(os.Stderr, "Error:", err); os.Exit(1) }
 
 // validOperatorClass reports whether an operators -class filter value is one
 // of the known safety classes. An empty value means "all classes".
+// writeOperatorsUsage prints operators help, including the valid
+// -class values and what each safety class means.
+func writeOperatorsUsage(w io.Writer, fs *flag.FlagSet) {
+	fmt.Fprintln(w, "Usage: vulnora operators [-json] [-class CLASS]")
+	fmt.Fprintln(w, "\nLists the operators workflow files can compose.\n\nOptions:")
+	fs.PrintDefaults()
+	fmt.Fprintln(w, "\nValid -class values (least to most intrusive):")
+	fmt.Fprintln(w, "  passive  reads data an earlier step already has; sends no request")
+	fmt.Fprintln(w, "  build    prepares a URL, form or body for a later step; sends no request")
+	fmt.Fprintln(w, "  request  sends an ordinary in-scope request (normally GET)")
+	fmt.Fprintln(w, "  active   sends controlled test input; runs only with -active and counts against -max-active-requests")
+}
+
 func validOperatorClass(class string) bool {
 	switch class {
 	case "", operations.ClassPassive, operations.ClassBuild, operations.ClassRequest, operations.ClassActive:
