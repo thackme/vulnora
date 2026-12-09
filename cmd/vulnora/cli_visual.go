@@ -66,7 +66,7 @@ func cliAnimateWordmark(out io.Writer) {
         fmt.Fprint(out, "\x1b[?25h\x1b[0m\x1b[3J")
     }()
 
-    switch cliRotatingStyleIndex(4, "last-animation-style") {
+    switch style := cliRotatingStyleIndex(4+cliEffectCount, "last-animation-style"); style {
     case 0: // line-by-line reveal, then a bright band sweeps down
         for i, row := range rows {
             fmt.Fprint(out, shades[i%len(shades)], row, "\x1b[0m\n")
@@ -94,7 +94,7 @@ func cliAnimateWordmark(out io.Writer) {
             drawAll(func(int) string { return f })
             time.Sleep(95 * time.Millisecond)
         }
-    default: // colour wave: a bright column sweeps left to right
+    case 3: // colour wave: a bright column sweeps left to right
         width := 0
         for _, r := range rows { if n := len([]rune(r)); n > width { width = n } }
         for c := 0; c < width+6; c += 2 {
@@ -109,6 +109,8 @@ func cliAnimateWordmark(out io.Writer) {
             }
             time.Sleep(20 * time.Millisecond)
         }
+    default: // matrix rain, decrypt, doom fire, radar sweep, warp, assemble
+        cliPlayWordmarkEffect(out, style-4)
     }
 }
 
