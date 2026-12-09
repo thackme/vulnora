@@ -196,34 +196,36 @@ func (m *cliMenu) interactiveScan(mode int) error {
  if mode!=3 {
   if err=m.interactiveAuthorize(target);err!=nil{return err}
  }
- auth:=1
- if mode!=3 {
-  auth,err=m.menu("AUTHENTICATION",[]string{"No Authentication","Cookie-Based","Credential-Based"},false)
-  if err!=nil||auth==0{return err}
- }
+ // Authentication applies to every mode, including Passive Scan: an
+ // authenticated crawl maps the attack surface behind a login (DVWA via cookie,
+ // Mutillidae via credentials) while a discovery-only scan still performs no
+ // assessment.
+ auth,err:=m.menu("AUTHENTICATION",[]string{"No Authentication","Cookie-Based","Credential-Based"},false)
+ if err!=nil||auth==0{return err}
 
  limits,err:=m.interactiveProfile(auth,interactiveLoopback(target));if err!=nil{return err}
 
  flags:=[]string{}
  env:=[]string{}
+ switch auth {
+ case 2:
+  session,err:=m.interactiveSecret("PHP Session ID");if err!=nil{return err}
+  if session==""||strings.ContainsAny(session,";= \t\r\n"){return errors.New("invalid session ID")}
+  // DVWA (the primary cookie-auth lab) gates its content behind a security-level
+  // cookie; without security=low an authenticated crawl still can't reach it, so
+  // the paired attribute is sent alongside the session id.
+  env=append(env,"VULNORA_SESSION_COOKIE=PHPSESSID="+session+"; security=low")
+  flags=append(flags,"-session-cookie-env","VULNORA_SESSION_COOKIE")
+ case 3:
+  user,err:=m.ask("Username","");if err!=nil{return err}
+  pass,err:=m.interactiveSecret("Password");if err!=nil{return err}
+  if user==""||pass==""||strings.ContainsAny(user+pass,"\r\n"){return errors.New("invalid credentials")}
+  env=append(env,"VULNORA_MUT_USER="+user,"VULNORA_MUT_PASSWORD="+pass)
+  flags=append(flags,"-mutillidae-user-env","VULNORA_MUT_USER","-mutillidae-password-env","VULNORA_MUT_PASSWORD")
+  if interactiveCredentialTarget(target)&&u.Scheme=="http" {flags=append(flags,"-mutillidae-security-level","0")}
+ }
+ // Active-only approvals never apply to a discovery-only passive crawl.
  if mode!=3 {
-  switch auth {
-  case 2:
-   session,err:=m.interactiveSecret("PHP Session ID");if err!=nil{return err}
-   if session==""||strings.ContainsAny(session,";= \t\r\n"){return errors.New("invalid session ID")}
-   // DVWA (the primary cookie-auth lab) gates its vulnerabilities behind a
-   // security-level cookie; without security=low the workflows cannot exercise
-   // them, so the paired attribute is sent alongside the session id.
-   env=append(env,"VULNORA_SESSION_COOKIE=PHPSESSID="+session+"; security=low")
-   flags=append(flags,"-session-cookie-env","VULNORA_SESSION_COOKIE")
-  case 3:
-   user,err:=m.ask("Username","");if err!=nil{return err}
-   pass,err:=m.interactiveSecret("Password");if err!=nil{return err}
-   if user==""||pass==""||strings.ContainsAny(user+pass,"\r\n"){return errors.New("invalid credentials")}
-   env=append(env,"VULNORA_MUT_USER="+user,"VULNORA_MUT_PASSWORD="+pass)
-   flags=append(flags,"-mutillidae-user-env","VULNORA_MUT_USER","-mutillidae-password-env","VULNORA_MUT_PASSWORD")
-   if interactiveCredentialTarget(target)&&u.Scheme=="http" {flags=append(flags,"-mutillidae-security-level","0")}
-  }
   if interactiveSelected(mode,categories,"R3"){env=append(env,"VULNORA_R3_UPLOAD_APPROVED=YES")}
   if interactiveSelected(mode,categories,"R8"){env=append(env,"VULNORA_R8_AUTHZ_APPROVED=YES","VULNORA_R8_LIFECYCLE_APPROVED=YES")}
   if auth==2&&interactiveSelected(mode,categories,"XSS"){flags=append(flags,"-browser-xss")}
