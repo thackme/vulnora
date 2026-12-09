@@ -1,0 +1,11 @@
+# Vulnora R2 command-execution lab — intentionally vulnerable, loopback only.
+#
+# The port is published to 127.0.0.1 ONLY, so the deliberately insecure app is
+# never exposed to other hosts on your network. Run with:  docker compose up
+services:
+  vulnora-r2-lab:
+    build: .
+    container_name: vulnora-r2-lab
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: "no"

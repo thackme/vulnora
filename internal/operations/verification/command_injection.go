@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net"
 	"net/url"
+	"strconv"
 	"strings"
 
 	"github.com/thackme/vulnora/internal/operations/contract"
@@ -73,7 +74,14 @@ func CommandInjectionLab(s contract.Step, values map[string]any, _ contract.Fetc
 	}
 	verified := len(pLines) == 2 && pLines[0] == s.DenyMarker && pLines[1] == s.Value
 	if verified {
-		contract.PublishValidationDiagnostic(ctx, "confirmed", "fixed localhost fixture output matched both expected lines")
+		// Record the benign command output the shell actually returned. The
+		// second line is produced only by executing the injected `echo`
+		// separator, never by reflecting the input, so capturing it documents
+		// confirmed command execution without retaining any arbitrary body.
+		contract.PublishValidationDiagnostic(ctx, "confirmed",
+			"injected benign command separator executed; captured command output lines: "+
+				strconv.Quote(pLines[0])+" then "+strconv.Quote(pLines[1])+
+				" (second line returned only by executing the injected echo, not by reflection)")
 	} else {
 		contract.PublishValidationDiagnostic(ctx, "not_observed", "baseline and independent control matched; fixture proof did not match")
 	}

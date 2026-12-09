@@ -1167,6 +1167,9 @@ func ExecuteBound(ctx context.Context, d Definition, reg Registry, fetch Fetch, 
 	if d.VulnerabilityID == "php.sql_boolean_injection" && d.ForEach == "get_parameter" {
 		evidence = fmt.Sprintf("Read-only SQL true/false differential verified for approved GET parameter %q with known-row and missing-row controls", b.Parameter)
 	}
+	if d.VulnerabilityID == "php.controlled_command_injection" {
+		evidence = "Injected benign command separator (&& echo <marker>) executed in the lab shell; the fixture returned the marker on its own output line, which reflection cannot produce. Captured benign command output recorded in the parameter assessment; non-destructive, fixed read-only controls only."
+	}
 	if d.ID == "generic-path-traversal" {
 		evidence = fmt.Sprintf("Lab-owned canary returned for relative path prefixes on GET parameter %q; arbitrary path traversal not independently confirmed", b.Parameter)
 	} else if d.ForEach == "file_parameter" {

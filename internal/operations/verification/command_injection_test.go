@@ -19,6 +19,16 @@ func TestCommandInjectionLab(t *testing.T) {
 	if err != nil || got != true {
 		t.Fatalf("wanted verified got %v err %v", got, err)
 	}
+	var confirmed contract.ValidationDiagnostic
+	confirmCtx := contract.WithValidationSink(context.Background(), func(d contract.ValidationDiagnostic) { confirmed = d })
+	if _, err := CommandInjectionLab(step, values, nil, confirmCtx); err != nil {
+		t.Fatalf("confirm run: %v", err)
+	}
+	if confirmed.Outcome != "confirmed" ||
+		!strings.Contains(confirmed.Reason, "VULNORA_CMD_BASE") ||
+		!strings.Contains(confirmed.Reason, "VULNORA_CMD_EXEC_2026") {
+		t.Fatalf("confirmed diagnostic must record captured command output: %+v", confirmed)
+	}
 	probe := values["probe"].(contract.Response)
 	probe.Body = "VULNORA_CMD_BASE"
 	values["probe"] = probe
