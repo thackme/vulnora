@@ -156,14 +156,15 @@ func main() {
 		}
 	case "advisory-update":
 		fs := flag.NewFlagSet("advisory-update", flag.ExitOnError)
-		path := fs.String("advisories", installedAsset(filepath.FromSlash("intelligence/php-advisories.json")), "existing advisory database")
+		path := fs.String("advisories", advisoryReadPath(), "existing advisory database")
 		force := fs.Bool("force", false, "refresh even if cache is under 24 hours old")
 		fs.Parse(os.Args[2:])
-		db, updated, err := advisory.Refresh(context.Background(), *path, *force)
+		writePath := advisoryWritePath(*path)
+		db, updated, err := advisory.Refresh(context.Background(), *path, writePath, *force)
 		if err != nil {
 			fail(err)
 		}
-		fmt.Printf("Advisory refresh: updated=%t curated=%d discovered=%d last_successful=%s\n", updated, len(db.Advisories), len(db.Discovered), db.LastSuccessfulRefresh)
+		fmt.Printf("Advisory refresh: updated=%t curated=%d discovered=%d last_successful=%s database=%s\n", updated, len(db.Advisories), len(db.Discovered), db.LastSuccessfulRefresh, writePath)
 	case "operators":
 		fs := flag.NewFlagSet("operators", flag.ExitOnError)
 		asJSON := fs.Bool("json", false, "print JSON")
@@ -1228,7 +1229,7 @@ func main() {
 		workflows := fs.String("workflows", installedAsset("workflows"), "YAML/JSON workflow directory")
 		maxPages := fs.Int("max-pages", 10, "maximum pages to crawl (not an HTTP request ceiling)")
 		maxRequests := fs.Int("max-requests", 0, "hard ceiling for all HTTP requests including redirects (0 = unlimited)")
-		advisories := fs.String("advisories", installedAsset(filepath.FromSlash("intelligence/php-advisories.json")), "local PHP advisory JSON for automatic offline version applicability correlation")
+		advisories := fs.String("advisories", advisoryReadPath(), "local PHP advisory JSON for automatic offline version applicability correlation")
 		deploymentBuild := fs.String("deployment-build", "", "P139 build provenance JSON")
 		deploymentRuntime := fs.String("deployment-runtime", "", "P140 runtime provenance JSON")
 		deploymentContainer := fs.String("deployment-container", "", "selected deployment container")
@@ -1267,10 +1268,14 @@ func main() {
 		discoveryOnly := fs.Bool("discovery-only", false, "pure reconnaissance: crawl and map the attack surface (endpoints, forms, technologies) only; run no detection, probes, workflows or advisory correlation and produce no findings")
 		fs.Parse(os.Args[2:])
 		if *refreshAdvisories {
-			if db, updated, err := advisory.Refresh(context.Background(), *advisories, false); err != nil {
+			writePath := advisoryWritePath(*advisories)
+			if db, updated, err := advisory.Refresh(context.Background(), *advisories, writePath, false); err != nil {
 				fmt.Fprintf(os.Stderr, "Warning: advisory refresh failed; using existing catalog: %v\n", err)
 			} else {
-				fmt.Printf("Advisory refresh: updated=%t curated=%d discovered=%d last_successful=%s\n", updated, len(db.Advisories), len(db.Discovered), db.LastSuccessfulRefresh)
+				// Scan with the refreshed copy, which may live in the per-user
+				// overlay when the installed catalog is read-only.
+				*advisories = writePath
+				fmt.Printf("Advisory refresh: updated=%t curated=%d discovered=%d last_successful=%s database=%s\n", updated, len(db.Advisories), len(db.Discovered), db.LastSuccessfulRefresh, writePath)
 			}
 		}
 		// Treat an empty HTTP root path and an explicit slash identically.

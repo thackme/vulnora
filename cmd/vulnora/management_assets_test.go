@@ -114,3 +114,57 @@ func TestDefaultR3ApprovalMissingFileDoesNotAutoAuthorize(t *testing.T){
   t.Fatalf("missing approval file unexpectedly enabled: %q",got)
  }
 }
+
+func TestAdvisoryWritePathFallsBackToOverlayWhenSourceReadOnly(t *testing.T) {
+	// Force the per-user overlay to a known, writable temp location.
+	appData := t.TempDir()
+	t.Setenv("LOCALAPPDATA", appData)
+	wantOverlay := filepath.Join(appData, "Vulnora", "intelligence", "php-advisories.json")
+	if got := advisoryOverlayPath(); got != wantOverlay {
+		t.Fatalf("overlay path: got %q want %q", got, wantOverlay)
+	}
+
+	// A writable source directory writes in place.
+	writable := t.TempDir()
+	inPlace := filepath.Join(writable, "php-advisories.json")
+	if got := advisoryWritePath(inPlace); got != inPlace {
+		t.Fatalf("writable source should write in place: got %q want %q", got, inPlace)
+	}
+
+	// A read-only source directory falls back to the overlay.
+	roDir := filepath.Join(t.TempDir(), "readonly")
+	if err := os.MkdirAll(roDir, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { os.Chmod(roDir, 0o755) })
+	if !dirWritable(writable) {
+		t.Fatal("expected writable temp dir to report writable")
+	}
+	if dirWritable(roDir) {
+		t.Skip("filesystem ignores directory write permissions (e.g. running as root); cannot exercise fallback")
+	}
+	roSource := filepath.Join(roDir, "php-advisories.json")
+	if got := advisoryWritePath(roSource); got != wantOverlay {
+		t.Fatalf("read-only source should fall back to overlay: got %q want %q", got, wantOverlay)
+	}
+}
+
+func TestAdvisoryReadPathPrefersExistingOverlay(t *testing.T) {
+	appData := t.TempDir()
+	t.Setenv("LOCALAPPDATA", appData)
+	// No overlay yet: falls through to installed-asset resolution (not the overlay).
+	if got := advisoryReadPath(); got == advisoryOverlayPath() {
+		t.Fatal("read path resolved to a non-existent overlay")
+	}
+	// Create the overlay: it now wins.
+	overlay := advisoryOverlayPath()
+	if err := os.MkdirAll(filepath.Dir(overlay), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(overlay, []byte("{}"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got := advisoryReadPath(); got != overlay {
+		t.Fatalf("existing overlay should win: got %q want %q", got, overlay)
+	}
+}

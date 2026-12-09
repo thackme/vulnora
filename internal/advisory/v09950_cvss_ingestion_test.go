@@ -31,7 +31,7 @@ func TestV09950NVDPublishedCVSSMetadataRemainsReferenceOnly(t *testing.T) {
 		_, _ = w.Write([]byte(`{"totalResults":1,"startIndex":0,"resultsPerPage":1,"vulnerabilities":[{"cve":{"id":"CVE-2025-98765","published":"2025-01-01T00:00:00.000","lastModified":"2025-12-02T00:00:00.000","vulnStatus":"Analyzed","descriptions":[{"lang":"en","value":"Bounded synthetic metadata"}],"metrics":{"cvssMetricV31":[{"type":"Primary","cvssData":{"version":"3.1","vectorString":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H","baseScore":9.8}}]}}}]}`))
 	}))
 	defer server.Close()
-	db, changed, err := refresh(context.Background(), path, true, time.Now().UTC(), server.Client(), server.URL)
+	db, changed, err := refresh(context.Background(), path, path, true, time.Now().UTC(), server.Client(), server.URL)
 	if err != nil || !changed || len(db.Discovered) != 1 {
 		t.Fatalf("refresh: %v %v %+v", changed, err, db.Discovered)
 	}
