@@ -33,7 +33,7 @@ func TestRefreshRecordsNVDRangesAndEvaluatesThem(t *testing.T) {
 	}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.Write([]byte(rangedNVD)) }))
 	defer srv.Close()
-	db, changed, err := refresh(context.Background(), path, true, time.Now().UTC(), srv.Client(), srv.URL)
+	db, changed, err := refresh(context.Background(), path, path, true, time.Now().UTC(), srv.Client(), srv.URL)
 	if err != nil || !changed || len(db.Discovered) != 1 {
 		t.Fatalf("refresh: %v %+v", err, db.Discovered)
 	}
