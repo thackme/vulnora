@@ -84,12 +84,13 @@ func TestCLIWordmarksAreAlignedAndRotatable(t *testing.T) {
     if len(cliWordmarks) < 3 {
         t.Fatalf("need several rotating wordmark designs, got %d", len(cliWordmarks))
     }
-    // Every generated design is built from cliWordmarkShape, so its rows must be
-    // equal width (any misalignment would show as a ragged banner).
-    shapeWidth := len([]rune(cliWordmarkShape[0]))
-    for r, row := range cliWordmarkShape {
-        if len([]rune(row)) != shapeWidth {
-            t.Fatalf("shape row %d width %d != %d (misaligned): %q", r, len([]rune(row)), shapeWidth, row)
+    // Every heavy-block glyph must be the same fixed width on every row, so any
+    // assembly of them is aligned (a ragged banner would be the bug).
+    for letter, glyph := range cliHeavyGlyphs {
+        for r, row := range glyph {
+            if len([]rune(row)) != 8 {
+                t.Fatalf("glyph %q row %d width %d != 8: %q", letter, r, len([]rune(row)), row)
+            }
         }
     }
     for idx, wm := range cliWordmarks {

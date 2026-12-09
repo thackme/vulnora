@@ -15,37 +15,44 @@ const cliLogo = `  ██╗   ██╗██╗   ██╗██╗     █�
    ╚████╔╝ ╚██████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║██║  ██║
     ╚═══╝   ╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝`
 
-// cliWordmarkShape is one compact VULNORA block design; rendering it in several
-// fill glyphs gives distinct wordmarks that all share a verified-aligned grid
-// (every row is the same width). cliLogo is kept as a separate, taller design.
-var cliWordmarkShape = []string{
-	"█   █ █   █ █     █   █  ███  ████   ███  ",
-	"█   █ █   █ █     ██  █ █   █ █   █ █   █ ",
-	"█   █ █   █ █     █ █ █ █   █ ████  █████ ",
-	" █ █  █   █ █     █  ██ █   █ █  █  █   █ ",
-	"  █   ████  █████ █   █  ███  █   █ █   █ ",
+// cliHeavyGlyphs holds a fixed-width 5-row heavy-block glyph for each letter of
+// VULNORA. Every glyph is exactly 8 columns wide, so any assembly of them is
+// guaranteed aligned (no ragged rows).
+var cliHeavyGlyphs = map[rune][5]string{
+	'V': {"██    ██", "██    ██", "██    ██", " ██  ██ ", "  ████  "},
+	'U': {"██    ██", "██    ██", "██    ██", "██    ██", " ██████ "},
+	'L': {"██      ", "██      ", "██      ", "██      ", "███████ "},
+	'N': {"██    ██", "███   ██", "██ █  ██", "██  █ ██", "██   ███"},
+	'O': {" ██████ ", "██    ██", "██    ██", "██    ██", " ██████ "},
+	'R': {"██████  ", "██   ██ ", "██████  ", "██  ██  ", "██   ██ "},
+	'A': {" ██████ ", "██    ██", "████████", "██    ██", "██    ██"},
 }
 
-// cliWordmarks are the launch-rotated VULNORA designs. One is chosen at random
-// per interactive launch (see cliPickWordmark), so each new terminal session
-// opens with a different wordmark, and it then stays fixed for that session.
-var cliWordmarks = cliBuildWordmarks()
+const cliWordmarkWord = "VULNORA"
 
-func cliBuildWordmarks() []string {
-	fill := func(glyph rune) string {
-		rows := make([]string, len(cliWordmarkShape))
-		for i, row := range cliWordmarkShape {
-			rows[i] = strings.Map(func(r rune) rune {
-				if r == '█' {
-					return glyph
-				}
-				return r
-			}, row)
+// cliBuildHeavy assembles the heavy-block wordmark; shift leans each row to make
+// a distinct slanted variant.
+func cliBuildHeavy(shift bool) string {
+	rows := make([]string, 5)
+	for r := 0; r < 5; r++ {
+		var b strings.Builder
+		if shift {
+			b.WriteString(strings.Repeat(" ", (4-r)*2))
 		}
-		return strings.Join(rows, "\n")
+		for _, letter := range cliWordmarkWord {
+			b.WriteString(cliHeavyGlyphs[letter][r])
+			b.WriteByte(' ')
+		}
+		rows[r] = strings.TrimRight(b.String(), " ")
 	}
-	return []string{cliLogo, fill('█'), fill('#'), fill('▓'), fill('▒'), fill('='), fill('*')}
+	return strings.Join(rows, "\n")
 }
+
+// cliWordmarks are the launch-rotated VULNORA designs. One is chosen per
+// interactive launch (see cliPickWordmark), different from the previous launch,
+// so each new terminal session opens with a different wordmark; it then stays
+// fixed for that session.
+var cliWordmarks = []string{cliLogo, cliBuildHeavy(false), cliBuildHeavy(true)}
 
 // cliPickWordmark selects one wordmark design for this launch, different from
 // the previous launch when possible.
