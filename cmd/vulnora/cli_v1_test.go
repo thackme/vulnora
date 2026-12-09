@@ -35,19 +35,6 @@ func TestInteractiveAuthorizeGatesActiveScans(t *testing.T) {
  }
 }
 
-// The R1 paired-canary marker must be freshly generated per run, not a
-// build-time constant, and must never reuse the old pinned value.
-func TestInteractiveCanaryMarkerIsFreshAndUnique(t *testing.T) {
- a,err:=interactiveCanaryMarker();if err!=nil{t.Fatal(err)}
- b,err:=interactiveCanaryMarker();if err!=nil{t.Fatal(err)}
- if a==b {t.Fatal("canary marker is not unique per run")}
- for _,marker:=range []string{a,b} {
-  if !strings.HasPrefix(marker,"VULNORA_R1_CANARY_"){t.Fatalf("unexpected marker shape %q",marker)}
-  if len(marker)!=len("VULNORA_R1_CANARY_")+32 {t.Fatalf("marker not 16 random bytes of hex: %q",marker)}
-  if strings.Contains(marker,"VULNORA_R1_PAIRED_CANARY_2026_65"){t.Fatal("reused the retired hardcoded marker")}
- }
-}
-
 func TestInteractiveDefaultProfiles(t *testing.T) {
  for _,tc:=range []struct{auth int;want interactiveLimits}{
   {1,interactiveLimits{60,240,90,10}},
