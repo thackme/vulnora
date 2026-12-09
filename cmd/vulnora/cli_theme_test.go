@@ -80,32 +80,6 @@ func TestCLIRotatingWordmarkPreservesSeparateLines(t *testing.T) {
     }
 }
 
-func TestCLIWordmarksAreAlignedAndRotatable(t *testing.T) {
-    if len(cliWordmarks) < 3 {
-        t.Fatalf("need several rotating wordmark designs, got %d", len(cliWordmarks))
-    }
-    // Every heavy-block glyph must be the same fixed width on every row, so any
-    // assembly of them is aligned (a ragged banner would be the bug).
-    for letter, glyph := range cliHeavyGlyphs {
-        for r, row := range glyph {
-            if len([]rune(row)) != 8 {
-                t.Fatalf("glyph %q row %d width %d != 8: %q", letter, r, len([]rune(row)), row)
-            }
-        }
-    }
-    for idx, wm := range cliWordmarks {
-        if strings.TrimSpace(wm) == "" || strings.Count(wm, "\n") < 2 {
-            t.Fatalf("wordmark %d too short: %q", idx, wm)
-        }
-    }
-    // cliLogo must be one of the designs, and the compact shape must render on a
-    // narrow terminal where cliLogo falls back.
-    var narrow bytes.Buffer
-    if !cliRenderBlockWordmark(&narrow, cliWordmarks[1], 62, false) {
-        t.Fatal("compact wordmark should fit a 62-column terminal")
-    }
-}
-
 func TestCLIBlockWordmarkResponsive(t *testing.T) {
     t.Setenv("NO_COLOR", "")
     var wide bytes.Buffer

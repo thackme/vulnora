@@ -274,11 +274,11 @@ func (m *cliMenu) interactiveRun(args,env []string,output string) error {
 }
 func vulnoraV1Home(in io.Reader,out io.Writer,interactive bool,dispatch func([]string)error) error {
  if !interactive {cliHelp(out);return nil}
- // A fresh wordmark and tagline are chosen once per launch, so each new
- // terminal session opens with a different banner; both then stay fixed for
- // the session (no per-keystroke or per-redraw change).
- m:=cliMenu{reader:bufio.NewReader(in),out:out,dispatch:dispatch,banner:cliBanners[cliBannerIndex()],wordmark:cliPickWordmark(),cfg:cliDefaults()}
+ m:=cliMenu{reader:bufio.NewReader(in),out:out,dispatch:dispatch,banner:cliBanners[cliBannerIndex()],wordmark:cliLogo,cfg:cliDefaults()}
  m.keys=in==os.Stdin&&out==os.Stdout&&cliTTY()
+ // On a real terminal, play the wordmark intro animation once at launch.
+ // Scripts, pipes and tests (m.keys false) see no animation.
+ if m.keys {cliAnimateWordmark(out)}
  for {
   n,err:=m.menu("VULNORA — MAIN MENU",[]string{"Full Automatic Scan","Vulnerability-Based Scan","Passive Scan","Reports","Workflow Library","Doctor / Update"},true)
   if err==io.EOF||n==0{return nil};if err!=nil{return err}
