@@ -155,9 +155,11 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 		}
 		// The themed renderer is restricted to real interactive terminals. Scripts,
 		// pipes and existing text-driven tests retain the original menu format.
-		if m.keys && strings.HasPrefix(title,"SCAN RESULTS") && m.resultSummary!=nil {
+		if m.keys && strings.HasPrefix(title,"PASSIVE RECON") && m.resultSummary!=nil && cliViewportWidth()>=94 {
+            cliRenderReconResults(m.out,*m.resultSummary,entries,selected,cliViewportWidth())
+        } else if m.keys && strings.HasPrefix(title,"SCAN RESULTS") && m.resultSummary!=nil {
             cliRenderResponsiveResults(m.out,*m.resultSummary,entries,selected,cliViewportWidth())
-        } else if m.keys && !strings.HasPrefix(title,"SCAN RESULTS") {
+        } else if m.keys && !strings.HasPrefix(title,"SCAN RESULTS") && !strings.HasPrefix(title,"PASSIVE RECON") {
 			reportPath:=""
 			if banner {
 				if root,err:=m.reportRoot();err==nil {reportPath=root}
