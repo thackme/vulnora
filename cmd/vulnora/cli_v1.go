@@ -212,7 +212,10 @@ func (m *cliMenu) interactiveScan(mode int) error {
   case 2:
    session,err:=m.interactiveSecret("PHP Session ID");if err!=nil{return err}
    if session==""||strings.ContainsAny(session,";= \t\r\n"){return errors.New("invalid session ID")}
-   env=append(env,"VULNORA_SESSION_COOKIE=PHPSESSID="+session)
+   // DVWA (the primary cookie-auth lab) gates its vulnerabilities behind a
+   // security-level cookie; without security=low the workflows cannot exercise
+   // them, so the paired attribute is sent alongside the session id.
+   env=append(env,"VULNORA_SESSION_COOKIE=PHPSESSID="+session+"; security=low")
    flags=append(flags,"-session-cookie-env","VULNORA_SESSION_COOKIE")
   case 3:
    user,err:=m.ask("Username","");if err!=nil{return err}
