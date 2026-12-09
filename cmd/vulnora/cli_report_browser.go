@@ -71,6 +71,11 @@ func (m *cliMenu) openSavedScan(path string) error {
     summary,err:=cliLoadScanSummary(path)
     if err!=nil{return err}
     m.lastReport=path
+    // A saved passive (discovery-only) report opens in the same terminal recon
+    // view it was scanned with — never the findings/HTML assessment flow.
+    prev:=m.discovery
+    m.discovery=summary.DiscoveryOnly
+    defer func(){m.discovery=prev}()
     return m.scanResultsMenu(path,summary)
 }
 
@@ -103,6 +108,19 @@ func cliFilterReports(reports []cliSavedReport, query string) []cliSavedReport {
     return out
 }
 
+// cliReportModeLabel is the short Passive/Active tag for the report table, so a
+// passive discovery scan (always 0 findings by design) is not mistaken for an
+// empty assessment.
+func cliReportModeLabel(s cliScanSummary) string {
+    if s.DiscoveryOnly {return "Passive"}
+    return "Active"
+}
+
+func cliReportModeDescription(s cliScanSummary) string {
+    if s.DiscoveryOnly {return "Passive  (reconnaissance — crawl and map only, no assessment)"}
+    return "Active  (assessment — findings and exploitability)"
+}
+
 func cliPrintReportTable(out io.Writer,reports []cliSavedReport,page,selected int,query string,tty bool) {
     const pageSize=10
     const width=76
@@ -123,15 +141,16 @@ func cliPrintReportTable(out io.Writer,reports []cliSavedReport,page,selected in
     fmt.Fprintf(out,"REPORTS  /  SAVED ASSESSMENTS             %d total  |  page %d/%d\n",len(reports),page+1,pages)
     if query!="" {fmt.Fprintf(out,"FILTER   %s\n",cliBrowserClip(query,width-9))}
     fmt.Fprintln(out,dim(rule))
-    fmt.Fprintf(out,"  %-3s %-31s  %-16s  %-9s %4s\n","#","TARGET","DATE / TIME","STATUS","FINDINGS")
+    fmt.Fprintf(out,"  %-3s %-25s %-16s %-9s %-7s %4s\n","#","TARGET","DATE / TIME","STATUS","MODE","FIND")
     fmt.Fprintln(out,dim(rule))
     for i:=start;i<end;i++ {
         r:=reports[i]
         marker:=" "
         if i==selected{marker=">"}
-        row:=fmt.Sprintf("%s %2d  %-31s  %-16s  %-9s %4d",
-            marker,i-start+1,cliBrowserClip(cliBrowserTarget(r.summary.Target),31),
-            r.modified.Format("2006-01-02 15:04"),cliBrowserClip(r.summary.Status,9),len(r.summary.Findings))
+        row:=fmt.Sprintf("%s %2d  %-25s %-16s %-9s %-7s %4d",
+            marker,i-start+1,cliBrowserClip(cliBrowserTarget(r.summary.Target),25),
+            r.modified.Format("2006-01-02 15:04"),cliBrowserClip(r.summary.Status,9),
+            cliReportModeLabel(r.summary),len(r.summary.Findings))
         if i==selected {fmt.Fprintln(out,cyan(row))}else{fmt.Fprintln(out,row)}
     }
     if end==start {fmt.Fprintln(out,"No matching reports. Press / to change the search filter.")}
@@ -140,9 +159,16 @@ func cliPrintReportTable(out io.Writer,reports []cliSavedReport,page,selected in
         r:=reports[selected]
         fmt.Fprintln(out,cyan("SELECTED ASSESSMENT"))
         fmt.Fprintln(out,"TARGET     "+cliBrowserClip(cliBrowserTarget(r.summary.Target),width-11))
-        fmt.Fprintf(out,"STATUS     %s    FINDINGS  %d    OBSERVATIONS  %d\n",
-            cliBrowserClip(r.summary.Status,13),len(r.summary.Findings),len(r.summary.Observations))
-        fmt.Fprintf(out,"WORKFLOWS  %d executed / %d skipped\n",r.summary.Stats.Executed,r.summary.Stats.Skipped)
+        fmt.Fprintf(out,"MODE       %s\n",cliReportModeDescription(r.summary))
+        if r.summary.DiscoveryOnly {
+            endpoints:=cliMergeEndpoints(r.summary.Endpoints)
+            fmt.Fprintf(out,"STATUS     %s    ENDPOINTS  %d    FORMS  %d    COOKIES  %d\n",
+                cliBrowserClip(r.summary.Status,13),len(endpoints),len(cliMergeForms(r.summary.Forms)),len(r.summary.CookiesObserved))
+        } else {
+            fmt.Fprintf(out,"STATUS     %s    FINDINGS  %d    OBSERVATIONS  %d\n",
+                cliBrowserClip(r.summary.Status,13),len(r.summary.Findings),len(r.summary.Observations))
+            fmt.Fprintf(out,"WORKFLOWS  %d executed / %d skipped\n",r.summary.Stats.Executed,r.summary.Stats.Skipped)
+        }
     }
     fmt.Fprintln(out)
     fmt.Fprintln(out,dim("[Up/Down] Select  [Enter] Open  [Left/Right] Pages  [/] Search  [Esc] Back"))

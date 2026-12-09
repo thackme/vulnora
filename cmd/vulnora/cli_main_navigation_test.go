@@ -13,7 +13,7 @@ import (
 func TestScanResultsMainMenuNavigation(t *testing.T) {
     report:=cliScanSummary{Target:"http://127.0.0.1:8080/",Status:"completed"}
     for _,tt:=range []struct{input string;main bool}{
-        {"6\n",true},
+        {"7\n",true},
         {"0\n",false},
     } {
         var out bytes.Buffer
@@ -34,7 +34,7 @@ func TestSavedReportReturnToMainPropagates(t *testing.T) {
     // Reports -> Browse -> Open first report -> Return to main.
     var out bytes.Buffer
     m:=cliMenu{
-        reader:bufio.NewReader(strings.NewReader("1\n1\n6\n")),
+        reader:bufio.NewReader(strings.NewReader("1\n1\n7\n")),
         out:&out,
         cfg:cliSession{outputDir:root},
     }

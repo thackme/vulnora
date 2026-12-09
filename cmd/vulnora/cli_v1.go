@@ -178,6 +178,15 @@ func (m *cliMenu) interactiveOutput() (string,error) {
  if err=os.MkdirAll(path,0700);err!=nil{return "",err}
  return filepath.Join(path,"scan.json"),nil
 }
+// passiveActiveBudget clamps the active-request budget for Passive Scan (mode 3)
+// to the scanner's non-active ceiling. Passive/discovery scans send no active
+// requests, so a higher budget (valid only for authorized -active scans) would
+// otherwise be rejected by the engine's request-budget validation.
+func passiveActiveBudget(mode, active int) int {
+ if mode==3 && active>20 {return 20}
+ return active
+}
+
 func (m *cliMenu) interactiveScan(mode int) error {
  categories,ids:=[]string{},[]string{}
  var err error
@@ -187,41 +196,58 @@ func (m *cliMenu) interactiveScan(mode int) error {
  if mode!=3 {
   if err=m.interactiveAuthorize(target);err!=nil{return err}
  }
- auth:=1
- if mode!=3 {
-  auth,err=m.menu("AUTHENTICATION",[]string{"No Authentication","Cookie-Based","Credential-Based"},false)
-  if err!=nil||auth==0{return err}
- }
+ // Authentication applies to every mode, including Passive Scan: an
+ // authenticated crawl maps the attack surface behind a login (DVWA via cookie,
+ // Mutillidae via credentials) while a discovery-only scan still performs no
+ // assessment.
+ auth,err:=m.menu("AUTHENTICATION",[]string{"No Authentication","Cookie-Based","Credential-Based"},false)
+ if err!=nil||auth==0{return err}
 
  limits,err:=m.interactiveProfile(auth,interactiveLoopback(target));if err!=nil{return err}
 
  flags:=[]string{}
  env:=[]string{}
+ switch auth {
+ case 2:
+  session,err:=m.interactiveSecret("PHP Session ID");if err!=nil{return err}
+  if session==""||strings.ContainsAny(session,";= \t\r\n"){return errors.New("invalid session ID")}
+  // DVWA (the primary cookie-auth lab) gates its content behind a security-level
+  // cookie; without security=low an authenticated crawl still can't reach it, so
+  // the paired attribute is sent alongside the session id.
+  env=append(env,"VULNORA_SESSION_COOKIE=PHPSESSID="+session+"; security=low")
+  flags=append(flags,"-session-cookie-env","VULNORA_SESSION_COOKIE")
+ case 3:
+  user,err:=m.ask("Username","");if err!=nil{return err}
+  pass,err:=m.interactiveSecret("Password");if err!=nil{return err}
+  if user==""||pass==""||strings.ContainsAny(user+pass,"\r\n"){return errors.New("invalid credentials")}
+  env=append(env,"VULNORA_MUT_USER="+user,"VULNORA_MUT_PASSWORD="+pass)
+  flags=append(flags,"-mutillidae-user-env","VULNORA_MUT_USER","-mutillidae-password-env","VULNORA_MUT_PASSWORD")
+  if interactiveCredentialTarget(target)&&u.Scheme=="http" {flags=append(flags,"-mutillidae-security-level","0")}
+ }
+ // Active-only approvals never apply to a discovery-only passive crawl.
  if mode!=3 {
-  switch auth {
-  case 2:
-   session,err:=m.interactiveSecret("PHP Session ID");if err!=nil{return err}
-   if session==""||strings.ContainsAny(session,";= \t\r\n"){return errors.New("invalid session ID")}
-   // DVWA (the primary cookie-auth lab) gates its vulnerabilities behind a
-   // security-level cookie; without security=low the workflows cannot exercise
-   // them, so the paired attribute is sent alongside the session id.
-   env=append(env,"VULNORA_SESSION_COOKIE=PHPSESSID="+session+"; security=low")
-   flags=append(flags,"-session-cookie-env","VULNORA_SESSION_COOKIE")
-  case 3:
-   user,err:=m.ask("Username","");if err!=nil{return err}
-   pass,err:=m.interactiveSecret("Password");if err!=nil{return err}
-   if user==""||pass==""||strings.ContainsAny(user+pass,"\r\n"){return errors.New("invalid credentials")}
-   env=append(env,"VULNORA_MUT_USER="+user,"VULNORA_MUT_PASSWORD="+pass)
-   flags=append(flags,"-mutillidae-user-env","VULNORA_MUT_USER","-mutillidae-password-env","VULNORA_MUT_PASSWORD")
-   if interactiveCredentialTarget(target)&&u.Scheme=="http" {flags=append(flags,"-mutillidae-security-level","0")}
-  }
   if interactiveSelected(mode,categories,"R3"){env=append(env,"VULNORA_R3_UPLOAD_APPROVED=YES")}
   if interactiveSelected(mode,categories,"R8"){env=append(env,"VULNORA_R8_AUTHZ_APPROVED=YES","VULNORA_R8_LIFECYCLE_APPROVED=YES")}
   if auth==2&&interactiveSelected(mode,categories,"XSS"){flags=append(flags,"-browser-xss")}
  }
  output,err:=m.interactiveOutput();if err!=nil{return err}
- args:=[]string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(limits.Requests),"-max-active-requests",strconv.Itoa(limits.Active),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output,"-open-report=true"}
- if mode!=3{args=append(args,"-active","-authorize-lab")}
+ // Passive Scan (mode 3) sends no active requests, so its active-request
+ // budget must stay within the scanner's non-active ceiling (20). The higher
+ // active budgets only apply to the authorized, -active automatic scans.
+ activeBudget:=passiveActiveBudget(mode,limits.Active)
+ args:=[]string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(limits.Requests),"-max-active-requests",strconv.Itoa(activeBudget),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output}
+ // Passive Scan (mode 3) is pure reconnaissance: crawl and map the attack
+ // surface with no detection, probes or assessment. It is terminal-only — no
+ // summary/Markdown/HTML report is generated or opened, because an assessment
+ // report of a no-assessment scan would be misleading. Full Automatic and
+ // Vulnerability-Based scans perform active, authorized confirmation and keep
+ // their generated HTML evidence report.
+ if mode==3 {
+  args=append(args,"-discovery-only","-report=false","-open-report=false")
+ } else {
+  args=append(args,"-active","-authorize-lab","-open-report=true")
+ }
+ m.discovery=mode==3
  if mode==2{args=append(args,"-workflow-ids",strings.Join(ids,","),"-auto-probes=false")}
  args=append(args,flags...)
  // The R1 paired canary is validated against a fixed, non-secret fixture file

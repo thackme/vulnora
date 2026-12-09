@@ -29,6 +29,67 @@ func cliRenderResponsiveResults(out io.Writer, report cliScanSummary, choices []
     cliRenderWideResults(out,report,choices,selected,width)
 }
 
+// cliRenderReconResults is the Passive Scan (discovery) dashboard: a themed
+// two-column recon summary (surface counts + a preview of the attack surface)
+// beside the next-action menu. Narrow terminals fall back to the plain menu.
+func cliRenderReconResults(out io.Writer, report cliScanSummary, choices []string, selected, width int) {
+    if width>116 {width=116}
+    colored:=cliColorsEnabled()
+    paint:=func(s,code string)string{if !colored{return s};return "\x1b["+code+"m"+s+"\x1b[0m"}
+    cyan:=func(s string)string{return paint(s,"1;36")}
+    dim:=func(s string)string{return paint(s,"90")}
+    rule:=strings.Repeat("-",width)
+    left:=(width-3)/2
+    right:=width-3-left
+
+    endpoints:=cliMergeEndpoints(report.Endpoints)
+    forms:=cliMergeForms(report.Forms)
+    params:=cliParameterIndex(report)
+    notable:=cliNotablePaths(endpoints)
+
+    fmt.Fprintln(out,cyan("VULNORA")+"  "+dim("PASSIVE RECONNAISSANCE  /  ATTACK SURFACE"))
+    fmt.Fprintln(out,dim(rule))
+    fmt.Fprintln(out,"TARGET     "+cliThemeClip(cliSafeFindingURL(report.Target),width-11))
+    fmt.Fprintln(out,"MODE       "+cyan("Passive")+dim("  (crawl and map only — no assessment, no findings)"))
+    fmt.Fprintln(out,dim(rule))
+    fmt.Fprintf(out,"ENDPOINTS  %-5d  FORMS  %-5d  TECHNOLOGIES  %-5d\n",len(endpoints),len(forms),len(report.Technologies))
+    fmt.Fprintf(out,"PARAMS     %-5d  COOKIES %-4d  NOTABLE PATHS %-5d\n",len(params),len(report.CookiesObserved),len(notable))
+    fmt.Fprintln(out,dim(rule))
+    fmt.Fprintln(out,cyan(cliThemeColumns("ATTACK SURFACE (preview)","NEXT ACTION",left,right)))
+    fmt.Fprintln(out,dim(cliThemeColumns(strings.Repeat("-",left),strings.Repeat("-",right),left,right)))
+
+    info:=[]string{}
+    for i,e:=range endpoints {
+        if i>=6 {info=append(info,fmt.Sprintf("+%d more endpoints",len(endpoints)-6));break}
+        p:="";if len(e.params)>0{p="  ?"+strings.Join(e.params,",")}
+        info=append(info,cliThemeClip(cliBrowserTarget(e.url)+p,left))
+    }
+    if len(endpoints)==0 {info=append(info,"No endpoints discovered.")}
+    if len(report.Technologies)>0 {
+        info=append(info,"")
+        for i,t:=range report.Technologies {
+            if i>=3{break}
+            info=append(info,cliThemeClip("tech: "+cliSafeLabel(t.Name),left))
+        }
+    }
+
+    rows:=len(choices)+1
+    if len(info)>rows{rows=len(info)}
+    for i:=0;i<rows;i++ {
+        a,b:="",""
+        if i<len(info){a=info[i]}
+        if i<len(choices){
+            prefix:="  ";if i==selected{prefix="> "}
+            b=fmt.Sprintf("%s%02d %s",prefix,i+1,choices[i])
+        }else if i==len(choices){b="  00 Back"}
+        row:=cliThemeColumns(a,b,left,right)
+        if i==selected {row=row[:left+3]+cyan(row[left+3:])}
+        fmt.Fprintln(out,row)
+    }
+    fmt.Fprintln(out,dim(rule))
+    fmt.Fprintln(out,dim("[Up/Down] Navigate   [Enter] Select   [Esc] Back   [0] Exit"))
+}
+
 func cliRenderWideResults(out io.Writer,report cliScanSummary,choices []string,selected,width int) {
     colored:=cliColorsEnabled()
     paint:=func(s,code string)string{
