@@ -15,7 +15,8 @@ func TestCLIWideResultColumnsAndNoTruncation(t *testing.T) {
     }
     choices:=[]string{
         "View structured findings (severity, status, CWE, OWASP, URL)",
-        "View observations","View assessment summary",
+        "View observations","View attack surface (endpoints, forms, technologies)",
+        "View assessment summary",
         "Open HTML evidence report","Show saved report paths","Return to main menu",
     }
     cliRenderResponsiveResults(&out,report,choices,0,116)
