@@ -276,8 +276,15 @@ func vulnoraV1Home(in io.Reader,out io.Writer,interactive bool,dispatch func([]s
  if !interactive {cliHelp(out);return nil}
  m:=cliMenu{reader:bufio.NewReader(in),out:out,dispatch:dispatch,banner:cliBanners[cliBannerIndex()],cfg:cliDefaults()}
  m.keys=in==os.Stdin&&out==os.Stdout&&cliTTY()
- // The selected wordmark is rendered once per menu redraw; no animated intro.
+ // On a real terminal, play a brief rotating-wordmark intro once at launch.
+ // Scripts, pipes and tests (m.keys false) see no animation.
+ if m.keys {cliAnimatedIntro(out)}
+ bannerIdx:=cliBannerIndex()
  for {
+  // Rotate the settled wordmark each time the main menu is shown, so the
+  // banner visibly cycles as the operator navigates in and out of sections.
+  m.banner=cliBanners[bannerIdx%len(cliBanners)]
+  bannerIdx++
   n,err:=m.menu("VULNORA — MAIN MENU",[]string{"Full Automatic Scan","Vulnerability-Based Scan","Passive Scan","Reports","Workflow Library","Doctor / Update"},true)
   if err==io.EOF||n==0{return nil};if err!=nil{return err}
   switch n{
@@ -290,4 +297,19 @@ func vulnoraV1Home(in io.Reader,out io.Writer,interactive bool,dispatch func([]s
   if errors.Is(err,errCLIReturnMainMenu){continue}
   if err!=nil{fmt.Fprintf(m.out,"Operation: %v\n",err)}
  }
+}
+
+// cliAnimatedIntro plays a short wordmark animation that rotates through the
+// styled banner variants before the first menu, then clears the screen. It is
+// called only on a real interactive terminal and writes terminal control
+// sequences, so it must never run for redirected output, scripts or tests.
+func cliAnimatedIntro(out io.Writer) {
+ const frameDelay=110*time.Millisecond
+ for _,style:=range cliBanners {
+  fmt.Fprint(out,"\x1b[2J\x1b[H")
+  fmt.Fprintln(out,cliStyledBanner(style,true))
+  fmt.Fprintln(out,"\x1b[38;5;250m        PHP vulnerability & exploitability assessment\x1b[0m")
+  time.Sleep(frameDelay)
+ }
+ fmt.Fprint(out,"\x1b[2J\x1b[H")
 }
