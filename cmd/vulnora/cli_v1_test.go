@@ -57,3 +57,11 @@ func TestInteractiveLoopback(t *testing.T) {
  if !interactiveLoopback("http://127.0.0.1:8080/"){t.Fatal("loopback not recognized")}
  if interactiveLoopback("http://192.168.28.130/mutillidae/"){t.Fatal("private network is not loopback")}
 }
+
+func TestPassiveActiveBudgetStaysWithinNonActiveCeiling(t *testing.T) {
+    // Passive Scan (mode 3) clamps a high active budget to 20; active scans keep theirs.
+    if got:=passiveActiveBudget(3,90);got!=20{t.Errorf("passive budget not clamped: got %d want 20",got)}
+    if got:=passiveActiveBudget(3,15);got!=15{t.Errorf("passive budget under ceiling changed: got %d want 15",got)}
+    if got:=passiveActiveBudget(1,90);got!=90{t.Errorf("active-scan budget wrongly clamped: got %d want 90",got)}
+    if got:=passiveActiveBudget(2,80);got!=80{t.Errorf("vuln-scan budget wrongly clamped: got %d want 80",got)}
+}
