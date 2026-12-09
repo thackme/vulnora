@@ -104,6 +104,18 @@ type Technology struct {
 	Evidence   string `json:"evidence"`
 	Confidence string `json:"confidence"`
 }
+
+// CookieObservation is pure discovery: a cookie NAME seen in a Set-Cookie
+// header during the crawl, with which security attributes were present. The
+// cookie value is never recorded. This is observation, not assessment — it
+// makes no claim about whether a missing attribute is a vulnerability.
+type CookieObservation struct {
+	Name        string `json:"name"`
+	HTTPOnly    bool   `json:"httponly"`
+	Secure      bool   `json:"secure"`
+	SameSite    bool   `json:"samesite"`
+	SessionLike bool   `json:"session_like"`
+}
 type Stats struct {
 	PagesCrawled        int `json:"pages_crawled"`
 	RequestsTotal       int `json:"requests_total"`
@@ -240,9 +252,11 @@ type Report struct {
 	Status                string                          `json:"status"`
 	Checked               []string                        `json:"checked_urls"`
 	RuleChecked           []string                        `json:"rule_checked_urls"`
+	DiscoveryOnly         bool                            `json:"discovery_only,omitempty"`
 	Endpoints             []Endpoint                      `json:"endpoints"`
 	Forms                 []Form                          `json:"forms"`
 	Technologies          []Technology                    `json:"technologies"`
+	CookiesObserved       []CookieObservation             `json:"cookies_observed,omitempty"`
 	AdvisoryAssessments   []advisory.Assessment           `json:"advisory_assessments,omitempty"`
 	DeploymentAssessments []advisory.DeploymentAssessment `json:"deployment_assessments,omitempty"`
 	AdvisoryCatalog       *advisory.CatalogSnapshot       `json:"advisory_catalog,omitempty"`
@@ -325,6 +339,7 @@ type Config struct {
 	DisableAutoProbes       bool   // only suppresses built-in automatic reflection/FI probes, not opted-in workflows
 	FICanary                string // optional relative harmless canary file, with -active
 	FIMarker                string // expected unique marker content
+	DiscoveryOnly           bool   // pure reconnaissance: crawl and populate endpoints/forms/technologies only; run no detection modules, probes, workflows or advisory correlation, and produce no findings
 }
 
 func LoadRules(dir string) ([]Rule, error) {
@@ -370,6 +385,22 @@ func LoadRules(dir string) ([]Rule, error) {
 }
 
 func Run(ctx context.Context, cfg Config) (Report, error) {
+	// Discovery-only is pure reconnaissance. Neutralise every assessment input
+	// up front so no detection path can run: no active probes, no workflows, no
+	// advisory correlation and no deployment identity. The crawl still fills
+	// endpoints, forms and technologies below.
+	if cfg.DiscoveryOnly {
+		cfg.Active = false
+		cfg.AuthorizeLab = false
+		cfg.WorkflowDefinitions = nil
+		cfg.WorkflowIDs = nil
+		cfg.WorkflowsDir = ""
+		cfg.RequireWorkflows = false
+		cfg.AdvisoriesFile = ""
+		cfg.DeploymentIdentity = nil
+		cfg.FICanary = ""
+		cfg.FIMarker = ""
+	}
 	if cfg.Timeout <= 0 {
 		cfg.Timeout = 5 * time.Second
 	}
@@ -449,9 +480,14 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	if stateChangingQuery(target.String()) {
 		return Report{}, errors.New("operator target contains state-changing action")
 	}
-	rules, err := LoadRules(cfg.RulesDir)
-	if err != nil {
-		return Report{}, err
+	var rules []Rule
+	// Discovery-only runs no rule-based checks, so the rules directory is not
+	// required or consulted.
+	if !cfg.DiscoveryOnly {
+		rules, err = LoadRules(cfg.RulesDir)
+		if err != nil {
+			return Report{}, err
+		}
 	}
 	reg := workflow.DefaultRegistry()
 	var defs []workflow.Definition
@@ -588,7 +624,16 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		}
 	}
 	if credentialLogin {
-		if !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" || !genericCredentialOrigin(target) {
+		// A discovery-only (passive) scan performs no assessment, so it is not
+		// required to carry -active -authorize-lab, but it still logs in only to
+		// an approved path scan on HTTPS or private IPv4 HTTP. Assessment scans
+		// keep the full active-authorization requirement.
+		authorizedOrigin := cfg.Scope == "path" && genericCredentialOrigin(target)
+		if cfg.DiscoveryOnly {
+			if !authorizedOrigin {
+				return Report{}, errors.New("credential login requires approved path scan on HTTPS or private IPv4 HTTP")
+			}
+		} else if !cfg.Active || !cfg.AuthorizeLab || !authorizedOrigin {
 			return Report{}, errors.New("credential login requires approved path scan on HTTPS or private IPv4 HTTP")
 		}
 		if genericLogin && cfg.MutillidaeSecurityLevel != "" {
@@ -627,7 +672,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	if strings.ContainsAny(cfg.Cookie, "\r\n") {
 		return Report{}, errors.New("cookie contains invalid newline")
 	}
-	report := Report{Target: target.String(), Timestamp: time.Now().UTC().Format(time.RFC3339), Status: "completed", Scope: cfg.Scope, AuthStatus: "not-configured", Checked: []string{}, RuleChecked: []string{}, Findings: []Finding{}, Forms: []Form{}, Endpoints: []Endpoint{}, Technologies: []Technology{}}
+	report := Report{Target: target.String(), Timestamp: time.Now().UTC().Format(time.RFC3339), Status: "completed", Scope: cfg.Scope, AuthStatus: "not-configured", Checked: []string{}, RuleChecked: []string{}, Findings: []Finding{}, Forms: []Form{}, Endpoints: []Endpoint{}, Technologies: []Technology{}, DiscoveryOnly: cfg.DiscoveryOnly}
 	budgetExhausted := false
 	client := &http.Client{Timeout: cfg.Timeout, Transport: countingTransport{base: http.DefaultTransport, count: &report.Stats.RequestsTotal, max: cfg.MaxRequests, exhausted: &budgetExhausted}, CheckRedirect: func(req *http.Request, via []*http.Request) error {
 		if !inScope(req.URL) || stateChangingQuery(req.URL.String()) {
@@ -748,6 +793,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	endpoints := map[string]map[string]bool{}
 	tech := map[string]Technology{}
 	formSeen := map[string]bool{}
+	cookieSeen := map[string]bool{}
 	addEndpoint := func(u *url.URL) {
 		key := u.String()
 		p := endpoints[key]
@@ -849,11 +895,19 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 				}
 			}
 		}
-		for _, m := range modules {
-			report.Findings = append(report.Findings, m.Check(r)...)
+		// Discovery-only mode is pure reconnaissance: it crawls and records the
+		// attack surface (endpoints, forms, technologies) but runs no detection
+		// modules and produces no findings. Technology fingerprinting is kept —
+		// it reads response headers that are already present and is discovery,
+		// not assessment.
+		if !cfg.DiscoveryOnly {
+			for _, m := range modules {
+				report.Findings = append(report.Findings, m.Check(r)...)
+			}
+			report.Findings = append(report.Findings, verifyPHPInfo(r)...)
 		}
-		report.Findings = append(report.Findings, verifyPHPInfo(r)...)
 		fingerprint(r, tech)
+		recordCookieObservations(r, cookieSeen, &report)
 		if !isHTML(r.Header.Get("Content-Type"), r.Body) {
 			continue
 		}

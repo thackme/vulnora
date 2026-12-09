@@ -80,8 +80,8 @@ func TestCLICompletedScanStructuredFindingsAndHTMLLocation(t *testing.T) {
     summary,err:=cliLoadScanSummary(path)
     if err!=nil{t.Fatal(err)}
     var out bytes.Buffer
-    // Results navigation: summary, structured findings, saved paths, return.
-    m:=cliMenu{reader:bufio.NewReader(strings.NewReader("3\n\n1\n\n5\n\n6\n")),out:&out}
+    // Results navigation: summary(4), structured findings(1), saved paths(6), return(7).
+    m:=cliMenu{reader:bufio.NewReader(strings.NewReader("4\n\n1\n\n6\n\n7\n")),out:&out}
     if err:=m.scanResultsMenu(path,summary);err!=nil && !errors.Is(err,errCLIReturnMainMenu){
         t.Fatal(err)
     }
@@ -105,6 +105,140 @@ func TestCLILoadScanSummaryRejectsNonScanAndHTMLFilePaths(t *testing.T) {
     if got:=cliDerivedHTMLPath(filepath.Join(root,"scan.json"));got!=filepath.Join(root,"scan-summary.html"){
         t.Fatalf("wrong HTML path %q",got)
     }
+}
+
+func TestCLIAttackSurfaceListsDiscoveryAndRedactsQueryValues(t *testing.T) {
+    report:=cliScanSummary{
+        Target:"http://127.0.0.1:8080/",
+        Endpoints:[]cliEndpoint{
+            {URL:"http://127.0.0.1:8080/page.php?file=secret_value",Parameters:[]string{"file","id"}},
+            {URL:"http://127.0.0.1:8080/index.php",Parameters:nil},
+        },
+        Forms:[]cliForm{
+            {Page:"http://127.0.0.1:8080/",Action:"http://127.0.0.1:8080/login.php?token=LEAK",Method:"post",Fields:[]string{"username","password"}},
+        },
+        Technologies:[]cliTechnology{
+            {Name:"PHP",Evidence:"X-Powered-By header",Confidence:"high"},
+        },
+    }
+    var out bytes.Buffer
+    cliPrintAttackSurface(&out,report)
+    got:=out.String()
+    for _,want:=range []string{
+        "ATTACK SURFACE","ENDPOINTS (2)","http://127.0.0.1:8080/page.php","params: file, id",
+        "FORMS (1)","[POST] http://127.0.0.1:8080/login.php","fields: password, username",
+        "TECHNOLOGIES (1)","PHP","X-Powered-By header",
+        "PARAMETER INDEX (4 unique)","file","id","password","username",
+    }{
+        if !strings.Contains(got,want){t.Errorf("attack surface missing %q in:\n%s",want,got)}
+    }
+    // Query-string values must never be rendered; only names.
+    for _,secret:=range []string{"secret_value","token=LEAK","LEAK"}{
+        if strings.Contains(got,secret){t.Errorf("query value %q leaked into attack surface",secret)}
+    }
+}
+
+func TestCLIAttackSurfaceDeduplicatesEndpointsAndForms(t *testing.T) {
+    report:=cliScanSummary{
+        Target:"http://127.0.0.1:8080/",
+        Endpoints:[]cliEndpoint{
+            {URL:"http://127.0.0.1:8080/instructions.php",Parameters:nil},
+            {URL:"http://127.0.0.1:8080/instructions.php?doc=x",Parameters:[]string{"doc"}},
+            {URL:"http://127.0.0.1:8080/instructions.php?doc=y",Parameters:[]string{"doc"}},
+            {URL:"http://127.0.0.1:8080/fi/?page=a",Parameters:[]string{"page"}},
+            {URL:"http://127.0.0.1:8080/fi/?page=b",Parameters:[]string{"page"}},
+        },
+        Forms:[]cliForm{
+            {Action:"http://127.0.0.1:8080/sqli/",Method:"get",Fields:[]string{"id","Submit"}},
+            {Action:"http://127.0.0.1:8080/sqli/",Method:"get",Fields:[]string{"Submit","id"}},
+        },
+    }
+    var out bytes.Buffer
+    cliPrintAttackSurface(&out,report)
+    got:=out.String()
+    // instructions.php (union doc) + fi/ (page) = 2 unique endpoints, not 5.
+    if !strings.Contains(got,"ENDPOINTS (2)"){t.Errorf("endpoints not merged to 2:\n%s",got)}
+    if !strings.Contains(got,"FORMS (1)"){t.Errorf("duplicate forms not collapsed to 1:\n%s",got)}
+    if strings.Count(got,"instructions.php")!=1{t.Errorf("instructions.php listed more than once:\n%s",got)}
+    if !strings.Contains(got,"params: doc"){t.Errorf("merged endpoint lost its parameter:\n%s",got)}
+}
+
+func TestCLIAttackSurfaceHandlesEmptyDiscovery(t *testing.T) {
+    var out bytes.Buffer
+    cliPrintAttackSurface(&out,cliScanSummary{Target:"http://x/"})
+    got:=out.String()
+    for _,want:=range []string{"No endpoints were discovered","No forms were discovered","No technologies were fingerprinted","No notable paths were surfaced","No cookies were set during the crawl","No input parameters were observed"}{
+        if !strings.Contains(got,want){t.Errorf("empty attack surface missing %q",want)}
+    }
+}
+
+func TestCLIAttackSurfaceSurfacesNotablePathsAndCookies(t *testing.T) {
+    report:=cliScanSummary{
+        Target:"http://127.0.0.1:8080/",
+        Endpoints:[]cliEndpoint{
+            {URL:"http://127.0.0.1:8080/phpinfo.php"},
+            {URL:"http://127.0.0.1:8080/config/config.inc.php.dist"},
+            {URL:"http://127.0.0.1:8080/about.php"},
+            {URL:"http://127.0.0.1:8080/admin/clients.xls"},
+            {URL:"http://127.0.0.1:8080/cgi.exe"},
+            {URL:"http://127.0.0.1:8080/swagger/index.html"},
+        },
+        CookiesObserved:[]cliCookie{
+            {Name:"PHPSESSID",HTTPOnly:false,Secure:false,SameSite:false,SessionLike:true},
+            {Name:"theme",HTTPOnly:true,Secure:true,SameSite:true},
+        },
+    }
+    var out bytes.Buffer
+    cliPrintAttackSurface(&out,report)
+    got:=out.String()
+    for _,want:=range []string{
+        "NOTABLE PATHS (5)","phpinfo.php","config.inc.php.dist","clients.xls","cgi.exe","swagger","not assessed as vulnerable",
+        "COOKIES OBSERVED (2)","PHPSESSID","attributes: none","[session-like]","theme","HttpOnly, Secure, SameSite",
+    }{
+        if !strings.Contains(got,want){t.Errorf("surface missing %q in:\n%s",want,got)}
+    }
+    // about.php is not a sensitive pattern and must not be flagged notable
+    // (5 of the 6 endpoints are notable; about.php is the one left out).
+    if strings.Contains(got,"NOTABLE PATHS (6)"){t.Errorf("non-sensitive path incorrectly flagged notable:\n%s",got)}
+}
+
+func TestCLIDiscoveryResultsMenuAutoShowsMapAndOffersNoAssessment(t *testing.T) {
+    report:=cliScanSummary{
+        Target:"http://127.0.0.1:8080/",Status:"completed",
+        Endpoints:[]cliEndpoint{{URL:"http://127.0.0.1:8080/index.php",Parameters:[]string{"q"}}},
+    }
+    var out bytes.Buffer
+    // Discovery menu: return to main (option 3).
+    m:=cliMenu{reader:bufio.NewReader(strings.NewReader("3\n")),out:&out,discovery:true}
+    if err:=m.scanResultsMenu("scan.json",report);err!=nil&&!errors.Is(err,errCLIReturnMainMenu){
+        t.Fatal(err)
+    }
+    got:=out.String()
+    // The map is auto-shown before any selection, and the menu is recon-only.
+    if !strings.Contains(got,"ATTACK SURFACE"){t.Errorf("discovery menu did not auto-show the map:\n%s",got)}
+    if !strings.Contains(got,"PASSIVE RECON — NEXT ACTION"){t.Errorf("missing recon menu title:\n%s",got)}
+    if strings.Contains(got,"structured findings")||strings.Contains(got,"HTML evidence report"){
+        t.Errorf("discovery menu offered assessment actions it should not:\n%s",got)
+    }
+}
+
+func TestCLIOpenSavedDiscoveryReportUsesReconView(t *testing.T) {
+    dir:=t.TempDir()
+    path:=filepath.Join(dir,"scan.json")
+    report:=map[string]any{
+        "target":"http://127.0.0.1:8080/","status":"completed","discovery_only":true,
+        "endpoints":[]any{map[string]any{"url":"http://127.0.0.1:8080/index.php","parameters":[]any{"q"}}},
+    }
+    b,_:=json.Marshal(report)
+    if e:=os.WriteFile(path,b,0600);e!=nil{t.Fatal(e)}
+    var out bytes.Buffer
+    m:=cliMenu{reader:bufio.NewReader(strings.NewReader("3\n")),out:&out}
+    if err:=m.openSavedScan(path);err!=nil&&!errors.Is(err,errCLIReturnMainMenu){t.Fatal(err)}
+    got:=out.String()
+    if !strings.Contains(got,"PASSIVE RECON — NEXT ACTION"){t.Errorf("saved discovery report did not open in recon view:\n%s",got)}
+    if strings.Contains(got,"HTML evidence report"){t.Errorf("recon view offered HTML report option:\n%s",got)}
+    // Opening a saved discovery report must not leave m.discovery set for later reports.
+    if m.discovery{t.Error("m.discovery leaked after openSavedScan")}
 }
 
 func TestCLIStructuredFindingsUseHumanReadableLabels(t *testing.T) {
