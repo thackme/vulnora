@@ -43,15 +43,22 @@ func TestCLIReportTableAlignedAndPreviewed(t *testing.T) {
         }},
         {path:"scan-2/scan.json",modified:time.Date(2026,12,3,14,2,0,0,time.UTC),summary:cliScanSummary{
             Target:"http://192.168.28.130/mutillidae/",Status:"completed",
+            DiscoveryOnly:true,
+            Endpoints:[]cliEndpoint{{URL:"http://192.168.28.130/mutillidae/index.php"}},
         }},
     }
     var out bytes.Buffer
     cliPrintReportTable(&out,reports,0,0,"",false)
-    for _,want:=range []string{"TARGET","DATE / TIME","STATUS","FINDINGS",
-        "127.0.0.1:8080/","192.168.28.130/mutillidae/","SELECTED","8 executed / 2 skipped",
-        "Number shortcut"} {
+    for _,want:=range []string{"TARGET","DATE / TIME","STATUS","MODE","FIND",
+        "127.0.0.1:8080/","192.168.28.130/mutilli","SELECTED","8 executed / 2 skipped",
+        "Active","Number shortcut"} {
         if !strings.Contains(out.String(),want) {t.Fatalf("missing %q in table: %s",want,out.String())}
     }
+    // The passive report must be tagged Passive so its 0 findings is not read as empty.
+    var passiveOut bytes.Buffer
+    cliPrintReportTable(&passiveOut,reports,0,1,"",false)
+    if !strings.Contains(passiveOut.String(),"Passive"){t.Fatalf("passive report not tagged Passive: %s",passiveOut.String())}
+    if !strings.Contains(passiveOut.String(),"reconnaissance"){t.Fatalf("passive selected panel missing recon description: %s",passiveOut.String())}
     if strings.Contains(out.String(),"\x1b[2J") {t.Fatal("ANSI clear emitted into a non-TTY table")}
 }
 func TestCLIReportBrowserFilteringAndClipping(t *testing.T) {
