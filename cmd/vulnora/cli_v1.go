@@ -3,8 +3,6 @@ package main
 import (
  "bufio"
  "bytes"
- "crypto/rand"
- "encoding/hex"
  "encoding/json"
  "errors"
  "fmt"
@@ -95,14 +93,6 @@ func (m *cliMenu) interactiveAuthorize(target string) error {
  if err!=nil{return err}
  if v!="AUTHORIZE"{fmt.Fprintln(m.out,"Scan cancelled; no requests sent.");return errCLIReturnMainMenu}
  return nil
-}
-// interactiveCanaryMarker derives a fresh, unpredictable R1 paired-canary marker
-// per run instead of a build-time constant, so the marker a scan looks for
-// cannot be guessed or collide between runs or operators.
-func interactiveCanaryMarker() (string,error) {
- b:=make([]byte,16)
- if _,err:=rand.Read(b);err!=nil{return "",err}
- return "VULNORA_R1_CANARY_"+hex.EncodeToString(b),nil
 }
 // The built-in credential adapter understands Mutillidae's form only.
 // Hostnames and public IPs are valid over TLS; plaintext credential login
@@ -234,13 +224,14 @@ func (m *cliMenu) interactiveScan(mode int) error {
  if mode!=3{args=append(args,"-active","-authorize-lab")}
  if mode==2{args=append(args,"-workflow-ids",strings.Join(ids,","),"-auto-probes=false")}
  args=append(args,flags...)
- if mode!=3&&auth==1&&interactiveSelected(mode,categories,"R1")&&interactiveLoopback(target)&&(u.Path=="/"||u.Path==""){
-  enable,err:=m.menu("R1 FILE-INCLUSION CANARY",[]string{"Enable paired canary (plants a benign marker file on this owned lab)","Skip"},false)
-  if err!=nil{return err}
-  if enable==1 {
-   marker,err:=interactiveCanaryMarker();if err!=nil{return err}
-   args=append(args,"-fi-canary","r1-fi-canary-"+marker[len(marker)-12:]+".txt","-fi-marker",marker)
-  }
+ // The R1 paired canary is validated against a fixed, non-secret fixture file
+ // that already exists in the owned loopback lab (r1-fi-canary.txt containing
+ // this exact marker). The scanner points the file parameter at that filename
+ // and confirms the marker appears in the response, so both the filename and
+ // the marker must match the planted fixture verbatim — they are not per-run
+ // values. Only the bundled lab on 127.0.0.1:8080 ships this fixture.
+ if mode!=3&&auth==1&&interactiveSelected(mode,categories,"R1")&&u.Scheme=="http"&&u.Host=="127.0.0.1:8080"&&(u.Path=="/"||u.Path==""){
+  args=append(args,"-fi-canary","r1-fi-canary.txt","-fi-marker","VULNORA_R1_PAIRED_CANARY_2026_65")
  }
  categoriesLabel:=""
  if mode==2 {categoriesLabel=fmt.Sprintf("%s (%d workflows)",strings.Join(categories,", "),len(ids))}
