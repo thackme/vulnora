@@ -15,49 +15,39 @@ const cliLogo = `  ██╗   ██╗██╗   ██╗██╗     █�
    ╚████╔╝ ╚██████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║██║  ██║
     ╚═══╝   ╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝`
 
-// cliHeavyGlyphs holds a fixed-width 5-row heavy-block glyph for each letter of
-// VULNORA. Every glyph is exactly 8 columns wide, so any assembly of them is
-// guaranteed aligned (no ragged rows).
-var cliHeavyGlyphs = map[rune][5]string{
-	'V': {"██    ██", "██    ██", "██    ██", " ██  ██ ", "  ████  "},
-	'U': {"██    ██", "██    ██", "██    ██", "██    ██", " ██████ "},
-	'L': {"██      ", "██      ", "██      ", "██      ", "███████ "},
-	'N': {"██    ██", "███   ██", "██ █  ██", "██  █ ██", "██   ███"},
-	'O': {" ██████ ", "██    ██", "██    ██", "██    ██", " ██████ "},
-	'R': {"██████  ", "██   ██ ", "██████  ", "██  ██  ", "██   ██ "},
-	'A': {" ██████ ", "██    ██", "████████", "██    ██", "██    ██"},
-}
-
-const cliWordmarkWord = "VULNORA"
-
-// cliBuildHeavy assembles the heavy-block wordmark; shift leans each row to make
-// a distinct slanted variant.
-func cliBuildHeavy(shift bool) string {
-	rows := make([]string, 5)
-	for r := 0; r < 5; r++ {
-		var b strings.Builder
-		if shift {
-			b.WriteString(strings.Repeat(" ", (4-r)*2))
-		}
-		for _, letter := range cliWordmarkWord {
-			b.WriteString(cliHeavyGlyphs[letter][r])
-			b.WriteByte(' ')
-		}
-		rows[r] = strings.TrimRight(b.String(), " ")
-	}
-	return strings.Join(rows, "\n")
-}
-
-// cliWordmarks are the launch-rotated VULNORA designs. One is chosen per
-// interactive launch (see cliPickWordmark), different from the previous launch,
-// so each new terminal session opens with a different wordmark; it then stays
-// fixed for that session.
-var cliWordmarks = []string{cliLogo, cliBuildHeavy(false), cliBuildHeavy(true)}
-
-// cliPickWordmark selects one wordmark design for this launch, different from
-// the previous launch when possible.
-func cliPickWordmark() string {
-	return cliWordmarks[cliRotatingStyleIndex(len(cliWordmarks), "last-wordmark-style")]
+// cliAnimateWordmark plays a short launch animation for the VULNORA wordmark:
+// a line-by-line cyan reveal, then a bright highlight band that sweeps down the
+// logo a couple of times, then it settles. It is TTY-only and writes terminal
+// control sequences, so it must never run for redirected output, scripts or
+// tests; callers gate it on an interactive terminal.
+func cliAnimateWordmark(out io.Writer) {
+    if !cliColorsEnabled() { return }
+    rows := strings.Split(cliLogo, "\n")
+    shades := []string{"\x1b[38;5;45m","\x1b[38;5;51m","\x1b[38;5;87m","\x1b[38;5;51m","\x1b[38;5;45m","\x1b[38;5;39m"}
+    draw := func(highlight int) {
+        fmt.Fprint(out, "\x1b[H")
+        for i, row := range rows {
+            color := shades[i%len(shades)]
+            if i == highlight { color = "\x1b[1;97m" }
+            fmt.Fprint(out, color, row, "\x1b[0m\n")
+        }
+    }
+    fmt.Fprint(out, "\x1b[?25l\x1b[2J\x1b[H")
+    defer fmt.Fprint(out, "\x1b[?25h\x1b[0m")
+    // Reveal the wordmark one line at a time.
+    for i, row := range rows {
+        fmt.Fprint(out, shades[i%len(shades)], row, "\x1b[0m\n")
+        time.Sleep(55 * time.Millisecond)
+    }
+    // Sweep a bright highlight band down the wordmark.
+    for pass := 0; pass < 2; pass++ {
+        for band := 0; band < len(rows); band++ {
+            draw(band)
+            time.Sleep(42 * time.Millisecond)
+        }
+    }
+    draw(-1)
+    time.Sleep(120 * time.Millisecond)
 }
 
 // Animation is TTY-only and never appears in redirected JSON, CLI scripts,
