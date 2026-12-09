@@ -55,6 +55,13 @@ func TestScanRejectsNegativePages(t *testing.T) {
 	}
 }
 
+func TestUnlimitedActiveNeedsApprovals(t *testing.T) {
+	out, code := runCLI(t, "scan -u http://127.0.0.1:1/ -max-active-requests 0")
+	if code == 0 || !strings.Contains(out, "requires -active -authorize-lab -scope path") {
+		t.Fatalf("exit=%d output=%q", code, out)
+	}
+}
+
 func TestAdvisoryCheckRequiresVersion(t *testing.T) {
 	out, code := runCLI(t, "advisory-check")
 	if code != 2 || !strings.Contains(out, "requires -php-version") {
@@ -80,13 +87,13 @@ func TestOperatorsUsageListsClasses(t *testing.T) {
 }
 
 func TestInteractiveLimitsUnlimitedAndCap(t *testing.T) {
-	ok := []interactiveLimits{{0, 0, 20, 10}, {0, 0, 90, 10}, {0, 240, 90, 10}, {60, 240, 90, 10}}
+	ok := []interactiveLimits{{0, 0, 20, 10}, {0, 0, 90, 10}, {0, 0, 0, 10}, {0, 240, 90, 10}, {60, 240, 90, 10}, {10, 240, 0, 10}}
 	for _, l := range ok {
 		if err := validateInteractiveLimits(l); err != nil {
 			t.Errorf("%+v should be valid: %v", l, err)
 		}
 	}
-	bad := []interactiveLimits{{-1, 0, 20, 10}, {10, -1, 20, 10}, {10, 50, 60, 10}, {10, 240, 91, 10}, {10, 240, 0, 10}, {10, 240, 20, 0}}
+	bad := []interactiveLimits{{-1, 0, 20, 10}, {10, -1, 20, 10}, {10, 50, 60, 10}, {10, 240, 91, 10}, {10, 240, -1, 10}, {10, 240, 20, 0}}
 	for _, l := range bad {
 		if err := validateInteractiveLimits(l); err == nil {
 			t.Errorf("%+v should be rejected", l)
@@ -102,20 +109,33 @@ func TestHelpTextUsesSingleDashFlags(t *testing.T) {
 }
 
 func TestInteractiveUnlimitedProfile(t *testing.T) {
-	var out bytes.Buffer
-	m := cliMenu{reader: bufio.NewReader(strings.NewReader("4\n")), out: &out}
-	l, err := m.interactiveProfile(1, true)
-	if err != nil {
-		t.Fatal(err)
+	profile := func(mode int, input string) (interactiveLimits, string) {
+		t.Helper()
+		var out bytes.Buffer
+		m := cliMenu{reader: bufio.NewReader(strings.NewReader(input)), out: &out}
+		l, err := m.interactiveProfile(1, mode)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return l, out.String()
 	}
-	if l.Pages != 0 || l.Requests != 0 || l.Active != 90 || l.Timeout < 1 {
-		t.Fatalf("unlimited profile = %+v, want pages=0 requests=0 active=90", l)
+	// Active scan: authority confirmation, then no limits at all.
+	l, out := profile(1, "4\nUNLIMITED\n")
+	if l.Pages != 0 || l.Requests != 0 || l.Active != 0 || l.Timeout < 1 {
+		t.Fatalf("unlimited profile = %+v, want pages=0 requests=0 active=0", l)
 	}
-	if err := validateInteractiveLimits(l); err != nil {
-		t.Fatalf("unlimited profile must pass validation: %v", err)
+	if !strings.Contains(out, "Type UNLIMITED") {
+		t.Fatalf("active unlimited must ask for authority: %q", out)
 	}
-	if !strings.Contains(out.String(), "maximum safety cap of 90") {
-		t.Fatalf("missing unlimited notice: %q", out.String())
+	// Declined confirmation returns to the profile menu; Default is chosen next.
+	l, out = profile(1, "4\nno\n1\n")
+	if l.Active == 0 || !strings.Contains(out, "Unlimited not confirmed") {
+		t.Fatalf("declined unlimited should fall back to the menu: %+v %q", l, out)
+	}
+	// Passive scan sends no active requests, so it is not asked.
+	l, out = profile(3, "4\n")
+	if l.Pages != 0 || l.Requests != 0 || strings.Contains(out, "Type UNLIMITED") {
+		t.Fatalf("passive unlimited = %+v %q", l, out)
 	}
 	for auth := 1; auth <= 3; auth++ {
 		if err := validateInteractiveLimits(interactiveUnlimited(auth)); err != nil {
@@ -128,7 +148,7 @@ func TestActiveScanUnlimitedArgsRunEveryTest(t *testing.T) {
 	l := interactiveUnlimited(1)
 	for _, mode := range []int{1, 2} {
 		args := strings.Join(interactiveBaseScanArgs(mode, "http://127.0.0.1:8080/", l, "out.json"), " ")
-		for _, want := range []string{"-max-pages 0", "-max-requests 100000", "-max-active-requests 90"} {
+		for _, want := range []string{"-max-pages 0", "-max-requests 1073741824", "-max-active-requests 0"} {
 			if !strings.Contains(args, want) {
 				t.Errorf("mode %d unlimited args missing %q: %s", mode, want, args)
 			}

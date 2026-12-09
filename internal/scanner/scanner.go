@@ -302,9 +302,9 @@ type CGIPrerequisiteEvidence struct {
 	Requests   int    `json:"requests"`
 }
 
-// Scan limit defaults. Page and total-request limits are user
-// overridable, and both accept an explicit opt-in to unlimited. The
-// active-request ceiling is a hard safety cap that cannot be disabled.
+// Scan limit defaults. All three limits are user overridable and accept an
+// explicit opt-in to unlimited. Removing the active-request ceiling also
+// requires Active, AuthorizeLab and path scope (Config.UnlimitedActive).
 const (
 	// DefaultMaxPages is used when Config.MaxPages is zero.
 	DefaultMaxPages = 10
@@ -312,10 +312,14 @@ const (
 	UnlimitedPages = -1
 	// DefaultMaxActiveRequests is used when Config.MaxActiveRequests is zero.
 	DefaultMaxActiveRequests = 20
-	// MaxActiveRequestsCap is the absolute active-request ceiling. Values
-	// above DefaultMaxActiveRequests additionally require -active,
+	// MaxActiveRequestsCap is the highest numeric active-request ceiling.
+	// Values above DefaultMaxActiveRequests additionally require -active,
 	// -authorize-lab, -scope path and a finite -max-requests.
 	MaxActiveRequestsCap = 90
+	// UnlimitedActiveBudget is the internal budget used when
+	// Config.UnlimitedActive is set (CLI: -max-active-requests 0). It is
+	// large enough never to be reached yet leaves room for budget arithmetic.
+	UnlimitedActiveBudget = 1 << 30
 )
 
 type Config struct {
@@ -335,6 +339,7 @@ type Config struct {
 	Timeout                 time.Duration
 	MaxPages                int    // crawl page limit; zero selects DefaultMaxPages, UnlimitedPages (-1) disables
 	MaxRequests             int    // hard HTTP request ceiling; zero disables
+	UnlimitedActive         bool   // operator-confirmed: no active-request ceiling (requires Active, AuthorizeLab, path scope)
 	MaxActiveRequests       int    // hard shared active-request ceiling (default 20, max 90 on explicitly authorized private IPv4 HTTP labs)
 	AdvisoriesFile          string // opt-in local advisory JSON; offline correlation after crawl
 	DeploymentIdentity      *advisory.DeploymentIdentity
@@ -429,16 +434,24 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	if cfg.MaxRequests < 0 {
 		return Report{}, errors.New("-max-requests cannot be negative")
 	}
+	if cfg.UnlimitedActive {
+		// Explicit operator opt-in to no active ceiling. It still needs the
+		// same approvals as any raised budget.
+		if !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" {
+			return Report{}, errors.New("unlimited active requests (-max-active-requests 0) requires -active -authorize-lab -scope path")
+		}
+		cfg.MaxActiveRequests = UnlimitedActiveBudget
+	}
 	if cfg.MaxActiveRequests == 0 {
 		cfg.MaxActiveRequests = DefaultMaxActiveRequests
 	}
-	if cfg.MaxActiveRequests < 1 || cfg.MaxActiveRequests > MaxActiveRequestsCap {
-		return Report{}, fmt.Errorf("-max-active-requests must be between 1 and %d (hard safety cap; it has no unlimited setting)", MaxActiveRequestsCap)
+	if !cfg.UnlimitedActive && (cfg.MaxActiveRequests < 1 || cfg.MaxActiveRequests > MaxActiveRequestsCap) {
+		return Report{}, fmt.Errorf("-max-active-requests must be between 1 and %d, or 0 for unlimited with -active -authorize-lab -scope path", MaxActiveRequestsCap)
 	}
 	// Operator-selected higher budgets are available for authorized targets,
 	// including public domain names. Keep finite total budgets, active opt-in,
 	// and path scope; don't silently rewrite user-selected limits.
-	if cfg.MaxActiveRequests > DefaultMaxActiveRequests {
+	if !cfg.UnlimitedActive && cfg.MaxActiveRequests > DefaultMaxActiveRequests {
 		if !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" || cfg.MaxRequests == 0 {
 			return Report{}, errors.New("-max-active-requests above 20 requires -active -authorize-lab -scope path and finite -max-requests")
 		}

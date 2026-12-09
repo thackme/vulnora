@@ -63,3 +63,17 @@ func TestScanLimitsRejectInvalidValues(t *testing.T) {
 		}
 	}
 }
+
+func TestScanLimitsUnlimitedActive(t *testing.T) {
+	srv := linkedSite(3)
+	defer srv.Close()
+	base := Config{Target: srv.URL + "/app/", RulesDir: t.TempDir(), WorkflowsDir: t.TempDir(), UnlimitedActive: true}
+	if _, err := Run(context.Background(), base); err == nil {
+		t.Fatal("unlimited active without -active -authorize-lab -scope path must be refused")
+	}
+	cfg := base
+	cfg.Active, cfg.AuthorizeLab, cfg.Scope, cfg.DisableAutoProbes = true, true, "path", true
+	if _, err := Run(context.Background(), cfg); err != nil {
+		t.Fatalf("approved unlimited active scan failed: %v", err)
+	}
+}

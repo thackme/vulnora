@@ -1,14 +1,14 @@
 # Scan limits
 
-`vulnora scan` bounds every run with three limits. Two of them can be
-switched off with an explicit `0`; the third is a hard safety cap that can
-be raised within a ceiling but never removed.
+`vulnora scan` bounds every run with three limits. By default all three are
+finite. Each one accepts `0` as an explicit opt-in to unlimited; removing the
+active-request limit also needs `-active -authorize-lab -scope path`.
 
 | Flag | Default | `0` means | Range | What it bounds |
 |---|---|---|---|---|
-| `-max-pages` | 10 | unlimited (explicit opt-in) | 0 or more | HTML pages the crawler visits. Not a request ceiling. |
+| `-max-pages` | 10 | unlimited | 0 or more | HTML pages the crawler visits. Not a request ceiling. |
 | `-max-requests` | 0 | unlimited | 0 or more | Every HTTP request, including redirects, probes and workflow requests. |
-| `-max-active-requests` | 20 | the default (20) | 1 to 90 | Requests that carry controlled test input (active probes and workflows). |
+| `-max-active-requests` | 20 | unlimited (needs `-active -authorize-lab -scope path`) | 0, or 1 to 90 | Requests that carry controlled test input (active probes and workflows). |
 
 ## Unlimited crawl and request budgets
 
@@ -28,41 +28,45 @@ need a finite `-max-requests` so their reserved budget can be checked before
 they start. With `-max-requests 0` those proofs are skipped and the report
 says why.
 
-## The active-request cap
+## The active-request limit
 
-`-max-active-requests` is a safety limit on intrusive traffic and has no
-unlimited setting:
+`-max-active-requests` limits intrusive traffic:
 
-- `0` (or omitting the flag) selects the default of 20.
+- Omitting the flag uses the default of 20.
 - Values from 1 to 20 work on any scan.
 - Values from 21 to 90 additionally require `-active -authorize-lab
   -scope path` and a finite `-max-requests` that is at least as large.
-- Values above 90 are rejected.
+- `0` removes the limit. It requires `-active -authorize-lab -scope path`
+  and prints a warning. Every active check still stops after its own small,
+  fixed number of requests, so an unlimited budget does not make any single
+  check run forever.
+- Negative values and values above 90 are rejected.
 
-Passive (discovery-only) scans never send active requests, so the cap does
+Passive (discovery-only) scans never send active requests, so this limit does
 not change their behaviour.
 
 ## Interactive menu
 
-The SCAN PROFILE menu has an **Unlimited (no page or request limit)** choice,
-offered for every scan type:
+The SCAN PROFILE menu has an **Unlimited (no page, request or active limit)**
+choice, offered for every scan type:
 
-- **Full Automatic and Vulnerability-Based:** no page limit, the maximum
-  active cap of 90, and a total request budget of 100,000. The engine and its
-  bounded lab proofs need a finite total to reserve their requests against, so
-  the menu passes this very large ceiling instead of `0`; with a true `0`,
-  active budgets above 20 are refused and the lab proofs are skipped. No lab
-  scan comes close to 100,000 requests, so in practice every page and test
-  runs.
+- **Full Automatic and Vulnerability-Based:** the user must first type
+  `UNLIMITED` to confirm they are authorized to run an unlimited active scan
+  of the target. Anything else returns to the profile menu. The scan then
+  runs with no page limit and no active-request limit (`-max-active-requests
+  0`). For the total, the menu passes a ceiling of 1,073,741,824 requests
+  rather than `0`, because the bounded lab proofs reserve their requests
+  against a finite total and are skipped with a true `0`. No scan comes close
+  to that ceiling.
 - **Passive (discovery-only):** no page limit and no request limit (`0` and
-  `0`). Passive scans send no active requests.
+  `0`), with no confirmation, because passive scans send no active requests.
 
-The launch screen shows `unlimited` for those limits.
+The launch screen shows `unlimited` for each removed limit.
 
-The custom scan profile follows the same rules:
-maximum pages and maximum requests accept `0` for unlimited, and maximum
-active requests stays between 1 and 90. Unlimited requests with more than 20
-active requests is passed to the engine as the 100,000 ceiling.
+The custom scan profile follows the same rules: maximum pages and maximum
+requests accept `0` for unlimited, and maximum active requests accepts 1 to 90
+or `0` for unlimited. A saved or custom profile with unlimited active requests
+asks for the same `UNLIMITED` confirmation before an active scan.
 
 ## Other commands
 
@@ -80,6 +84,9 @@ vulnora scan -u https://example.com -scope host -output scan.json
 # Crawl the whole site, but stop after 2000 requests
 vulnora scan -u https://example.com -max-pages 0 -max-requests 2000 -output scan.json
 
-# Authorized lab, higher active budget (cap still applies)
+# Authorized lab, highest numeric active budget
 vulnora scan -u http://127.0.0.1:8080/ -scope path -active -authorize-lab -max-pages 0 -max-requests 400 -max-active-requests 90 -output scan.json
+
+# Authorized lab, no active-request limit
+vulnora scan -u http://127.0.0.1:8080/ -scope path -active -authorize-lab -max-pages 0 -max-requests 100000 -max-active-requests 0 -output scan.json
 ```

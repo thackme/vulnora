@@ -27,22 +27,20 @@ type interactiveLimits struct { Pages int `json:"pages"`; Requests int `json:"re
 func interactiveDefault(auth int) interactiveLimits {
  switch auth { case 2: return interactiveLimits{60,240,80,15}; case 3: return interactiveLimits{100,240,80,45}; default: return interactiveLimits{60,240,90,10} }
 }
-// interactiveUnlimited removes the page and total-request limits (0 =
-// unlimited). The active-request ceiling remains a hard safety cap; with an
-// unlimited request total the scanner allows at most the default 20.
+// interactiveUnlimited removes the page, total-request and active-request
+// limits (0 = unlimited for each). Active modes ask for confirmation first.
 func interactiveUnlimited(auth int) interactiveLimits {
  l:=interactiveDefault(auth)
- l.Pages,l.Requests,l.Active=0,0,scanner.MaxActiveRequestsCap
+ l.Pages,l.Requests,l.Active=0,0,0
  return l
 }
 
 // interactiveUnlimitedRequestCeiling is the total request budget passed to the
-// engine when a menu profile asks for unlimited requests alongside an active
-// budget above 20. The engine and its bounded lab proofs need a finite total
-// to reserve their requests against; this value is far beyond any lab scan, so
-// in practice the crawl and every test run to completion. The active-request
-// cap (at most 90) still bounds intrusive traffic.
-const interactiveUnlimitedRequestCeiling = 100000
+// engine when a menu profile asks for unlimited requests in an active scan.
+// The engine's bounded lab proofs reserve their requests against a finite
+// total (with a true 0 they are skipped), so the menu passes a ceiling far
+// beyond anything a scan can reach instead.
+const interactiveUnlimitedRequestCeiling = scanner.UnlimitedActiveBudget
 func interactiveProfilesPath() (string,error) {
  dir,err:=os.UserConfigDir(); if err!=nil{return "",err}
  return filepath.Join(dir,"Vulnora","scan-profiles.json"),nil
@@ -65,45 +63,60 @@ func interactiveSaveProfile(name string, limits interactiveLimits) error {
 // the previous step, not the main menu.
 var errCLIBack = errors.New("back to previous step")
 
-func (m *cliMenu) interactiveProfile(auth int, _ bool) (interactiveLimits,error) {
- var choice int
- var err error
- limits:=interactiveDefault(auth)
+func (m *cliMenu) interactiveProfile(auth, mode int) (interactiveLimits,error) {
  for {
-  choice,err=m.menu("SCAN PROFILE",[]string{"Default","Custom","Saved profile","Unlimited (no page or request limit)"},false)
+  choice,err:=m.menu("SCAN PROFILE",[]string{"Default","Custom","Saved profile","Unlimited (no page, request or active limit)"},false)
   if err!=nil{return interactiveLimits{},err}
   if choice==0{return interactiveLimits{},errCLIBack}
-  if choice!=3{break}
-  profiles:=interactiveLoadProfiles(); names:=make([]string,0,len(profiles))
-  for n:=range profiles {names=append(names,n)};sort.Strings(names)
-  if len(names)==0{fmt.Fprintln(m.out,"No saved profiles yet. Create one with Custom.");continue}
-  n,e:=m.menu("SAVED PROFILES",names,false);if e!=nil{return interactiveLimits{},e}
-  if n==0{continue} // back to SCAN PROFILE
-  limits=profiles[names[n-1]]
-  break
- }
- if choice==3 {
-  // saved profile already selected above
- } else if choice==4 {
-  limits=interactiveUnlimited(auth)
-  fmt.Fprintln(m.out,"Unlimited profile: no page limit and no total request limit; the scan runs until the in-scope site is exhausted.")
-  fmt.Fprintf(m.out,"Active tests use the maximum safety cap of %d (Passive Scan sends none). Use only on targets you are authorized to test.\n",limits.Active)
- } else if choice==2 {
-  if limits.Pages,err=m.askNumber("Maximum pages (0 = unlimited)",limits.Pages,0,500);err!=nil{return limits,err}
-  if limits.Requests,err=m.askNumber("Maximum requests (0 = unlimited)",limits.Requests,0,5000);err!=nil{return limits,err}
-  if limits.Active,err=m.askNumber("Maximum active requests (hard cap 1-90)",limits.Active,1,90);err!=nil{return limits,err}
-  if limits.Timeout,err=m.askNumber("Timeout in seconds",limits.Timeout,1,180);err!=nil{return limits,err}
- }
- if err:=validateInteractiveLimits(limits);err!=nil{return limits,err}
- if choice==2 {
-  save,e:=m.ask("Save this profile? (yes/no)","no");if e!=nil{return limits,e}
-  if strings.EqualFold(save,"yes") {
-   name,e:=m.ask("Profile name","");if e!=nil{return limits,e}
-   if name==""||len(name)>64||strings.ContainsAny(name,"/\\\r\n"){return limits,errors.New("invalid profile name")}
-   if e=interactiveSaveProfile(name,limits);e!=nil{return limits,e}
+  limits:=interactiveDefault(auth)
+  switch choice {
+  case 3:
+   profiles:=interactiveLoadProfiles(); names:=make([]string,0,len(profiles))
+   for n:=range profiles {names=append(names,n)};sort.Strings(names)
+   if len(names)==0{fmt.Fprintln(m.out,"No saved profiles yet. Create one with Custom.");continue}
+   n,e:=m.menu("SAVED PROFILES",names,false);if e!=nil{return interactiveLimits{},e}
+   if n==0{continue} // back to SCAN PROFILE
+   limits=profiles[names[n-1]]
+  case 4:
+   limits=interactiveUnlimited(auth)
+  case 2:
+   if limits.Pages,err=m.askNumber("Maximum pages (0 = unlimited)",limits.Pages,0,500);err!=nil{return limits,err}
+   if limits.Requests,err=m.askNumber("Maximum requests (0 = unlimited)",limits.Requests,0,5000);err!=nil{return limits,err}
+   if limits.Active,err=m.askNumber("Maximum active requests (1-90, 0 = unlimited)",limits.Active,0,90);err!=nil{return limits,err}
+   if limits.Timeout,err=m.askNumber("Timeout in seconds",limits.Timeout,1,180);err!=nil{return limits,err}
   }
+  if err:=validateInteractiveLimits(limits);err!=nil{return limits,err}
+  // Removing the active-request ceiling needs a fresh, explicit statement of
+  // authority. Passive Scan sends no active requests, so it is not asked.
+  if limits.Active==0 && mode!=3 {
+   ok,e:=m.interactiveConfirmUnlimitedActive();if e!=nil{return limits,e}
+   if !ok{continue}
+  } else if choice==4 {
+   fmt.Fprintln(m.out,"Unlimited profile: no page or request limit; the scan runs until the in-scope site is exhausted. Passive Scan sends no active requests.")
+  }
+  if choice==2 {
+   save,e:=m.ask("Save this profile? (yes/no)","no");if e!=nil{return limits,e}
+   if strings.EqualFold(save,"yes") {
+    name,e:=m.ask("Profile name","");if e!=nil{return limits,e}
+    if name==""||len(name)>64||strings.ContainsAny(name,"/\\\r\n"){return limits,errors.New("invalid profile name")}
+    if e=interactiveSaveProfile(name,limits);e!=nil{return limits,e}
+   }
+  }
+  return limits,nil
  }
- return limits,nil
+}
+
+// interactiveConfirmUnlimitedActive asks the operator to confirm authority
+// before an active scan runs with no page, request or active-request limit.
+func (m *cliMenu) interactiveConfirmUnlimitedActive() (bool,error) {
+ fmt.Fprintln(m.out,"")
+ fmt.Fprintln(m.out,"[!] Unlimited removes the page, request and active-request limits.")
+ fmt.Fprintln(m.out,"    Active tests send controlled attack input with no overall ceiling (each check keeps its own small budget).")
+ fmt.Fprintln(m.out,"    Only continue on a system you own or are explicitly authorized to test without limits.")
+ v,err:=m.ask("Type UNLIMITED to confirm you are authorized to run an unlimited active scan of this target","")
+ if err!=nil{return false,err}
+ if v!="UNLIMITED"{fmt.Fprintln(m.out,"Unlimited not confirmed; choose another profile.");return false,nil}
+ return true,nil
 }
 func interactiveLoopback(target string) bool {
  u,err:=url.Parse(target);if err!=nil{return false}
@@ -215,11 +228,11 @@ func (m *cliMenu) interactiveOutput() (string,error) {
 }
 // validateInteractiveLimits mirrors the scan command's rules: pages and
 // requests accept 0 as an explicit unlimited opt-in, while the active
-// request ceiling stays a hard cap (1-90). Unlimited requests with more than
-// 20 active requests is translated to interactiveUnlimitedRequestCeiling.
+// request limit is 1-90 or 0 for unlimited (confirmed separately). Unlimited
+// requests in an active scan are translated to interactiveUnlimitedRequestCeiling.
 func validateInteractiveLimits(l interactiveLimits) error {
  if l.Pages<0||l.Requests<0||l.Timeout<1{return errors.New("invalid scan limits")}
- if l.Active<1||l.Active>90{return errors.New("invalid scan limits: active requests must be 1-90 (hard safety cap)")}
+ if l.Active<0||l.Active>90{return errors.New("invalid scan limits: active requests must be 0 (unlimited) or 1-90")}
  if l.Requests>0 && l.Active>l.Requests{return errors.New("invalid scan limits: active requests cannot exceed maximum requests")}
  return nil
 }
@@ -229,7 +242,7 @@ func validateInteractiveLimits(l interactiveLimits) error {
 // requests, so a higher budget (valid only for authorized -active scans) would
 // otherwise be rejected by the engine's request-budget validation.
 func passiveActiveBudget(mode, active int) int {
- if mode==3 && active>20 {return 20}
+ if mode==3 && (active==0||active>20) {return 20}
  return active
 }
 
@@ -238,7 +251,7 @@ func passiveActiveBudget(mode, active int) int {
 func interactiveBaseScanArgs(mode int, target string, limits interactiveLimits, output string) []string {
  activeBudget:=passiveActiveBudget(mode,limits.Active)
  requests:=limits.Requests
- if requests==0 && activeBudget>scanner.DefaultMaxActiveRequests {requests=interactiveUnlimitedRequestCeiling}
+ if requests==0 && (activeBudget==0||activeBudget>scanner.DefaultMaxActiveRequests) {requests=interactiveUnlimitedRequestCeiling}
  return []string{"scan","-u",target,"-scope","path","-max-pages",strconv.Itoa(limits.Pages),"-max-requests",strconv.Itoa(requests),"-max-active-requests",strconv.Itoa(activeBudget),"-timeout",strconv.Itoa(limits.Timeout)+"s","-output",output}
 }
 
@@ -299,7 +312,7 @@ func (m *cliMenu) interactiveScan(mode int) error {
    flags,env,err=m.interactiveCredentials(auth,target,u);if err!=nil{return err}
    step++
   case 2:
-   limits,err=m.interactiveProfile(auth,interactiveLoopback(target))
+   limits,err=m.interactiveProfile(auth,mode)
    if errors.Is(err,errCLIBack){step--;continue}
    if err!=nil{return err}
    step++
