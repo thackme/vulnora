@@ -624,7 +624,16 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		}
 	}
 	if credentialLogin {
-		if !cfg.Active || !cfg.AuthorizeLab || cfg.Scope != "path" || !genericCredentialOrigin(target) {
+		// A discovery-only (passive) scan performs no assessment, so it is not
+		// required to carry -active -authorize-lab, but it still logs in only to
+		// an approved path scan on HTTPS or private IPv4 HTTP. Assessment scans
+		// keep the full active-authorization requirement.
+		authorizedOrigin := cfg.Scope == "path" && genericCredentialOrigin(target)
+		if cfg.DiscoveryOnly {
+			if !authorizedOrigin {
+				return Report{}, errors.New("credential login requires approved path scan on HTTPS or private IPv4 HTTP")
+			}
+		} else if !cfg.Active || !cfg.AuthorizeLab || !authorizedOrigin {
 			return Report{}, errors.New("credential login requires approved path scan on HTTPS or private IPv4 HTTP")
 		}
 		if genericLogin && cfg.MutillidaeSecurityLevel != "" {
