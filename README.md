@@ -68,6 +68,10 @@ To refresh automatically, either add `-refresh-advisories` to `vulnora scan`, wh
 schtasks /Create /SC DAILY /ST 06:00 /TN "Vulnora advisory update" /TR "vulnora.exe advisory-update"
 ```
 
+## Critical PHP CVE detection
+
+Vulnora detects CVE-2024-4577 (PHP-CGI argument injection on Windows) and CVE-2017-9841 (PHPUnit `eval-stdin.php`) from version, host and path evidence. Both are reported as *potential*: live exploitation is not attempted or confirmed by the tool. Add `-component-manifests` to let the scan read the PHPUnit version from static Composer metadata. See [docs/CVE_DETECTION.md](docs/CVE_DETECTION.md).
+
 ## Testing without a bundled vulnerable lab
 
 The production repository and installers do not include the former standalone PHP training lab. Automated Go tests use narrowly scoped test fixtures under `internal/testfixtures/`. For separate authorized laboratory demonstrations, supply your own isolated environment; scan authorization and request-budget controls remain mandatory.

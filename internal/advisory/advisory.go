@@ -40,6 +40,10 @@ type Record struct {
 	Prerequisites     []string          `json:"prerequisites"`
 	References        []string          `json:"references"`
 	Remediation       string            `json:"remediation"`
+	// CWE and OWASP are optional advisory-declared weakness labels. They
+	// describe the published advisory, not additional proof about a target.
+	CWE   string `json:"cwe,omitempty"`
+	OWASP string `json:"owasp,omitempty"`
 }
 type Assessment struct {
 	CVSS                 *CVSSRating `json:"cvss,omitempty"`
@@ -57,10 +61,13 @@ type Assessment struct {
 	References           []string    `json:"references"`
 	Remediation          string      `json:"remediation"`
 	R2Signals            []string    `json:"r2_signals,omitempty"`
+	CWE                  string      `json:"cwe,omitempty"`
+	OWASP                string      `json:"owasp,omitempty"`
 }
 
 var versionRE = regexp.MustCompile(`^(?:PHP/|PHP\s+)?(\d+)\.(\d+)\.(\d+)$`)
 var cveRE = regexp.MustCompile(`^CVE-\d{4}-\d{4,}$`)
+var cweIDRE = regexp.MustCompile(`^CWE-\d{1,5}$`)
 
 func ParseVersion(raw string) ([3]int, error) {
 	m := versionRE.FindStringSubmatch(strings.TrimSpace(raw))
@@ -133,6 +140,9 @@ func Load(path string) (Database, error) {
 		if len(seen) != len(a.FixedVersions) {
 			return db, fmt.Errorf("inconsistent fixed branches for %s", a.ID)
 		}
+		if a.CWE != "" && !cweIDRE.MatchString(a.CWE) {
+			return db, fmt.Errorf("invalid CWE identifier for %s", a.ID)
+		}
 		for _, ref := range a.References {
 			if !strings.HasPrefix(ref, "https://") {
 				return db, fmt.Errorf("non-HTTPS advisory reference for %s", a.ID)
@@ -158,7 +168,7 @@ func Evaluate(db Database, version, source string) []Assessment {
 				cvss = &published
 			}
 		}
-		r := Assessment{CVSS: cvss, ID: a.ID, Title: a.Title, Category: a.Category, Severity: a.Severity, VersionSource: source, VersionStatus: "unknown", ExposureStatus: "not_assessed", Confidence: "low", References: append([]string(nil), a.References...), Remediation: a.Remediation}
+		r := Assessment{CVSS: cvss, ID: a.ID, Title: a.Title, Category: a.Category, Severity: a.Severity, VersionSource: source, VersionStatus: "unknown", ExposureStatus: "not_assessed", Confidence: "low", References: append([]string(nil), a.References...), Remediation: a.Remediation, CWE: a.CWE, OWASP: a.OWASP}
 		if err != nil {
 			r.Reason = "Exact PHP patch version not observed; applicability cannot be established"
 		} else {

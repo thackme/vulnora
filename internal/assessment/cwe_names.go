@@ -12,6 +12,8 @@ func cweName(id string) string {
 		return "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
 	case "CWE-89":
 		return "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+	case "CWE-94":
+		return "Improper Control of Generation of Code ('Code Injection')"
 	case "CWE-98":
 		return "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion')"
 	case "CWE-183":
@@ -54,6 +56,10 @@ func cweLabel(id string) string {
 
 // WorkflowDeclaredBasis marks CWE/OWASP values declared by a workflow author.
 const WorkflowDeclaredBasis = "workflow_declared_not_additional_proof"
+
+// AdvisoryDeclaredBasis marks CWE/OWASP values declared by a curated advisory
+// record. They describe the published CVE, not proof about the target.
+const AdvisoryDeclaredBasis = "advisory_declared_not_additional_proof"
 
 // CWEName exposes the audited CWE name table; unknown IDs return "".
 func CWEName(id string) string { return cweName(id) }

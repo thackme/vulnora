@@ -50,8 +50,8 @@ func TestCuratedDatabaseLoads(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(db.Advisories) != 3 {
-		t.Fatalf("expected 3 curated CVEs, got %d", len(db.Advisories))
+	if len(db.Advisories) != 4 {
+		t.Fatalf("expected 4 curated CVEs, got %d", len(db.Advisories))
 	}
 	for _, a := range Evaluate(db, "8.2.12", "HTTP header") {
 		if a.Category == "php_advisory_review" {

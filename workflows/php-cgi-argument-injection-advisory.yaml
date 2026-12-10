@@ -1,0 +1,15 @@
+# Read-only version applicability for CVE-2024-4577. Sends no requests and
+# does NOT attempt or confirm argument injection or code execution.
+id: php-cgi-argument-injection-advisory
+kind: observation
+name: PHP-CGI Windows argument injection upstream version exposure
+severity: info
+description: Report an observed PHP version within the upstream affected range for CVE-2024-4577 (before 8.1.29 / 8.2.20 / 8.3.8). Windows hosting, php-cgi CGI mode, the system code page and vendor backports are not confirmed by this step, and live exploitation is not attempted.
+remediation: Upgrade PHP to 8.1.29, 8.2.20, 8.3.8 or later, and do not expose php-cgi.exe directly through CGI.
+steps:
+  - use: advisory.upstream_affected
+    value: CVE-2024-4577
+    save_as: version_in_range
+result:
+  confirmed_when: version_in_range
+  status: observed

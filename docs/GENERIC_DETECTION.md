@@ -35,6 +35,8 @@ mentor area (R1–R9) detects generically, how, and how results are classified.
 | **R6** SQL injection | `php-error-disclosure` + SQL error differential | SQL error signatures and 5xx differentials on existing inputs | potential |
 | **R7** Path traversal | `path-traversal-indicator` | Filesystem errors (`No such file or directory`, `open_basedir`) tied to file functions; leaked passwd/ini signatures | potential (confirmed on leaked system file) |
 | **R8** Session / cookies | `session-cookie-flags` | Session-like `Set-Cookie` missing HttpOnly / Secure / SameSite | confirmed (attribute observed) |
+| **R5** CVE-2024-4577 (PHP-CGI, Windows) | `php-cve-2024-4577-detection` | Affected PHP version + Windows host signal (+ CGI SAPI if disclosed). Detection only, see [CVE_DETECTION.md](CVE_DETECTION.md) | potential |
+| **R5** CVE-2017-9841 (PHPUnit) | `php-cve-2017-9841-detection` | Reachable eval-stdin.php path, or affected PHPUnit in web-reachable Composer metadata (`-component-manifests`). Detection only | potential |
 | **R9** Configuration exposure | header & phpinfo checks + example workflows | Missing security headers, phpinfo, display_errors, exposed composer files | potential/observed |
 
 ## What stays lab-demonstrated

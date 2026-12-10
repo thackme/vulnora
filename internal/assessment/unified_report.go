@@ -196,6 +196,8 @@ type sourceReport struct {
 		Conditions     []string    `json:"conditions_unverified"`
 		References     []string    `json:"references"`
 		R2Signals      []string    `json:"r2_signals"`
+		CWE            string      `json:"cwe"`
+		OWASP          string      `json:"owasp"`
 	} `json:"advisory_assessments"`
 	DeploymentAssessments []struct {
 		ID                   string `json:"id"`
@@ -495,6 +497,8 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 			category := "PHP advisory " + item.ID
 			if item.Category == "php_runtime_memory_state" {
 				category = "PHP runtime advisory " + item.ID
+			} else if item.Category == "php_cgi_argument_injection" {
+				category = "PHP-CGI advisory " + item.ID
 			} else if len(item.R2Signals) > 0 {
 				category = "PHP runtime advisory " + item.ID + " (R2 signals: " + strings.Join(item.R2Signals, ", ") + ")"
 			}
@@ -508,7 +512,13 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 			if len(item.References) > 0 {
 				e.Evidence += "; source references: " + strings.Join(item.References, "; ")
 			}
-			if (item.Category == "php_runtime_memory_state" || len(item.R2Signals) > 0) && item.ExposureStatus == "potential" && item.VersionStatus == "upstream_affected_range" {
+			if item.CWE != "" && item.OWASP != "" {
+				e.CWE, e.OWASP, e.MappingBasis = item.CWE, item.OWASP, AdvisoryDeclaredBasis
+			}
+			if item.Category == "php_cgi_argument_injection" {
+				e.Limitations += " Detected by version only; Windows hosting, php-cgi CGI mode and the system code page are not confirmed, and live exploitation is not attempted by Vulnora."
+			}
+			if (item.Category == "php_runtime_memory_state" || item.Category == "php_cgi_argument_injection" || len(item.R2Signals) > 0) && item.ExposureStatus == "potential" && item.VersionStatus == "upstream_affected_range" {
 				e.Classification = "potential"
 				e.CVSS = validatedCVSS(item.CVSS, true)
 				e.Severity = item.Severity

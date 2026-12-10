@@ -62,8 +62,8 @@ func TestV092AdvisoryWorkflowOfflineExecution(t *testing.T) {
 					t.Fatalf("status=%s", a.VersionStatus)
 				}
 			}
-			if curated != 3 {
-				t.Fatalf("expected 3 curated records, got %d", curated)
+			if curated != 4 {
+				t.Fatalf("expected 4 curated records, got %d", curated)
 			}
 			for _, ob := range report.Observations {
 				if ob.Status != "observed" || ob.Kind != "observation" {
