@@ -40,7 +40,7 @@ func workflowCatalogCategory(d workflow.Definition) string {
     case strings.HasPrefix(id,"r1-"),strings.HasPrefix(id,"fi-"),
         strings.Contains(words,"file inclusion"),strings.Contains(words,"file_inclusion"):
         return "R1"
-    case strings.HasPrefix(id,"r2-"),strings.Contains(words,"php2shell"),
+    case strings.HasPrefix(id,"r2-"),strings.Contains(words,"php-cgi"),strings.Contains(words,"phpunit"),strings.Contains(words,"php2shell"),
         strings.Contains(words,"session-shutdown"),strings.Contains(words,"memory-advisory"):
         return "R2"
     case strings.HasPrefix(id,"r3-"),strings.Contains(words,"upload"):
