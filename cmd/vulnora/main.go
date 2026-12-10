@@ -1259,6 +1259,7 @@ func main() {
 		workflows := fs.String("workflows", installedAsset("workflows"), "YAML/JSON workflow directory")
 		maxPages := fs.Int("max-pages", scanner.DefaultMaxPages, "maximum pages to crawl, not an HTTP request ceiling (0 = unlimited, explicit opt-in)")
 		maxRequests := fs.Int("max-requests", 0, "hard ceiling for all HTTP requests including redirects (0 = unlimited)")
+		composerLock := fs.String("composer-lock", "", "optional local Composer lockfile supplied for inventory review")
 		advisories := fs.String("advisories", advisoryReadPath(), "local PHP advisory JSON for automatic offline version applicability correlation")
 		deploymentBuild := fs.String("deployment-build", "", "P139 build provenance JSON")
 		deploymentRuntime := fs.String("deployment-runtime", "", "P140 runtime provenance JSON")
@@ -1382,7 +1383,7 @@ func main() {
 		// its path; source-attested loopback diagnostics may use an optional
 		// environment-configured lab location or available source fixtures.
 		localLabDir := os.Getenv("VULNORA_LAB_DIR")
-		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: localLabDir, RequireWorkflows: workflowsExplicit || len(ids) > 0, MaxPages: pageLimit, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, UnlimitedActive: unlimitedActive, AdvisoriesFile: *advisories, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker, DiscoveryOnly: *discoveryOnly}
+		cfg := scanner.Config{R6LegacyProof: *r6SQLLab, R3ControlFile: *r3ControlFile, R4ControlFile: *r4ControlFile, R2ProgressURL: *r2ProgressURL, CGIURL: *cgiURL, WorkflowIDs: ids, Target: *target, RulesDir: *dir, WorkflowsDir: *workflows, LabDir: localLabDir, RequireWorkflows: workflowsExplicit || len(ids) > 0, MaxPages: pageLimit, MaxRequests: *maxRequests, MaxActiveRequests: *maxActive, UnlimitedActive: unlimitedActive, AdvisoriesFile: *advisories, ComposerLockFile: *composerLock, SQLFormValuesFile: *sqlFormValues, Timeout: *timeout, Scope: *scope, Cookie: *cookie, SessionCookieEnv: *sessionCookieEnv, MutillidaeUserEnv: *mutUserEnv, MutillidaePasswordEnv: *mutPasswordEnv, MutillidaeSecurityLevel: *mutSecurity, SessionVerifyURL: *sessionVerifyURL, SessionVerifyMarker: *sessionVerifyMarker, AuthContextsFile: *authContexts, Active: *active, AuthorizeLab: *authorizeLab, DisableAutoProbes: !*autoProbes, FICanary: *fiCanary, FIMarker: *fiMarker, DiscoveryOnly: *discoveryOnly}
 		provided := 0
 
 		for _, value := range []string{
@@ -1670,6 +1671,9 @@ func main() {
 		}
 		for _, t := range report.Technologies {
 			fmt.Printf("Technology: %s (%s; %s)\n", t.Name, t.Confidence, t.Evidence)
+		}
+		for _, row := range report.ComponentReviews {
+			fmt.Printf("Component inventory %s %s: %s | %s | exploitability not established\n", row.Component, row.Version, row.CVE, row.VersionStatus)
 		}
 		potentialAdvisories := 0
 		for _, a := range report.AdvisoryAssessments {
