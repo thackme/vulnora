@@ -65,6 +65,11 @@ func TestDefaultRegistryOperations(t *testing.T) {
 		"verify.browser_xss_execution",
 		"verify.canary",
 		"verify.cgi_prerequisite",
+
+		// New operations
+		"verify.cve_2017_9841_marker",
+		"verify.cve_2024_4577_marker",
+
 		"verify.r2_session_progress",
 		"verify.chain_dependency",
 		"verify.command_injection_lab",
@@ -87,10 +92,13 @@ func TestDefaultRegistryOperations(t *testing.T) {
 		"verify.upload_retrieval",
 		"verify.r3_application_upload",
 	}
+
 	registry := DefaultRegistry()
+
 	if len(registry) != len(expected) {
 		t.Fatalf("expected %d operations, got %d", len(expected), len(registry))
 	}
+
 	for _, name := range expected {
 		if registry[name] == nil {
 			t.Errorf("missing operation %q", name)
