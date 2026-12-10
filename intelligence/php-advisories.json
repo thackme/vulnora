@@ -125,6 +125,12 @@
       "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N",
       "score": 5.8,
       "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-93682"
+    },
+    "CVE-2024-4577": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "score": 9.8,
+      "source": "https://nvd.nist.gov/vuln/detail/CVE-2024-4577"
     }
   },
   "last_successful_refresh": "2026-12-08T15:31:27Z",
@@ -1008,6 +1014,34 @@
         "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7"
       ],
       "remediation": "Upgrade to PHP 8.3.37, 8.4.28, 8.5.13 or a vendor-confirmed fixed backport as appropriate. For an isolated unpatched PHP-FPM deployment, single-request workers can prevent this demonstrated cross-request sequence; this is not a substitute for a patched runtime."
+    },
+    {
+      "id": "CVE-2024-4577",
+      "title": "PHP CGI argument injection on Windows",
+      "category": "php_cgi_argument_injection",
+      "severity": "critical",
+      "summary": "Windows PHP CGI deployments may be affected by argument injection due to character conversion behavior.",
+      "fixed_versions": {
+        "8.1": "8.1.29",
+        "8.2": "8.2.20",
+        "8.3": "8.3.8"
+      },
+      "supported_branches": [
+        "8.1",
+        "8.2",
+        "8.3"
+      ],
+      "prerequisites": [
+        "Windows deployment",
+        "Affected PHP CGI configuration",
+        "Affected Windows character conversion behavior",
+        "Reachable vulnerable CGI code path"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-4577",
+        "https://www.php.net/ChangeLog-8.php"
+      ],
+      "remediation": "Upgrade to a currently supported patched PHP release; review CGI exposure and web server configuration."
     }
   ]
 }
