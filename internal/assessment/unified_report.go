@@ -510,7 +510,7 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 			remediation := "Upgrade PHPUnit to a supported release and exclude development dependencies from production web roots."
 			detail := fmt.Sprintf("Component %s; declared version %q; inventory section %q; version status %q", item.Component, item.Version, item.InventorySection, item.VersionStatus)
 			r.AdvisoryReview = append(r.AdvisoryReview, advisoryReview(fn, s.Target, item.CVE, item.VersionStatus, exposure, "critical", "low", detail, remediation, []string{limitation}, []string{"https://nvd.nist.gov/vuln/detail/CVE-2017-9841"}))
-			e := EvidenceEntry{Category: "Composer inventory advisory " + item.CVE, Endpoint: s.Target, Classification: "advisory_review", EvidenceOrigin: "operator_supplied_local_inventory", SourceFile: fn, SourceFiles: []string{fn}, EvidenceCount: 1, Evidence: detail, Exploitability: "not_established", Limitations: limitation, Remediation: remediation, Authentication: auth}
+			e := EvidenceEntry{CWE: "CWE-94", CWEName: "Improper Control of Generation of Code", OWASP: "A05:2025", MappingBasis: "advisory weakness classification", Category: "Composer inventory advisory " + item.CVE, Endpoint: s.Target, Classification: "advisory_review", EvidenceOrigin: "operator_supplied_local_inventory", SourceFile: fn, SourceFiles: []string{fn}, EvidenceCount: 1, Evidence: detail, Exploitability: "not_established", Limitations: limitation, Remediation: remediation, Authentication: auth}
 			if exposure == "potential" {
 				e.Classification = "potential"
 				e.Severity = "critical"
@@ -532,6 +532,12 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 				category = "PHP runtime advisory " + item.ID + " (R2 signals: " + strings.Join(item.R2Signals, ", ") + ")"
 			}
 			e := EvidenceEntry{Category: category, Endpoint: s.Target, Classification: "advisory_review", EvidenceOrigin: origin, SourceFile: fn, SourceFiles: []string{fn}, EvidenceCount: 1, Evidence: item.VersionStatus + " / " + item.ExposureStatus + ": " + item.Reason, Exploitability: "not_established", Limitations: "Version applicability only; vendor backports and vulnerable runtime prerequisites remain unverified.", Remediation: item.Remediation, Authentication: auth, SecurityLevel: s.SecurityLevel}
+			if item.ID == "CVE-2024-4577" {
+				e.CWE = "CWE-78"
+				e.CWEName = "Improper Neutralization of Special Elements used in an OS Command"
+				e.OWASP = "A05:2025"
+				e.MappingBasis = "advisory weakness classification"
+			}
 			if item.Confidence == "low" || item.Confidence == "medium" || item.Confidence == "high" {
 				e.Evidence += "; source confidence=" + item.Confidence
 			}
