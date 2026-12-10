@@ -3,6 +3,8 @@ package verification
 import "github.com/thackme/vulnora/internal/operations/contract"
 
 func Register(reg contract.Registry) {
+	reg["verify.cve_2024_4577_marker"] = CVE20244577Marker
+	reg["verify.cve_2017_9841_marker"] = CVE20179841Marker
 	reg["verify.r6_sqlite_lab"] = R6SQLiteLab
 	reg["verify.r8_lifecycle_fixture"] = R8LifecycleFixture
 	reg["verify.r8_authorization_fixture"] = R8AuthorizationFixture
