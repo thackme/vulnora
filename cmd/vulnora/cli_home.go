@@ -189,7 +189,7 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
                 fmt.Fprintf(m.out, "%s%d. %s\n", prefix, i+1, entry)
             }
 		}
-		fmt.Fprintln(m.out, "  0. Back / Exit")
+		fmt.Fprintln(m.out, "  0. Exit")
 		fmt.Fprintln(m.out, "Arrow keys + Enter, or number shortcut. Esc = back.")
 		}
 		var key string
@@ -211,8 +211,13 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 		case "enter", "":
             if m.keys { fmt.Fprintln(m.out) }
 			return selected + 1, nil
-		case "esc", "\x1b", "0", "q":
+		case "esc", "\x1b":
+			// Esc goes back one level. Callers treat a 0 return as "back";
+			// at the main menu there is nothing above, so it exits there.
 			return 0, nil
+		case "0", "q":
+			// 0 (or q) always quits Vulnora, from any menu depth.
+			return 0, errCLIExit
 		default:
 			if n, e := strconv.Atoi(key); e == nil && n >= 1 && n <= len(entries) {
                 if m.keys { fmt.Fprintln(m.out) }

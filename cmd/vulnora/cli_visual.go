@@ -292,7 +292,7 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
             if i<len(entries) {
                 item=fmt.Sprintf("  %02d  %s",i+1,entries[i])
                 if i==selected {item=fmt.Sprintf("> %02d  %s",i+1,entries[i])}
-            } else if i==len(entries) {item="  00  Exit"}
+            } else if i==len(entries) {item="   0  Exit"}
             note:=""
             if i<len(detailLines) {note=detailLines[i]}
             menuText:=cliThemeClip(item,left)
@@ -309,7 +309,7 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
             if selected==i {fmt.Fprintln(out,cyan(cliThemeClip(item,width)))}
             if selected!=i {fmt.Fprintln(out,cliThemeClip(item,width))}
         }
-        fmt.Fprintln(out,"  00  Back")
+        fmt.Fprintln(out,"   0  Exit")
     }
     fmt.Fprintln(out)
     fmt.Fprintln(out,dim(rule))

@@ -188,15 +188,15 @@ func TestScanWizardEscGoesToPreviousStep(t *testing.T) {
 		"http://127.0.0.1:8080/", // target
 		"yes",                    // loopback authorization
 		"1",                      // AUTHENTICATION: none
-		"0",                      // SCAN PROFILE: back -> AUTHENTICATION
+		"esc",                    // SCAN PROFILE: Esc back -> AUTHENTICATION
 		"1",                      // AUTHENTICATION: none
 		"3",                      // SCAN PROFILE: saved (none) -> stays on SCAN PROFILE
 		"1",                      // SCAN PROFILE: default
-		"0",                      // REPORT DESTINATION: back -> SCAN PROFILE
-		"0",                      // SCAN PROFILE: back -> AUTHENTICATION
-		"0",                      // AUTHENTICATION: back -> target prompt
+		"esc",                    // REPORT DESTINATION: Esc back -> SCAN PROFILE
+		"esc",                    // SCAN PROFILE: Esc back -> AUTHENTICATION
+		"esc",                    // AUTHENTICATION: Esc back -> target prompt
 		"",                       // blank target ends the wizard
-		"0",                      // main: exit
+		"0",                      // main: 0 exits Vulnora
 	}, "\n") + "\n"
 	got, out := scriptedV1(t, script)
 	if len(got) != 0 {
