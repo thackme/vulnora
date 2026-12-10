@@ -1,10 +1,13 @@
 package assessment
 
-import "strings"
+import (
+	"sort"
+	"strings"
+)
 
 // reportPresentationRows partitions visible report entries without changing the
 // source classifications or values in UnifiedReport/Matrix.
-// Only unverified potential PHP runtime CVE range matches are separated.
+// Runtime and component applicability records are presented separately.
 func reportPresentationRows(rows []MatrixRow) (findings, advisories, nonfindings []MatrixRow, applicationPotential int) {
 	for _, row := range rows {
 		switch {
@@ -19,6 +22,10 @@ func reportPresentationRows(rows []MatrixRow) (findings, advisories, nonfindings
 			nonfindings = append(nonfindings, row)
 		}
 	}
+	// Keep related advisory records adjacent without changing their source references.
+	sort.SliceStable(advisories, func(i, j int) bool {
+		return advisories[i].Category < advisories[j].Category
+	})
 	return
 }
 
@@ -74,4 +81,11 @@ func conciseFindingImpact(f MatrixRow) string {
 // Component metadata is advisory evidence, not a demonstrated application finding.
 func isComponentInventoryAdvisory(row MatrixRow) bool {
 	return (row.Group == "potential" || row.Group == "observation") && row.VerifiedEffect == "" && strings.EqualFold(strings.TrimSpace(row.Category), "Composer inventory advisory CVE-2017-9841") && (row.Parameter == "composer_lock" || row.Parameter == "composer_installed")
+}
+
+func advisoryPresentationCounts(rows []MatrixRow) (potential, observations int) {
+	for _, row := range rows {
+		if row.Group == "potential" { potential++ } else if row.Group == "observation" { observations++ }
+	}
+	return
 }
