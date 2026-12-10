@@ -14,8 +14,8 @@ func TestUpstreamSourceBoundaries(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(reviews) != 3 {
-		t.Fatalf("expected 3 reviewed CVEs, got %d", len(reviews))
+	if len(reviews) != 4 {
+		t.Fatalf("expected 4 reviewed CVEs, got %d", len(reviews))
 	}
 	for _, r := range reviews {
 		if len(r.Sources) < 2 || r.VendorBackports != "unverified" || r.CVEExploitability != "not_established" || r.RuntimeExposure != "not_established" {
