@@ -52,6 +52,21 @@ vulnora workflow-validate my-check.yaml # check a new workflow offline
 
 See [docs/WRITING_WORKFLOWS.md](docs/WRITING_WORKFLOWS.md), [docs/ADDING_OPERATORS.md](docs/ADDING_OPERATORS.md) and `examples/workflows/`.
 
+## Reviewing Composer dependency inventory
+
+For an authorized deployment, review a locally supplied Composer lockfile:
+
+```bash
+vulnora composer-review -lock composer.lock -output composer-review.json
+```
+
+This offline command currently evaluates PHPUnit against CVE-2017-9841 and
+distinguishes production and development dependency declarations. The
+published CVSS is advisory metadata, not a target-specific score. Lockfile
+entries do not establish installation, web exposure or exploitability. An
+empty result means no matching PHPUnit entry was identified in the supplied
+inventory, not that the deployment is secure.
+
 ## Keeping PHP advisory intelligence current
 
 `vulnora advisory-update` pulls PHP CVEs modified in the last 90 days from the NVD API (`cpe:2.3:a:php:php`), including each CVE's affected PHP version ranges. Scans then match the detected PHP version against those ranges as well as the curated advisories. A match is reported as *potential*: vendor backports and runtime prerequisites remain unverified. The command contacts NVD only, never a scan target, and it caches results for 24 hours unless `-force` is given.
