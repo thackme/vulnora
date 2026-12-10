@@ -8,7 +8,7 @@ import "strings"
 func reportPresentationRows(rows []MatrixRow) (findings, advisories, nonfindings []MatrixRow, applicationPotential int) {
 	for _, row := range rows {
 		switch {
-		case isVersionRangeAdvisory(row):
+		case isVersionRangeAdvisory(row) || isComponentInventoryAdvisory(row):
 			advisories = append(advisories, row)
 		case row.Group == "confirmed" || row.Group == "potential":
 			findings = append(findings, row)
@@ -69,4 +69,9 @@ func conciseFindingImpact(f MatrixRow) string {
 		return basis
 	}
 	return "Deployment-specific impact has not been established from the available evidence."
+}
+
+// Component metadata is advisory evidence, not a demonstrated application finding.
+func isComponentInventoryAdvisory(row MatrixRow) bool {
+	return (row.Group == "potential" || row.Group == "observation") && row.VerifiedEffect == "" && strings.EqualFold(strings.TrimSpace(row.Category), "Composer inventory advisory CVE-2017-9841") && (row.Parameter == "composer_lock" || row.Parameter == "composer_installed")
 }
