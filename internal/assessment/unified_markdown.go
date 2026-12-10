@@ -86,7 +86,7 @@ func (r UnifiedReport) Markdown() string {
 	}
 
 	if len(advisories) > 0 {
-		b.WriteString("## PHP runtime advisory applicability — not a verified target vulnerability\n\n")
+		b.WriteString("## Runtime and component advisory applicability — not a verified target vulnerability\n\n")
 		b.WriteString("These source-potential entries reflect upstream version ranges, not proven vulnerable runtime conditions. Published severity and CVSS are advisory metadata. Confirm interpreter build, vendor backports, SAPI and prerequisites before assessing target risk.\n\n")
 		for i, m := range advisories {
 			fmt.Fprintf(&b, "### Advisory A-%02d — %s\n\n", i+1, cleanCell(m.Category))
@@ -96,7 +96,8 @@ func (r UnifiedReport) Markdown() string {
 			} else {
 				b.WriteString("**Published CVSS:** Not scored\n\n")
 			}
-			fmt.Fprintf(&b, "**Version-range evidence:** %s\n\n**Assessed target:** %s\n\n**Unverified prerequisites:** %s\n\n**Remediation guidance:** %s\n\n**Source reference:** %s (%s)\n\n", cleanCell(m.Evidence), cleanCell(m.Endpoint), cleanCell(m.Limitations), cleanCell(m.Remediation), cleanCell(m.Reference), cleanCell(m.Sources))
+			if m.CWE != "" { fmt.Fprintf(&b, "**CWE:** %s | **OWASP:** %s\n\n", cleanCell(cweLabel(m.CWE)), cleanCell(m.OWASP)) }
+			fmt.Fprintf(&b, "**Advisory evidence:** %s\n\n**Assessed target:** %s\n\n**Unverified prerequisites:** %s\n\n**Remediation guidance:** %s\n\n**Source reference:** %s (%s)\n\n", cleanCell(m.Evidence), cleanCell(m.Endpoint), cleanCell(m.Limitations), cleanCell(m.Remediation), cleanCell(m.Reference), cleanCell(m.Sources))
 		}
 	}
 
