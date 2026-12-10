@@ -1,6 +1,7 @@
 package advisory
 
 import (
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -12,6 +13,8 @@ import (
 // ComponentReview describes local dependency inventory evidence only.
 // A lockfile is not proof of installation, web reachability or execution.
 type ComponentReview struct {
+	InventorySHA256 string `json:"inventory_sha256,omitempty"`
+	InventoryKind string `json:"inventory_kind,omitempty"`
 	Component string `json:"component"`
 	CVE string `json:"cve"`
 	Version string `json:"version,omitempty"`
@@ -41,7 +44,7 @@ func ReviewComposerLock(path string) ([]ComponentReview, error) {
 	for _, group := range []struct{ name string; packages []pkg }{{"packages", inventory.Packages}, {"packages-dev", inventory.Dev}} {
 		for _, p := range group.packages {
 			if p.Name != "phpunit/phpunit" { continue }
-			row := ComponentReview{Component:p.Name, CVE:"CVE-2017-9841", Version:p.Version, InventorySection:group.name, VersionStatus:"unknown", Exploitability:"not_established", PublishedCVSS:CVSSRating{Version:"3.1",Vector:"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",Score:9.8,Source:"https://nvd.nist.gov/vuln/detail/CVE-2017-9841"}, Limitations:"Local lockfile metadata only; actual installed version, deployment exposure and execution are unverified.", Remediation:"Upgrade PHPUnit to a supported release and exclude development dependencies from production web roots."}
+			row := ComponentReview{InventorySHA256:fmt.Sprintf("%x", sha256.Sum256(b)), InventoryKind:"composer_lock", Component:p.Name, CVE:"CVE-2017-9841", Version:p.Version, InventorySection:group.name, VersionStatus:"unknown", Exploitability:"not_established", PublishedCVSS:CVSSRating{Version:"3.1",Vector:"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",Score:9.8,Source:"https://nvd.nist.gov/vuln/detail/CVE-2017-9841"}, Limitations:"Local lockfile metadata only; actual installed version, deployment exposure and execution are unverified.", Remediation:"Upgrade PHPUnit to a supported release and exclude development dependencies from production web roots."}
 			if composerExactVersion.MatchString(p.Version) {
 				v, e := ParseVersion(strings.TrimPrefix(p.Version,"v"))
 				if e == nil {
