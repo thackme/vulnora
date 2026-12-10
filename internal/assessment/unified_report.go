@@ -184,6 +184,8 @@ type sourceReport struct {
 		EvaluatedAt string `json:"evaluated_at"`
 	} `json:"advisory_catalog"`
 	ComponentReviews []struct {
+		InventorySHA256 string `json:"inventory_sha256"`
+		InventoryKind string `json:"inventory_kind"`
 		Component string `json:"component"`
 		CVE string `json:"cve"`
 		Version string `json:"version"`
@@ -509,6 +511,9 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 			limitation := "Operator-supplied Composer lockfile only; installation, target binding, web exposure and execution remain unverified."
 			remediation := "Upgrade PHPUnit to a supported release and exclude development dependencies from production web roots."
 			detail := fmt.Sprintf("Component %s; declared version %q; inventory section %q; version status %q", item.Component, item.Version, item.InventorySection, item.VersionStatus)
+			if item.InventoryKind == "composer_lock" && len(item.InventorySHA256) == 64 && strings.IndexFunc(item.InventorySHA256, func(r rune) bool { return !strings.ContainsRune("0123456789abcdef", r) }) == -1 {
+				detail += "; inventory SHA-256=" + item.InventorySHA256
+			}
 			r.AdvisoryReview = append(r.AdvisoryReview, advisoryReview(fn, s.Target, item.CVE, item.VersionStatus, exposure, "critical", "low", detail, remediation, []string{limitation}, []string{"https://nvd.nist.gov/vuln/detail/CVE-2017-9841"}))
 			e := EvidenceEntry{CWE: "CWE-94", CWEName: "Improper Control of Generation of Code", OWASP: "A05:2025", MappingBasis: "advisory weakness classification", Category: "Composer inventory advisory " + item.CVE, Endpoint: s.Target, Classification: "advisory_review", EvidenceOrigin: "operator_supplied_local_inventory", SourceFile: fn, SourceFiles: []string{fn}, EvidenceCount: 1, Evidence: detail, Exploitability: "not_established", Limitations: limitation, Remediation: remediation, Authentication: auth}
 			if exposure == "potential" {
