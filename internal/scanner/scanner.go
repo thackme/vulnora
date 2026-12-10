@@ -3117,7 +3117,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 					CVSSNotScoredReason: "Only a harmless echo primitive was exercised; broader code-execution impact not directly tested",
 					Description: def.Description, Remediation: def.Remediation, CWE: def.CWE,
 					OWASP: def.OWASP, Area: def.Area, References: strings.Split(def.References, ","),
-					MappingBasis: "declarative",
+					MappingBasis: declaredBasis(f),
 				})
 			}
 			continue
