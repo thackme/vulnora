@@ -179,6 +179,7 @@ func (m *cliMenu) browseSavedReports(root string) error {
     page:=0
     selected:=0
     query:=""
+    typed:=""   // accumulates digits of a multi-digit row number (TTY only)
     const pageSize=10
     for {
         all,err:=cliDiscoverReports(root)
@@ -203,6 +204,25 @@ func (m *cliMenu) browseSavedReports(root string) error {
         if m.keys {key,err=cliConsoleKey()}else{key,err=m.line("Choose: ")}
         if err!=nil{return err}
         key=strings.TrimSpace(key)
+        // TTY numeric selection: a digit only moves the highlight; the row opens
+        // on Enter. This way a two-digit row (e.g. 10) is not opened by its first
+        // digit. Scripted/non-TTY input still opens immediately on a whole number.
+        if m.keys && len(key)==1 && key[0]>='0' && key[0]<='9' {
+            if n,e:=strconv.Atoi(typed+key);e==nil&&n>=1&&n<=end-start {
+                typed+=key
+                selected=start+n-1
+                continue
+            }
+            if n,e:=strconv.Atoi(key);e==nil&&n>=1&&n<=end-start {
+                typed=key
+                selected=start+n-1
+                continue
+            }
+            if key=="0"&&typed=="" {return nil}
+            typed=""
+            continue
+        }
+        typed=""
         switch strings.ToLower(key) {
         case "esc","0","q":return nil
         case "up","k":
