@@ -123,7 +123,7 @@ func main() {
 					cliHelp(os.Stdout)
 				}
 				return nil
-			case "scan", "list", "plan", "evidence-report", "advisory-check", "advisory-update", "workflow-validate", "operators", "dvwa-r8-authz", "dvwa-command-post", "dvwa-xss-reflect", "dvwa-sql-confirm", "dvwa-sql-compare", "auth-workflow", "auth-discover", "auth-sql-check", "readiness", "preflight", "assessment-plan", "binding-map", "assessment-reconcile", "input-inventory", "input-plan", "request-templates", "request-prepare", "request-compose", "request-workflow", "request-header-templates", "request-operation", "request-get-compare", "request-runtime-check":
+			case "composer-review", "scan", "list", "plan", "evidence-report", "advisory-check", "advisory-update", "workflow-validate", "operators", "dvwa-r8-authz", "dvwa-command-post", "dvwa-xss-reflect", "dvwa-sql-confirm", "dvwa-sql-compare", "auth-workflow", "auth-discover", "auth-sql-check", "readiness", "preflight", "assessment-plan", "binding-map", "assessment-reconcile", "input-inventory", "input-plan", "request-templates", "request-prepare", "request-compose", "request-workflow", "request-header-templates", "request-operation", "request-get-compare", "request-runtime-check":
 				executable, err := os.Executable()
 				if err != nil {
 					return err
@@ -263,6 +263,27 @@ func main() {
 			}
 		}
 		fmt.Printf("Offline evidence summary: %d sources | confirmed=%d potential=%d negative=%d manual=%d | %s (no HTTP requests)\n", len(result.Sources), len(result.Confirmed), len(result.Potential), len(result.NegativeControls), len(result.ManualEvidence), *output)
+	case "composer-review":
+		fs := flag.NewFlagSet("composer-review", flag.ExitOnError)
+		lock := fs.String("lock", "", "local Composer lockfile from an authorized deployment")
+		output := fs.String("output", "", "optional JSON output")
+		fs.Parse(os.Args[2:])
+		if strings.TrimSpace(*lock) == "" {
+			fail(fmt.Errorf("composer-review requires -lock"))
+		}
+		rows, err := advisory.ReviewComposerLock(*lock)
+		if err != nil {
+			fail(err)
+		}
+		fmt.Printf("Offline Composer inventory review: %d matching entries; installed deployment and exploitability not established\n", len(rows))
+		for _, row := range rows {
+			fmt.Printf("%s %s %s: %s; exploitability=%s\n", row.Component, row.Version, row.CVE, row.VersionStatus, row.Exploitability)
+		}
+		if *output != "" {
+			if err := writeJSON(*output, rows); err != nil {
+				fail(err)
+			}
+		}
 	case "advisory-check":
 		fs := flag.NewFlagSet("advisory-check", flag.ExitOnError)
 		dbPath := fs.String("advisories", installedAsset(filepath.FromSlash("intelligence/php-advisories.json")), "local curated advisory database (no network)")
