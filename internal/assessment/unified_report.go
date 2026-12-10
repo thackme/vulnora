@@ -514,7 +514,9 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 				limitation = "Operator-supplied installation metadata only; package files, target binding, web exposure and execution remain unverified."
 			}
 			remediation := "Upgrade PHPUnit to a supported release and exclude development dependencies from production web roots."
-			detail := fmt.Sprintf("Component %s; declared version %q; inventory section %q; version status %q", item.Component, item.Version, item.InventorySection, item.VersionStatus)
+			versionLabel := "declared version"
+			if item.InventoryKind == "composer_installed" { versionLabel = "installed metadata version" }
+			detail := fmt.Sprintf("Component %s; %s %q; inventory section %q; version status %q", item.Component, versionLabel, item.Version, item.InventorySection, item.VersionStatus)
 			switch item.Correlation {
 			case "single_inventory", "missing_counterpart", "unknown_version", "matching_versions", "version_conflict":
 				detail += "; inventory correlation=" + item.Correlation
