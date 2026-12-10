@@ -342,6 +342,7 @@ type Config struct {
 	MaxRequests             int    // hard HTTP request ceiling; zero disables
 	UnlimitedActive         bool   // operator-confirmed: no active-request ceiling (requires Active, AuthorizeLab, path scope)
 	MaxActiveRequests       int    // hard shared active-request ceiling (default 20, max 90 on explicitly authorized private IPv4 HTTP labs)
+	ComposerInstalledFile string // optional local installed metadata
 	ComposerLockFile string // optional operator-supplied local inventory
 	AdvisoriesFile          string // opt-in local advisory JSON; offline correlation after crawl
 	DeploymentIdentity      *advisory.DeploymentIdentity
@@ -420,6 +421,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		cfg.WorkflowsDir = ""
 		cfg.RequireWorkflows = false
 		cfg.ComposerLockFile = ""
+		cfg.ComposerInstalledFile = ""
 		cfg.AdvisoriesFile = ""
 		cfg.DeploymentIdentity = nil
 		cfg.FICanary = ""
@@ -475,6 +477,14 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			return Report{}, fmt.Errorf("Composer inventory: %w", inventoryErr)
 		}
 	}
+	if cfg.ComposerInstalledFile != "" {
+		items, err := advisory.ReviewComposerInstalled(cfg.ComposerInstalledFile)
+		if err != nil {
+			return Report{}, fmt.Errorf("Composer installed inventory: %w", err)
+		}
+		componentReviews = append(componentReviews, items...)
+	}
+	advisory.CorrelateComposerReviews(componentReviews, cfg.ComposerLockFile != "", cfg.ComposerInstalledFile != "")
 	var advisoryDB advisory.Database
 	if cfg.DeploymentIdentity != nil {
 		if cfg.AdvisoriesFile == "" {
