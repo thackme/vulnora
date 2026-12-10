@@ -257,6 +257,7 @@ type Report struct {
 	Forms                 []Form                          `json:"forms"`
 	Technologies          []Technology                    `json:"technologies"`
 	CookiesObserved       []CookieObservation             `json:"cookies_observed,omitempty"`
+	ComponentReviews []advisory.ComponentReview `json:"component_reviews,omitempty"`
 	AdvisoryAssessments   []advisory.Assessment           `json:"advisory_assessments,omitempty"`
 	DeploymentAssessments []advisory.DeploymentAssessment `json:"deployment_assessments,omitempty"`
 	AdvisoryCatalog       *advisory.CatalogSnapshot       `json:"advisory_catalog,omitempty"`
@@ -341,6 +342,7 @@ type Config struct {
 	MaxRequests             int    // hard HTTP request ceiling; zero disables
 	UnlimitedActive         bool   // operator-confirmed: no active-request ceiling (requires Active, AuthorizeLab, path scope)
 	MaxActiveRequests       int    // hard shared active-request ceiling (default 20, max 90 on explicitly authorized private IPv4 HTTP labs)
+	ComposerLockFile string // optional operator-supplied local inventory
 	AdvisoriesFile          string // opt-in local advisory JSON; offline correlation after crawl
 	DeploymentIdentity      *advisory.DeploymentIdentity
 	DeploymentTarget        string
@@ -417,6 +419,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		cfg.WorkflowIDs = nil
 		cfg.WorkflowsDir = ""
 		cfg.RequireWorkflows = false
+		cfg.ComposerLockFile = ""
 		cfg.AdvisoriesFile = ""
 		cfg.DeploymentIdentity = nil
 		cfg.FICanary = ""
@@ -463,6 +466,14 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 	sqlForms, formConfigErr := loadSQLFormValues(cfg.SQLFormValuesFile)
 	if formConfigErr != nil {
 		return Report{}, formConfigErr
+	}
+	var componentReviews []advisory.ComponentReview
+	if cfg.ComposerLockFile != "" {
+		var inventoryErr error
+		componentReviews, inventoryErr = advisory.ReviewComposerLock(cfg.ComposerLockFile)
+		if inventoryErr != nil {
+			return Report{}, fmt.Errorf("Composer inventory: %w", inventoryErr)
+		}
 	}
 	var advisoryDB advisory.Database
 	if cfg.DeploymentIdentity != nil {
@@ -705,6 +716,7 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		return Report{}, errors.New("cookie contains invalid newline")
 	}
 	report := Report{Target: target.String(), Timestamp: time.Now().UTC().Format(time.RFC3339), Status: "completed", Scope: cfg.Scope, AuthStatus: "not-configured", Checked: []string{}, RuleChecked: []string{}, Findings: []Finding{}, Forms: []Form{}, Endpoints: []Endpoint{}, Technologies: []Technology{}, DiscoveryOnly: cfg.DiscoveryOnly}
+	report.ComponentReviews = componentReviews
 	budgetExhausted := false
 	client := &http.Client{Timeout: cfg.Timeout, Transport: countingTransport{base: http.DefaultTransport, count: &report.Stats.RequestsTotal, max: cfg.MaxRequests, exhausted: &budgetExhausted}, CheckRedirect: func(req *http.Request, via []*http.Request) error {
 		if !inScope(req.URL) || stateChangingQuery(req.URL.String()) {
