@@ -320,7 +320,7 @@ func (r UnifiedReport) Matrix() []MatrixRow {
 				riskBasis = "Only the bounded behavior described by the evidence was verified. Business impact, additional prerequisites and unrestricted exploitation require separate validation."
 			}
 			priority := calculatePriorityScore(g.label, severity, verifiedEffect)
-			out = append(out, MatrixRow{CVSS: e.CVSS, CVSSNotScoredReason: e.CVSSNotScoredReason, PriorityScore: priority, VerifiedEffect: verifiedEffect, ExploitabilityAssessment: assessmentLabel, Reference: g.label + ":" + strconv.Itoa(len(out)+1), Group: g.label, Category: e.Category, Endpoint: e.Endpoint, Parameter: e.Parameter, Classification: e.Classification, Severity: severity, RiskReview: risk, RiskLevel: level, RiskBasis: riskBasis, ImpactScope: impact, Confidence: g.confidence, CWE: cwe, CWEName: cweName(cwe), OWASP: ow, MappingBasis: basis, TaxonomyNotAssignedReason: AssessFindingTaxonomy(e.VulnerabilityID, e.Category, e.Classification, e.Endpoint, e.Parameter, e.Evidence).NotAssignedReason, Exploitability: effect, ExploitabilityStatus: status, SourceExploitability: e.Exploitability, ConfidenceBasis: confidenceBasis, Evidence: e.Evidence, Sources: sources, Remediation: e.Remediation, Limitations: e.Limitations})
+			out = append(out, MatrixRow{CVSS: e.CVSS, CVSSNotScoredReason: e.CVSSNotScoredReason, PriorityScore: priority, VerifiedEffect: verifiedEffect, ExploitabilityAssessment: assessmentLabel, Reference: g.label + ":" + strconv.Itoa(len(out)+1), Group: g.label, Category: e.Category, Endpoint: e.Endpoint, Parameter: e.Parameter, Classification: e.Classification, Severity: severity, RiskReview: risk, RiskLevel: level, RiskBasis: riskBasis, ImpactScope: impact, Confidence: g.confidence, CWE: cwe, CWEName: cweName(cwe), OWASP: ow, MappingBasis: basis, TaxonomyNotAssignedReason: matrixTaxonomyReason(e, cwe, ow), Exploitability: effect, ExploitabilityStatus: status, SourceExploitability: e.Exploitability, ConfidenceBasis: confidenceBasis, Evidence: e.Evidence, Sources: sources, Remediation: e.Remediation, Limitations: e.Limitations})
 		}
 	}
 	return out
@@ -405,4 +405,9 @@ func exploitabilityPresentation(status, boundedEffect string, source EvidenceEnt
 		return "Source-described effect"
 	}
 	return "Not established"
+}
+
+func matrixTaxonomyReason(e EvidenceEntry, cwe, owasp string) string {
+	if cwe != "" && owasp != "" { return "" }
+	return AssessFindingTaxonomy(e.VulnerabilityID, e.Category, e.Classification, e.Endpoint, e.Parameter, e.Evidence).NotAssignedReason
 }
