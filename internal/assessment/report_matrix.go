@@ -129,6 +129,13 @@ func taxonomy(e EvidenceEntry) (string, string) {
 		return "", misconfiguration
 	}
 	switch strings.ToLower(strings.TrimSpace(e.Category)) {
+	case "composer inventory advisory cve-2017-9841":
+		if e.EvidenceOrigin == "operator_supplied_local_inventory" {
+			return "CWE-94", injection
+		}
+		return "", ""
+	case "php advisory cve-2024-4577":
+		return "CWE-78", injection
 	case "exposed php configuration page":
 		if strings.EqualFold(e.Classification, "confirmed") {
 			return "CWE-200", misconfiguration
