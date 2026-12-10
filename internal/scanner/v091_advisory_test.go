@@ -40,8 +40,8 @@ func TestV091AdvisoryCorrelationUsesObservedVersionOnly(t *testing.T) {
 			t.Fatalf("unexpected %+v", a)
 		}
 	}
-	if curated != 3 {
-		t.Fatalf("expected 3 curated records, got %d", curated)
+	if curated != 4 {
+		t.Fatalf("expected 4 curated records, got %d", curated)
 	}
 	for _, f := range report.Findings {
 		if f.Status == "confirmed" {
