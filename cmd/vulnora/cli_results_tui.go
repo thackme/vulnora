@@ -62,12 +62,11 @@ func cliRenderResultWorkspace(out io.Writer, report cliScanSummary, choices []st
     for i,entry:=range choices {
         marker:="  "
         if i==selected {marker="> "}
-        item:=fmt.Sprintf("%s%02d  %s",marker,i+1,cliThemeClip(entry,width-6))
+        item:=fmt.Sprintf("%s%d  %s",marker,i+1,cliThemeClip(entry,width-6))
         if i==selected {fmt.Fprintln(out,accent(item))}else{fmt.Fprintln(out,item)}
     }
-    fmt.Fprintln(out,"  00  Back")
     fmt.Fprintln(out,dim(line))
-    fmt.Fprintln(out,dim("[Up/Down] Navigate  [Enter] Select  [Esc] Back"))
+    fmt.Fprintln(out,dim("[Up/Down] Navigate  [Enter] Select  [Esc] Back  [0] Exit"))
 }
 
 // cliRenderScanLaunch keeps the scanning phase visually consistent with the

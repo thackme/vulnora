@@ -73,15 +73,15 @@ func cliRenderReconResults(out io.Writer, report cliScanSummary, choices []strin
         }
     }
 
-    rows:=len(choices)+1
+    rows:=len(choices)
     if len(info)>rows{rows=len(info)}
     for i:=0;i<rows;i++ {
         a,b:="",""
         if i<len(info){a=info[i]}
         if i<len(choices){
             prefix:="  ";if i==selected{prefix="> "}
-            b=fmt.Sprintf("%s%02d %s",prefix,i+1,choices[i])
-        }else if i==len(choices){b="  00 Back"}
+            b=fmt.Sprintf("%s%d %s",prefix,i+1,choices[i])
+        }
         row:=cliThemeColumns(a,b,left,right)
         if i==selected {row=row[:left+3]+cyan(row[left+3:])}
         fmt.Fprintln(out,row)
@@ -140,7 +140,7 @@ func cliRenderWideResults(out io.Writer,report cliScanSummary,choices []string,s
         }
         if len(report.Findings)>limit{info=append(info,fmt.Sprintf("+%d additional findings",len(report.Findings)-limit))}
     }
-    rows:=len(choices)+1
+    rows:=len(choices)
     if len(info)>rows{rows=len(info)}
     for i:=0;i<rows;i++ {
         a,b:="",""
@@ -148,8 +148,8 @@ func cliRenderWideResults(out io.Writer,report cliScanSummary,choices []string,s
         if i<len(choices){
             prefix:="  "
             if i==selected{prefix="> "}
-            b=fmt.Sprintf("%s%02d %s",prefix,i+1,choices[i])
-        }else if i==len(choices){b="  00 Back"}
+            b=fmt.Sprintf("%s%d %s",prefix,i+1,choices[i])
+        }
         row:=cliThemeColumns(a,b,left,right)
         if i==selected {
             // Highlight only the menu column; never count ANSI bytes as cells.

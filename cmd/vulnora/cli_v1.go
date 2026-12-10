@@ -63,6 +63,11 @@ func interactiveSaveProfile(name string, limits interactiveLimits) error {
 // the previous step, not the main menu.
 var errCLIBack = errors.New("back to previous step")
 
+// errCLIExit unwinds every interactive menu and submenu so that pressing 0
+// (or q) quits Vulnora from any depth, distinct from Esc which goes back one
+// level.
+var errCLIExit = errors.New("exit vulnora")
+
 func (m *cliMenu) interactiveProfile(auth, mode int) (interactiveLimits,error) {
  for {
   choice,err:=m.menu("SCAN PROFILE",[]string{"Default","Custom","Saved profile","Unlimited (no page, request or active limit)"},false)
@@ -404,6 +409,7 @@ func vulnoraV1Home(in io.Reader,out io.Writer,interactive bool,dispatch func([]s
  if m.keys {cliAnimateWordmark(out)}
  for {
   n,err:=m.menu("VULNORA — MAIN MENU",[]string{"Full Automatic Scan","Vulnerability-Based Scan","Passive Scan","Reports","Workflow Library","Doctor / Update"},true)
+  if errors.Is(err,errCLIExit){return nil}
   if err==io.EOF||n==0{return nil};if err!=nil{return err}
   switch n{
   case 1,2,3:err=m.interactiveScan(n)
@@ -411,6 +417,7 @@ func vulnoraV1Home(in io.Reader,out io.Writer,interactive bool,dispatch func([]s
   case 5:err=m.workflows()
   case 6:err=m.management()
   }
+  if errors.Is(err,errCLIExit){return nil}
   if err==io.EOF{return nil}
   if errors.Is(err,errCLIReturnMainMenu){continue}
   if err!=nil{fmt.Fprintf(m.out,"Operation: %v\n",err)}
