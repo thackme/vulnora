@@ -508,7 +508,7 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 			if len(item.References) > 0 {
 				e.Evidence += "; source references: " + strings.Join(item.References, "; ")
 			}
-			if (item.Category == "php_runtime_memory_state" || len(item.R2Signals) > 0) && item.ExposureStatus == "potential" && item.VersionStatus == "upstream_affected_range" {
+			if (item.Category == "php_runtime_memory_state" || item.Category == "php_cgi_argument_injection" || len(item.R2Signals) > 0) && item.ExposureStatus == "potential" && item.VersionStatus == "upstream_affected_range" {
 				e.Classification = "potential"
 				e.CVSS = validatedCVSS(item.CVSS, true)
 				e.Severity = item.Severity
