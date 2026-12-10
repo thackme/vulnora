@@ -62,11 +62,14 @@ if report.Stats.RequestsTotal > cfg.MaxRequests {
 	t.Fatalf("request budget exceeded: %+v", report.Stats)
 }
 	cfg.MaxRequests = 1
-	_, err = Run(context.Background(), cfg)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if hits != 1 {
-		t.Fatalf("over-budget R2 POST: %d", hits)
-	}
+before := hits
+
+_, err = Run(context.Background(), cfg)
+if err != nil {
+	t.Fatal(err)
+}
+
+if hits != before {
+	t.Fatalf("over-budget R2 POST: before=%d after=%d", before, hits)
+}
 }
