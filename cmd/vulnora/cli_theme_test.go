@@ -59,7 +59,7 @@ func TestCLIHomeUsesPlainAlignedTerminalRows(t *testing.T) {
             t.Fatalf("terminal home line exceeds standard layout width: %q",line)
         }
     }
-    if !strings.Contains(text,"> 01  Full Automatic Scan") {t.Fatal("selected operation is not obvious")}
+    if !strings.Contains(text,"> 1  Full Automatic Scan") {t.Fatal("selected operation is not obvious")}
 }
 
 func TestCLIRotatingWordmarkPreservesSeparateLines(t *testing.T) {

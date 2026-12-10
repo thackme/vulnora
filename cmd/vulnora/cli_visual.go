@@ -285,14 +285,16 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
         fmt.Fprintln(out,dim(cliThemeColumns(strings.Repeat("-",left),strings.Repeat("-",right),left,right)))
         detail := cliThemeDescription(title,selected)
         detailLines := cliThemeWrap(detail,right)
-        total:=len(entries)+1
+        // Entries are single-digit (the menu is single-keypress); Back/Exit are
+        // shown only in the footer, not listed as options.
+        total:=len(entries)
         if len(detailLines)>total {total=len(detailLines)}
         for i:=0;i<total;i++ {
             item:=""
             if i<len(entries) {
-                item=fmt.Sprintf("  %02d  %s",i+1,entries[i])
-                if i==selected {item=fmt.Sprintf("> %02d  %s",i+1,entries[i])}
-            } else if i==len(entries) {item="   0  Exit"}
+                item=fmt.Sprintf("  %d  %s",i+1,entries[i])
+                if i==selected {item=fmt.Sprintf("> %d  %s",i+1,entries[i])}
+            }
             note:=""
             if i<len(detailLines) {note=detailLines[i]}
             menuText:=cliThemeClip(item,left)
@@ -304,12 +306,11 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
     } else {
         fmt.Fprintln(out,dim("NAVIGATION"))
         for i,entry:=range entries {
-            item:=fmt.Sprintf("  %02d  %s",i+1,entry)
-            if selected==i {item=fmt.Sprintf("> %02d  %s",i+1,entry)}
+            item:=fmt.Sprintf("  %d  %s",i+1,entry)
+            if selected==i {item=fmt.Sprintf("> %d  %s",i+1,entry)}
             if selected==i {fmt.Fprintln(out,cyan(cliThemeClip(item,width)))}
             if selected!=i {fmt.Fprintln(out,cliThemeClip(item,width))}
         }
-        fmt.Fprintln(out,"   0  Exit")
     }
     fmt.Fprintln(out)
     fmt.Fprintln(out,dim(rule))
