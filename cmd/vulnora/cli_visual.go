@@ -9,12 +9,12 @@ import (
     "time"
 )
 
-const cliLogo = `  ██╗   ██╗██╗   ██╗██╗     ███╗   ██╗ ██████╗ ██████╗  █████╗
-  ██║   ██║██║   ██║██║     ████╗  ██║██╔═══██╗██╔══██╗██╔══██╗
-  ██║   ██║██║   ██║██║     ██╔██╗ ██║██║   ██║██████╔╝███████║
-  ╚██╗ ██╔╝██║   ██║██║     ██║╚██╗██║██║   ██║██╔══██╗██╔══██║
-   ╚████╔╝ ╚██████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║██║  ██║
-    ╚═══╝   ╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝`
+const cliLogo = `██╗   ██╗██╗   ██╗██╗     ███╗   ██╗ ██████╗ ██████╗  █████╗
+██║   ██║██║   ██║██║     ████╗  ██║██╔═══██╗██╔══██╗██╔══██╗
+██║   ██║██║   ██║██║     ██╔██╗ ██║██║   ██║██████╔╝███████║
+╚██╗ ██╔╝██║   ██║██║     ██║╚██╗██║██║   ██║██╔══██╗██╔══██║
+ ╚████╔╝ ╚██████╔╝███████╗██║ ╚████║╚██████╔╝██║  ██║██║  ██║
+  ╚═══╝   ╚═════╝ ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝`
 
 // cliWordmarkGradient is the bright electric-cyan vertical gradient the static
 // menu renders the wordmark in (brightest near the top, deepening toward the
@@ -255,13 +255,16 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
     // The home screen shows the requested block wordmark when the viewport
     // fits it; narrower terminals retain the original compact heading.
     if home {
-        tag := cliThemeTagline(banner)
+        tag := cliThemeClip(cliThemeTagline(banner),width)
         if !cliRenderBlockWordmark(out, wordmark, cliViewportWidth(), colored) {
             fmt.Fprintf(out,"%s  %s\n", cyan("VULNORA"), dim("PHP SECURITY ASSESSMENT"))
+            fmt.Fprintln(out,dim(tag))
         } else {
-            fmt.Fprintln(out,dim("PHP Vulnerability & Exploitability Assessment"))
+            // Block wordmark is left-aligned at column 0; center its two caption
+            // lines beneath it within the standard layout width.
+            fmt.Fprintln(out,dim(cliThemeCenter("PHP Vulnerability & Exploitability Assessment",width)))
+            fmt.Fprintln(out,dim(cliThemeCenter(tag,width)))
         }
-        fmt.Fprintln(out,dim(cliThemeClip(tag,width)))
     } else {
         fmt.Fprintln(out,cyan("VULNORA")+"  "+dim("SECURITY ASSESSMENT"))
     }
@@ -326,6 +329,14 @@ func cliRenderBlockWordmark(out io.Writer, wordmark string, viewport int, colore
         if colored { fmt.Fprintf(out, "%s%s\x1b[0m\n", cliWordmarkColor(i), row) } else { fmt.Fprintln(out, row) }
     }
     return true
+}
+
+// cliThemeCenter left-pads a line so it is centered within width, before any
+// ANSI styling. Lines at or over width are returned unchanged.
+func cliThemeCenter(s string, width int) string {
+    n:=len([]rune(s))
+    if n>=width {return s}
+    return strings.Repeat(" ",(width-n)/2)+s
 }
 
 // cliThemeColumns aligns raw text before any ANSI styling is applied.
