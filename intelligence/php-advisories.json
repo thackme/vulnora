@@ -12,6 +12,12 @@
       "score": 9.8,
       "source": "https://nvd.nist.gov/vuln/detail/CVE-2024-3566"
     },
+    "CVE-2024-4577": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "score": 9.8,
+      "source": "https://nvd.nist.gov/vuln/detail/CVE-2024-4577"
+    },
     "CVE-2025-1218": {
       "version": "3.1",
       "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -913,8 +919,40 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-10",
   "advisories": [
+    {
+      "id": "CVE-2024-4577",
+      "title": "PHP-CGI argument injection on Windows (Best-Fit character conversion)",
+      "category": "php_cgi_argument_injection",
+      "severity": "critical",
+      "summary": "When PHP runs as php-cgi in CGI mode on Windows, Windows Best-Fit code-page conversion can turn certain non-ASCII characters into a hyphen, so request data may be interpreted as php-cgi command-line options. This bypasses the earlier CVE-2012-1823 protection. Branches 8.0 and older are end-of-life, are also affected, and have no upstream fix.",
+      "fixed_versions": {
+        "8.1": "8.1.29",
+        "8.2": "8.2.20",
+        "8.3": "8.3.8"
+      },
+      "supported_branches": [
+        "8.1",
+        "8.2",
+        "8.3"
+      ],
+      "prerequisites": [
+        "Whether the host runs Windows",
+        "Whether PHP is executed through php-cgi in CGI mode (for example an Apache Action or ScriptAlias to php-cgi.exe), rather than mod_php, PHP-FPM or a FastCGI configuration that does not pass the query string as arguments",
+        "Whether the Windows system code page applies a Best-Fit mapping to a hyphen (originally reported for code pages 950, 936 and 932; other locales were not ruled out)",
+        "Whether the vendor has applied a patched build or backported security fix"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-4577",
+        "https://github.com/advisories/GHSA-vxpp-6299-mxw3",
+        "https://www.php.net/ChangeLog-8.php#8.3.8",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      ],
+      "remediation": "Upgrade to PHP 8.1.29, 8.2.20, 8.3.8 or later (or an end-of-life replacement for 8.0 and older). Do not expose php-cgi.exe directly through CGI; prefer PHP-FPM, mod_php or a FastCGI handler that does not pass the query string as arguments. Where upgrading is not immediately possible, apply the vendor-documented rewrite-rule mitigation.",
+      "cwe": "CWE-78",
+      "owasp": "A05:2025 Injection"
+    },
     {
       "id": "CVE-2026-109618",
       "title": "PHP2Shell: Out-of-memory cleanup corruption",

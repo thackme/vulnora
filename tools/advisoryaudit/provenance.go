@@ -36,6 +36,10 @@ var phpUpstreamBoundaries = map[string]fixedBoundary{
 		fixes:   map[string]string{"8.2": "8.2.35", "8.3": "8.3.36", "8.4": "8.4.27", "8.5": "8.5.12"},
 		sources: []string{"https://www.php.net/archive/2026.php#2026-10-21-5", "https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp"},
 	},
+	"CVE-2024-4577": {
+		fixes:   map[string]string{"8.1": "8.1.29", "8.2": "8.2.20", "8.3": "8.3.8"},
+		sources: []string{"https://www.php.net/ChangeLog-8.php#8.3.8", "https://github.com/advisories/GHSA-vxpp-6299-mxw3", "https://nvd.nist.gov/vuln/detail/CVE-2024-4577"},
+	},
 	"CVE-2026-129481": {
 		fixes:   map[string]string{"8.3": "8.3.37", "8.4": "8.4.28", "8.5": "8.5.13"},
 		sources: []string{"https://www.php.net/ChangeLog-8.php#8.3.37", "https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7", "https://github.com/php/php-src/commit/e5f75febc8e5e843e298c254be11ba85d5109efe"},

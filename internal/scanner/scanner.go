@@ -360,6 +360,7 @@ type Config struct {
 	DisableAutoProbes       bool   // only suppresses built-in automatic reflection/FI probes, not opted-in workflows
 	FICanary                string // optional relative harmless canary file, with -active
 	FIMarker                string // expected unique marker content
+	ComponentManifests      bool   // opt-in: GET static Composer metadata (installed.json, composer.lock) for CVE-2017-9841 PHPUnit detection; never requests eval-stdin.php
 	DiscoveryOnly           bool   // pure reconnaissance: crawl and populate endpoints/forms/technologies only; run no detection modules, probes, workflows or advisory correlation, and produce no findings
 }
 
@@ -1001,6 +1002,34 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		}
 		if strings.Contains(strings.ToLower(value), strings.ToLower(rule.Contains)) {
 			report.Findings = append(report.Findings, Finding{VulnerabilityID: rule.VulnerabilityID, RuleID: rule.ID, Name: rule.Name, Severity: rule.Severity, Status: "potential", URL: ruleURL, Evidence: fmt.Sprintf("%s contains %q", subject, rule.Contains), Description: rule.Description, Remediation: rule.Remediation})
+		}
+	}
+	// CVE-2017-9841 detection: fetch only static Composer metadata (plain GET
+	// of JSON, nothing executed, no request body). eval-stdin.php is never
+	// requested here; it is only examined if the crawl itself reached it.
+	if cfg.ComponentManifests && !cfg.DiscoveryOnly {
+		base := target
+		if !strings.HasSuffix(base.Path, "/") {
+			copyTarget := *target
+			if strings.HasSuffix(strings.ToLower(copyTarget.Path), ".php") {
+				copyTarget.Path = copyTarget.Path[:strings.LastIndex(copyTarget.Path, "/")+1]
+			} else {
+				copyTarget.Path += "/"
+			}
+			copyTarget.RawPath = ""
+			copyTarget.RawQuery = ""
+			base = &copyTarget
+		}
+		for _, rel := range phpunitManifestPaths {
+			manifestURL := normalizeURL(base.ResolveReference(&url.URL{Path: rel})).String()
+			if !inScope(mustURL(manifestURL)) {
+				continue
+			}
+			before := report.Stats.RequestsTotal
+			if _, ok := fetch(manifestURL); ok && !contains(report.RuleChecked, manifestURL) {
+				report.RuleChecked = append(report.RuleChecked, manifestURL)
+			}
+			report.Stats.RuleRequests += report.Stats.RequestsTotal - before
 		}
 	}
 	// Declarative workflows reuse the same scoped, authenticated and cached HTTP client.
@@ -3279,6 +3308,12 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		}
 		snapshot := advisoryDB.Snapshot(time.Now())
 		report.AdvisoryCatalog = &snapshot
+	}
+	// Detection-only CVE checks (CVE-2024-4577, CVE-2017-9841). They read the
+	// evidence gathered above and never attempt exploitation.
+	if !cfg.DiscoveryOnly {
+		report.Findings = append(report.Findings, phpCGIArgumentInjectionFindings(cfg.Target, report.PHPVersionEvidence, report.AdvisoryAssessments, report.RuntimeEvidence, responses)...)
+		report.Findings = append(report.Findings, phpunitEvalStdinFindings(responses)...)
 	}
 	// Execute only selected declarative advisory workflows, after reconnaissance.
 	// These steps consume offline assessment evidence and cannot send HTTP requests.

@@ -12,6 +12,8 @@ import (
  "runtime"
  "strconv"
  "strings"
+
+ "github.com/thackme/vulnora/internal/advisory"
 )
 
 // Set at build time with -ldflags "-X main.buildVersion=v1.0.0 -X main.buildCommit=<sha>".
@@ -87,7 +89,13 @@ func advisoryOverlayPath() string {
 // installed/bundled catalog (or a VULNORA_DATA_DIR override) is used.
 func advisoryReadPath() string {
  if overlay:=advisoryOverlayPath();overlay!="" {
-  if _,err:=os.Stat(overlay);err==nil{return overlay}
+  if _,err:=os.Stat(overlay);err==nil{
+   // A refresh only updates NVD data, so pull in curated advisories from a
+   // newer installed catalog. Best effort: a failure keeps the old overlay.
+   shipped:=installedAsset(filepath.FromSlash("intelligence/php-advisories.json"))
+   if shipped!=overlay {_,_=advisory.SyncCuratedOverlay(overlay,shipped)}
+   return overlay
+  }
  }
  return installedAsset(filepath.FromSlash("intelligence/php-advisories.json"))
 }
