@@ -28,6 +28,10 @@ type fixedBoundary struct {
 // Upstream PHP releases checked against php.net release notices and PHP
 // maintainer security advisories on 2026-11-27. No third-party patch claim.
 var phpUpstreamBoundaries = map[string]fixedBoundary{
+	"CVE-2024-4577": {
+		fixes: map[string]string{"8.1": "8.1.29", "8.2": "8.2.20", "8.3": "8.3.8"},
+		sources: []string{"https://www.php.net/ChangeLog-8.php#8.1.29", "https://www.cve.org/CVERecord?id=2024-4577"},
+	},
 	"CVE-2026-109618": {
 		fixes:   map[string]string{"8.2": "8.2.35", "8.3": "8.3.36", "8.4": "8.4.27", "8.5": "8.5.12"},
 		sources: []string{"https://www.php.net/archive/2026.php#2026-10-21-5", "https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w"},
