@@ -183,6 +183,14 @@ type sourceReport struct {
 		LastRefresh string `json:"last_successful_refresh"`
 		EvaluatedAt string `json:"evaluated_at"`
 	} `json:"advisory_catalog"`
+	ComponentReviews []struct {
+		Component string `json:"component"`
+		CVE string `json:"cve"`
+		Version string `json:"version"`
+		InventorySection string `json:"inventory_section"`
+		VersionStatus string `json:"version_status"`
+		PublishedCVSS *CVSSRating `json:"published_cvss"`
+	} `json:"component_reviews"`
 	Advisories []struct {
 		ID             string      `json:"id"`
 		Category       string      `json:"category"`
@@ -486,6 +494,31 @@ func BuildUnifiedReportWithOptions(paths []string, manualPath string, opts Unifi
 				fresh = "unknown"
 			}
 			r.Observations = append(r.Observations, EvidenceEntry{Category: "PHP advisory catalog freshness", Endpoint: s.Target, Classification: "observed", EvidenceOrigin: origin, SourceFile: fn, Evidence: fmt.Sprintf("Source snapshot: curated=%d; discovered=%d; freshness=%s; last successful refresh=%s; evaluated=%s", c.Curated, c.Discovered, fresh, c.LastRefresh, c.EvaluatedAt), Exploitability: "not_established", Limitations: "Refresh recency is measured at scan time; it does not establish complete catalog coverage or advisory accuracy.", Remediation: "Review vendor notices and refresh advisory metadata regularly.", Authentication: auth})
+		}
+		for _, item := range s.ComponentReviews {
+			if item.Component != "phpunit/phpunit" || item.CVE != "CVE-2017-9841" {
+				continue
+			}
+			exposure := "not_assessed"
+			if item.VersionStatus == "upstream_affected_range" {
+				exposure = "potential"
+			}
+			if item.VersionStatus == "outside_documented_affected_range" {
+				exposure = "not_demonstrated"
+			}
+			limitation := "Operator-supplied Composer lockfile only; installation, target binding, web exposure and execution remain unverified."
+			remediation := "Upgrade PHPUnit to a supported release and exclude development dependencies from production web roots."
+			detail := fmt.Sprintf("Component %s; declared version %q; inventory section %q; version status %q", item.Component, item.Version, item.InventorySection, item.VersionStatus)
+			r.AdvisoryReview = append(r.AdvisoryReview, advisoryReview(fn, s.Target, item.CVE, item.VersionStatus, exposure, "critical", "low", detail, remediation, []string{limitation}, []string{"https://nvd.nist.gov/vuln/detail/CVE-2017-9841"}))
+			e := EvidenceEntry{Category: "Composer inventory advisory " + item.CVE, Endpoint: s.Target, Classification: "advisory_review", EvidenceOrigin: "operator_supplied_local_inventory", SourceFile: fn, SourceFiles: []string{fn}, EvidenceCount: 1, Evidence: detail, Exploitability: "not_established", Limitations: limitation, Remediation: remediation, Authentication: auth}
+			if exposure == "potential" {
+				e.Classification = "potential"
+				e.Severity = "critical"
+				e.CVSS = validatedCVSS(item.PublishedCVSS, true)
+				r.Potential = append(r.Potential, e)
+			} else {
+				r.Observations = append(r.Observations, e)
+			}
 		}
 		for _, item := range s.Advisories {
 			if item.ID == "" {
