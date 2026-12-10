@@ -30,14 +30,13 @@ func (r UnifiedReport) Markdown() string {
 	}
 	b.WriteString("**Mode:** Offline aggregation of existing assessment reports. **No new scans or exploitation performed.**\n\n")
 	_, sourceAdvisories, _, sourceApplicationPotential := reportPresentationRows(r.Matrix())
-	fmt.Fprintf(&b, "Source reports: %d | Confirmed findings: %d | Potential application findings: %d | Runtime and component advisory reviews: %d | Observations: %d | Negative controls: %d | Manual evidence: %d\n\n", len(r.Sources), len(r.Confirmed), sourceApplicationPotential, len(sourceAdvisories), len(r.Observations), len(r.NegativeControls), len(r.ManualEvidence))
+	fmt.Fprintf(&b, "Source reports: %d | Confirmed findings: %d | Potential application findings: %d | Version-only advisory reviews: %d | Observations: %d | Negative controls: %d | Manual evidence: %d\n\n", len(r.Sources), len(r.Confirmed), sourceApplicationPotential, len(sourceAdvisories), len(r.Observations), len(r.NegativeControls), len(r.ManualEvidence))
 	summary := r.SubmissionSummary()
 	b.WriteString("## Executive summary\n\n" + summary.ExecutiveSummary + "\n\n")
 	rows := r.Matrix()
 	findings, advisories, _, applicationPotential := reportPresentationRows(rows)
-	fmt.Fprintf(&b, "## Security findings\n\nConfirmed findings: %d | Potential application findings: %d | Runtime and component advisory reviews: %d\n\n", len(r.Confirmed), applicationPotential, len(advisories))
-	advisoryPotential, advisoryObservations := advisoryPresentationCounts(advisories)
-	fmt.Fprintf(&b, "The source contains %d potential entries in total. The advisory section presents %d potential applicability assessments and %d inventory observations. Source JSON classifications and scores have not changed. A confirmed bounded effect does not establish unrestricted exploitation.\n\n", len(r.Potential), advisoryPotential, advisoryObservations)
+	fmt.Fprintf(&b, "## Security findings\n\nConfirmed findings: %d | Potential application findings: %d | Version-only advisory reviews: %d\n\n", len(r.Confirmed), applicationPotential, len(advisories))
+	fmt.Fprintf(&b, "The source contains %d potential entries in total; %d are shown in the separate advisory section. Source JSON classifications and scores have not changed. A confirmed bounded effect does not establish unrestricted exploitation.\n\n", len(r.Potential), len(advisories))
 	b.WriteString("### Findings summary\n\n| ID | Finding and location | Status | Severity | Exploitability | CVSS |\n|---|---|---|---|---|---|\n")
 	for i, m := range findings {
 		cvssSummary := "Not scored"
@@ -87,7 +86,7 @@ func (r UnifiedReport) Markdown() string {
 	}
 
 	if len(advisories) > 0 {
-		b.WriteString("## Runtime and component advisory applicability — not a verified target vulnerability\n\n")
+		b.WriteString("## PHP runtime advisory applicability — not a verified target vulnerability\n\n")
 		b.WriteString("These source-potential entries reflect upstream version ranges, not proven vulnerable runtime conditions. Published severity and CVSS are advisory metadata. Confirm interpreter build, vendor backports, SAPI and prerequisites before assessing target risk.\n\n")
 		for i, m := range advisories {
 			fmt.Fprintf(&b, "### Advisory A-%02d — %s\n\n", i+1, cleanCell(m.Category))
@@ -97,8 +96,7 @@ func (r UnifiedReport) Markdown() string {
 			} else {
 				b.WriteString("**Published CVSS:** Not scored\n\n")
 			}
-			if m.CWE != "" { fmt.Fprintf(&b, "**CWE:** %s | **OWASP:** %s\n\n", cleanCell(cweLabel(m.CWE)), cleanCell(m.OWASP)) }
-			fmt.Fprintf(&b, "**Advisory evidence:** %s\n\n**Assessed target:** %s\n\n**Unverified prerequisites:** %s\n\n**Remediation guidance:** %s\n\n**Source reference:** %s (%s)\n\n", cleanCell(m.Evidence), cleanCell(m.Endpoint), cleanCell(m.Limitations), cleanCell(m.Remediation), cleanCell(m.Reference), cleanCell(m.Sources))
+			fmt.Fprintf(&b, "**Version-range evidence:** %s\n\n**Assessed target:** %s\n\n**Unverified prerequisites:** %s\n\n**Remediation guidance:** %s\n\n**Source reference:** %s (%s)\n\n", cleanCell(m.Evidence), cleanCell(m.Endpoint), cleanCell(m.Limitations), cleanCell(m.Remediation), cleanCell(m.Reference), cleanCell(m.Sources))
 		}
 	}
 
