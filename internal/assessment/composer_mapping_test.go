@@ -22,7 +22,7 @@ func TestComposerAdvisoryMappingAndProvenance(t *testing.T) {
 		if !strings.Contains(e.Category, "CVE-2017-9841") {
 			continue
 		}
-		if e.CWE != "CWE-94" || e.OWASP != "A05:2025" || e.Exploitability != "not_established" || e.EvidenceOrigin != "operator_supplied_local_inventory" || !strings.Contains(e.Evidence, digest) || e.CVSS == nil || e.CVSS.Score != 9.8 {
+		if e.CWE != "CWE-94" || e.OWASP != "A05:2025 Injection" || e.Exploitability != "not_established" || e.EvidenceOrigin != "operator_supplied_local_inventory" || !strings.Contains(e.Evidence, digest) || e.CVSS == nil || e.CVSS.Score != 9.8 {
 			t.Fatalf("unexpected evidence: %+v", e)
 		}
 		return
