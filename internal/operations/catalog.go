@@ -54,6 +54,8 @@ var documented = map[string]OperatorInfo{
 	"php.version_disclosed":      {Class: ClassPassive, Fields: "input", Returns: "bool", Summary: "Response discloses a PHP version."},
 	"php.info_page_detect":       {Class: ClassPassive, Fields: "input", Returns: "bool", Summary: "Response looks like phpinfo() output."},
 	"advisory.upstream_affected": {Class: ClassPassive, Fields: "value (CVE ID)", Returns: "bool", Summary: "Detected PHP version is in the advisory's affected range."},
+	"verify.cve_2024_4577_marker": {Class: ClassActive, Fields: "none (scanner-approved endpoint only)", Returns: "bool", Summary: "Bounded PHP-CGI CVE-2024-4577 PHP echo proof; four requests, negative control, no shell, requires explicit authorization."},
+	"verify.cve_2017_9841_marker": {Class: ClassActive, Fields: "none (scanner-approved endpoint only)", Returns: "bool", Summary: "Bounded PHPUnit CVE-2017-9841 PHP echo proof; four requests, negative control, no shell, requires explicit authorization."},
 	"time.wait":                  {Class: ClassPassive, Fields: "seconds (1-15)", Returns: "-", Summary: "Pause between steps."},
 	"verify.sql_boolean_get":     {Class: ClassActive, Fields: "input (candidate response), parameter (@parameter)", Returns: "bool", Summary: "Bounded read-only boolean SQL differential over a discovered GET parameter (-active)."},
 	"verify.sql_error_get":       {Class: ClassActive, Fields: "input (candidate response), parameter (@parameter)", Returns: "bool", Summary: "Error-based SQL check: one apostrophe vs a balanced quote, read-only, GET-only (-active)."},
