@@ -266,18 +266,30 @@ func main() {
 	case "composer-review":
 		fs := flag.NewFlagSet("composer-review", flag.ExitOnError)
 		lock := fs.String("lock", "", "local Composer lockfile from an authorized deployment")
+		installed := fs.String("installed", "", "local Composer installed.json metadata")
 		output := fs.String("output", "", "optional JSON output")
 		fs.Parse(os.Args[2:])
-		if strings.TrimSpace(*lock) == "" {
-			fail(fmt.Errorf("composer-review requires -lock"))
+		if strings.TrimSpace(*lock) == "" && strings.TrimSpace(*installed) == "" {
+			fail(fmt.Errorf("composer-review requires -lock or -installed"))
 		}
-		rows, err := advisory.ReviewComposerLock(*lock)
-		if err != nil {
-			fail(err)
+		rows := make([]advisory.ComponentReview, 0)
+		if *lock != "" {
+			items, err := advisory.ReviewComposerLock(*lock)
+			if err != nil {
+				fail(err)
+			}
+			rows = append(rows, items...)
+		}
+		if *installed != "" {
+			items, err := advisory.ReviewComposerInstalled(*installed)
+			if err != nil {
+				fail(err)
+			}
+			rows = append(rows, items...)
 		}
 		fmt.Printf("Offline Composer inventory review: %d matching entries; installed deployment and exploitability not established\n", len(rows))
 		for _, row := range rows {
-			fmt.Printf("%s %s %s: %s; exploitability=%s\n", row.Component, row.Version, row.CVE, row.VersionStatus, row.Exploitability)
+			fmt.Printf("%s %s %s (%s): %s; exploitability=%s\n", row.Component, row.Version, row.CVE, row.InventoryKind, row.VersionStatus, row.Exploitability)
 		}
 		if *output != "" {
 			if err := writeJSON(*output, rows); err != nil {
