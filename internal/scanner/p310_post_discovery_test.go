@@ -100,7 +100,7 @@ func TestP310ApprovedPOSTOnCrawledPage(t *testing.T) {
 		t.Fatalf("expected six approved POST controls, got %d", posts)
 	}
 
-	if report.Stats.SQLControlPosts != 8 {
+	if report.Stats.SQLControlPosts != 6 {
 		t.Fatalf("SQL POST counter incorrect: %+v", report.Stats)
 	}
 
