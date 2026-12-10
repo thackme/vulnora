@@ -12,6 +12,8 @@ func cweName(id string) string {
 		return "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
 	case "CWE-89":
 		return "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+	case "CWE-94":
+		return "Improper Control of Generation of Code (Code Injection)"
 	case "CWE-98":
 		return "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion')"
 	case "CWE-183":
