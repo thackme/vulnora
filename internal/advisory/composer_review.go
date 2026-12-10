@@ -13,6 +13,7 @@ import (
 // ComponentReview describes local dependency inventory evidence only.
 // A lockfile is not proof of installation, web reachability or execution.
 type ComponentReview struct {
+	Correlation string `json:"correlation,omitempty"`
 	InventorySHA256 string `json:"inventory_sha256,omitempty"`
 	InventoryKind string `json:"inventory_kind,omitempty"`
 	Component string `json:"component"`
