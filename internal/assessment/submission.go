@@ -51,7 +51,7 @@ func dedicatedCategory(endpoint string) string {
 func (r UnifiedReport) SubmissionSummary() SubmissionSummary {
 	_, advisoryRows, _, applicationPotential := reportPresentationRows(r.Matrix())
 	result := SubmissionSummary{
-		ExecutiveSummary: fmt.Sprintf("Offline review of %d supplied completed reports: %d source-confirmed findings, %d potential application findings, %d runtime and component advisory reviews, %d observations, %d scoped negative controls and %d operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.", len(r.Sources), len(r.Confirmed), applicationPotential, len(advisoryRows), len(r.Observations), len(r.NegativeControls), len(r.ManualEvidence)),
+		ExecutiveSummary: fmt.Sprintf("Offline review of %d supplied completed reports: %d source-confirmed findings, %d potential application findings, %d version-only advisory reviews, %d observations, %d scoped negative controls and %d operator-attested evidence entries. Results are limited to the supplied assessments; no new requests or tests were performed.", len(r.Sources), len(r.Confirmed), applicationPotential, len(advisoryRows), len(r.Observations), len(r.NegativeControls), len(r.ManualEvidence)),
 		Coverage: []CoverageRow{}, Remediation: []RemediationPriority{},
 	}
 	matrix := r.Matrix()
