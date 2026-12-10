@@ -236,32 +236,81 @@ func refresh(ctx context.Context, readPath, writePath string, force bool, now ti
 	if err = validateDiscovered(db); err != nil {
 		return db, false, err
 	}
+	if err = writeDatabase(db, writePath); err != nil {
+		return db, false, err
+	}
+	return db, true, nil
+}
+
+// writeDatabase validates and atomically replaces writePath.
+func writeDatabase(db Database, writePath string) error {
 	data, err := json.MarshalIndent(db, "", "  ")
 	if err != nil {
-		return db, false, err
+		return err
 	}
 	if dir := filepath.Dir(writePath); dir != "" {
 		if err = os.MkdirAll(dir, 0o755); err != nil {
-			return db, false, err
+			return err
 		}
 	}
 	f, err := os.CreateTemp(filepath.Dir(writePath), ".advisories-*.json")
 	if err != nil {
-		return db, false, err
+		return err
 	}
 	defer os.Remove(f.Name())
 	if _, err = f.Write(append(data, '\n')); err != nil {
 		f.Close()
-		return db, false, err
+		return err
 	}
 	if err = f.Close(); err != nil {
-		return db, false, err
+		return err
 	}
 	if _, err = Load(f.Name()); err != nil {
-		return db, false, err
+		return err
 	}
-	if err = os.Rename(f.Name(), writePath); err != nil {
-		return db, false, err
+	return os.Rename(f.Name(), writePath)
+}
+
+// SyncCuratedOverlay brings a per-user refreshed overlay up to date with the
+// curated advisories shipped in a newer release. A refresh only rewrites NVD
+// data, so without this an old overlay would hide new curated records. The
+// overlay keeps its NVD discoveries and refresh time; curated records and any
+// missing published ratings come from the shipped catalog. It reports whether
+// the overlay was rewritten.
+func SyncCuratedOverlay(overlayPath, shippedPath string) (bool, error) {
+	shipped, err := Load(shippedPath)
+	if err != nil {
+		return false, err
 	}
-	return db, true, nil
+	overlay, err := Load(overlayPath)
+	if err != nil {
+		return false, err
+	}
+	if shipped.UpdatedAt <= overlay.UpdatedAt {
+		return false, nil
+	}
+	curated := map[string]bool{}
+	for _, a := range shipped.Advisories {
+		curated[a.ID] = true
+	}
+	merged := overlay
+	merged.Advisories = shipped.Advisories
+	merged.UpdatedAt = shipped.UpdatedAt
+	merged.Discovered = nil
+	for _, d := range overlay.Discovered {
+		if !curated[d.ID] {
+			merged.Discovered = append(merged.Discovered, d)
+		}
+	}
+	merged.PublishedCVSS = map[string]CVSSRating{}
+	for id, r := range shipped.PublishedCVSS {
+		merged.PublishedCVSS[id] = r
+	}
+	for id, r := range overlay.PublishedCVSS {
+		merged.PublishedCVSS[id] = r // refreshed NVD data wins
+	}
+	if err = writeDatabase(merged, overlayPath); err != nil {
+		return false, err
+	}
+	return true, nil
 }
