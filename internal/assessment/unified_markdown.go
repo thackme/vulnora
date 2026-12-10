@@ -30,13 +30,14 @@ func (r UnifiedReport) Markdown() string {
 	}
 	b.WriteString("**Mode:** Offline aggregation of existing assessment reports. **No new scans or exploitation performed.**\n\n")
 	_, sourceAdvisories, _, sourceApplicationPotential := reportPresentationRows(r.Matrix())
-	fmt.Fprintf(&b, "Source reports: %d | Confirmed findings: %d | Potential application findings: %d | Version-only advisory reviews: %d | Observations: %d | Negative controls: %d | Manual evidence: %d\n\n", len(r.Sources), len(r.Confirmed), sourceApplicationPotential, len(sourceAdvisories), len(r.Observations), len(r.NegativeControls), len(r.ManualEvidence))
+	fmt.Fprintf(&b, "Source reports: %d | Confirmed findings: %d | Potential application findings: %d | Runtime and component advisory reviews: %d | Observations: %d | Negative controls: %d | Manual evidence: %d\n\n", len(r.Sources), len(r.Confirmed), sourceApplicationPotential, len(sourceAdvisories), len(r.Observations), len(r.NegativeControls), len(r.ManualEvidence))
 	summary := r.SubmissionSummary()
 	b.WriteString("## Executive summary\n\n" + summary.ExecutiveSummary + "\n\n")
 	rows := r.Matrix()
 	findings, advisories, _, applicationPotential := reportPresentationRows(rows)
-	fmt.Fprintf(&b, "## Security findings\n\nConfirmed findings: %d | Potential application findings: %d | Version-only advisory reviews: %d\n\n", len(r.Confirmed), applicationPotential, len(advisories))
-	fmt.Fprintf(&b, "The source contains %d potential entries in total; %d are shown in the separate advisory section. Source JSON classifications and scores have not changed. A confirmed bounded effect does not establish unrestricted exploitation.\n\n", len(r.Potential), len(advisories))
+	fmt.Fprintf(&b, "## Security findings\n\nConfirmed findings: %d | Potential application findings: %d | Runtime and component advisory reviews: %d\n\n", len(r.Confirmed), applicationPotential, len(advisories))
+	advisoryPotential, advisoryObservations := advisoryPresentationCounts(advisories)
+	fmt.Fprintf(&b, "The source contains %d potential entries in total. The advisory section presents %d potential applicability assessments and %d inventory observations. Source JSON classifications and scores have not changed. A confirmed bounded effect does not establish unrestricted exploitation.\n\n", len(r.Potential), advisoryPotential, advisoryObservations)
 	b.WriteString("### Findings summary\n\n| ID | Finding and location | Status | Severity | Exploitability | CVSS |\n|---|---|---|---|---|---|\n")
 	for i, m := range findings {
 		cvssSummary := "Not scored"
