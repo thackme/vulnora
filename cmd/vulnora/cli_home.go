@@ -304,7 +304,22 @@ func (m *cliMenu) workflows() error {
 		case 1: m.run([]string{"plan","-workflows",installedAsset("workflows")})
 		case 2: m.run([]string{"list"})
         case 4: m.run([]string{"list","-legacy-only"})
-		case 3: fmt.Fprintln(m.out,"A scan automatically loads installed workflow definitions, validates operators/prerequisites, enforces scope and request budgets, and reports executed/skipped/inconclusive outcomes. Explicit workflow selection remains an advanced CLI option.")
+		case 3:
+			fmt.Fprintln(m.out,"AUTOMATIC WORKFLOW SELECTION")
+			fmt.Fprintln(m.out,"")
+			fmt.Fprintln(m.out,"  A scan automatically loads every installed workflow definition and")
+			fmt.Fprintln(m.out,"  decides which to run for the target:")
+			fmt.Fprintln(m.out,"")
+			fmt.Fprintln(m.out,"  - Operators and prerequisites are validated before a workflow runs.")
+			fmt.Fprintln(m.out,"  - Scope rules and request budgets are enforced on every probe.")
+			fmt.Fprintln(m.out,"  - Active (confirmation) workflows run only with -active and, for the")
+			fmt.Fprintln(m.out,"    local lab, -authorize-lab plus an exact path scope.")
+			fmt.Fprintln(m.out,"  - Each workflow reports executed / skipped / inconclusive, so a")
+			fmt.Fprintln(m.out,"    skipped check is never counted as a clean result.")
+			fmt.Fprintln(m.out,"")
+			fmt.Fprintln(m.out,"  Explicit workflow selection remains an advanced CLI option; the")
+			fmt.Fprintln(m.out,"  interactive scan always uses automatic selection.")
+			m.pauseOutput()
 		}
 	}
 }
