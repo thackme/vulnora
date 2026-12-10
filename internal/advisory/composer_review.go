@@ -44,18 +44,26 @@ func ReviewComposerLock(path string) ([]ComponentReview, error) {
 	for _, group := range []struct{ name string; packages []pkg }{{"packages", inventory.Packages}, {"packages-dev", inventory.Dev}} {
 		for _, p := range group.packages {
 			if p.Name != "phpunit/phpunit" { continue }
-			row := ComponentReview{InventorySHA256:fmt.Sprintf("%x", sha256.Sum256(b)), InventoryKind:"composer_lock", Component:p.Name, CVE:"CVE-2017-9841", Version:p.Version, InventorySection:group.name, VersionStatus:"unknown", Exploitability:"not_established", PublishedCVSS:CVSSRating{Version:"3.1",Vector:"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",Score:9.8,Source:"https://nvd.nist.gov/vuln/detail/CVE-2017-9841"}, Limitations:"Local lockfile metadata only; actual installed version, deployment exposure and execution are unverified.", Remediation:"Upgrade PHPUnit to a supported release and exclude development dependencies from production web roots."}
-			if composerExactVersion.MatchString(p.Version) {
-				v, e := ParseVersion(strings.TrimPrefix(p.Version,"v"))
-				if e == nil {
-					row.VersionStatus = "outside_documented_affected_range"
-					if (compare(v,[3]int{4,8,19}) >= 0 && compare(v,[3]int{4,8,28}) < 0) || (v[0]==5 && compare(v,[3]int{5,6,3}) < 0) {
-						row.VersionStatus = "upstream_affected_range"
-					}
-				}
-			}
+			row := reviewComposerPackage(p.Name, p.Version, group.name, "composer_lock", b)
 			rows = append(rows,row)
 		}
 	}
 	return rows,nil
+}
+
+func reviewComposerPackage(name, version, section, kind string, b []byte) ComponentReview {
+	row := ComponentReview{InventorySHA256:fmt.Sprintf("%x", sha256.Sum256(b)), InventoryKind:kind, Component:name, CVE:"CVE-2017-9841", Version:version, InventorySection:section, VersionStatus:"unknown", Exploitability:"not_established", PublishedCVSS:CVSSRating{Version:"3.1",Vector:"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",Score:9.8,Source:"https://nvd.nist.gov/vuln/detail/CVE-2017-9841"}, Limitations:"Local lockfile metadata only; actual installed version, deployment exposure and execution are unverified.", Remediation:"Upgrade PHPUnit to a supported release and exclude development dependencies from production web roots."}
+	if composerExactVersion.MatchString(version) {
+		v, e := ParseVersion(strings.TrimPrefix(version,"v"))
+		if e == nil {
+			row.VersionStatus = "outside_documented_affected_range"
+			if (compare(v,[3]int{4,8,19}) >= 0 && compare(v,[3]int{4,8,28}) < 0) || (v[0]==5 && compare(v,[3]int{5,6,3}) < 0) {
+				row.VersionStatus = "upstream_affected_range"
+			}
+		}
+	}
+	if kind == "composer_installed" {
+		row.Limitations = "Local installation metadata only; actual package files, target association, web exposure and execution remain unverified."
+	}
+	return row
 }
