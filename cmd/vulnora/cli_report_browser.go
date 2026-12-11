@@ -1,6 +1,7 @@
 package main
 
 import (
+    "bytes"
     "fmt"
     "errors"
     "io"
@@ -131,9 +132,16 @@ func cliPrintReportTable(out io.Writer,reports []cliSavedReport,page,selected in
     start:=page*pageSize
     end:=start+pageSize
     if end>len(reports){end=len(reports)}
-    if tty {fmt.Fprint(out,"\x1b[2J\x1b[H")}
+    if tty {
+        // Build the frame off-screen and paint it in place (no flicker).
+        screen:=out
+        var frame bytes.Buffer
+        out=&frame
+        defer func(){cliWriteFrame(screen,frame.Bytes())}()
+    }
     colored:=tty&&cliColorsEnabled()
-    cyan:=func(value string)string{if !colored{return value};return "\x1b[1;36m"+value+"\x1b[0m"}
+    cyan:=func(value string)string{if !colored{return value};return "\x1b["+cliAccentSGR+"m"+value+"\x1b[0m"}
+    sel:=func(value string)string{if !colored{return value};return "\x1b["+cliSelectedSGR+"m"+value+"\x1b[0m"}
     dim:=func(value string)string{if !colored{return value};return "\x1b[90m"+value+"\x1b[0m"}
     rule:=strings.Repeat("-",width)
     fmt.Fprintln(out,cyan("VULNORA")+"  "+dim("SECURITY ASSESSMENT"))
@@ -151,7 +159,7 @@ func cliPrintReportTable(out io.Writer,reports []cliSavedReport,page,selected in
             marker,i-start+1,cliBrowserClip(cliBrowserTarget(r.summary.Target),25),
             r.modified.Format("2006-01-02 15:04"),cliBrowserClip(r.summary.Status,9),
             cliReportModeLabel(r.summary),len(r.summary.Findings))
-        if i==selected {fmt.Fprintln(out,cyan(row))}else{fmt.Fprintln(out,row)}
+        if i==selected {fmt.Fprintln(out,sel(row))}else{fmt.Fprintln(out,row)}
     }
     if end==start {fmt.Fprintln(out,"No matching reports. Press / to change the search filter.")}
     fmt.Fprintln(out,dim(rule))

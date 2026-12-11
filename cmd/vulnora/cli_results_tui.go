@@ -12,7 +12,8 @@ import (
 func cliRenderResultWorkspace(out io.Writer, report cliScanSummary, choices []string, selected int) {
     const width = 62
     color := cliColorsEnabled()
-    accent:=func(s string) string {if !color{return s};return "\x1b[1;36m"+s+"\x1b[0m"}
+    accent:=func(s string) string {if !color{return s};return "\x1b["+cliAccentSGR+"m"+s+"\x1b[0m"}
+    sel:=func(s string) string {if !color{return s};return "\x1b["+cliSelectedSGR+"m"+s+"\x1b[0m"}
     dim:=func(s string) string {if !color{return s};return "\x1b[90m"+s+"\x1b[0m"}
     warn:=func(s string) string {if !color{return s};return "\x1b[1;33m"+s+"\x1b[0m"}
     line:=strings.Repeat("-",width)
@@ -63,7 +64,7 @@ func cliRenderResultWorkspace(out io.Writer, report cliScanSummary, choices []st
         marker:="  "
         if i==selected {marker="> "}
         item:=fmt.Sprintf("%s%d  %s",marker,i+1,cliThemeClip(entry,width-6))
-        if i==selected {fmt.Fprintln(out,accent(item))}else{fmt.Fprintln(out,item)}
+        if i==selected {fmt.Fprintln(out,sel(item))}else{fmt.Fprintln(out,item)}
     }
     fmt.Fprintln(out,dim(line))
     fmt.Fprintln(out,dim("[Up/Down] Navigate  [Enter] Select  [Esc] Back  [0] Exit"))

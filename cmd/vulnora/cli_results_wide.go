@@ -36,7 +36,8 @@ func cliRenderReconResults(out io.Writer, report cliScanSummary, choices []strin
     if width>116 {width=116}
     colored:=cliColorsEnabled()
     paint:=func(s,code string)string{if !colored{return s};return "\x1b["+code+"m"+s+"\x1b[0m"}
-    cyan:=func(s string)string{return paint(s,"1;36")}
+    cyan:=func(s string)string{return paint(s,cliAccentSGR)}
+    sel:=func(s string)string{return paint(s,cliSelectedSGR)}
     dim:=func(s string)string{return paint(s,"90")}
     rule:=strings.Repeat("-",width)
     left:=(width-3)/2
@@ -83,7 +84,7 @@ func cliRenderReconResults(out io.Writer, report cliScanSummary, choices []strin
             b=fmt.Sprintf("%s%d %s",prefix,i+1,choices[i])
         }
         row:=cliThemeColumns(a,b,left,right)
-        if i==selected {row=row[:left+3]+cyan(row[left+3:])}
+        if i==selected {row=row[:left+3]+sel(row[left+3:])}
         fmt.Fprintln(out,row)
     }
     fmt.Fprintln(out,dim(rule))
@@ -96,7 +97,8 @@ func cliRenderWideResults(out io.Writer,report cliScanSummary,choices []string,s
         if !colored{return s}
         return "\x1b["+code+"m"+s+"\x1b[0m"
     }
-    cyan:=func(s string)string{return paint(s,"1;36")}
+    cyan:=func(s string)string{return paint(s,cliAccentSGR)}
+    sel:=func(s string)string{return paint(s,cliSelectedSGR)}
     dim:=func(s string)string{return paint(s,"90")}
     warning:=func(s string)string{return paint(s,"1;33")}
     rule:=strings.Repeat("-",width)
@@ -153,7 +155,7 @@ func cliRenderWideResults(out io.Writer,report cliScanSummary,choices []string,s
         row:=cliThemeColumns(a,b,left,right)
         if i==selected {
             // Highlight only the menu column; never count ANSI bytes as cells.
-            row=row[:left+3]+cyan(row[left+3:])
+            row=row[:left+3]+sel(row[left+3:])
         }else if status!="completed" && i==0 {
             row=warning(row[:left])+row[left:]
         }

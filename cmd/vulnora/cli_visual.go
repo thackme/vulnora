@@ -1,6 +1,7 @@
 package main
 
 import (
+    "bytes"
     "fmt"
     "io"
     "os"
@@ -232,6 +233,30 @@ func cliThemeDescription(title string,selected int) string {
     return "Use arrow keys to select an operation and Enter to continue."
 }
 
+// Interface accent colours are taken from the launch wordmark banner gradient
+// (cliWordmarkGradient) so menus and the banner read as one identity:
+//   #2ADFFF  banner mid/settle cyan  -> titles, section headings, accents
+//   #16C8FC  banner deep cyan        -> bar behind the selected item, with
+//                                       near-black bold text for contrast
+// Muted text (footer hints, rules, captions) keeps the terminal's grey (90).
+const (
+    cliAccentSGR   = "1;38;2;42;223;255"
+    cliSelectedSGR = "1;38;2;12;12;12;48;2;22;200;252"
+)
+
+// cliWriteFrame paints one full interactive screen without the visible blink a
+// full clear (ESC[2J) causes on every keypress. It homes the cursor, overwrites
+// the previous frame line by line (erasing each line's leftover tail with
+// ESC[K), erases anything below the new frame (ESC[J), and sends it all in a
+// single write with the cursor hidden while drawing.
+func cliWriteFrame(out io.Writer, frame []byte) {
+    var b bytes.Buffer
+    b.WriteString("\x1b[?25l\x1b[H")
+    b.Write(bytes.ReplaceAll(frame, []byte("\n"), []byte("\x1b[K\n")))
+    b.WriteString("\x1b[K\x1b[J\x1b[?25h")
+    _, _ = out.Write(b.Bytes())
+}
+
 // cliRenderThemedMenu is presentation only: the existing menu remains the sole
 // owner of keyboard parsing, scan authorization and command dispatch.
 // cliRenderThemedMenu renders a compact, two-column operator workspace.
@@ -247,7 +272,8 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
         if !colored {return s}
         return "\x1b["+code+"m"+s+"\x1b[0m"
     }
-    cyan := func(s string) string {return color(s,"1;36")}
+    cyan := func(s string) string {return color(s,cliAccentSGR)}
+    sel := func(s string) string {return color(s,cliSelectedSGR)}
     dim := func(s string) string {return color(s,"90")}
     strong := func(s string) string {return color(s,"1;37")}
     rule := strings.Repeat("-",width)
@@ -300,7 +326,7 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
             menuText:=cliThemeClip(item,left)
             noteText:=cliThemeClip(note,right)
             row:=cliThemeColumns(menuText,noteText,left,right)
-            if i==selected {row=cyan(row[:left])+row[left:]}
+            if i==selected {row=sel(row[:left])+row[left:]}
             fmt.Fprintln(out,row)
         }
     } else {
@@ -308,7 +334,7 @@ func cliRenderThemedMenu(out io.Writer, title string, entries []string, selected
         for i,entry:=range entries {
             item:=fmt.Sprintf("  %d  %s",i+1,entry)
             if selected==i {item=fmt.Sprintf("> %d  %s",i+1,entry)}
-            if selected==i {fmt.Fprintln(out,cyan(cliThemeClip(item,width)))}
+            if selected==i {fmt.Fprintln(out,sel(cliThemeClip(item,width)))}
             if selected!=i {fmt.Fprintln(out,cliThemeClip(item,width))}
         }
     }
