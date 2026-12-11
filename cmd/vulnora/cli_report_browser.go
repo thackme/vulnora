@@ -1,6 +1,7 @@
 package main
 
 import (
+    "bytes"
     "fmt"
     "errors"
     "io"
@@ -131,7 +132,13 @@ func cliPrintReportTable(out io.Writer,reports []cliSavedReport,page,selected in
     start:=page*pageSize
     end:=start+pageSize
     if end>len(reports){end=len(reports)}
-    if tty {fmt.Fprint(out,"\x1b[2J\x1b[H")}
+    if tty {
+        // Build the frame off-screen and paint it in place (no flicker).
+        screen:=out
+        var frame bytes.Buffer
+        out=&frame
+        defer func(){cliWriteFrame(screen,frame.Bytes())}()
+    }
     colored:=tty&&cliColorsEnabled()
     cyan:=func(value string)string{if !colored{return value};return "\x1b["+cliAccentSGR+"m"+value+"\x1b[0m"}
     sel:=func(value string)string{if !colored{return value};return "\x1b["+cliSelectedSGR+"m"+value+"\x1b[0m"}

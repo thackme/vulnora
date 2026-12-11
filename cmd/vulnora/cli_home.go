@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"bytes"
 	"crypto/rand"
 	"fmt"
 	"io"
@@ -148,10 +149,14 @@ func (m *cliMenu) ask(prompt, defaultValue string) (string, error) {
 func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error) {
 	selected := 0
 	for {
+		// In TTY mode, arrow movement redraws the selected menu. The frame is
+		// built off-screen and painted in place by cliWriteFrame (no full-screen
+		// clear, so no flicker). Never use terminal control sequences for
+		// redirected/noninteractive output.
+		screen := m.out
+		var frame bytes.Buffer
 		if m.keys {
-			// In TTY mode, arrow movement redraws the selected menu. Never use
-			// terminal control sequences for redirected/noninteractive output.
-			fmt.Fprint(m.out, "\x1b[2J\x1b[H")
+			m.out = &frame
 		}
 		// The themed renderer is restricted to real interactive terminals. Scripts,
 		// pipes and existing text-driven tests retain the original menu format.
@@ -191,6 +196,10 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 		}
 		fmt.Fprintln(m.out, "  0. Exit")
 		fmt.Fprintln(m.out, "Arrow keys + Enter, or number shortcut. Esc = back.")
+		}
+		if m.keys {
+			m.out = screen
+			cliWriteFrame(m.out, frame.Bytes())
 		}
 		var key string
 		var err error

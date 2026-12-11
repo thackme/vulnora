@@ -1,6 +1,7 @@
 package main
 
 import (
+    "bytes"
     "fmt"
     "io"
     "os"
@@ -242,6 +243,19 @@ const (
     cliAccentSGR   = "1;38;2;42;223;255"
     cliSelectedSGR = "1;38;2;12;12;12;48;2;22;200;252"
 )
+
+// cliWriteFrame paints one full interactive screen without the visible blink a
+// full clear (ESC[2J) causes on every keypress. It homes the cursor, overwrites
+// the previous frame line by line (erasing each line's leftover tail with
+// ESC[K), erases anything below the new frame (ESC[J), and sends it all in a
+// single write with the cursor hidden while drawing.
+func cliWriteFrame(out io.Writer, frame []byte) {
+    var b bytes.Buffer
+    b.WriteString("\x1b[?25l\x1b[H")
+    b.Write(bytes.ReplaceAll(frame, []byte("\n"), []byte("\x1b[K\n")))
+    b.WriteString("\x1b[K\x1b[J\x1b[?25h")
+    _, _ = out.Write(b.Bytes())
+}
 
 // cliRenderThemedMenu is presentation only: the existing menu remains the sole
 // owner of keyboard parsing, scan authorization and command dispatch.
