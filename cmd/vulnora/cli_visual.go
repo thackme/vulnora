@@ -232,14 +232,15 @@ func cliThemeDescription(title string,selected int) string {
     return "Use arrow keys to select an operation and Enter to continue."
 }
 
-// Interface accent colours are taken from the final project report palette so
-// the terminal and the document read as one identity:
-//   #2E74B5  report Heading 1/2 blue  -> titles, section headings, accents
-//   #1F4D78  report Heading 3 navy    -> background bar of the selected item
+// Interface accent colours are taken from the launch wordmark banner gradient
+// (cliWordmarkGradient) so menus and the banner read as one identity:
+//   #2ADFFF  banner mid/settle cyan  -> titles, section headings, accents
+//   #16C8FC  banner deep cyan        -> bar behind the selected item, with
+//                                       near-black bold text for contrast
 // Muted text (footer hints, rules, captions) keeps the terminal's grey (90).
 const (
-    cliAccentSGR   = "1;38;2;46;116;181"
-    cliSelectedSGR = "1;97;48;2;31;77;120"
+    cliAccentSGR   = "1;38;2;42;223;255"
+    cliSelectedSGR = "1;38;2;12;12;12;48;2;22;200;252"
 )
 
 // cliRenderThemedMenu is presentation only: the existing menu remains the sole
