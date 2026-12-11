@@ -182,7 +182,7 @@ func (m *cliMenu) menu(title string, entries []string, banner bool) (int, error)
 				prefix = "> "
 			}
 			if m.keys && i == selected {
-                fmt.Fprintf(m.out, "\x1b[48;5;24m\x1b[97;1m%s%d. %s\x1b[0m\n", prefix, i+1, entry)
+                fmt.Fprintf(m.out, "\x1b["+cliSelectedSGR+"m%s%d. %s\x1b[0m\n", prefix, i+1, entry)
             } else if m.keys {
                 fmt.Fprintf(m.out, "\x1b[38;5;252m%s%d. %s\x1b[0m\n", prefix, i+1, entry)
             } else {
