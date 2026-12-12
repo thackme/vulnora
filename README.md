@@ -99,11 +99,23 @@ keep the cookie out of your shell history.
 
 ### Scan limits
 
-| Flag | Default | `0` means |
-|---|---|---|
-| `-max-pages` | 10 | crawl every in-scope page |
-| `-max-requests` | 0 | no total request ceiling |
-| `-max-active-requests` | 20 (max 90) | no active limit; needs `-active -authorize-lab -scope path` |
+Command-line defaults for `vulnora scan`:
+
+| Flag | Default | Allowed values | `0` means |
+|---|---|---|---|
+| `-max-pages` | 10 | 0 or more | crawl every in-scope page |
+| `-max-requests` | 0 (unlimited) | 0 or more | no total request ceiling |
+| `-max-active-requests` | 20 | 0, or 1 to 90 | no active limit |
+
+- 1 to 20 active requests work on any scan.
+- 21 to 90 also need `-active -authorize-lab -scope path` and a finite
+  `-max-requests` at least as large.
+- `0` (unlimited active) needs `-active -authorize-lab -scope path`.
+
+The interactive menu uses its own **Default** profile: 60 pages, 240
+requests and 90 active requests (80 active when you log in with a cookie or
+credentials). Its **Unlimited** profile removes all three limits; active
+scans ask you to type `UNLIMITED` first.
 
 Details and edge cases are in [docs/SCAN_LIMITS.md](docs/SCAN_LIMITS.md).
 
