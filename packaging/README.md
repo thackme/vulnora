@@ -10,7 +10,8 @@ entry, and registers the application with Windows Installer (Installed Apps,
 maintenance/uninstall and major upgrades).
 
 The **Full Developer and Test Resources** feature has `Level=1`, meaning it is
-**selected by default**. It bundles the lab source and other test definitions.
+**selected by default**. It bundles example workflows, profiles and the optional
+browser-check resources. No vulnerable PHP lab is shipped.
 Unselect it in the feature tree for a core-only installation.
 
 After the MSI finishes, the **Full dependency setup** checkbox is selected by
@@ -22,9 +23,9 @@ and acceptance of vendor terms. Failures are reported and logged, not hidden.
 Rerun `C:\\Program Files\\Vulnora\\setup-full.cmd` after fixing a missing
 system package. The MSI itself remains installed when optional setup fails.
 
-The previous placeholder license text is replaced with a development installation
-notice. **The project has no published software license in the repository**;
-an approved actual software license must be supplied before public distribution.
+The project is licensed under Apache-2.0 (see `LICENSE` in the repository root).
+The MSI licence screen currently shows a development installation notice
+(`packaging/windows/INSTALL-NOTICE.rtf`) rather than the licence text.
 
 `vulnora doctor -full` checks the final state. Custom user-defined rules are
 not overwritten by the package installer.
