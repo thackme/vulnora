@@ -114,7 +114,8 @@ Command-line defaults for `vulnora scan`:
 
 The interactive menu uses its own **Default** profile: 60 pages, 240
 requests and 90 active requests (80 active when you log in with a cookie or
-credentials). Its **Unlimited** profile removes all three limits; active
+credentials). Its **Unlimited** profile removes the limits (active scans keep a
+1,073,741,824-request ceiling so lab proofs can reserve budget) and active
 scans ask you to type `UNLIMITED` first.
 
 Details and edge cases are in [docs/SCAN_LIMITS.md](docs/SCAN_LIMITS.md).
