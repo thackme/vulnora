@@ -1,92 +1,215 @@
+<div align="center">
+
 # Vulnora
 
-Go-based PHP vulnerability and exploitability assessment CLI. The scanner automatically discovers YAML/JSON workflows and PHP advisory intelligence and enforces bounded active-scan budgets.
+**PHP vulnerability and exploitability assessment, from one command line.**
 
-## Install and build
+[Quick start](#quick-start) · [What it finds](#what-vulnora-looks-for) · [Scan modes](#three-ways-to-scan) · [Workflows](#teach-it-a-new-check) · [Install](#install-and-build)
 
-Install the Windows MSI or Linux DEB/RPM from [GitHub Releases](https://github.com/thackme/vulnora/releases). Native scanner installers contain scanner resources, not the intentionally vulnerable PHP lab.
+</div>
 
-From a source checkout:
+---
+
+Most scanners tell you a PHP site *might* be vulnerable. Vulnora is built to
+say how sure it is. Every finding is labelled **observed**, **potential** or
+**confirmed**, and a PHP version that matches a CVE is never reported as
+proof that the site can be exploited.
+
+It is a single Go binary. It crawls a target you are authorized to test,
+reads the evidence the application already gives away, and, only when you
+explicitly allow it, runs small, bounded, non-destructive checks to confirm
+what it saw. Then it writes a report you can hand to someone else.
+
+## Who it is for
+
+- **Security students and trainers** working through intentionally vulnerable
+  PHP labs such as DVWA and Mutillidae.
+- **Developers and testers** who want a quick, honest read on a PHP site they
+  own before it ships.
+- **Anyone extending a scanner**: new checks are YAML files, not code changes.
+
+> [!IMPORTANT]
+> Use Vulnora only on systems you own or are explicitly authorized to assess.
+> Active checks will not run until you say so. See [Safety first](#safety-first).
+
+## Quick start
+
+Build from source (Go 1.23 or newer) and run a passive scan:
 
 ```bash
 git clone https://github.com/thackme/vulnora.git
 cd vulnora
-go test ./... -count=1
-go build -o vulnora ./cmd/vulnora
+go build -o vulnora ./cmd/vulnora        # on Windows: -o vulnora.exe
+
+./vulnora scan -u https://your-site.example -scope host -output scan.json
 ```
 
-On Windows, use `go build -o vulnora.exe ./cmd/vulnora`. The module is `github.com/thackme/vulnora`.
+That one scan writes four files: the raw `scan.json` plus
+`scan-summary.json`, `scan-summary.md` and `scan-summary.html`.
 
-## Interactive mode
+Prefer menus to flags? Just run `vulnora` with no arguments.
 
-Run `vulnora` with no arguments in a terminal to open the interactive menu. It walks you through a scan (target, scope, passive or active, limits), asks for authorization before any active test, and lets you open saved reports later. `Esc` goes back one step and `0` exits.
+## The interactive menu
 
-Use `vulnora doctor` (or `vulnora doctor -full`) to check that installed workflows, advisories and optional dependencies are in place.
+Run `vulnora` in a terminal and it opens with an animated wordmark and a
+main menu:
 
-## Scan from the command line
+| # | Option | What it does |
+|---|---|---|
+| 1 | **Full Automatic Scan** | Authorized active assessment across every area. |
+| 2 | **Vulnerability-Based Scan** | Pick the areas you care about; only those workflows run. |
+| 3 | **Passive Scan** | Reconnaissance only. Maps the site and reports nothing as a finding. |
+| 4 | **Reports** | Browse and reopen saved scan reports. |
+| 5 | **Workflow Library** | Browse the vulnerability catalog, inspect plans, read how workflows are chosen. |
+| 6 | **Doctor / Update** | Check the installation, check for updates, refresh the CVE database. |
 
-Passive scan of an authorized target:
+A scan walks you through the target, authentication (none, cookie or
+username and password), a scan profile (default, custom, saved or
+unlimited) and where to save the report. Before any active scan it asks you
+to confirm that you are authorized. `Esc` goes back one step and `0` exits.
+
+## Three ways to scan
+
+**Passive** is the default. Vulnora crawls within scope, reads responses and
+reports what they already reveal: error messages, disclosed versions, cookie
+flags, upload forms and so on.
 
 ```bash
-vulnora scan -u https://example.com -scope host -output scan.json
+vulnora scan -u https://your-site.example -scope host -output scan.json
 ```
 
-Reconnaissance only (map endpoints, forms, technologies, parameters and cookies; no detection, probes or findings):
+**Recon only** maps the attack surface (endpoints, forms, technologies,
+parameters, cookies and notable paths) and stops there: no detection, no
+probes, no findings.
 
 ```bash
-vulnora scan -u https://example.com -discovery-only
+vulnora scan -u https://your-site.example -discovery-only
 ```
 
-Active assessments need explicit authorization and request budgets:
+**Active** adds bounded confirmation checks. It needs both `-active` and
+`-authorize-lab`, and every active request counts against a budget.
 
 ```bash
-vulnora scan -u http://127.0.0.1:8080/ -scope path -active -authorize-lab -max-pages 60 -max-requests 240 -max-active-requests 90 -output scan.json
+vulnora scan -u http://127.0.0.1:8080/ -scope path -active -authorize-lab \
+  -max-pages 60 -max-requests 240 -max-active-requests 90 -output scan.json
 ```
 
-A scan writes its raw JSON plus summary JSON, Markdown and HTML reports. To authenticate, pass `-cookie` (or `-session-cookie-env NAME` to keep it out of shell history). Run `vulnora help advanced` for every command and flag.
+To scan behind a login, pass `-cookie`, or use `-session-cookie-env NAME` to
+keep the cookie out of your shell history.
 
-Scan limits: `-max-pages` (default 10), `-max-requests` (default 0) and
-`-max-active-requests` (default 20, max 90) all accept `0` as unlimited;
-unlimited active requests also need `-active -authorize-lab -scope path`. See
-[docs/SCAN_LIMITS.md](docs/SCAN_LIMITS.md).
+### Scan limits
 
-## What it detects
+| Flag | Default | `0` means |
+|---|---|---|
+| `-max-pages` | 10 | crawl every in-scope page |
+| `-max-requests` | 0 | no total request ceiling |
+| `-max-active-requests` | 20 (max 90) | no active limit; needs `-active -authorize-lab -scope path` |
 
-Detection works on **any authorized site**, not just a bundled lab. Findings are classified as observed, potential or confirmed, and a version match alone is never reported as proven exploitability.
+Details and edge cases are in [docs/SCAN_LIMITS.md](docs/SCAN_LIMITS.md).
 
-| Area | Covers |
-|---|---|
-| R1 | File inclusion |
-| R2 | Known PHP CVEs / version exposure (advisory match, not proof of exploitability) |
-| R3 | File upload |
-| R4 | Insecure deserialization |
-| R5 | Command injection |
-| R6 | SQL injection |
-| R7 | Path traversal |
-| R8 | Session and cookie weaknesses |
-| R9 | Configuration exposure (phpinfo, error display) |
+## What Vulnora looks for
 
-See [docs/GENERIC_DETECTION.md](docs/GENERIC_DETECTION.md) for the signals each area reads and how findings are classified under the safety model.
+Detection works on **any authorized site**, not only a bundled lab. The nine
+assessment areas:
 
-## Adding checks
+| Area | Weakness | Typical signal | Usual result |
+|---|---|---|---|
+| **R1** | File inclusion | `failed to open stream` near include/require, stream wrappers | potential |
+| **R2** | Known PHP CVEs | Disclosed PHP version inside a curated or NVD affected range | potential / observed |
+| **R3** | File upload | Upload forms, with or without client-side filters | observed |
+| **R4** | Insecure deserialization | Serialized PHP data in cookies or bodies, `unserialize()` errors | potential (high in a cookie) |
+| **R5** | Command injection | Shell error output, `uid=`/`gid=` output | potential, confirmed on `id` output |
+| **R6** | SQL injection | SQL error signatures and response differentials | potential |
+| **R7** | Path traversal | File-function errors, leaked `passwd`/ini contents | potential, confirmed on a leaked system file |
+| **R8** | Session and cookies | Session cookies missing HttpOnly, Secure or SameSite | confirmed |
+| **R9** | Configuration exposure | phpinfo pages, displayed errors, missing headers, exposed composer files | potential / observed |
 
-Vulnora is modular. Detection logic lives in workflow files (`workflows/*.yaml|json`) that compose built-in operators. To add a check, add a file:
+What each label means:
+
+- **observed**: the attack surface exists (for example, an upload form).
+- **potential**: something consistent with the weakness was seen, but
+  exploitation is not proven.
+- **confirmed**: the response itself proves the effect, found by a bounded,
+  non-destructive check.
+
+The full signal list is in [docs/GENERIC_DETECTION.md](docs/GENERIC_DETECTION.md).
+
+## Reports
+
+Each scan keeps its raw evidence in JSON and builds a summary next to it in
+JSON, Markdown and HTML. Sensitive evidence is redacted: findings describe
+the signature that matched instead of copying request input or response
+bodies.
+
+To merge several scans into one report without touching the network:
+
+```bash
+vulnora evidence-report -inputs scan1.json,scan2.json -output summary.json -markdown summary.md
+```
+
+## Safety first
+
+Vulnora is careful by design, not by convention:
+
+- **Scope is enforced.** Requests stay inside the `-scope` you set (`host` or
+  `path`); out-of-scope URLs are never contacted.
+- **Active means opt-in.** Nothing that carries test input is sent without
+  `-active -authorize-lab`, and the interactive menu asks you to confirm
+  authorization first.
+- **Budgets are real.** Active requests are capped (20 by default, 90 at
+  most), and each active check stops after its own small, fixed number of
+  requests even when the overall budget is unlimited.
+- **No weaponized payloads.** Checks read evidence and use harmless markers;
+  they do not destroy or extract data.
+- **Honest results.** A version match is reported as *potential*, never as a
+  proven exploit.
+
+## Teach it a new check
+
+Vulnora is modular. Built-in Go **operators** are the building blocks, and
+YAML or JSON **workflow** files compose them into checks. A new weakness is a
+new file, with no code changes:
+
+```yaml
+id: php-display-errors-on
+kind: vulnerability
+name: PHP errors displayed to visitors
+severity: low
+area: R9 Configuration exposure
+steps:
+  - use: http.get
+    path: ./
+    save_as: page
+  - use: response.body_regex
+    input: page
+    value: '(?i)<b>(warning|fatal error)</b>:.{1,300} on line <b>[0-9]+</b>'
+    save_as: php_error
+result:
+  confirmed_when: php_error
+  status: potential
+```
 
 ```bash
 vulnora operators                       # list operators and their safety class
-vulnora workflow-validate my-check.yaml # check a new workflow offline
+vulnora workflow-validate my-check.yaml # check a workflow offline
 ```
 
-See [docs/WRITING_WORKFLOWS.md](docs/WRITING_WORKFLOWS.md), [docs/ADDING_OPERATORS.md](docs/ADDING_OPERATORS.md) and `examples/workflows/`.
+Start with [docs/WRITING_WORKFLOWS.md](docs/WRITING_WORKFLOWS.md) and the
+samples in [examples/workflows/](examples/workflows/). To add a new operator,
+see [docs/ADDING_OPERATORS.md](docs/ADDING_OPERATORS.md).
 
-## Keeping PHP advisory intelligence current
+## Keep the CVE data fresh
 
-`vulnora advisory-update` pulls PHP CVEs modified in the last 90 days from the NVD API (`cpe:2.3:a:php:php`), including each CVE's affected PHP version ranges. Scans then match the detected PHP version against those ranges as well as the curated advisories. A match is reported as *potential*: vendor backports and runtime prerequisites remain unverified. The command contacts NVD only, never a scan target, and it caches results for 24 hours unless `-force` is given.
+`vulnora advisory-update` pulls PHP CVEs modified in the last 90 days from
+the NVD API, including each CVE's affected version ranges. It talks to NVD
+only, never to a scan target, and caches results for 24 hours unless you
+pass `-force`.
 
-To refresh automatically, either add `-refresh-advisories` to `vulnora scan`, which refreshes first if the catalog is over 24 hours old and only warns on failure, or schedule the command:
+Refresh automatically with `vulnora scan -refresh-advisories` (refreshes
+first if the catalog is over a day old), or schedule it:
 
 ```bash
-# Linux/WSL: daily at 06:00 (crontab -e)
+# Linux: daily at 06:00 (crontab -e)
 0 6 * * * /usr/bin/vulnora advisory-update >> "$HOME/.vulnora-advisory.log" 2>&1
 ```
 
@@ -95,17 +218,52 @@ To refresh automatically, either add `-refresh-advisories` to `vulnora scan`, wh
 schtasks /Create /SC DAILY /ST 06:00 /TN "Vulnora advisory update" /TR "vulnora.exe advisory-update"
 ```
 
+To check one PHP version offline: `vulnora advisory-check -php-version 8.2.12`.
+
+## Install and build
+
+**Installers.** Windows MSI and Linux DEB/RPM packages are published on
+[GitHub Releases](https://github.com/thackme/vulnora/releases). They contain
+the scanner and its resources, not a vulnerable lab.
+
+**From source:**
+
+```bash
+git clone https://github.com/thackme/vulnora.git
+cd vulnora
+go test ./... -count=1
+go build -o vulnora ./cmd/vulnora
+```
+
+**Check your setup** with `vulnora doctor` (or `vulnora doctor -full`), and
+see everything else with `vulnora help advanced`.
+
+**Updates.** `vulnora check-update` and `vulnora update` install signed,
+verified releases on managed installations.
+
+The optional browser-based XSS check on DVWA uses Playwright
+(see `package.json`). Everything else needs only the Go binary.
+
 ## Testing
 
-Vulnora does not ship a vulnerable PHP lab. Automated Go tests use narrowly scoped fixtures under `internal/testfixtures/`; run `go test ./... -count=1`. For demonstrations, use your own isolated, authorized environment (for example DVWA); authorization and request-budget controls still apply.
+Vulnora does not ship a vulnerable PHP lab. The Go test suite uses narrowly
+scoped fixtures under `internal/testfixtures/`:
 
-## Release
+```bash
+go test ./... -count=1
+```
 
-The release workflow publishes **seven assets**: one MSI, one DEB, one RPM and four signed metadata/signature files. It no longer generates or publishes a lab ZIP. Builds use native Go commands, not root-level build scripts.
+For demonstrations, use your own isolated, authorized environment such as
+DVWA. Authorization and request budgets still apply.
 
-## Responsible use
+## Project status
 
-Use Vulnora only on systems you own or are explicitly authorized to assess. See [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+Vulnora is in the **1.0 release-candidate** stage. Release candidates are
+published as GitHub pre-releases, each with an MSI, a DEB, an RPM and signed
+release metadata.
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). The rules
+for responsible testing are in [SECURITY.md](SECURITY.md).
 
 ## License
 
