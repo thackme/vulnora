@@ -1,26 +1,73 @@
 <div align="center">
 
-# Vulnora
+<img src="docs/assets/banner.svg" alt="Vulnora: PHP vulnerability and exploitability assessment" width="100%">
 
-**PHP vulnerability and exploitability assessment, from one command line.**
+<br>
 
-[Quick start](#quick-start) · [What it finds](#what-vulnora-looks-for) · [Scan modes](#three-ways-to-scan) · [Workflows](#teach-it-a-new-check) · [Install](#install-and-build)
+[![Release](https://img.shields.io/github/v/release/thackme/vulnora?include_prereleases&label=release&color=16C8FC&style=for-the-badge)](https://github.com/thackme/vulnora/releases)
+[![Go](https://img.shields.io/badge/Go-1.23+-2ADFFF?logo=go&logoColor=white&style=for-the-badge)](go.mod)
+[![Platforms](https://img.shields.io/badge/Windows%20%7C%20Linux-MSI%20%C2%B7%20DEB%20%C2%B7%20RPM-0B1220?style=for-the-badge)](#-install-and-build)
+[![License](https://img.shields.io/badge/license-Apache%202.0-0B1220?style=for-the-badge)](LICENSE)
+
+**[Quick start](#-quick-start)** · **[What it finds](#-what-vulnora-looks-for)** · **[Scan modes](#-three-ways-to-scan)** · **[Workflows](#-teach-it-a-new-check)** · **[Install](#-install-and-build)**
 
 </div>
 
 ---
 
-Most scanners tell you a PHP site *might* be vulnerable. Vulnora is built to
-say how sure it is. Every finding is labelled **observed**, **potential** or
-**confirmed**, and a PHP version that matches a CVE is never reported as
-proof that the site can be exploited.
+Most scanners tell you a PHP site *might* be vulnerable. **Vulnora tells you how sure it is.**
+Every finding is labelled **observed**, **potential** or **confirmed**, and a PHP version
+that matches a CVE is never reported as proof that the site can be exploited.
 
-It is a single Go binary. It crawls a target you are authorized to test,
-reads the evidence the application already gives away, and, only when you
-explicitly allow it, runs small, bounded, non-destructive checks to confirm
-what it saw. Then it writes a report you can hand to someone else.
+It is a single Go binary. It crawls a target you are authorized to test, reads the
+evidence the application already gives away, and, only when you explicitly allow it,
+runs small, bounded, non-destructive checks to confirm what it saw. Then it writes a
+report you can hand to someone else.
 
-## Who it is for
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🎯 Honest findings
+Three clear labels, evidence for each, and no version-only "exploit" claims.
+
+</td>
+<td width="33%" valign="top">
+
+### 🧩 Modular by design
+Go operators are the building blocks. A new check is a YAML file, not a code change.
+
+</td>
+<td width="33%" valign="top">
+
+### 🛡️ Safe by default
+Scope enforced, active checks opt-in and budgeted, evidence redacted.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🔍 Nine risk areas
+File inclusion to configuration exposure, on any authorized PHP site.
+
+</td>
+<td valign="top">
+
+### 📊 Ready-to-share reports
+JSON, Markdown and HTML from every scan.
+
+</td>
+<td valign="top">
+
+### 🔄 Fresh CVE data
+PHP advisories from NVD with affected version ranges.
+
+</td>
+</tr>
+</table>
+
+## 👥 Who it is for
 
 - **Security students and trainers** working through intentionally vulnerable
   PHP labs such as DVWA and Mutillidae.
@@ -30,13 +77,13 @@ what it saw. Then it writes a report you can hand to someone else.
 
 > [!IMPORTANT]
 > Use Vulnora only on systems you own or are explicitly authorized to assess.
-> Active checks will not run until you say so. See [Safety first](#safety-first).
+> Active checks will not run until you say so. See [Safety first](#%EF%B8%8F-safety-first).
 
-## Quick start
+## 🚀 Quick start
 
 1. Install the MSI (Windows), DEB or RPM (Linux) from
    [GitHub Releases](https://github.com/thackme/vulnora/releases).
-   The exact commands are under [Install and build](#install-and-build).
+   The exact commands are under [Install and build](#-install-and-build).
 2. Check the installation:
 
    ```bash
@@ -52,30 +99,33 @@ what it saw. Then it writes a report you can hand to someone else.
 That one scan writes four files: the raw `scan.json` plus
 `scan-summary.json`, `scan-summary.md` and `scan-summary.html`.
 
-Prefer menus to flags? Just run `vulnora` with no arguments.
+> [!TIP]
+> Prefer menus to flags? Just run `vulnora` with no arguments.
 
-## The interactive menu
+## 🖥️ The interactive menu
 
 Run `vulnora` in a terminal and it opens with an animated wordmark and a
 main menu:
 
 | # | Option | What it does |
 |---|---|---|
-| 1 | **Full Automatic Scan** | Authorized active assessment across every area. |
-| 2 | **Vulnerability-Based Scan** | Pick the areas you care about; only those workflows run. |
-| 3 | **Passive Scan** | Reconnaissance only. Maps the site and reports nothing as a finding. |
-| 4 | **Reports** | Browse and reopen saved scan reports. |
-| 5 | **Workflow Library** | Browse the vulnerability catalog, inspect plans, read how workflows are chosen. |
-| 6 | **Doctor / Update** | Check the installation, check for updates, refresh the CVE database. |
+| 1 | ⚡ **Full Automatic Scan** | Authorized active assessment across every area. |
+| 2 | 🎯 **Vulnerability-Based Scan** | Pick the areas you care about; only those workflows run. |
+| 3 | 👁️ **Passive Scan** | Reconnaissance only. Maps the site and reports nothing as a finding. |
+| 4 | 📄 **Reports** | Browse and reopen saved scan reports. |
+| 5 | 📚 **Workflow Library** | Browse the vulnerability catalog, inspect plans, read how workflows are chosen. |
+| 6 | 🩺 **Doctor / Update** | Check the installation, check for updates, refresh the CVE database. |
 
 A scan walks you through the target, authentication (none, cookie or
 username and password), a scan profile (default, custom, saved or
 unlimited) and where to save the report. Before any active scan it asks you
-to confirm that you are authorized. `Esc` goes back one step and `0` exits.
+to confirm that you are authorized. <kbd>Esc</kbd> goes back one step and <kbd>0</kbd> exits.
 
-## Three ways to scan
+## 🔭 Three ways to scan
 
-**Passive** is the default. Vulnora crawls within scope, reads responses and
+#### 👁️ Passive (default)
+
+Vulnora crawls within scope, reads responses and
 reports what they already reveal: error messages, disclosed versions, cookie
 flags, upload forms and so on.
 
@@ -83,7 +133,9 @@ flags, upload forms and so on.
 vulnora scan -u https://your-site.example -scope host -output scan.json
 ```
 
-**Recon only** maps the attack surface (endpoints, forms, technologies,
+#### 🗺️ Recon only
+
+Maps the attack surface (endpoints, forms, technologies,
 parameters, cookies and notable paths) and stops there: no detection, no
 probes, no findings.
 
@@ -91,7 +143,9 @@ probes, no findings.
 vulnora scan -u https://your-site.example -discovery-only
 ```
 
-**Active** adds bounded confirmation checks. It needs both `-active` and
+#### ⚡ Active (authorized labs)
+
+Adds bounded confirmation checks. It needs both `-active` and
 `-authorize-lab`, and every active request counts against a budget.
 
 ```bash
@@ -102,7 +156,8 @@ vulnora scan -u http://127.0.0.1:8080/ -scope path -active -authorize-lab \
 To scan behind a login, pass `-cookie`, or use `-session-cookie-env NAME` to
 keep the cookie out of your shell history.
 
-### Scan limits
+<details>
+<summary><b>📏 Scan limits</b> (defaults, ranges and the unlimited option)</summary>
 
 Command-line defaults for `vulnora scan`:
 
@@ -125,7 +180,9 @@ scans ask you to type `UNLIMITED` first.
 
 Details and edge cases are in [docs/SCAN_LIMITS.md](docs/SCAN_LIMITS.md).
 
-## What Vulnora looks for
+</details>
+
+## 🔍 What Vulnora looks for
 
 Detection works on **any authorized site**, not only a bundled lab. The nine
 assessment areas:
@@ -144,15 +201,15 @@ assessment areas:
 
 What each label means:
 
-- **observed**: the attack surface exists (for example, an upload form).
-- **potential**: something consistent with the weakness was seen, but
-  exploitation is not proven.
-- **confirmed**: the response itself proves the effect, found by a bounded,
-  non-destructive check.
+| Label | Meaning |
+|---|---|
+| 🔵 **observed** | The attack surface exists (for example, an upload form). |
+| 🟡 **potential** | Something consistent with the weakness was seen, but exploitation is not proven. |
+| 🔴 **confirmed** | The response itself proves the effect, found by a bounded, non-destructive check. |
 
 The full signal list is in [docs/GENERIC_DETECTION.md](docs/GENERIC_DETECTION.md).
 
-## Reports
+## 📊 Reports
 
 Each scan keeps its raw evidence in JSON and builds a summary next to it in
 JSON, Markdown and HTML. Sensitive evidence is redacted: findings describe
@@ -165,7 +222,7 @@ To merge several scans into one report without touching the network:
 vulnora evidence-report -inputs scan1.json,scan2.json -output summary.json -markdown summary.md
 ```
 
-## Safety first
+## 🛡️ Safety first
 
 Vulnora is careful by design, not by convention:
 
@@ -182,11 +239,16 @@ Vulnora is careful by design, not by convention:
 - **Honest results.** A version match is reported as *potential*, never as a
   proven exploit.
 
-## Teach it a new check
+## 🧩 Teach it a new check
 
 Vulnora is modular. Built-in Go **operators** are the building blocks, and
 YAML or JSON **workflow** files compose them into checks. A new weakness is a
 new file, with no code changes:
+
+```text
+operators (Go, built in)  ──►  workflow file (YAML, yours)  ──►  finding in the report
+```
+
 
 ```yaml
 id: php-display-errors-on
@@ -216,7 +278,7 @@ Start with [docs/WRITING_WORKFLOWS.md](docs/WRITING_WORKFLOWS.md) and the
 samples in [examples/workflows/](examples/workflows/). To add a new operator,
 see [docs/ADDING_OPERATORS.md](docs/ADDING_OPERATORS.md).
 
-## Keep the CVE data fresh
+## 🔄 Keep the CVE data fresh
 
 `vulnora advisory-update` pulls PHP CVEs modified in the last 90 days from
 the NVD API, including each CVE's affected version ranges. It talks to NVD
@@ -225,6 +287,10 @@ pass `-force`.
 
 Refresh automatically with `vulnora scan -refresh-advisories` (refreshes
 first if the catalog is over a day old), or schedule it:
+
+<details>
+<summary><b>⏰ Scheduled refresh</b> (Linux cron and Windows Task Scheduler)</summary>
+
 
 ```bash
 # Linux: daily at 06:00 (crontab -e)
@@ -236,34 +302,36 @@ first if the catalog is over a day old), or schedule it:
 schtasks /Create /SC DAILY /ST 06:00 /TN "Vulnora advisory update" /TR "vulnora.exe advisory-update"
 ```
 
+</details>
+
 To check one PHP version offline: `vulnora advisory-check -php-version 8.2.12`.
 
-## Install and build
+## 📦 Install and build
 
 **Installers.** Download the package for your system from
 [GitHub Releases](https://github.com/thackme/vulnora/releases). Packages
 contain the scanner and its resources, not a vulnerable lab. Replace the
 version numbers below with the ones in the release you downloaded.
 
-Windows (MSI):
+#### 🪟 Windows (MSI)
 
 ```powershell
 msiexec /i Vulnora-Setup-0.100.43-x64.msi
 ```
 
-Debian / Ubuntu (DEB):
+#### 🐧 Debian / Ubuntu (DEB)
 
 ```bash
 sudo apt install ./vulnora_0.100.43-1_amd64.deb
 ```
 
-Fedora / RHEL (RPM):
+#### 🎩 Fedora / RHEL (RPM)
 
 ```bash
 sudo dnf install ./vulnora-0.100.43-1.x86_64.rpm
 ```
 
-**From source:**
+#### 🛠️ From source
 
 ```bash
 git clone https://github.com/thackme/vulnora.git
@@ -281,7 +349,7 @@ verified releases on managed installations.
 The optional browser-based XSS check on DVWA uses Playwright
 (see `package.json`). Everything else needs only the Go binary.
 
-## Testing
+## 🧪 Testing
 
 Vulnora does not ship a vulnerable PHP lab. The Go test suite uses narrowly
 scoped fixtures under `internal/testfixtures/`:
@@ -293,7 +361,7 @@ go test ./... -count=1
 For demonstrations, use your own isolated, authorized environment such as
 DVWA. Authorization and request budgets still apply.
 
-## Project status
+## 🗺️ Project status
 
 Vulnora is in the **1.0 release-candidate** stage. Release candidates are
 published as GitHub pre-releases, each with an MSI, a DEB, an RPM and signed
@@ -302,6 +370,8 @@ release metadata.
 Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). The rules
 for responsible testing are in [SECURITY.md](SECURITY.md).
 
-## License
+## 📜 License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+<div align="center"><sub>Built for authorized security testing only.</sub></div>
