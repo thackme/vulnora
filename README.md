@@ -5,25 +5,25 @@
 <p></p>
 
 <a href="https://github.com/thackme/vulnora/releases"><img alt="Release" src="https://img.shields.io/github/v/release/thackme/vulnora?include_prereleases&label=release&style=flat-square&labelColor=0B1220&color=16C8FC"></a>
-<a href="go.mod"><img alt="Go 1.23+" src="https://img.shields.io/badge/go-1.23+-2ADFFF?style=flat-square&logo=go&logoColor=2ADFFF&labelColor=0B1220"></a>
-<a href="#-install-and-build"><img alt="Windows and Linux" src="https://img.shields.io/badge/platform-windows%20%7C%20linux-16C8FC?style=flat-square&labelColor=0B1220"></a>
-<a href="#-install-and-build"><img alt="MSI, DEB, RPM" src="https://img.shields.io/badge/packages-msi%20%C2%B7%20deb%20%C2%B7%20rpm-16C8FC?style=flat-square&labelColor=0B1220"></a>
-<a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-apache%202.0-2ADFFF?style=flat-square&labelColor=0B1220"></a>
+<a href="go.mod"><img alt="Go 1.23+" src="https://img.shields.io/badge/go-1.23+-16C8FC?style=flat-square&labelColor=0B1220"></a>
+<a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-apache%202.0-16C8FC?style=flat-square&labelColor=0B1220"></a>
 
-**[Quick start](#-quick-start)** · **[What it finds](#-what-vulnora-looks-for)** · **[Scan modes](#-three-ways-to-scan)** · **[Workflows](#-teach-it-a-new-check)** · **[Install](#-install-and-build)**
+<p></p>
+
+<a href="#-quick-start"><img alt="Quick start" src="https://img.shields.io/badge/Quick%20start-0B1220?style=for-the-badge"></a>
+<a href="#-what-vulnora-looks-for"><img alt="What it finds" src="https://img.shields.io/badge/What%20it%20finds-0B1220?style=for-the-badge"></a>
+<a href="#-three-ways-to-scan"><img alt="Scan modes" src="https://img.shields.io/badge/Scan%20modes-0B1220?style=for-the-badge"></a>
+<a href="#-teach-it-a-new-check"><img alt="Workflows" src="https://img.shields.io/badge/Workflows-0B1220?style=for-the-badge"></a>
+<a href="#-install-and-build"><img alt="Install" src="https://img.shields.io/badge/Install-0B1220?style=for-the-badge"></a>
 
 </div>
 
 ---
 
 Most scanners tell you a PHP site *might* be vulnerable. **Vulnora tells you how sure it is.**
-Every finding is labelled **observed**, **potential** or **confirmed**, and a PHP version
-that matches a CVE is never reported as proof that the site can be exploited.
-
-It is a single Go binary. It crawls a target you are authorized to test, reads the
-evidence the application already gives away, and, only when you explicitly allow it,
-runs small, bounded, non-destructive checks to confirm what it saw. Then it writes a
-report you can hand to someone else.
+It is a single Go binary that crawls a site you are authorized to test, reads the evidence
+the application already gives away and, only when you allow it, runs small, bounded checks
+to confirm what it saw.
 
 <table>
 <tr>
@@ -74,11 +74,10 @@ PHP advisories from NVD with affected version ranges.
   PHP labs such as DVWA and Mutillidae.
 - **Developers and testers** who want a quick, honest read on a PHP site they
   own before it ships.
-- **Anyone extending a scanner**: new checks are YAML files, not code changes.
 
 > [!IMPORTANT]
 > Use Vulnora only on systems you own or are explicitly authorized to assess.
-> Active checks will not run until you say so. See [Safety first](#%EF%B8%8F-safety-first).
+> See [Safety first](#%EF%B8%8F-safety-first).
 
 ## 🚀 Quick start
 
@@ -119,8 +118,7 @@ main menu:
 
 A scan walks you through the target, authentication (none, cookie or
 username and password), a scan profile (default, custom, saved or
-unlimited) and where to save the report. Before any active scan it asks you
-to confirm that you are authorized. <kbd>Esc</kbd> goes back one step and <kbd>0</kbd> exits.
+unlimited) and where to save the report. <kbd>Esc</kbd> goes back one step and <kbd>0</kbd> exits.
 
 ## 🔭 Three ways to scan
 
@@ -128,11 +126,7 @@ to confirm that you are authorized. <kbd>Esc</kbd> goes back one step and <kbd>0
 
 Vulnora crawls within scope, reads responses and
 reports what they already reveal: error messages, disclosed versions, cookie
-flags, upload forms and so on.
-
-```bash
-vulnora scan -u https://your-site.example -scope host -output scan.json
-```
+flags, upload forms and so on. The [Quick start](#-quick-start) scan is a passive scan.
 
 #### 🗺️ Recon only
 
@@ -232,19 +226,16 @@ Vulnora is careful by design, not by convention:
 - **Active means opt-in.** Nothing that carries test input is sent without
   `-active -authorize-lab`, and the interactive menu asks you to confirm
   authorization first.
-- **Budgets are real.** Active requests are capped (20 by default, 90 at
-  most), and each active check stops after its own small, fixed number of
-  requests even when the overall budget is unlimited.
+- **Budgets are real.** Active requests are capped, and each active check
+  stops after its own small, fixed number of requests even when the overall
+  budget is unlimited. See [Scan limits](#-three-ways-to-scan).
 - **No weaponized payloads.** Checks read evidence and use harmless markers;
   they do not destroy or extract data.
-- **Honest results.** A version match is reported as *potential*, never as a
-  proven exploit.
 
 ## 🧩 Teach it a new check
 
-Vulnora is modular. Built-in Go **operators** are the building blocks, and
-YAML or JSON **workflow** files compose them into checks. A new weakness is a
-new file, with no code changes:
+Built-in Go **operators** are the building blocks, and YAML or JSON
+**workflow** files compose them into checks:
 
 ```text
 operators (Go, built in)  ──►  workflow file (YAML, yours)  ──►  finding in the report
@@ -337,12 +328,11 @@ sudo dnf install ./vulnora-0.100.43-1.x86_64.rpm
 ```bash
 git clone https://github.com/thackme/vulnora.git
 cd vulnora
-go test ./... -count=1
-go build -o vulnora ./cmd/vulnora
+go build -o vulnora ./cmd/vulnora        # on Windows: -o vulnora.exe
 ```
 
-**Check your setup** with `vulnora doctor` (or `vulnora doctor -full`), and
-see everything else with `vulnora help advanced`.
+For a deeper installation check run `vulnora doctor -full`. Every command
+and flag is listed by `vulnora help advanced`.
 
 **Updates.** `vulnora check-update` and `vulnora update` install signed,
 verified releases on managed installations.
@@ -365,8 +355,7 @@ DVWA. Authorization and request budgets still apply.
 ## 🗺️ Project status
 
 Vulnora is in the **1.0 release-candidate** stage. Release candidates are
-published as GitHub pre-releases, each with an MSI, a DEB, an RPM and signed
-release metadata.
+published as GitHub pre-releases with signed release metadata.
 
 Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). The rules
 for responsible testing are in [SECURITY.md](SECURITY.md).
