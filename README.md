@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="Vulnora: PHP vulnerability and exploitability assessment" width="100%">
+<p><img src="docs/assets/banner.svg" alt="Vulnora: PHP vulnerability and exploitability assessment" width="100%"></p>
 
-<br>
+<p></p>
 
 [![Release](https://img.shields.io/github/v/release/thackme/vulnora?include_prereleases&label=release&color=16C8FC&style=for-the-badge)](https://github.com/thackme/vulnora/releases)
 [![Go](https://img.shields.io/badge/Go-1.23+-2ADFFF?logo=go&logoColor=white&style=for-the-badge)](go.mod)
