@@ -140,7 +140,7 @@ assessment areas:
 | **R6** | SQL injection | SQL error signatures and response differentials | potential |
 | **R7** | Path traversal | File-function errors, leaked `passwd`/ini contents | potential, confirmed on a leaked system file |
 | **R8** | Session and cookies | Session cookies missing HttpOnly, Secure or SameSite | confirmed |
-| **R9** | Configuration exposure | phpinfo pages, displayed errors, missing headers, exposed composer files | potential / observed |
+| **R9** | Configuration exposure | phpinfo pages, displayed PHP errors, disclosed PHP version (header and composer-file checks ship as examples in `examples/workflows/`) | potential / observed |
 
 What each label means:
 
