@@ -4,10 +4,11 @@
 
 <p></p>
 
-[![Release](https://img.shields.io/github/v/release/thackme/vulnora?include_prereleases&label=release&color=16C8FC&style=for-the-badge)](https://github.com/thackme/vulnora/releases)
-[![Go](https://img.shields.io/badge/Go-1.23+-2ADFFF?logo=go&logoColor=white&style=for-the-badge)](go.mod)
-[![Platforms](https://img.shields.io/badge/Windows%20%7C%20Linux-MSI%20%C2%B7%20DEB%20%C2%B7%20RPM-0B1220?style=for-the-badge)](#-install-and-build)
-[![License](https://img.shields.io/badge/license-Apache%202.0-0B1220?style=for-the-badge)](LICENSE)
+<a href="https://github.com/thackme/vulnora/releases"><img alt="Release" src="https://img.shields.io/github/v/release/thackme/vulnora?include_prereleases&label=release&style=flat-square&labelColor=0B1220&color=16C8FC"></a>
+<a href="go.mod"><img alt="Go 1.23+" src="https://img.shields.io/badge/go-1.23+-2ADFFF?style=flat-square&logo=go&logoColor=2ADFFF&labelColor=0B1220"></a>
+<a href="#-install-and-build"><img alt="Windows and Linux" src="https://img.shields.io/badge/platform-windows%20%7C%20linux-16C8FC?style=flat-square&labelColor=0B1220"></a>
+<a href="#-install-and-build"><img alt="MSI, DEB, RPM" src="https://img.shields.io/badge/packages-msi%20%C2%B7%20deb%20%C2%B7%20rpm-16C8FC?style=flat-square&labelColor=0B1220"></a>
+<a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-apache%202.0-2ADFFF?style=flat-square&labelColor=0B1220"></a>
 
 **[Quick start](#-quick-start)** · **[What it finds](#-what-vulnora-looks-for)** · **[Scan modes](#-three-ways-to-scan)** · **[Workflows](#-teach-it-a-new-check)** · **[Install](#-install-and-build)**
 
