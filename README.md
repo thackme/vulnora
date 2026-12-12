@@ -222,9 +222,28 @@ To check one PHP version offline: `vulnora advisory-check -php-version 8.2.12`.
 
 ## Install and build
 
-**Installers.** Windows MSI and Linux DEB/RPM packages are published on
-[GitHub Releases](https://github.com/thackme/vulnora/releases). They contain
-the scanner and its resources, not a vulnerable lab.
+**Installers.** Download the package for your system from
+[GitHub Releases](https://github.com/thackme/vulnora/releases). Packages
+contain the scanner and its resources, not a vulnerable lab. Replace the
+version numbers below with the ones in the release you downloaded.
+
+Windows (MSI):
+
+```powershell
+msiexec /i Vulnora-Setup-0.100.43-x64.msi
+```
+
+Debian / Ubuntu (DEB):
+
+```bash
+sudo apt install ./vulnora_0.100.43-1_amd64.deb
+```
+
+Fedora / RHEL (RPM):
+
+```bash
+sudo dnf install ./vulnora-0.100.43-1.x86_64.rpm
+```
 
 **From source:**
 
