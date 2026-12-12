@@ -34,15 +34,20 @@ what it saw. Then it writes a report you can hand to someone else.
 
 ## Quick start
 
-Build from source (Go 1.23 or newer) and run a passive scan:
+1. Install the MSI (Windows), DEB or RPM (Linux) from
+   [GitHub Releases](https://github.com/thackme/vulnora/releases).
+   The exact commands are under [Install and build](#install-and-build).
+2. Check the installation:
 
-```bash
-git clone https://github.com/thackme/vulnora.git
-cd vulnora
-go build -o vulnora ./cmd/vulnora        # on Windows: -o vulnora.exe
+   ```bash
+   vulnora doctor
+   ```
 
-./vulnora scan -u https://your-site.example -scope host -output scan.json
-```
+3. Run a passive scan of a site you are authorized to test:
+
+   ```bash
+   vulnora scan -u https://your-site.example -scope host -output scan.json
+   ```
 
 That one scan writes four files: the raw `scan.json` plus
 `scan-summary.json`, `scan-summary.md` and `scan-summary.html`.
