@@ -1154,6 +1154,57 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 		privateDVWA && cfg.SessionCookieEnv == "VULNORA_SESSION_COOKIE" &&
 			cfg.MaxRequests >= 7 && os.Getenv("VULNORA_SESSION_COOKIE") != "")
 	for _, def := range executionDefs {
+		// First-class CVE proofs use the same scoped transport as the ordinary
+		// workflow engine, but are opt-in active checks with a hard four-request
+		// budget. Candidate URLs come only from the scan's scope/discovery.
+		cveMarkerProof := len(def.Steps) == 1 && (def.Steps[0].Use == "verify.cve_2024_4577_marker" || def.Steps[0].Use == "verify.cve_2017_9841_marker")
+		cveProofTarget := ""
+		if cveMarkerProof {
+			reason := ""
+			if !cfg.Active || !cfg.AuthorizeLab {
+				reason = "bounded CVE code-execution marker proof requires -active and -authorize-lab"
+			} else if cfg.MaxRequests == 0 {
+				reason = "CVE code-execution marker proof requires a finite total HTTP request budget"
+			} else if report.Stats.RequestsTotal+4 > cfg.MaxRequests || report.Stats.ActiveRequests+3 > workflowActiveLimit {
+				reason = "insufficient total or active budget for four bounded CVE proof requests"
+			} else if def.Steps[0].Use == "verify.cve_2017_9841_marker" {
+				endpoint := resolveWorkflowPath("./vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php")
+				if endpoint != nil && inScope(endpoint) && !riskyAction(endpoint.String()) {
+					endpoint.RawQuery = ""
+					cveProofTarget = endpoint.String()
+				}
+				if cveProofTarget == "" {
+					reason = "PHPUnit eval-stdin endpoint falls outside scan scope"
+				}
+			} else {
+				candidates := []string{}
+				if strings.HasSuffix(strings.ToLower(target.Path), ".php") && target.RawQuery == "" && !riskyAction(target.String()) {
+					candidates = append(candidates, target.String())
+				}
+				for raw := range endpoints {
+					u, parseErr := url.Parse(raw)
+					if parseErr != nil || u == nil || u.RawQuery != "" || !inScope(u) ||
+						!strings.HasSuffix(strings.ToLower(u.Path), ".php") || riskyAction(raw) {
+						continue
+					}
+					candidates = append(candidates, u.String())
+				}
+				if len(candidates) == 0 {
+					reason = "not_applicable: no discovered safe in-scope PHP script for CGI argument injection"
+				} else {
+					sort.Strings(candidates)
+					cveProofTarget = candidates[0]
+					if strings.HasSuffix(strings.ToLower(target.Path), ".php") && target.RawQuery == "" && !riskyAction(target.String()) {
+						cveProofTarget = target.String()
+					}
+				}
+			}
+			if reason != "" {
+				report.Stats.WorkflowsSkipped++
+				report.SkippedWorkflows = append(report.SkippedWorkflows, WorkflowSkip{ID: def.ID, Reason: reason})
+				continue
+			}
+		}
 		// P47.7: enforce R5 eligibility before workflow requests.
 		commandLabDefinition := false
 		for _, commandStep := range def.Steps {
@@ -2981,6 +3032,14 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			}
 		}
 		var validationDiagnostic contract.ValidationDiagnostic
+		if cveMarkerProof {
+			workflowCtx = contract.WithCVEMarkerSettings(workflowCtx, contract.CVEMarkerSettings{
+				URL: cveProofTarget, Approved: true,
+			})
+			workflowCtx = contract.WithValidationSink(workflowCtx, func(d contract.ValidationDiagnostic) {
+				validationDiagnostic = d
+			})
+		}
 		phpinfoPublicCheck := def.ID == "phpinfo-workflow" && len(def.Steps) == 2 && def.Steps[1].Use == "response.phpinfo_public"
 		if phpinfoPublicCheck {
 			workflowCtx = contract.WithValidationSink(workflowCtx, func(d contract.ValidationDiagnostic) { validationDiagnostic = d })
@@ -3037,6 +3096,31 @@ func Run(ctx context.Context, cfg Config) (Report, error) {
 			report.ParameterAssessments = append(report.ParameterAssessments, ParameterAssessment{
 				Workflow: def.ID, Method: "GET", URL: address, Parameter: "data", Outcome: outcome, Reason: reason,
 			})
+		}
+		if cveMarkerProof {
+			outcome, reason := validationDiagnostic.Outcome, validationDiagnostic.Reason
+			if e != nil || outcome == "" || (outcome == "confirmed" && f == nil) {
+				outcome = "inconclusive"
+				reason = "bounded CVE marker proof did not complete"
+			}
+			report.ParameterAssessments = append(report.ParameterAssessments, ParameterAssessment{
+				Workflow: def.ID, Method: "POST", URL: cveProofTarget,
+				Outcome: outcome, Reason: reason,
+			})
+			if f != nil && outcome == "confirmed" {
+				report.Findings = append(report.Findings, Finding{
+					Kind: "vulnerability", RuleID: def.ID, VulnerabilityID: def.VulnerabilityID,
+					Name: def.Name, Severity: def.Severity, Status: "confirmed", URL: cveProofTarget,
+					Evidence: "Two independent unpredictable PHP echo markers returned after negative controls; neither request body nor markers retained",
+					VerifiedEffect: "Bounded remote PHP code interpretation verified; operating-system command execution and shell access not tested",
+					ExploitabilityStatus: "bounded_code_execution_verified",
+					CVSSNotScoredReason: "Only a harmless echo primitive was exercised; broader code-execution impact not directly tested",
+					Description: def.Description, Remediation: def.Remediation, CWE: def.CWE,
+					OWASP: def.OWASP, Area: def.Area, References: strings.Split(def.References, ","),
+					MappingBasis: declaredBasis(f),
+				})
+			}
+			continue
 		}
 		if e != nil {
 			report.Errors = append(report.Errors, fmt.Sprintf("workflow %s: %s", def.ID, e))

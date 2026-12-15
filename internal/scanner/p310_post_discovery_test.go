@@ -96,7 +96,7 @@ func TestP310ApprovedPOSTOnCrawledPage(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if posts != 6 {
+	if posts != 8 {
 		t.Fatalf("expected six approved POST controls, got %d", posts)
 	}
 

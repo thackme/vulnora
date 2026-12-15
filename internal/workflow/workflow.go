@@ -501,6 +501,25 @@ func (d Definition) Validate(reg Registry) error {
 			if d.ID != "r2-session-upload-progress" || d.Kind != "observation" || d.VulnerabilityID != "" || d.ForEach != "" || d.Requires != "" || d.Provides != "" || len(d.Steps) != 1 || i != 0 || d.Result.Status != "observed" || d.Result.ConfirmedWhen != s.SaveAs || s.Value != "config_probe" || s.Path != "" || s.Input != "" || s.Body != "" || s.Parameter != "" || s.Method != "" || s.AuthContext != "" || s.Baseline != "" || s.ReferenceProof != "" || s.Header != "" || s.BodyInput != "" || s.TestedProof != "" || s.ExpectedAccess != "" || s.DenyMarker != "" || s.Status != 0 || s.Seconds != 0 || s.Mode != "" {
 				return errors.New("R2 session-progress fixture requires one fixed, non-exploitative observation step")
 			}
+		case "verify.cve_2024_4577_marker", "verify.cve_2017_9841_marker":
+			// The only eligible definitions are the installed fixed, no-shell
+			// code-execution marker proofs. No YAML-provided request or payload
+			// input may affect either operator.
+			expectedID, expectedVulnerability := "", ""
+			if s.Use == "verify.cve_2024_4577_marker" {
+				expectedID, expectedVulnerability = "cve-2024-4577-php-cgi-marker", "php.cgi.argument_injection"
+			} else {
+				expectedID, expectedVulnerability = "cve-2017-9841-phpunit-marker", "phpunit.eval_stdin.rce"
+			}
+			if d.ID != expectedID || d.VulnerabilityID != expectedVulnerability ||
+				d.Kind != "vulnerability" || d.Severity != "critical" ||
+				d.CWE != "CWE-94" || d.Result.Status != "confirmed" ||
+				d.Result.ConfirmedWhen != "verified" || len(d.Steps) != 1 ||
+				i != 0 || d.ForEach != "" || d.Requires != "" || d.Provides != "" ||
+				d.CandidatePaths != "" || d.CandidateParameters != "" ||
+				s != (Step{Use: s.Use, SaveAs: "verified"}) {
+				return errors.New("CVE marker proof must be the fixed one-step non-configurable verified operator")
+			}
 		case "verify.cgi_prerequisite":
 			if d.Kind != "observation" || d.VulnerabilityID != "" || d.ForEach != "" || d.Provides != "" || len(d.Steps) != 1 || i != 0 || d.Result.Status != "observed" || d.Result.ConfirmedWhen != s.SaveAs || s.Value != "plain_get" || s.Path != "" || s.Input != "" || s.Body != "" || s.Parameter != "" || s.Method != "" || s.AuthContext != "" || s.Baseline != "" || s.ReferenceProof != "" || s.Header != "" || s.BodyInput != "" || s.TestedProof != "" || s.ExpectedAccess != "" || s.DenyMarker != "" || s.Status != 0 || s.Seconds != 0 || s.Mode != "" {
 				return errors.New("CGI prerequisite requires one exact, non-exploitative observation step")
